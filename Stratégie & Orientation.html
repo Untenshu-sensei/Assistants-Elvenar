@@ -1,0 +1,2244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Stratégie &amp; Orientation — Elvenar</title>
+    <style>
+        :root {
+            --bg-app: #0d130e;
+            --card-bg: #162218;
+            --text-main: #e2ebd8;
+            --primary: #458a57;
+            --primary-hover: #57a86c;
+            --accent: #e5b15d;
+            --input-bg: #0a0e0a;
+            --border-col: #273d2b;
+            --danger: #c94a4a;
+            --muted: #9aa892;
+            --purple-accent: #9b59b6;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, sans-serif;
+            background-color: var(--bg-app);
+            color: var(--text-main);
+            padding: 20px;
+        }
+
+        main { max-width: 1100px; margin: 0 auto; }
+
+        header {
+            background: linear-gradient(135deg, #162218, #1c2e20);
+            border: 1px solid var(--border-col);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        h1 { margin: 0; font-size: 20px; color: var(--accent); }
+        .subtitle { font-size: 13px; color: var(--muted); }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-col);
+            border-radius: 8px;
+            padding: 18px;
+            margin-bottom: 16px;
+            transition: background-color 0.3s ease;
+        }
+
+        .card.simu-mode { border: 2px dashed var(--accent) !important; }
+
+        .card-body { display: block; margin-top: 12px; }
+        .card.collapsed .card-body { display: none; }
+        .card.collapsed { padding-bottom: 18px; }
+
+        h2 {
+            font-size: 16px;
+            color: var(--accent);
+            margin: 0;
+            padding-bottom: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+            position: relative;
+        }
+        h2:hover { color: var(--primary-hover); }
+
+        h2[title]:hover::after {
+            content: attr(title);
+            position: absolute;
+            bottom: 125%;
+            left: 0;
+            background: #0a0e0a;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: normal;
+            white-space: pre-wrap;
+            max-width: 450px;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.8);
+            line-height: 1.4;
+        }
+
+        .excel-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 13px;
+        }
+        .excel-table th, .excel-table td {
+            border: 1px solid var(--border-col);
+            padding: 8px 10px;
+            text-align: center;
+        }
+        .excel-table th { background-color: var(--input-bg); color: var(--accent); }
+
+        input, select, textarea {
+            font: inherit;
+            padding: 6px 10px;
+            border-radius: 4px;
+            border: 1px solid var(--border-col);
+            background-color: var(--input-bg);
+            color: var(--text-main);
+        }
+        input { text-align: left; width: 80px; }
+        select { text-align: center; }
+
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        button:hover { background-color: var(--primary-hover); }
+        button.secondary { background-color: #334437; color: var(--text-main); }
+        button.danger-btn { background-color: var(--danger); }
+        button.simu-btn { background-color: #4a3818; color: var(--accent); border: 1px solid var(--accent); font-weight: bold; }
+        button.simu-btn.active { background-color: var(--accent); color: #000; }
+        button.collapse-toggle { background: transparent; border: 1px solid var(--border-col); color: var(--accent); padding: 2px 8px; font-size: 11px; }
+        button.collapse-toggle:hover { background: var(--border-col); }
+
+        .action-box {
+            background: rgba(0,0,0,0.4);
+            border-left: 4px solid var(--accent);
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 4px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        .action-box.transition-box { background: rgba(69, 138, 87, 0.15); border-left-color: #7bc59d; }
+        .action-box.alerte-box { background: rgba(201, 74, 74, 0.15); border-left-color: var(--danger); }
+        
+        .anticipation-card {
+            background: linear-gradient(135deg, #1d152b, #15202b);
+            border: 2px dashed var(--purple-accent);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+        .anticipation-card.collapsed .card-body { display: none; }
+
+        .badge-prod {
+            display: inline-block;
+            background: var(--primary);
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .jauge-status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .tech-item {
+            background: var(--input-bg);
+            border: 1px solid var(--border-col);
+            padding: 8px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .merveilles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .merveille-card {
+            background: var(--input-bg);
+            border: 1px solid var(--border-col);
+            border-radius: 8px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .merveille-card.possedee { border-color: var(--primary); background-color: rgba(69, 138, 87, 0.05); }
+        .merveille-card.piege { border-color: var(--danger); background-color: rgba(201, 74, 74, 0.05); }
+        .merveille-card.moyen { border-color: var(--accent); background-color: rgba(229, 177, 93, 0.05); }
+        .badge-choix { background: var(--accent); color: #000; font-weight: bold; font-size: 11px; padding: 2px 7px; border-radius: 10px; margin-right: 6px; white-space: nowrap; }
+        .cat-merveille { font-size: 11px; color: var(--muted); }
+
+        .conseil-box {
+            background: rgba(0,0,0,0.3);
+            border-left: 3px solid var(--accent);
+            padding: 8px;
+            font-size: 12px;
+            line-height: 1.4;
+            color: #d2dbcb;
+        }
+        .conseil-box.alerte { border-left-color: var(--danger); color: #f2cccc; background: rgba(201, 74, 74, 0.1); }
+
+        .search-container { position: relative; flex: 2; min-width: 250px; }
+        .search-suggestions {
+            position: absolute; top: 100%; left: 0; right: 0;
+            background: var(--input-bg); border: 1px solid var(--accent);
+            border-radius: 0 0 4px 4px; max-height: 220px; overflow-y: auto; z-index: 100; display: none;
+        }
+        .search-suggestions.visible { display: block; }
+        .suggestion-item {
+            padding: 8px 12px; font-size: 13px; cursor: pointer; border-bottom: 1px solid var(--border-col);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .suggestion-item:hover { background-color: rgba(229, 177, 93, 0.15); color: var(--accent); }
+
+        .preview-box {
+            background: var(--input-bg); border: 2px dashed var(--accent); border-radius: 8px; padding: 14px; margin-top: 10px; display: none;
+        }
+        .preview-box.visible { display: block; }
+
+        .custom-merveille-form {
+            background: var(--input-bg);
+            border: 2px solid var(--purple-accent);
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 12px;
+            display: none;
+        }
+        .custom-merveille-form.visible { display: block; }
+
+        .add-row-control {
+            margin-top: 8px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .info-bulle {
+            position: relative;
+            cursor: help;
+            border-bottom: 1px dotted var(--accent);
+        }
+        .info-bulle:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #0a0e0a;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            white-space: nowrap;
+            z-index: 1000;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+        }
+
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 2000; display: none;
+        }
+        .modal-overlay.visible { display: flex; }
+        .modal-content {
+            background: var(--card-bg);
+            border: 2px solid var(--accent);
+            border-radius: 10px;
+            padding: 24px;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.8);
+        }
+
+        #syncBanner {
+            background: #0f3460;
+            border: 1px solid #3498db;
+            padding: 8px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            font-size: 11px;
+            color: #8f8;
+            text-align: center;
+            display: none;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 10px;
+        }
+        @media(max-width: 768px) { .calc-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<main id="app">
+    <div id="syncBanner"></div>
+</main>
+
+<!-- MODALE D'AUDIT DE TRANSITION -->
+<div id="modalAudit" class="modal-overlay">
+    <div class="modal-content">
+        <h2 style="color:var(--accent); margin-top:0;">🛡️ Audit du Coach : Test de Saut vers l'Ère Suivante</h2>
+        <p style="font-size:13px; color:var(--text-main); line-height:1.5;">
+            Vous vous apprêtez à valider la <b>Recherche Finale du Chapitre 6 (Nains)</b>. L'assistant va procéder à la vérification de vos acquis pour s'assurer que vous ne serez pas bloqué(e) au démarrage des Fées.
+        </p>
+
+        <div style="background:var(--input-bg); padding:12px; border-radius:6px; margin:15px 0; font-size:13px; display:flex; flex-direction:column; gap:10px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <label><b>🔮 Stock de Granit actuel :</b></label>
+                <input type="number" id="auditGranit" value="22000" style="width:100px; text-align:center;">
+                <span style="font-size:11px; color:var(--muted);">(Max N4 : 27 000)</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <label><b>🔥 Stock de Cuivre actuel :</b></label>
+                <input type="number" id="auditCuivre" value="1000" style="width:100px; text-align:center;">
+                <span style="font-size:11px; color:var(--muted);">(Max N4 : 1 120)</span>
+            </div>
+        </div>
+
+        <div id="resultatAudit" class="action-box" style="margin-bottom:15px; display:none;"></div>
+
+        <div style="display:flex; justify-content:space-between; gap:10px;">
+            <button class="secondary" onclick="fermerModalAudit()">✖ Annuler / Revenir en arrière</button>
+            <button id="btnLancerAudit" onclick="calculerAuditTransition()">🔍 Analyser l'Aptitude de Saut</button>
+            <button id="btnForcerValidation" class="danger-btn" style="display:none;" onclick="forcerValidationTransition()">⚠️ Valider quand même (Impétueux)</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const DEFAULT_MERVEILLES = [
+        {
+                "id": "aiguilles",
+                "nom": "Aiguilles de la tempête",
+                "cat": "Merveilles de la tempête",
+                "prio": 1,
+                "type": "top",
+                "effet": "Unités à distance + Vitesse caserne. (Taille 3x5)",
+                "conseil": "🟢 INCONTOURNABLE : Indispensable pour le combat et l'optimisation des tournois."
+        },
+        {
+                "id": "phare",
+                "nom": "Phare de cristal / Tour des rubis",
+                "cat": "Merveilles des elfes / humains",
+                "prio": 1.2,
+                "type": "top",
+                "effet": "Prolonge la durée des aides et fournit des marchandises.",
+                "conseil": "🟢 TRÈS UTILE : Confortable pour le commerce et le voisinage."
+        },
+        {
+                "id": "abysse",
+                "nom": "Abysse doré",
+                "cat": "Merveilles secrètes",
+                "prio": 2,
+                "type": "top",
+                "effet": "Or passif + Population massive.",
+                "conseil": "🟢 INCONTOURNABLE : Résout durablement les problèmes de population sans poser de résidences."
+        },
+        {
+                "id": "monastere",
+                "nom": "Monastère martial / Sanctuaire",
+                "cat": "Merveilles des elfes / humains",
+                "prio": 3,
+                "type": "top",
+                "effet": "PV des unités + Culture élevée.",
+                "conseil": "🟢 INCONTOURNABLE : Le bouclier vital de vos armées et une excellente source de culture par case."
+        },
+        {
+                "id": "sanctuaire_houblon",
+                "nom": "Sanctuaire du houblon",
+                "cat": "Introuvable dans le jeu",
+                "prio": 12,
+                "type": "moyen",
+                "effet": "Production de troupes Légères de Corps à Corps + Marchand (description d'origine, non confirmée).",
+                "conseil": "⚠️ NON CONFIRMÉE : Introuvable dans le jeu. Ressemble au Rempart nain. Si tu ne la possèdes pas, clique sur « 🗑️ Retirer »."
+        },
+        {
+                "id": "trone",
+                "nom": "Trône des hauts-hommes",
+                "cat": "Merveilles oubliées",
+                "prio": 5,
+                "type": "piege",
+                "effet": "Points de classement supplémentaires pour chaque merveille construite ou améliorée + culture supplémentaire égale aux points de classement bonus.",
+                "conseil": "🔴 PIÈGE PUR : Coût exorbitant en Restaurations Royales et en PC pour un retour totalement nul."
+        },
+        {
+                "id": "tome_mysteres",
+                "nom": "Tome des mystères",
+                "cat": "Merveilles secrètes",
+                "prio": 5.2,
+                "type": "top",
+                "effet": "Produit des points de connaissance toutes les 24 h + donne des matériaux à chaque exploration lancée (% de la capacité de stockage de matériaux de l'HdV).",
+                "conseil": "🟢 UTILE : Points de connaissance réguliers et matériaux à chaque exploration."
+        },
+        {
+                "id": "abime_cristallin",
+                "nom": "Abîme cristallin",
+                "cat": "Introuvable dans le jeu",
+                "prio": 12.1,
+                "type": "moyen",
+                "effet": "Bonus de marchandises de base + Mana/Graines (description d'origine, non confirmée).",
+                "conseil": "⚠️ NON CONFIRMÉE : Introuvable dans le jeu. Si tu ne la possèdes pas, clique sur « 🗑️ Retirer »."
+        },
+        {
+                "id": "labyrinthe",
+                "nom": "Labyrinthe de la matière noire",
+                "cat": "Merveilles des sorciers et dragons",
+                "prio": 6.2,
+                "type": "piege",
+                "effet": "Production de troupes et Mana. (Taille 5x6)",
+                "conseil": "🔴 RAREMENT RENTABLE : Encombrant et peu efficace par rapport au coût."
+        },
+        {
+                "id": "tour_prosp",
+                "nom": "Tours de la prospérité",
+                "cat": "Merveilles des fées",
+                "prio": 8,
+                "type": "top",
+                "effet": "Réduit la décadence et augmente la production des sorts.",
+                "conseil": "🟢 INCONTOURNABLE : Dopage massif de l'efficacité de vos enchantements."
+        },
+        {
+                "id": "fontaine_jouvence",
+                "nom": "Fontaine de jouvence thermale",
+                "cat": "Merveilles des Elvenar",
+                "prio": 1.8,
+                "type": "top",
+                "effet": "Augmente la population fournie par les résidences + culture supplémentaire selon les niveaux de vos merveilles. (Taille 7x3)",
+                "conseil": "🟢 INCONTOURNABLE : Population et culture sans poser de bâtiment de plus. Bon rapport à la case."
+        },
+        {
+                "id": "vortex_stockage",
+                "nom": "Vortex de stockage",
+                "cat": "Merveilles des Elvenar",
+                "prio": 2.2,
+                "type": "top",
+                "effet": "Augmente la capacité de stockage des marchandises du campement + production de vos trois marchandises sensibles boostées. (Taille 3x6)",
+                "conseil": "🟢 TRÈS UTILE : Stockage plus grand et marchandises sensibles en plus."
+        },
+        {
+                "id": "coeur_montagne",
+                "nom": "Cœur de la montagne",
+                "cat": "Merveilles des nains",
+                "prio": 2.5,
+                "type": "top",
+                "effet": "Augmente la production des manufactures boostées + population supplémentaire. (Taille 3x8)",
+                "conseil": "🟢 TRÈS UTILE : Production et population en même temps."
+        },
+        {
+                "id": "rempart_nain",
+                "nom": "Rempart nain",
+                "cat": "Merveilles des nains",
+                "prio": 4.9,
+                "type": "top",
+                "effet": "Produit des unités du premier type toutes les 3 h + augmente la taille des escouades entraînables dans la caserne.",
+                "conseil": "🟢 TRÈS UTILE : Armée plus nombreuse à chaque escouade, plus des unités gratuites toutes les 3 h."
+        },
+        {
+                "id": "distorsion_temporelle",
+                "nom": "Distorsion temporelle (D111-a)",
+                "cat": "Merveilles des Créateurs",
+                "prio": 3.2,
+                "type": "top",
+                "effet": "Augmente les bonus de marchandises sensibles + réduit le temps d'attente entre les provinces de tournoi. (Taille 3x6)",
+                "conseil": "🟢 TRÈS UTILE : Marchandises sensibles et tournois plus rapides."
+        },
+        {
+                "id": "tour_guet",
+                "nom": "Tour de guet en ruines",
+                "cat": "Merveilles oubliées",
+                "prio": 3.5,
+                "type": "top",
+                "effet": "Améliore le bonus de culture d'un bâtiment qui a reçu l'aide d'un voisin ou d'un confrère + culture supplémentaire (% de la culture requise de la cité).",
+                "conseil": "🟢 TRÈS UTILE : Culture en plus sans bâtiment culturel."
+        },
+        {
+                "id": "simia_sapiens",
+                "nom": "Simia Sapiens (D222-z)",
+                "cat": "Merveilles des Créateurs",
+                "prio": 3.8,
+                "type": "top",
+                "effet": "Réduit la perte journalière de marchandises sensibles + unités en plus à chaque récolte de la caserne, du terrain d'entraînement et du camp des mercenaires. (Taille 6x5)",
+                "conseil": "🟢 TRÈS UTILE : Économise vos marchandises sensibles et gonfle l'armée."
+        },
+        {
+                "id": "phare_entourage",
+                "nom": "Phare de bon entourage",
+                "cat": "Merveilles des Amuni",
+                "prio": 4.2,
+                "type": "top",
+                "effet": "Prolonge et renforce le sort « Don ensorcelé » + augmente la production des ressources des bâtiments culturels tant que le sort est actif. (Taille 5x6)",
+                "conseil": "🟢 TRÈS UTILE : Intéressant si vous utilisez beaucoup vos bâtiments culturels."
+        },
+        {
+                "id": "centre_echange",
+                "nom": "Centre d'échange d'Elvenar",
+                "cat": "Merveilles des Halfelins",
+                "prio": 4.5,
+                "type": "top",
+                "effet": "Produit des graines divines toutes les 12 h + prolonge et renforce le sort « Manufacture enchantée ».",
+                "conseil": "🟢 UTILE : Bon complément si vous utilisez la Manufacture enchantée."
+        },
+        {
+                "id": "ecole_sorcellerie",
+                "nom": "École de sorcellerie vallorienne",
+                "cat": "Merveilles de la Légende Vallorienne",
+                "prio": 4.8,
+                "type": "top",
+                "effet": "Produit des gardes valloriens toutes les 3 h + réduit le coût des ingrédients du chaudron + réduit le temps de production de l'académie de magie.",
+                "conseil": "🟢 UTILE : Fait économiser dans le chaudron et à l'académie de magie."
+        },
+        {
+                "id": "arche_draconique",
+                "nom": "Arche draconique",
+                "cat": "Merveilles des Marchands d'Unur",
+                "prio": 5.8,
+                "type": "top",
+                "effet": "Marchandises sensibles précieuses boostées pour chaque quête d'histoire complétée + catalyseur(s) de combinaison pour chaque coffre mystique ouvert dans l'Artisanat.",
+                "conseil": "🟢 UTILE : Source régulière de marchandises sensibles et de catalyseurs."
+        },
+        {
+                "id": "oracle_destin",
+                "nom": "Oracle du destin",
+                "cat": "Merveilles des Marchands d'Unur",
+                "prio": 4.0,
+                "type": "top",
+                "effet": "Un de vos boosts de marchandises sensibles (au hasard) à chaque recette d'Artisanat récoltée + produit des sorts de Restauration royale chaque semaine.",
+                "conseil": "🟢 TRÈS UTILE : Les Restaurations royales sont exigées tous les 5 niveaux d'une merveille, donc elles accélèrent toutes vos améliorations."
+        },
+        {
+                "id": "excavation",
+                "nom": "Excavation sans fin",
+                "cat": "Merveilles de la tempête",
+                "prio": 5.5,
+                "type": "top",
+                "effet": "Matériaux en plus toutes les 24 h (% de la capacité de stockage de l'HdV) + reliques en plus par objet mystique.",
+                "conseil": "🟢 UTILE : Matériaux réguliers et reliques en plus."
+        },
+        {
+                "id": "forge_heros",
+                "nom": "Forge des héros",
+                "cat": "Merveilles des orcs et gobelins",
+                "prio": 6.5,
+                "type": "moyen",
+                "effet": "Donne des orcs toutes les 24 h (selon vos provinces terminées) + améliore la force des unités de mêlée lourde. (Taille 5x5)",
+                "conseil": "🟡 SELON VOTRE JEU : Rentable si votre armée repose sur la mêlée lourde."
+        },
+        {
+                "id": "pyramide",
+                "nom": "Pyramide purificatrice",
+                "cat": "Merveilles des Amuni",
+                "prio": 6.6,
+                "type": "moyen",
+                "effet": "Produit des unités de mêlée lourde toutes les 3 h + marchandises sensibles boostées quand vous récoltez des orcs. (Taille 4x6)",
+                "conseil": "🟡 SELON VOTRE JEU : Armée de mêlée lourde et marchandises sensibles en bonus."
+        },
+        {
+                "id": "champignons",
+                "nom": "Sanctuaire des champignons rusés",
+                "cat": "Merveilles des orcs et gobelins",
+                "prio": 6.8,
+                "type": "moyen",
+                "effet": "Produit des unités du 2e type toutes les 3 h + augmente la taille des escouades par armurerie. (Taille 5x4)",
+                "conseil": "🟡 SELON VOTRE JEU : Utile pour renforcer l'armée."
+        },
+        {
+                "id": "guilde_marchand",
+                "nom": "Guilde du marchand prospère",
+                "cat": "Merveilles des fées",
+                "prio": 7,
+                "type": "moyen",
+                "effet": "Réduit la commission du marchand + améliore l'offre du grossiste + booste la production des portails des races invitées.",
+                "conseil": "🟡 SELON VOTRE JEU : Intéressant si vous faites beaucoup de commerce."
+        },
+        {
+                "id": "academie_volante",
+                "nom": "Académie volante",
+                "cat": "Merveilles des elfes des bois",
+                "prio": 7.2,
+                "type": "moyen",
+                "effet": "Produit des unités de mages toutes les 3 h + accélère l'entraînement du camp des mercenaires. (Taille 4x4)",
+                "conseil": "🟡 SELON VOTRE JEU : Utile si vos armées sont à base de mages."
+        },
+        {
+                "id": "temple_crapauds",
+                "nom": "Temple des crapauds",
+                "cat": "Merveilles des Halfelins",
+                "prio": 7.6,
+                "type": "moyen",
+                "effet": "Produit des unités de portée lourde toutes les 3 h + augmente leur force. (Taille 6x3)",
+                "conseil": "🟡 SELON VOTRE JEU : Utile si vous jouez la portée lourde."
+        },
+        {
+                "id": "abbaye_dragon",
+                "nom": "Abbaye du dragon",
+                "cat": "Merveilles des sorciers et dragons",
+                "prio": 7.8,
+                "type": "moyen",
+                "effet": "Augmente la force des unités de mages + vous donne du mana à chaque sort utilisé.",
+                "conseil": "🟡 SELON VOTRE JEU : Utile si vous lancez beaucoup de sorts."
+        },
+        {
+                "id": "fontaines_triomphantes",
+                "nom": "Fontaines triomphantes",
+                "cat": "Merveilles des Élémentaires",
+                "prio": 8.2,
+                "type": "moyen",
+                "effet": "Augmente la vitesse d'entraînement des terrains d'entraînement + dégâts des unités de mêlée légère. (Taille 6x4)",
+                "conseil": "🟡 SELON VOTRE JEU : Utile pour une armée de mêlée légère."
+        },
+        {
+                "id": "boutique_pre",
+                "nom": "Boutique d'antiquités de madame Le Pré",
+                "cat": "Merveilles de la Légende Vallorienne",
+                "prio": 8.4,
+                "type": "moyen",
+                "effet": "Produit des graines divines toutes les 3 h + ressources d'ascension boostées à chaque récolte de travail communautaire.",
+                "conseil": "🟡 SELON VOTRE JEU : Intéressant si vous utilisez les graines divines."
+        },
+        {
+                "id": "tours_crepuscule",
+                "nom": "Tours du crépuscule",
+                "cat": "Merveilles des Élémentaires",
+                "prio": 8.5,
+                "type": "moyen",
+                "effet": "Graines divines à chaque coffre d'aide entre voisins + réduit la perte de graines pendant la nuit. (Taille 7x3)",
+                "conseil": "🟡 SELON VOTRE JEU : Utile pour conserver vos graines divines."
+        },
+        {
+                "id": "ambassade_enar",
+                "nom": "Ambassade d'Enar",
+                "cat": "Merveilles des elfes des bois",
+                "prio": 7.5,
+                "type": "moyen",
+                "effet": "Produit lentement des éclats de rune pour les merveilles + du mana à chaque exploration ou fin de tournoi. (Taille 4x7)",
+                "conseil": "🟡 UTILE : Les éclats de rune accélèrent la construction de vos autres merveilles."
+        },
+        {
+                "id": "bibliotheque_donjon",
+                "nom": "Bibliothèque du Donjon",
+                "cat": "Merveilles des Ambassades",
+                "prio": 8.8,
+                "type": "moyen",
+                "effet": "Points de classement par cristal du Donjon de l'Éternité + points de connaissance toutes les 24 h. (Taille 4x6)",
+                "conseil": "🟡 SELON VOTRE JEU : Utile si vous visez le classement et le Donjon."
+        },
+        {
+                "id": "autel_champions",
+                "nom": "Autel des champions",
+                "cat": "Merveilles de l'Esprit d'Équipe",
+                "prio": 9.2,
+                "type": "moyen",
+                "effet": "Produit des guerriers orcs toutes les 3 h + orcs pour chaque point de tournoi obtenu.",
+                "conseil": "🟡 SELON VOTRE JEU : Utile si vous jouez beaucoup les tournois."
+        },
+        {
+                "id": "repos_ancestral",
+                "nom": "Lieu de repos ancestral",
+                "cat": "Merveilles du Pouvoir de la Musique",
+                "prio": 9.3,
+                "type": "moyen",
+                "effet": "Réduit la perte des marchandises ascendantes + produit des banshees toutes les 3 h.",
+                "conseil": "🟡 SELON VOTRE JEU : Utile si vous utilisez les marchandises ascendantes."
+        },
+        {
+                "id": "autel_eternite",
+                "nom": "Autel de l'éternité",
+                "cat": "Merveilles des Ports des profondeurs",
+                "prio": 9.4,
+                "type": "moyen",
+                "effet": "Produit des stratèges orcs toutes les 3 h + graines divines par coffre de Donjon ouvert.",
+                "conseil": "🟡 SELON VOTRE JEU : Utile si vous ouvrez beaucoup de coffres de Donjon."
+        },
+        {
+                "id": "parcage_fans",
+                "nom": "Parcage des fans du Tournoi",
+                "cat": "Merveilles des Ports des profondeurs",
+                "prio": 9.45,
+                "type": "moyen",
+                "effet": "Graines divines par point de tournoi (selon la culture utilisée) + réduit la perte de travail communautaire.",
+                "conseil": "🟡 SELON VOTRE JEU : Utile si vous jouez beaucoup les tournois et le travail communautaire."
+        },
+        {
+                "id": "arene_tournoi",
+                "nom": "Arène de tournoi",
+                "cat": "Merveilles des Ambassades",
+                "prio": 9.5,
+                "type": "moyen",
+                "effet": "Points de classement par coffre de tournoi terminé + chevaucheurs ailés venimeux toutes les 3 h.",
+                "conseil": "🟡 SELON VOTRE JEU : Plutôt pour le classement et les tournois."
+        },
+        {
+                "id": "temple_esprits",
+                "nom": "Temple des Esprits",
+                "cat": "Merveilles de l'Esprit d'Équipe",
+                "prio": 9.6,
+                "type": "moyen",
+                "effet": "Unurium à chaque coffre de Donjon et à chaque collecte de monnaie d'évènement. (Taille 7x4)",
+                "conseil": "🟡 SELON VOTRE JEU : Utile seulement si vous cherchez de l'Unurium."
+        },
+        {
+                "id": "tour_sceau",
+                "nom": "Tour du sceau Vallorien",
+                "cat": "Merveilles de la Revanche de l'Exilé",
+                "prio": 9.7,
+                "type": "moyen",
+                "effet": "Donne de l'Unurium à chaque récolte de pièces des résidences + réduit la perte journalière d'Unurium. (Taille 5x6)",
+                "conseil": "🟡 SELON VOTRE JEU : Utile seulement si vous cherchez de l'Unurium."
+        },
+        {
+                "id": "arbre_illumination",
+                "nom": "Arbre d'illumination",
+                "cat": "Merveilles de la Revanche de l'Exilé",
+                "prio": 9.1,
+                "type": "moyen",
+                "effet": "Produit des unités « Ranges » toutes les 3 h (% de la taille de vos escouades) + augmente le boost de production des marchandises d'ascension.",
+                "conseil": "🟡 SELON VOTRE JEU : Utile si vous produisez des marchandises d'ascension."
+        },
+        {
+                "id": "taverne_explorateurs",
+                "nom": "Taverne des explorateurs",
+                "cat": "Merveilles du Pouvoir de la Musique",
+                "prio": 6.4,
+                "type": "top",
+                "effet": "Réduit le temps d'exploration + augmente le nombre de coffres de l'aide des voisins.",
+                "conseil": "🟢 UTILE : Exploration plus rapide et davantage de coffres d'aide entre voisins."
+        }
+];
+
+    const DETAILS_RACE_SUIVANTE = {
+        6: {
+            nom: "Les Fées (Chapitre 7)",
+            portail: "Portail des Fées (4×4 cases)",
+            batiments: [
+                "🌾 Ferme de Jour : 5×4 cases (Largeur 5 × Hauteur 4) — Min 4 conseillées",
+                "🌙 Ferme de Nuit : 2×7 cases (Largeur 2 × Hauteur 7) — Min 3 conseillées",
+                "🌻 Allée de tournesols : Remplacera le réseau de rails nains"
+            ],
+            surfaceTotale: "~250 cases",
+            astuce: "Les Fermes de Jour mesurent 5×4 et les Fermes de Nuit 2×7 en longueur. Conservez des espaces adaptés."
+        }
+    };
+
+    const TRANSITIONS_CHAPITRES = {
+        6: {
+            nomSuivant: "Chapitre 7 : Les Fées",
+            surfaceMin: 250,
+            formeConseillee: "Bloc carré d'environ 15 x 17 cases",
+            contrainteRue: "Rails de mine obligatoires reliés au Portail Nain. Les Fées remplaceront cela par des rues classiques et des fermes volumineuses (5x4 et 2x7).",
+            portailReq: "Niveau 4 (Capacité 27 000 Granit / 1 120 Cuivre)",
+            regles: [
+                "Les Fermes de Jour (5x4) produisent l'Engrais et le Miel pour faire tourner les Fermes de Nuit (2x7).",
+                "Ne raserez les Mines de Granit et le Portail des Nains qu'une fois la dernière technologie Naine validée (ou téléportez le Portail/bâtiments spéciaux dans votre inventaire via le Donjon pour les réutiliser ou garder de l'espace, règle valable pour toutes les races invitées des chapitres suivants)."
+            ]
+        }
+    };
+
+    const RECHERCHES_PAR_CHAPITRE = {
+        6: [
+            { id: "nains_portail", nom: "1. Portail des Nains" },
+            { id: "nains_granit", nom: "2. Mines de Granit" },
+            { id: "nains_cuivre", nom: "3. Fonderies de Cuivre" },
+            { id: "nains_merveilles", nom: "4. Merveilles des Nains" },
+            { id: "fin", nom: "⭐ Recherche Finale (Bouclage Nains)" }
+        ],
+        7: [
+            { id: "fees_portail", nom: "1. Portail des Fées" },
+            { id: "fees_ferme_jour", nom: "2. Ferme de jour" },
+            { id: "fees_ferme_nuit", nom: "3. Ferme de nuit" },
+            { id: "fees_merveilles", nom: "4. Merveilles des Fées" },
+            { id: "fin", nom: "⭐ Recherche Finale (Bouclage Fées)" }
+        ],
+        8: [
+            { id: "orcs_portail", nom: "1. Portail des Orcs" },
+            { id: "orcs_champignons", nom: "2. Fermes de champignons" },
+            { id: "orcs_ralliement", nom: "3. Point de ralliement des Orcs" },
+            { id: "orcs_merveilles", nom: "4. Merveilles des Orcs et Gobelins" },
+            { id: "fin", nom: "⭐ Recherche Finale (Bouclage Orcs et Gobelins)" }
+        ]
+    };
+
+
+    /* =====================================================================================
+       CONSEILS PAR CHAPITRE — chaque conseil indique sa SOURCE et sa date de vérification.
+       Rien n'est inventé : un chapitre sans données affiche « pas encore documenté ».
+       Pour ajouter un chapitre : ajouter une entrée dans NOMS_CHAPITRES et dans CHAPITRES_INFO.
+       ===================================================================================== */
+    const NOMS_CHAPITRES = { 6: "Nains", 7: "Fées", 8: "Orcs et Gobelins" };
+    const SRC_OFFICIEL = "Aide officielle InnoGames, vérifiée le 02/12/2026";
+    const SRC_EQUIPE = "Messages de l'équipe du jeu (2020-2022), à confirmer dans votre quête";
+    const SRC_JOUEURS = "Guide de joueurs (non officiel)";
+    const SRC_DONNEES = "Valeurs du jeu relevées par la communauté (wiki), à vérifier dans l'infobulle du jeu";
+    const SRC_ASSISTANT = "Donnée de cet assistant (non revérifiée)";
+    const AVIS_ASSISTANT = "Avis de l'assistant (déduit des sources, non officiel)";
+
+    const CHAPITRES_INFO = {
+        6: { race: "Nains", portail: "Portail des nains", motsPortail: /portail des nains|dwarven portal/i, conseils: [] },
+        7: {
+            race: "Fées", portail: "Portail des fées", motsPortail: /portail des f[ée]es|fairy portal/i,
+            conseils: [
+                { t: "Le portail doit rester relié à l'Hôtel de Ville", d: "Par une rue normale, en permanence. Les deux fermes (jour et nuit) se relient, elles, au portail par des allées fleuries, une voie spéciale.", s: SRC_OFFICIEL },
+                { t: "Les deux fermes dépendent l'une de l'autre", d: "Leurs productions s'alimentent mutuellement : construisez les deux et reliez-les au portail.", s: SRC_OFFICIEL },
+                { t: "Ambroisie et essence de nuit : stockage limité", d: "L'excédent doit être utilisé, stocké ailleurs ou jeté : ne comptez pas sur une réserve illimitée.", s: SRC_OFFICIEL },
+                { t: "Montez le portail en niveau : c'est le bon réflexe", d: "L'aide officielle le juge essentiel. D'après les valeurs du jeu relevées par la communauté : bonus de production de +20 % au niveau 2, +40 % au niveau 3, +60 % au niveau 4, et des capacités de stockage qui augmentent (ambroisie 300, 600 puis 900 ; essence de la nuit 150 puis 300 aux niveaux 3 et 4). Le niveau 4 coûte 760 000 pièces et 53 000 matériaux.", s: SRC_DONNEES },
+                { t: "Tailles à prévoir : le portail grandit à chaque niveau", d: "Portail : 4 cases au niveau 1, 9 au niveau 2, 16 au niveau 3, 25 au niveau 4 (soit 5×5 si le bâtiment est carré). Ferme de jour : 20 cases. Ferme de nuit : 14 cases. Réservez la place du niveau 4 dès maintenant, sinon vous devrez déplacer des bâtiments.", s: SRC_DONNEES },
+                { t: "Combien de fermes de jour et de nuit ?", d: "Un guide de joueurs conseille 4 à 6 fermes de jour et de nuit, en construisant les fermes de jour d'abord. Je n'ai trouvé aucune source qui valide un rapport de 1 jour pour 2 nuits : utilisez le calculateur d'équilibre ci-dessous avec les chiffres affichés dans votre jeu.", s: SRC_JOUEURS },
+                { t: "Supprimer le portail ne vide pas vos ressources", d: "L'aide officielle précise que les ressources de fées déjà stockées sont conservées. Gardez-le quand même jusqu'à la fin des quêtes des fées (recommandation donnée pour le portail des orcs).", s: SRC_OFFICIEL }
+            ]
+        },
+        8: {
+            race: "Orcs et Gobelins", portail: "Portail des orcs", motsPortail: /portail des orcs|orcs? portal|site du portail/i,
+            conseils: [
+                { t: "Le portail doit rester relié à l'Hôtel de Ville", d: "Par une rue normale. Les fermes de champignons et le point de ralliement des orcs se relient au portail par des sentiers des marais, une voie spéciale.", s: SRC_OFFICIEL },
+                { t: "Deux ressources à stockage limité", d: "La sagesse des champignons et le butin plafonnent : quand la barre est pleine, utilisez-les, jetez l'excédent ou montez le niveau du bâtiment concerné.", s: SRC_OFFICIEL },
+                { t: "Les orcs viennent des armureries niveau 20 et plus", d: "Sans orcs, le point de ralliement ne produit rien. Les bonnes armureries sont à préparer tôt.", s: SRC_OFFICIEL },
+                { t: "Chaque activité du point de ralliement demande des entrées différentes", d: "Temps libre : pièces et provisions. Fête sauvage et parcours d'obstacles : champignons magiques. Raid : champignons et armement.", s: SRC_OFFICIEL },
+                { t: "Réservez de la place", d: "Le portail passe de 3×4 à 4×6 cases au fil de ses niveaux, d'après un guide de joueurs.", s: SRC_JOUEURS },
+                { t: "Vendre le portail garde vos marchandises", d: "Les marchandises stockées sont conservées, mais l'aide officielle recommande de le garder jusqu'à avoir terminé toutes les quêtes des orcs.", s: SRC_OFFICIEL }
+            ]
+        }
+    };
+
+    const FAITS_PORTAIL = [
+        { t: "Une fois toutes les quêtes du chapitre terminées, le jeu demande en général de supprimer le portail.", s: SRC_EQUIPE },
+        { t: "Supprimer le portail ne fait pas perdre les marchandises déjà stockées. L'aide officielle le précise pour les fées et les orcs ; je n'ai pas trouvé la même phrase pour les nains.", s: SRC_OFFICIEL },
+        { t: "Rien n'est perdu définitivement : le chapitre 23 invite à reconstruire et réutiliser des éléments des anciennes colonies, dont les portails.", s: SRC_OFFICIEL },
+        { t: "« Téléporter un bâtiment » range un bâtiment dans l'inventaire au lieu de le supprimer, mais consomme un enchantement par bâtiment. Ces enchantements viennent surtout de la Flèche de l'éternité (à partir de la 4e rencontre) ou des coffres mystère.", s: SRC_OFFICIEL }
+    ];
+
+    function escHtml(x) { return String(x === undefined || x === null ? "" : x).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+    function lirePartage() { try { return JSON.parse(localStorage.getItem("elvenar_assistants_partage_v1")) || {}; } catch (e) { return {}; } }
+    function normN(x) { return String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }
+    function stockObjet(re) {
+        const st = lirePartage().stock;
+        if (!st || !Array.isArray(st.objets)) return null;
+        return st.objets.filter(o => re.test(o.nom || "")).reduce((n, o) => n + (parseInt(o.stock, 10) || 0), 0);
+    }
+    function badgeSource(src) {
+        const couleur = src === SRC_OFFICIEL ? "#2e7d32" : (src === SRC_EQUIPE ? "#1565c0" : (src === SRC_DONNEES ? "#6a1b9a" : "#8d6e63"));
+        return `<span style="display:inline-block;font-size:11px;color:#fff;background:${couleur};border-radius:10px;padding:1px 8px;margin-left:6px">${escHtml(src)}</span>`;
+    }
+
+
+    /* ---------- Calculateur d'équilibre des fermes de jour et de nuit (Fées) ----------
+       Productions : base de référence (niveaux 1 à 4). Les CONSOMMATIONS (cocons pour la nuit, lucioles pour le jour) ne sont pas dans la base :
+       il faut les lire dans le jeu (info du bâtiment) et les taper ci-dessous. */
+    const FERMES_FEES_LOCAL = {
+        portail: { cases: [4, 9, 16, 25], boost: [0, 20, 40, 60] },
+        jour: { cases: 20, cocons5h: [40, 60, 80, 100], ambroisie10h: [10, 15, 20, 25], velours3h: [60, 90, 120, 150], tournesols1h: [100, 150, 200, 250] },
+        nuit: { cases: 14, lucioles4h: [200, 300, 400, 500], mouton7h: [50, 75, 100, 125], essence15h: [5, 7, 10, 12], morelle1h: [120, 180, 240, 300] }
+    };
+    function createEquilibreFermes() {
+        const e = state.equilibreFermes;
+        const vf = fermesDeLaVille();
+        const cite = vf && (vf.nJour || vf.nNuit);
+        if (cite && !e.manuel) {
+            e.nJour = vf.nJour; e.nNuit = vf.nNuit;
+            if (vf.nivJour) e.nivJour = vf.nivJour;
+            if (vf.nivNuit) e.nivNuit = vf.nivNuit;
+            if (vf.nivPortail) e.nivPortail = vf.nivPortail;
+        }
+        const box = document.createElement("div");
+        box.className = "action-box";
+        const champ = (id, lib, val, min, max) => `<label style="display:inline-block;margin:4px 12px 4px 0">${lib} <input type="number" id="eq_${id}" value="${val}" min="${min}" ${max ? 'max="' + max + '"' : ""} style="width:70px" oninput="majEquilibre(true)"></label>`;
+        box.innerHTML = `<b>⚖ Équilibre de vos fermes de jour et de nuit</b>
+            <div id="eqInfoCite" style="font-size:13px;margin:4px 0">${htmlInfoCite()}</div>
+            <div style="font-size:12px;opacity:.85;margin:4px 0">Les productions viennent de la base de l'assistant (valeurs du jeu relevées par la communauté). Les consommations n'y figurent pas : ouvrez une ferme dans le jeu, lisez ce qu'elle consomme à chaque cycle, ramenez-le à 24 h, et tapez-le ci-dessous.</div>
+            <div>${champ("nJour", "Fermes de jour", e.nJour, 0)}${champ("nNuit", "Fermes de nuit", e.nNuit, 0)}</div>
+            <div>${champ("nivJour", "Niveau ferme de jour (1-4)", e.nivJour, 1, 4)}${champ("nivNuit", "Niveau ferme de nuit (1-4)", e.nivNuit, 1, 4)}${champ("nivPortail", "Niveau du portail (1-4)", e.nivPortail, 1, 4)}</div>
+            <div>${champ("cocons", "Cocons consommés par jour par ferme de nuit", e.cocons, 0)}${champ("lucioles", "Lucioles consommées par jour par ferme de jour", e.lucioles, 0)}</div>
+            <div id="eqResultat" style="margin-top:8px"></div>`;
+        setTimeout(() => majEquilibre(false), 30);
+        return box;
+    }
+    function majEquilibre(deLUtilisateur) {
+        const g = (id) => parseInt(document.getElementById("eq_" + id).value, 10) || 0;
+        const e = state.equilibreFermes;
+        if (deLUtilisateur) e.manuel = true;
+        e.nJour = g("nJour"); e.nNuit = g("nNuit");
+        e.nivJour = Math.min(4, Math.max(1, g("nivJour"))); e.nivNuit = Math.min(4, Math.max(1, g("nivNuit"))); e.nivPortail = Math.min(4, Math.max(1, g("nivPortail")));
+        e.cocons = g("cocons"); e.lucioles = g("lucioles");
+        saveState();
+        const ic = document.getElementById("eqInfoCite"); if (ic) ic.innerHTML = htmlInfoCite();
+        const F = FF(), bj = e.nivJour - 1, bn = e.nivNuit - 1, boost = 1 + F.portail.boost[e.nivPortail - 1] / 100;
+        const cocProd = Math.round(e.nJour * F.jour.cocons5h[bj] * 24 / 5 * boost);
+        const lucProd = Math.round(e.nNuit * F.nuit.lucioles4h[bn] * 24 / 4 * boost);
+        const cocBesoin = e.nNuit * e.cocons, lucBesoin = e.nJour * e.lucioles;
+        const cases = e.nJour * F.jour.cases + e.nNuit * F.nuit.cases + F.portail.cases[e.nivPortail - 1];
+        const f = (x) => Number(x).toLocaleString("fr-FR");
+        const ligne = (nom, prod, besoin, connu) => {
+            if (!connu) return `<li><b>${nom} :</b> ${f(prod)} produits par jour. Besoin inconnu : tapez la consommation lue dans le jeu.</li>`;
+            const bilan = prod - besoin;
+            return `<li><b>${nom} :</b> ${f(prod)} produits, ${f(besoin)} consommés par jour → <b style="color:${bilan >= 0 ? "var(--primary)" : "var(--danger)"}">${bilan >= 0 ? "surplus de " + f(bilan) : "MANQUE " + f(-bilan)}</b> par jour.</li>`;
+        };
+        let conclusion = "";
+        if (e.cocons > 0 && e.lucioles > 0) {
+            const manqueCoc = cocProd < cocBesoin, manqueLuc = lucProd < lucBesoin;
+            if (manqueCoc && manqueLuc) conclusion = "Les deux sens manquent : ajoutez des fermes des deux types ou montez leur niveau.";
+            else if (manqueCoc) conclusion = "Ce sont les <b>cocons (fermes de jour)</b> qui limitent : vos fermes de nuit seront à l'arrêt une partie du temps. Ajoutez une ferme de jour ou montez leur niveau.";
+            else if (manqueLuc) conclusion = "Ce sont les <b>lucioles (fermes de nuit)</b> qui limitent : vos fermes de jour seront à l'arrêt une partie du temps. Ajoutez une ferme de nuit ou montez leur niveau.";
+            else conclusion = "Aucun des deux échanges ne manque avec ces chiffres : votre répartition tient. Le plus gros surplus indique le type de ferme en trop, donc de la place qu'on pourrait économiser.";
+        }
+        document.getElementById("eqResultat").innerHTML =
+            `<ul style="margin:4px 0 0 18px">${ligne("Cocons", cocProd, cocBesoin, e.cocons > 0)}${ligne("Lucioles", lucProd, lucBesoin, e.lucioles > 0)}
+              <li><b>Place occupée :</b> ${f(cases)} cases (${e.nJour} × ${F.jour.cases} + ${e.nNuit} × ${F.nuit.cases} + portail ${F.portail.cases[e.nivPortail - 1]}), sans compter les allées fleuries.</li>
+              <li style="font-size:12px;opacity:.8">Bonus du portail pris en compte : +${F.portail.boost[e.nivPortail - 1]} % sur les productions (si ce bonus ne s'applique pas à votre cas, mettez le portail au niveau 1).</li></ul>${conclusion ? `<div style="margin-top:6px">${conclusion}</div>` : ""}`;
+    }
+
+
+    /* Ce que la cité du joueur (publiée par l'assistant de remaniement) dit de ses fermes de fées */
+    function fermesDeLaVille() {
+        const v = lirePartage().ville;
+        if (!v || !Array.isArray(v.batiments)) return null;
+        const trouve = (re) => v.batiments.filter(b => re.test(normN(b.nom)));
+        const somme = (l) => l.reduce((n, x) => n + (x.nb || 0), 0);
+        const niveau = (l) => l.length ? Math.min(4, Math.max(1, parseInt(l.slice().sort((a, b) => (b.nb || 0) - (a.nb || 0))[0].niveau, 10) || 1)) : null;
+        const jour = trouve(/ferme (diurne|de jour)|day farm/), nuit = trouve(/ferme (nocturne|de nuit)|night farm/);
+        const port = (v.portails || []).find(p => /portail des f[ée]es|fairy portal/i.test(p.nom || ""));
+        return { nJour: somme(jour), nNuit: somme(nuit), nivJour: niveau(jour), nivNuit: niveau(nuit), nivPortail: port ? Math.min(4, Math.max(1, parseInt(port.niveau, 10) || 1)) : null };
+    }
+
+    function htmlInfoCite() {
+        const e = state.equilibreFermes, vf = fermesDeLaVille(), cite = vf && (vf.nJour || vf.nNuit);
+        return cite
+            ? `📡 Repris de votre cité : <b>${vf.nJour}</b> ferme(s) de jour, <b>${vf.nNuit}</b> ferme(s) de nuit${vf.nivPortail ? ", portail niveau " + vf.nivPortail : ""}. ${e.manuel ? '<button class="btn" onclick="reprendreCiteFermes()">Reprendre ma cité</button>' : "Modifiez les nombres pour simuler un projet."}`
+            : "Votre cité n'est pas connue de cet assistant, ou vos fermes n'ont pas encore de nom dans les fiches de Remaniement : saisissez les nombres à la main.";
+    }
+    function reprendreCiteFermes() { state.equilibreFermes.manuel = false; saveState(); render(); }
+    function changerChapitreDetecte(n) { state.chapitre = n; saveState(); render(); }
+    function chapitreDetecte() {
+        const v = lirePartage().ville;
+        if (!v || !Array.isArray(v.portails)) return null;
+        for (const c of [8, 7, 6]) {
+            const re = CHAPITRES_INFO[c].motsPortail;
+            if (v.portails.some(p => re.test(p.nom || "") || re.test(p.id || ""))) return c;
+        }
+        return null;
+    }
+    /* Encadré « Ce que l'assistant sait de vous » : plus le joueur renseigne, plus les conseils sont précis */
+    function createCompletudeContent() {
+        const d = getActiveData(), partage = lirePartage(), v = partage.ville, st = partage.stock;
+        const lignes = [];
+        let points = 0;
+        if (v && Array.isArray(v.batiments)) {
+            points++;
+            const sansNom = v.batiments.filter(b => normN(b.nom) === normN(b.id)).length;
+            const total = v.batiments.length;
+            lignes.push({ ok: true, txt: `Cité reçue de Remaniement : ${v.nbBatiments} bâtiments, mise à jour le ${new Date(v.maj).toLocaleDateString("fr-FR")}.` });
+            if (total > 0 && sansNom / total <= 0.2) { points++; lignes.push({ ok: true, txt: "Vos bâtiments sont nommés dans les fiches." }); }
+            else lignes.push({ ok: false, txt: `${sansNom} type(s) de bâtiments n'ont pas encore de nom dans les fiches : renseignez-les dans Remaniement.` });
+        } else {
+            lignes.push({ ok: false, txt: "Cité non reçue : ouvrez Remaniement et chargez votre cité (c'est lui qui alimente cet assistant)." });
+            lignes.push({ ok: false, txt: "Les noms des bâtiments (fiches) seront à renseigner dans Remaniement." });
+        }
+        const nStock = st && Array.isArray(st.objets) ? st.objets.filter(o => (o.stock || 0) > 0).length : 0;
+        if (nStock > 0) { points++; lignes.push({ ok: true, txt: `Stock reçu de Stock et conseils : ${nStock} objet(s) renseigné(s).` }); }
+        else lignes.push({ ok: false, txt: "Stock non renseigné : ouvrez Stock et conseils (utile pour savoir si « Téléporter bâtiment » est possible)." });
+        const nTech = Object.values(d.techsObtenues || {}).filter(Boolean).length;
+        if (nTech > 0) { points++; lignes.push({ ok: true, txt: `${nTech} recherche(s) cochée(s) dans « Suivi des Recherches ».` }); }
+        else lignes.push({ ok: false, txt: "Aucune recherche cochée : faites-le dans « Suivi des Recherches »." });
+        const det = chapitreDetecte();
+        const container = document.createElement("div");
+        let html = `<div style="margin-bottom:8px"><b>Précision des conseils : ${points} / 4</b> <span style="display:inline-block;vertical-align:middle;width:120px;height:8px;background:var(--input-bg);border-radius:4px;overflow:hidden"><span style="display:block;height:8px;width:${points * 25}%;background:var(--primary)"></span></span></div>`;
+        html += `<ul style="margin:0 0 8px 18px">` + lignes.map(l => `<li>${l.ok ? "✔" : "✖"} ${escHtml(l.txt)}</li>`).join("") + `</ul>`;
+        if (det && det !== d.chapitre) html += `<div class="action-box" style="margin:6px 0">D'après votre cité, vous seriez au <b>chapitre ${det}</b> (vous avez choisi le chapitre ${d.chapitre}). <button class="btn" onclick="changerChapitreDetecte(${det})">Passer au chapitre ${det}</button></div>`;
+        html += `<div style="font-size:13px">💡 <b>Plus vous renseignez, plus les conseils sont judicieux</b> : ils s'appuient sur votre cité, votre stock et vos recherches, pas sur un joueur type.</div>`;
+        const derniere = parseInt(localStorage.getItem("elvenar_rappel_renseigner") || "0", 10);
+        if (points < 4 && Date.now() - derniere > 3 * 24 * 3600 * 1000) {
+            html += `<div class="action-box" style="margin-top:8px">🔔 <b>Rappel :</b> il vous reste des informations à renseigner (liste ci-dessus) pour obtenir des conseils plus précis. <button class="btn" onclick="localStorage.setItem('elvenar_rappel_renseigner', String(Date.now())); render();">J'ai compris</button></div>`;
+        }
+        container.innerHTML = html;
+        return container;
+    }
+
+    /* Bloc « Que faire de votre portail ? » : personnalisé avec la cité (assistant de remaniement) et le stock (Stock et conseils) */
+    function createBlocPortail(ch) {
+        const info = CHAPITRES_INFO[ch];
+        const box = document.createElement("div");
+        box.className = "action-box";
+        const partage = lirePartage(), ville = partage.ville;
+        let situation = "";
+        if (ville && Array.isArray(ville.portails)) {
+            const p = ville.portails.find(x => info.motsPortail.test(x.nom || "") || info.motsPortail.test(x.id || ""));
+            situation = p
+                ? `Votre <b>${escHtml(info.portail)}</b> est dans votre cité (niveau ${escHtml(p.niveau)}).`
+                : `Votre <b>${escHtml(info.portail)}</b> n'est plus dans votre cité (d'après l'assistant de remaniement, mis à jour le ${new Date(ville.maj).toLocaleDateString("fr-FR")}).`;
+            info._present = !!p;
+        } else {
+            situation = "Ouvrez l'assistant de remaniement pour que cet assistant voie votre cité (et sache si ce portail s'y trouve).";
+            info._present = null;
+        }
+        const nTp = stockObjet(/t[ée]l[ée]porter/i);
+        const tp = nTp === null
+            ? "Stock de « Téléporter bâtiment » : inconnu (ouvrez Stock et conseils)."
+            : `Vous avez <b>${nTp}</b> « Téléporter bâtiment » en stock.`;
+        let avis;
+        if (info._present === false) {
+            avis = `Si vous l'avez déjà supprimé, ce n'est <b>pas une erreur grave</b> : vos marchandises stockées ne sont pas perdues (précisé pour les fées et les orcs), et le chapitre 23 permet de reconstruire les anciens portails. Vous n'avez pas besoin de le remettre maintenant.`;
+        } else {
+            avis = `Gardez-le tant que <b>toutes les quêtes de ce chapitre</b> ne sont pas terminées. Ensuite, le supprimer est normal : le jeu le demande en général. `
+                 + (nTp ? `Vous avez ${nTp} « Téléporter bâtiment » : vous pourriez en utiliser un pour mettre le portail de côté, mais ce n'est pas nécessaire puisque vous pourrez le reconstruire plus tard. ` : `Ne cherchez pas un « Téléporter bâtiment » pour lui : ces enchantements sont rares et mieux gardés pour un bâtiment difficile à reconstruire. `)
+                 + `Si votre quête de fin de chapitre indique autre chose, suivez la quête.`;
+        }
+        box.innerHTML =
+            `<b>🏛 Que faire de votre ${escHtml(info.portail)} ?</b><br>` +
+            `<div style="margin:6px 0">${situation}<br>${tp}</div>` +
+            `<div style="margin:6px 0"><b>${AVIS_ASSISTANT} :</b> ${avis}</div>` +
+            `<details style="margin-top:6px"><summary style="cursor:pointer">Pourquoi cet avis ? (faits et sources)</summary><ul style="margin:6px 0 0 18px">` +
+            FAITS_PORTAIL.map(f => `<li style="margin-bottom:4px">${escHtml(f.t)}${badgeSource(f.s)}</li>`).join("") +
+            `</ul></details>`;
+        return box;
+    }
+
+    /* Carte « Conseils du chapitre » : conseils sourcés, ou mention honnête s'il n'y en a pas */
+    function createConseilsChapitre(ch) {
+        const container = document.createElement("div");
+        const info = CHAPITRES_INFO[ch];
+        const nom = NOMS_CHAPITRES[ch] ? `Chapitre ${ch} — ${NOMS_CHAPITRES[ch]}` : `Chapitre ${ch}`;
+        if (!info) {
+            const box = document.createElement("div");
+            box.className = "action-box";
+            box.innerHTML = `<b>📚 ${escHtml(nom)} : pas encore documenté dans cet assistant.</b><br>` +
+                `Je préfère ne pas afficher de conseil inventé. Les informations officielles se trouvent dans l'aide du jeu (Support InnoGames, Elvenar, page de chaque chapitre).`;
+            container.append(box);
+            return container;
+        }
+        const box = document.createElement("div");
+        box.className = "action-box";
+        box.innerHTML = `<b>💡 Conseils du coach — ${escHtml(nom)}</b>` +
+            `<ul style="margin:8px 0 0 18px">` +
+            info.conseils.map(c => `<li style="margin-bottom:8px"><b>${escHtml(c.t)}</b>${badgeSource(c.s)}<br>${escHtml(c.d)}</li>`).join("") + `</ul>`;
+        container.append(box);
+        if (ch === 7) container.append(createEquilibreFermes());
+        container.append(createBlocPortail(ch));
+        return container;
+    }
+
+    /* Merveilles antiques : reprises automatiquement depuis la cité publiée par l'assistant de remaniement (on ajoute, on ne retire jamais) */
+    function synchroniserVille() {
+        const v = lirePartage().ville;
+        if (!v || !Array.isArray(v.merveilles)) return false;
+        let change = false;
+        const ref = [...DEFAULT_MERVEILLES, ...(state.customMerveilles || [])];
+        if (!state.possession) state.possession = {};
+        if (!state.niveauxMerveilles) state.niveauxMerveilles = {};
+        for (const w of v.merveilles) {
+            const nw = normN(w.nom);
+            if (!nw || normN(w.id) === nw) continue;   /* merveille sans nom (fiche non renseignée dans le remaniement) */
+            const m = ref.find(x => String(x.nom).split("/").map(normN).some(p => p && (p === nw || (p.length > 4 && nw.includes(p)) || (nw.length > 4 && p.includes(nw)))));
+            if (!m) continue;
+            const niv = parseInt(w.niveau, 10) || 1;
+            if (!state.possession[m.id]) { state.possession[m.id] = true; change = true; }
+            if (state.niveauxMerveilles[m.id] !== niv) { state.niveauxMerveilles[m.id] = niv; change = true; }
+        }
+        if (change) saveState();
+        return change;
+    }
+
+    let saved = JSON.parse(localStorage.getItem("elvenar_evolutif_v33")) || {};
+    let customMerveilles = saved.customMerveilles || [];
+    let merveillesRef = [...DEFAULT_MERVEILLES, ...customMerveilles];
+
+    let state = {
+        chapitre: saved.chapitre || 6,
+        portailNiv: saved.portailNiv || 3,
+        qte1: saved.qte1 !== undefined ? saved.qte1 : 2,
+        qte2: saved.qte2 !== undefined ? saved.qte2 : 3,
+        qte3: saved.qte3 !== undefined ? saved.qte3 : 3,
+        qte4: saved.qte4 !== undefined ? saved.qte4 : 0,
+        cuivre1: saved.cuivre1 !== undefined ? saved.cuivre1 : 0,
+        cuivre2: saved.cuivre2 !== undefined ? saved.cuivre2 : 0,
+        cuivre3: saved.cuivre3 !== undefined ? saved.cuivre3 : 0,
+        cuivre4: saved.cuivre4 !== undefined ? saved.cuivre4 : 0,
+        espaceLarg: saved.espaceLarg || 13,
+        espaceHaut: saved.espaceHaut || 14,
+        techsObtenues: saved.techsObtenues || {},
+        possession: saved.possession || { abysse: true, aiguilles: true, monastere: true, phare: true },
+        niveauxMerveilles: saved.niveauxMerveilles || { abysse: 1, aiguilles: 1, monastere: 1, phare: 1 },
+        customMerveilles: customMerveilles,
+        
+        stockCultureActuel: saved.stockCultureActuel !== undefined ? saved.stockCultureActuel : 2564,
+
+        calcSupprNom: saved.calcSupprNom || "Jardin d'Harmonie",
+        calcSupprQte: saved.calcSupprQte !== undefined ? saved.calcSupprQte : 1,
+        calcSupprCult: saved.calcSupprCult !== undefined ? saved.calcSupprCult : 2500,
+        calcSupprPop: saved.calcSupprPop !== undefined ? saved.calcSupprPop : 0,
+        calcSupprCases: saved.calcSupprCases !== undefined ? saved.calcSupprCases : 30,
+        
+        calcPoseNom: saved.calcPoseNom || "Promenades de l'Harmonie",
+        calcPoseQte: saved.calcPoseQte !== undefined ? saved.calcPoseQte : 5,
+        calcPoseCult: saved.calcPoseCult !== undefined ? saved.calcPoseCult : 250,
+        calcPosePop: saved.calcPosePop !== undefined ? saved.calcPosePop : 0,
+        calcPoseCases: saved.calcPoseCases !== undefined ? saved.calcPoseCases : 2,
+        calcSupprNiv: saved.calcSupprNiv !== undefined ? saved.calcSupprNiv : 1,
+        calcSupprProd: saved.calcSupprProd !== undefined ? saved.calcSupprProd : 0,
+        calcSupprRes: saved.calcSupprRes || "",
+        calcSupprType: saved.calcSupprType || "aucun",
+        calcPoseNiv: saved.calcPoseNiv !== undefined ? saved.calcPoseNiv : 1,
+        calcPoseProd: saved.calcPoseProd !== undefined ? saved.calcPoseProd : 0,
+        calcPoseRes: saved.calcPoseRes || "",
+        calcPoseType: saved.calcPoseType || "aucun",
+        equilibreFermes: saved.equilibreFermes || { nJour: 1, nNuit: 1, nivJour: 1, nivNuit: 1, nivPortail: 1, cocons: 0, lucioles: 0, manuel: false },
+
+        collapsedCards: saved.collapsedCards || {},
+        isSimulating: false
+    };
+
+    let simuState = null;
+    let selectedSearchId = "";
+
+    function saveState() {
+        if(!state.isSimulating) {
+            localStorage.setItem("elvenar_evolutif_v33", JSON.stringify(state));
+        }
+    }
+
+    function toggleSimulation() {
+        state.isSimulating = !state.isSimulating;
+        simuState = state.isSimulating ? JSON.parse(JSON.stringify(state)) : null;
+        render();
+    }
+
+    function applySimulationToReal() {
+        if(confirm("✔ Souhaitez-vous appliquer ces réglages d'essai directement dans votre Cité Réelle ?")) {
+            Object.assign(state, simuState);
+            state.isSimulating = false;
+            simuState = null;
+            saveState();
+            render();
+        }
+    }
+
+    function getActiveData() {
+        return state.isSimulating ? simuState : state;
+    }
+
+    function toggleCardCollapse(cardKey) {
+        const d = getActiveData();
+        if(!d.collapsedCards) d.collapsedCards = {};
+        d.collapsedCards[cardKey] = !d.collapsedCards[cardKey];
+        saveState();
+        render();
+    }
+
+    function exporterSauvegardeFichier() {
+        const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state, null, 2));
+        const downloadAnchor = document.createElement('a');
+        downloadAnchor.setAttribute("href", dataStr);
+        downloadAnchor.setAttribute("download", `sauvegarde_assistant_strategique_chapitre_${state.chapitre}.json`);
+        document.body.appendChild(downloadAnchor);
+        downloadAnchor.click();
+        downloadAnchor.remove();
+    }
+
+    function importerSauvegardeFichier(event) {
+        const fileReader = new FileReader();
+        if(event.target.files && event.target.files[0]) {
+            fileReader.readAsText(event.target.files[0], "UTF-8");
+            fileReader.onload = (e) => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if(parsed && parsed.chapitre !== undefined) {
+                        state = parsed;
+                        customMerveilles = state.customMerveilles || [];
+                        merveillesRef = [...DEFAULT_MERVEILLES, ...customMerveilles];
+                        saveState();
+                        render();
+                        alert("✔ Sauvegarde importée avec succès ! Tes Merveilles et réglages sont de retour.");
+                    } else {
+                        alert("❌ Fichier de sauvegarde invalide.");
+                    }
+                } catch(err) {
+                    alert("❌ Erreur lors de la lecture du fichier JSON.");
+                }
+            };
+        }
+    }
+
+    function render() {
+        synchroniserVille();
+        const app = document.getElementById("app");
+        let banner = document.getElementById("syncBanner");
+        if (!banner) {
+            banner = document.createElement("div");
+            banner.id = "syncBanner";
+            app.prepend(banner);
+        }
+        let bannerHTML = banner.outerHTML;
+
+        app.innerHTML = bannerHTML;
+        app.append(
+            createHeader(),
+            createCardWrapper(
+                "completude",
+                "🔎 Ce que l'assistant sait de vous",
+                "Les conseils s'appuient sur ce que vous avez renseigné dans les assistants : cité (Remaniement), stock (Stock et conseils) et recherches.",
+                createCompletudeContent
+            ),
+            createCardWrapper(
+                "campement", 
+                "⚙️ Pilotage & Production – Chapitre " + getActiveData().chapitre, 
+                "Pilote les bâtiments d'invités (Mines de Granit, Fonderies de Cuivre, etc.) selon les multiplicateurs de ton portail pour éviter les pénuries.",
+                createCampementContent
+            ),
+            createAnticipationCard(),
+            createCardWrapper(
+                "transition", 
+                "📐 Analyse Géométrique & Anticipation", 
+                "Vérifie si les dimensions de ton plateau de jeu sont suffisantes pour accueillir les structures massives de la prochaine ère.",
+                createTransitionContent
+            ),
+            createCardWrapper(
+                "calculatrice", 
+                "🧮 Simulateur de Substitution & Verdict de Viabilité", 
+                "Simule l'impact d'un remplacement de bâtiments sur ton stock de culture et ton espace au sol avant de faire des bêtises dans ta cité.",
+                createCalculatriceContent
+            ),
+            createCardWrapper(
+                "tech", 
+                "🧪 Suivi des Recherches", 
+                "Coche les technologies validées de l'ère en cours et déclenche l'audit officiel avant le saut vers le chapitre suivant.",
+                createTechContent
+            ),
+            createCardWrapper(
+                "merveilles", 
+                "🏛️ Suivi de vos Merveilles Actives, Niveaux & Conseils", 
+                "Répertorie tes Merveilles antiques, consulte les conseils d'utilité du coach, et ajoute ou configure des Merveilles oubliées ou personnalisées.",
+                createMerveillesContent
+            )
+        );
+        checkGlobalCityData();
+    }
+
+    function createCardWrapper(key, titleText, tooltipText, contentGenerator) {
+        const d = getActiveData();
+        const isCollapsed = d.collapsedCards && d.collapsedCards[key];
+
+        const card = document.createElement("div");
+        card.className = `card ${isCollapsed ? 'collapsed' : ''} ${key === 'campement' && state.isSimulating ? 'simu-mode' : ''}`;
+
+        const h2 = document.createElement("h2");
+        h2.setAttribute("title", tooltipText);
+        h2.innerHTML = `
+            <span>${titleText} ${state.isSimulating && key === 'campement' ? '(MODE ESSAI)' : ''}</span>
+            <div style="display:flex; gap:8px; align-items:center;">
+                ${state.isSimulating && key === 'campement' ? '<button onclick="applySimulationToReal()" style="background:#e5b15d; color:#000; font-size:11px;">✅ Valider</button>' : ''}
+                <button class="collapse-toggle">${isCollapsed ? '▼ Développer' : '▲ Réduire'}</button>
+            </div>
+        `;
+        
+        h2.onclick = (e) => {
+            if(e.target.tagName === 'BUTTON' || e.target.closest('button')) return;
+            toggleCardCollapse(key);
+        };
+        h2.querySelector('.collapse-toggle').onclick = (e) => {
+            e.stopPropagation();
+            toggleCardCollapse(key);
+        };
+
+        const bodyDiv = document.createElement("div");
+        bodyDiv.className = "card-body";
+        bodyDiv.append(contentGenerator());
+
+        card.append(h2, bodyDiv);
+        return card;
+    }
+
+    function createHeader() {
+        const header = document.createElement("header");
+        
+        const infoDiv = document.createElement("div");
+        infoDiv.innerHTML = `
+            <h1>🌿 Stratégie &amp; Orientation</h1>
+            <div class="subtitle">Pilotage, Audit de Transition, Calculateur d'Impact & Coach</div>
+        `;
+
+        const controlsDiv = document.createElement("div");
+        controlsDiv.style.cssText = "display: flex; gap: 15px; align-items: center; flex-wrap: wrap; font-size: 13px;";
+        
+        let htmlSel = `<button onclick="location.href='index.html'" style="background:#273d2b;color:#e2ebd8;border:1px solid #458a57;padding:6px 10px;border-radius:6px;cursor:pointer;margin-right:10px;">⬅ Accueil</button><label title="Permet de basculer l'assistant vers l'ère sur laquelle se trouve ta cité pour adapter les calculateurs."><b>Chapitre :</b></label><select id="selChapitre">`;
+        for (let i = 6; i <= 25; i++) {
+            const nomChap = NOMS_CHAPITRES[i] || "à documenter";
+            htmlSel += `<option value="${i}" ${i === state.chapitre ? 'selected' : ''}>Ch. ${i} (${nomChap})</option>`;
+        }
+        htmlSel += `</select>`;
+
+        const saveZone = `
+            <div style="display: flex; gap: 6px; align-items: center; border-left: 1px solid var(--border-col); padding-left: 12px;">
+                <button class="secondary" title="Télécharge un fichier de sauvegarde (.json) contenant toutes tes Merveilles et configurations sur ton ordinateur." onclick="exporterSauvegardeFichier()">💾 Sauvegarder</button>
+                <label class="secondary" style="padding: 6px 12px; border-radius: 4px; background: #334437; cursor: pointer; font-weight: 600;" title="Charge un fichier de sauvegarde (.json) précédent pour récupérer instantanément toutes tes données.">
+                    📂 Charger <input type="file" id="fileImporter" style="display:none;" accept=".json" onchange="importerSauvegardeFichier(event)">
+                </label>
+            </div>
+        `;
+
+        controlsDiv.innerHTML = htmlSel + saveZone;
+        controlsDiv.querySelector("select").onchange = (e) => {
+            state.chapitre = parseInt(e.target.value);
+            saveState();
+            render();
+        };
+
+        const btnDiv = document.createElement("div");
+        btnDiv.style.cssText = "display: flex; gap: 8px;";
+        
+        const btnSimu = document.createElement("button");
+        btnSimu.className = `simu-btn ${state.isSimulating ? 'active' : ''}`;
+        btnSimu.textContent = state.isSimulating ? "🧪 Quitter le Mode Essai" : "🧪 Lancer un Essai";
+        btnSimu.onclick = toggleSimulation;
+
+        btnDiv.append(btnSimu);
+        header.append(infoDiv, controlsDiv, btnDiv);
+        return header;
+    }
+
+    function createCampementContent() {
+        const d = getActiveData();
+        const container = document.createElement("div");
+
+        if (d.chapitre === 6) {
+            const topRow = document.createElement("div");
+            topRow.style.cssText = "display: flex; gap: 15px; align-items: center; margin-bottom: 15px; flex-wrap: wrap;";
+            topRow.innerHTML = `<label><b>Niveau du Portail Nain :</b></label>`;
+            
+            const sel = document.createElement("select");
+            [1,2,3,4].forEach(n => {
+                const opt = document.createElement("option");
+                opt.value = n;
+                opt.textContent = `Niveau ${n} (+${(n-1)*10}%)`;
+                if(n === d.portailNiv) opt.selected = true;
+                sel.append(opt);
+            });
+            sel.onchange = (e) => { d.portailNiv = parseInt(e.target.value); saveState(); updateCalculs(); };
+            
+            const badge = document.createElement("span");
+            badge.id = "prodTotale";
+            badge.className = "badge-prod";
+
+            const jauge = document.createElement("span");
+            jauge.id = "jaugeStatus";
+            jauge.className = "jauge-status";
+
+            topRow.append(sel, badge, jauge);
+            container.append(topRow);
+
+            const tableGranit = document.createElement("table");
+            tableGranit.className = "excel-table";
+            tableGranit.id = "tableGranit";
+            tableGranit.innerHTML = `
+                <thead><tr><th>Mine de Granit</th><th>Niveau</th><th>Prod / h</th><th>Nombre</th><th>Sous-Total</th></tr></thead>
+                <tbody id="tbodyGranit"></tbody>
+            `;
+            container.append(tableGranit);
+
+            const hiddenGranitNivs = [];
+            [1,2,3,4].forEach(n => { if (d[`qte${n}`] === 0) hiddenGranitNivs.push(n); });
+
+            const granitCtrl = document.createElement("div");
+            granitCtrl.className = "add-row-control";
+            if (hiddenGranitNivs.length > 0) {
+                let opts = `<option value="">➕ Afficher / Poser un niveau de Mine de Granit...</option>`;
+                hiddenGranitNivs.forEach(n => opts += `<option value="${n}">Mine de Granit - Niveau ${n} (3×2 cases)</option>`);
+                granitCtrl.innerHTML = `<select onchange="addNiveauBuilding('granit', this.value)">${opts}</select>`;
+            }
+            container.append(granitCtrl);
+
+            const tableCuivre = document.createElement("table");
+            tableCuivre.className = "excel-table";
+            tableCuivre.id = "tableCuivre";
+            tableCuivre.style.marginTop = "15px";
+            tableCuivre.innerHTML = `
+                <thead><tr><th>Fonderie de Cuivre</th><th>Niveau</th><th>Prod / h</th><th>Nombre</th><th>Sous-Total</th></tr></thead>
+                <tbody id="tbodyCuivre"></tbody>
+            `;
+            container.append(tableCuivre);
+
+            const hiddenCuivreNivs = [];
+            [1,2,3,4].forEach(n => { if (d[`cuivre${n}`] === 0) hiddenCuivreNivs.push(n); });
+
+            const cuivreCtrl = document.createElement("div");
+            cuivreCtrl.className = "add-row-control";
+            if (hiddenCuivreNivs.length > 0) {
+                let opts = `<option value="">➕ Afficher / Poser un niveau de Fonderie...</option>`;
+                hiddenCuivreNivs.forEach(n => {
+                    const taille = (n >= 3) ? "3×3 cases" : "2×3 cases";
+                    opts += `<option value="${n}">Fonderie de Cuivre - Niveau ${n} (${taille})</option>`;
+                });
+                cuivreCtrl.innerHTML = `<select onchange="addNiveauBuilding('cuivre', this.value)">${opts}</select>`;
+            }
+            container.append(cuivreCtrl);
+
+            const directiveBox = document.createElement("div");
+            directiveBox.id = "directiveAction";
+            directiveBox.className = "action-box";
+            container.append(directiveBox);
+
+            setTimeout(updateCalculs, 50);
+            container.append(createBlocPortail(6));
+        } else {
+            container.append(createConseilsChapitre(d.chapitre));
+        }
+
+        return container;
+    }
+
+    function addNiveauBuilding(type, level) {
+        if (!level) return;
+        const d = getActiveData();
+        const l = parseInt(level);
+        if (type === 'granit') d[`qte${l}`] = 1;
+        else if (type === 'cuivre') d[`cuivre${l}`] = 1;
+        saveState();
+        render();
+    }
+
+    function createAnticipationCard() {
+        const d = getActiveData();
+        const aDesFonderies = (d.cuivre1 + d.cuivre2 + d.cuivre3 + d.cuivre4) > 0;
+        if (!aDesFonderies) return document.createElement("div");
+
+        const infoSuivante = DETAILS_RACE_SUIVANTE[d.chapitre];
+        if (!infoSuivante) return document.createElement("div");
+
+        const isCollapsed = d.collapsedCards && d.collapsedCards['anticipation'];
+        const card = document.createElement("div");
+        card.className = `anticipation-card ${isCollapsed ? 'collapsed' : ''}`;
+        let htmlBatiments = infoSuivante.batiments.map(b => `<li>${b}</li>`).join("");
+
+        const headerDiv = document.createElement("div");
+        headerDiv.style.cssText = "display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.2); padding-bottom:6px; cursor:pointer;";
+        headerDiv.title = "Anticipation des contraintes géométriques et des bâtiments de la race invitée suivante pour éviter d'être pris au dépourvu.";
+        headerDiv.innerHTML = `
+            <b style="color:var(--purple-accent); font-size:15px;">🔮 BANDEAU D'ANTICIPATION : RÈGLES DE L'ÈRE SUIVANTE (${infoSuivante.nom})</b>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span style="font-size:11px; background:var(--purple-accent); color:#fff; padding:2px 8px; border-radius:10px;">Fonderies actives</span>
+                <button class="collapse-toggle">${isCollapsed ? '▼ Développer' : '▲ Réduire'}</button>
+            </div>
+        `;
+
+        headerDiv.onclick = () => { toggleCardCollapse('anticipation'); };
+
+        const bodyDiv = document.createElement("div");
+        bodyDiv.className = "card-body";
+        bodyDiv.innerHTML = `
+            <div style="font-size:13px; line-height:1.5; margin-top:10px;">
+                • <b>Portail Requis :</b> ${infoSuivante.portail}<br>
+                • <b>Emprise totale suggérée :</b> <span style="color:var(--accent); font-weight:bold;">${infoSuivante.surfaceTotale}</span><br>
+                • <b>Gabarits des bâtiments invités à anticiper :</b>
+                <ul style="margin:4px 0 8px 20px; padding:0;">${htmlBatiments}</ul>
+                💡 <b>Astuce du Coach :</b> ${infoSuivante.astuce} (N'oubliez pas de téléporter dans votre inventaire le portail et les bâtiments spéciaux de l'ère plutôt que de les vendre, ils restent utiles pour la suite ou pour économiser l'espace).
+            </div>
+        `;
+
+        card.append(headerDiv, bodyDiv);
+        return card;
+    }
+
+    function createTransitionContent() {
+        const d = getActiveData();
+        const infoTrans = TRANSITIONS_CHAPITRES[d.chapitre] || { nomSuivant: "Chapitre " + (d.chapitre + 1), surfaceMin: null };
+        const surfaceActuelle = d.espaceLarg * d.espaceHaut;
+        const estTropPetit = (infoTrans.surfaceMin !== null && infoTrans.surfaceMin !== undefined) && surfaceActuelle < infoTrans.surfaceMin;
+
+        const container = document.createElement("div");
+        container.innerHTML = `
+            <div class="action-box ${estTropPetit ? 'alerte-box' : 'transition-box'}">
+                <b>📍 CONFIGURATION DE TON ESPACE ACTUEL :</b><br>
+                • <b>Dimensions saisies :</b> <input type="number" id="inpLarg" value="${d.espaceLarg}" min="1" oninput="syncEspace()"> Largeur × <input type="number" id="inpHaut" value="${d.espaceHaut}" min="1" oninput="syncEspace()"> Hauteur = <b>${surfaceActuelle} cases</b>.<br>
+                • <b>Exigence Campement Cible :</b> ${(infoTrans.surfaceMin !== null && infoTrans.surfaceMin !== undefined) ? 'Minimum <b>' + infoTrans.surfaceMin + ' cases</b>.' : '<b>Surface minimale non documentée pour ce chapitre</b> (aucun chiffre inventé).'}<br>
+                • <b>Diagnostic de Forme :</b> ${estTropPetit ? "❌ <span style='color:var(--danger);'>ALERTE GÉOMÉTRIQUE : Espace insuffisant pour la transition.</span>" : "✔ <span style='color:var(--primary);'>La surface géométrique brute est tout à fait compatible.</span>"}
+            </div>
+        `;
+                /* reprise automatique du plus grand bloc libre mesuré par l'assistant de remaniement */
+        const libre = (lirePartage().ville || {}).espaceLibre;
+        if (libre && libre.rectW > 0 && libre.rectH > 0) {
+            const bl = document.createElement("button");
+            bl.className = "btn";
+            bl.style.cssText = "margin-top:10px";
+            bl.textContent = `📡 Utiliser le plus grand bloc libre de ma cité (${libre.rectW}×${libre.rectH})`;
+            bl.onclick = () => { d.espaceLarg = libre.rectW; d.espaceHaut = libre.rectH; saveState(); render(); };
+            container.append(bl);
+        }
+        return container;
+    }
+
+    /* =====================================================================================
+       SIMULATEUR D'ÉCHANGE : compare ce que RAPPORTE chaque bâtiment (culture, population, production), pas seulement la surface.
+       Les valeurs viennent de la base de référence (81 bâtiments : résidence, atelier, manufactures, bâtiments d'invités…) ;
+       pour un bâtiment absent (ex. bâtiments culturels d'événement), saisissez les valeurs à la main.
+       ===================================================================================== */
+    const BATIMENTS_DB_LOCAL = {"Manufacture acier":{"t":"Manufacture","r":"Acier","l":{"1":[4,36,0,19],"2":[4,4,5,25],"3":[4,4,4,31],"4":[4,5,7,38],"5":[6,33,17,66],"6":[6,9,4,75],"7":[6,14,4,88],"8":[6,15,5,97],"9":[9,84,30,163],"10":[9,30,9,179],"11":[9,36,9,195],"12":[9,49,10,210],"13":[9,49,12,226],"14":[9,50,13,242],"15":[9,62,14,257],"16":[15,444,135,446],"17":[15,141,50,480],"18":[15,164,59,518],"19":[15,189,70,559],"20":[18,742,131,725],"21":[18,332,106,781],"22":[18,383,125,841],"23":[18,442,148,910],"24":[20,935,236,0],"25":[20,653,144,0],"26":[20,754,162,0],"27":[20,870,181,0],"28":[25,3587,850,0],"29":[25,1482,514,0],"30":[25,1700,618,0],"31":[25,1948,743,0],"32":[24,1548,1448,0],"33":[24,3527,1231,0],"34":[24,4679,1506,0],"35":[24,5000,1800,0]}},"Portail orc":{"t":"Campement","r":"","l":{"1":[12,0,0,0],"2":[15,0,0,0],"3":[20,0,0,0],"4":[24,0,0,0]}},"Mine de granit":{"t":"Campement","r":"","l":{"1":[6,0,0,0],"2":[6,0,0,0],"3":[6,0,0,0],"4":[6,0,0,0]}},"Ferme des champignons":{"t":"Campement","r":"","l":{"1":[4,0,0,0],"2":[4,0,0,0],"3":[4,0,0,0],"4":[4,0,0,0]}},"Fonderie de cuivre":{"t":"Campement","r":"","l":{"1":[6,0,0,0],"2":[6,0,0,0],"3":[6,0,0,0],"4":[6,0,0,0]}},"Manufacture de cristal":{"t":"Manufacture","r":"Cristal","l":{"1":[6,92,0,28],"2":[6,11,8,38],"3":[6,11,8,47],"4":[6,13,11,56],"5":[6,14,11,66],"6":[6,16,4,75],"7":[9,111,29,132],"8":[9,40,7,148],"9":[9,41,9,163],"10":[9,51,10,179],"11":[12,217,47,257],"12":[12,110,15,279],"13":[12,112,18,301],"14":[12,114,20,323],"15":[12,143,22,342],"16":[16,436,159,493],"17":[16,236,68,534],"18":[16,272,80,574],"19":[16,313,95,618],"20":[20,1007,294,835],"21":[20,516,165,901],"22":[20,596,194,973],"23":[20,687,230,1048],"24":[24,1984,625,0],"25":[24,1098,384,0],"26":[24,1266,452,0],"27":[24,1461,534,0],"28":[28,5237,1714,0],"29":[28,1547,1540,0],"30":[28,1694,1995,0],"31":[28,1856,2585,0],"32":[30,5698,967,0],"33":[30,3000,200,0],"34":[30,4000,1000,0],"35":[30,3000,1000,0]}},"Marchand":{"t":"Marchand","r":"","l":{"1":[12,50,0,0]}},"Point de ralliement des orcs":{"t":"Campement","r":"","l":{"1":[35,0,0,0],"2":[35,0,0,0],"3":[35,0,0,0],"4":[35,0,0,0]}},"Portail des fées":{"t":"Campement","r":"","l":{"1":[4,0,0,0],"2":[9,0,0,0],"3":[16,0,0,0],"4":[25,0,0,0]}},"Manufacture de soie":{"t":"Manufacture","r":"Soie","l":{"1":[6,84,0,28],"2":[6,9,9,38],"3":[6,11,9,47],"4":[9,69,27,85],"5":[9,19,19,100],"6":[9,21,7,116],"7":[9,31,7,132],"8":[12,129,38,195],"9":[12,50,13,217],"10":[12,62,15,235],"11":[12,75,15,257],"12":[12,101,18,279],"13":[12,102,20,301],"14":[12,104,22,323],"15":[12,129,24,342],"16":[20,919,229,618],"17":[20,295,85,665],"18":[20,339,100,719],"19":[20,392,119,775],"20":[20,419,139,835],"21":[20,516,165,901],"22":[20,596,194,973],"23":[20,687,230,1048],"24":[24,1984,625,0],"25":[24,1098,384,0],"26":[24,1266,452,0],"27":[24,1461,534,0],"28":[30,6394,2086,0],"29":[30,1658,1650,0],"30":[30,1815,2138,0],"31":[30,1989,2770,0],"32":[30,4176,157,0],"33":[30,3000,200,0],"34":[30,4000,1000,0],"35":[30,3000,1000,0]}},"Clairière de la forêt":{"t":"Campement","r":"","l":{"1":[8,0,0,0],"2":[12,0,0,0],"3":[15,0,0,0],"4":[20,0,0,0]}},"Ferme diurne":{"t":"Campement","r":"","l":{"1":[20,0,0,0],"2":[20,0,0,0],"3":[20,0,0,0],"4":[20,0,0,0]}},"Manufacture d'élixir":{"t":"Manufacture","r":"Pièces, Poussière magique, Gemmes","l":{"1":[12,211,0,0],"2":[20,131,25,0],"3":[20,157,27,0],"4":[20,210,31,0],"5":[20,214,33,0],"6":[20,218,38,0],"7":[20,271,42,0],"8":[20,81,123,0],"9":[20,333,97,0],"10":[20,384,114,0],"11":[20,443,135,0],"12":[12,24,19,0],"13":[24,1280,369,0],"14":[24,708,226,0],"15":[24,817,267,0],"16":[24,943,314,0],"17":[25,1427,473,0],"18":[25,1307,456,0],"19":[25,1508,539,0],"20":[25,1739,635,0],"21":[30,5020,1733,0],"22":[30,2778,1062,0],"23":[12,26,18,0],"24":[30,3206,1252,0],"25":[30,3697,1478,0],"26":[35,6542,2560,0],"27":[35,2450,875,0],"28":[35,3250,875,0],"29":[35,0,0,0],"30":[12,29,24,0],"31":[16,139,55,0],"32":[16,48,13,0],"33":[16,68,14,0],"34":[16,81,16,0],"35":[20,260,62,0]}},"Unités Alliées":{"t":"Portée légère","r":"","l":{"1":[1,0,0,0]}},"Armurerie":{"t":"Militaire","r":"Orcs","l":{"1":[4,18,0,0],"2":[4,3,10,0],"3":[4,3,16,0],"4":[4,3,22,0],"5":[9,42,121,0],"6":[9,9,32,0],"7":[9,10,25,0],"8":[9,12,26,0],"9":[16,98,241,0],"10":[16,32,58,0],"11":[16,31,46,0],"12":[16,42,46,0],"13":[16,42,47,0],"14":[16,41,47,0],"15":[16,53,48,0],"16":[20,156,408,0],"17":[20,37,135,0],"18":[18,32,67,0],"19":[18,33,84,0],"20":[25,295,795,380],"21":[25,105,235,420],"22":[25,115,292,470],"23":[25,126,315,520],"24":[24,79,200,580],"25":[24,151,352,640],"26":[24,159,394,700],"27":[24,177,428,770],"28":[21,95,225,840],"29":[21,100,236,920],"30":[21,113,364,1000],"31":[21,218,556,1090],"32":[28,1132,2783,1600],"33":[28,411,902,1750],"34":[28,732,2040,1850],"35":[28,449,621,1900],"36":[28,874,2800,2050],"37":[28,575,5471,2150],"38":[28,1697,2172,2500],"39":[28,1778,2267,2800],"40":[25,504,1246,3100],"41":[25,3273,3445,4000],"42":[30,5845,13382,5200],"43":[30,2300,9000,6500]}},"Atelier":{"t":"Production","r":"Matériaux","l":{"1":[4,18,0,29],"2":[4,6,2,53],"3":[4,8,5,74],"4":[4,8,7,94],"5":[6,32,21,169],"6":[6,9,6,196],"7":[6,12,6,223],"8":[6,14,6,249],"9":[12,130,63,547],"10":[12,32,11,596],"11":[12,33,9,644],"12":[12,45,10,691],"13":[12,41,8,738],"14":[12,39,8,783],"15":[12,49,7,828],"16":[15,136,122,1090],"17":[15,48,34,1160],"18":[18,202,109,1470],"19":[18,60,48,1550],"20":[18,101,51,1640],"21":[18,109,56,1740],"22":[20,257,141,2040],"23":[20,145,82,2160],"24":[20,159,88,2280],"25":[20,179,96,2410],"26":[21,293,162,2680],"27":[21,222,122,2830],"28":[21,263,137,3000],"29":[21,209,149,3170],"30":[24,764,413,3830],"31":[24,356,207,4050],"32":[24,396,231,4280],"33":[24,506,252,4530],"34":[25,1140,472,12000],"35":[25,575,411,13000],"36":[30,2674,1967,18000],"37":[30,885,1630,19000],"38":[30,1294,760,22400],"39":[30,930,792,23700],"40":[30,1042,869,26500],"41":[30,1148,957,29700],"42":[30,4491,1052,33200],"43":[30,1693,1157,37100],"44":[28,2247,364,38700],"45":[28,1000,1300,43300]}},"Usine de dessalement":{"t":"Campement","r":"","l":{"1":[42,0,0,0],"2":[42,0,0,0]}},"Ferme de varech":{"t":"Campement","r":"","l":{"1":[40,0,0,0],"2":[40,0,0,0]}},"Site de pêche":{"t":"Campement","r":"","l":{"1":[42,0,0,0],"2":[42,0,0,0]}},"Canyon des fossiles":{"t":"Campement","r":"","l":{"1":[42,0,0,0],"2":[42,0,0,0]}},"Baie des baleines":{"t":"Campement","r":"","l":{"1":[64,0,0,0],"2":[64,0,0,0],"3":[64,0,0,0],"4":[64,0,0,0]}},"Atelier de la Horde de Diabhal":{"t":"Campement","r":"","l":{"1":[15,0,0,0],"2":[20,0,0,0],"3":[25,0,0,0],"4":[30,0,0,0]}},"Ateliers valloriens":{"t":"Campement","r":"","l":{"1":[16,0,0,0],"2":[20,0,0,0],"3":[24,0,0,0],"4":[28,0,0,0]}},"Tour du Dragon vallorien":{"t":"Campement","r":"","l":{"1":[21,0,0,0],"2":[35,0,0,0],"3":[49,0,0,0],"4":[63,0,0,0]}},"Fabricant de tambours":{"t":"Campement","r":"","l":{"1":[16,0,0,0]}},"fabricant de flûtes":{"t":"Campement","r":"","l":{"1":[15,0,0,0]}},"fabricant de violons":{"t":"Campement","r":"","l":{"1":[15,0,0,0]}},"Bosquet de l'harmonie":{"t":"Campement","r":"","l":{"1":[25,0,0,0],"2":[36,0,0,0],"3":[49,0,0,0],"4":[64,0,0,0]}},"Tour des Ténèbres":{"t":"Campement","r":"","l":{"1":[16,0,3000,0]}},"Tour de la Lumière":{"t":"Campement","r":"","l":{"1":[16,0,2000,0]}},"Forteresse de la Vengeance":{"t":"Campement","r":"","l":{"1":[54,0,0,0],"2":[54,0,0,0],"3":[54,0,0,0],"4":[54,0,0,0]}},"Foyer de terre":{"t":"Campement","r":"","l":{"1":[30,0,0,0],"2":[30,0,0,0],"3":[30,0,0,0]}},"foyer de l’air":{"t":"Campement","r":"","l":{"1":[28,0,0,0],"2":[28,0,0,0],"3":[28,0,0,0]}},"foyer de feu":{"t":"Campement","r":"","l":{"1":[28,0,0,0],"2":[28,0,0,0],"3":[28,0,0,0]}},"foyer d’eau":{"t":"Campement","r":"","l":{"1":[30,0,0,0],"2":[30,0,0,0],"3":[30,0,0,0]}},"Place des accueils":{"t":"Campement","r":"","l":{"1":[9,0,0,0]}},"Portail dimensionnel":{"t":"Campement","r":"","l":{"1":[30,0,0,0],"2":[36,0,0,0],"3":[42,0,0,0],"4":[49,0,0,0]}},"Centre de Négoce":{"t":"Campement","r":"","l":{"1":[64,0,0,0],"2":[64,0,0,0],"3":[64,0,0,0],"4":[64,0,0,0]}},"Flotte des Collectionneurs":{"t":"Campement","r":"","l":{"1":[36,0,0,0]}},"Flotte des Gourmets":{"t":"Campement","r":"","l":{"1":[36,0,0,0]}},"Flotte des Pirates":{"t":"Campement","r":"","l":{"1":[36,0,0,0]}},"Sénat":{"t":"Campement","r":"","l":{"1":[64,0,0,0],"2":[64,0,0,0],"3":[64,0,0,0],"4":[64,0,0,0]}},"Coffre de la sagesse":{"t":"Campement","r":"","l":{"1":[24,0,0,0],"2":[24,0,0,0],"3":[24,0,0,0],"4":[24,0,0,0]}},"Usine":{"t":"Campement","r":"","l":{"1":[28,0,0,0]}},"Agriculture":{"t":"Campement","r":"","l":{"1":[28,0,0,0]}},"Galerie":{"t":"Campement","r":"","l":{"1":[28,0,0,0]}},"Académie":{"t":"Campement","r":"","l":{"1":[25,0,0,0],"2":[25,0,0,0],"3":[25,0,0,0],"4":[25,0,0,0]}},"salle du conseil":{"t":"Campement","r":"","l":{"1":[64,0,0,0],"2":[64,0,0,0],"3":[64,0,0,0],"4":[64,0,0,0]}},"D004-w \"Zoo\"":{"t":"Campement","r":"","l":{"1":[20,0,0,0],"2":[20,0,0,0],"3":[20,0,0,0],"4":[20,0,0,0]}},"D003-r \"Assemblage\"":{"t":"Campement","r":"","l":{"1":[24,0,0,0],"2":[24,0,0,0],"3":[24,0,0,0],"4":[24,0,0,0]}},"D002-l \"Jardin\"":{"t":"Campement","r":"","l":{"1":[28,0,0,0],"2":[28,0,0,0],"3":[28,0,0,0],"4":[28,0,0,0]}},"D001-o \"Moteur\"":{"t":"Campement","r":"","l":{"1":[30,0,0,0],"2":[30,0,0,0],"3":[30,0,0,0],"4":[30,0,0,0]}},"ile centrale":{"t":"Campement","r":"","l":{"1":[56,0,0,0],"2":[56,0,0,0],"3":[56,0,0,0],"4":[56,0,0,0]}},"fabriquant de pièges":{"t":"Campement","r":"","l":{"1":[25,0,0,0],"2":[25,0,0,0],"3":[25,0,0,0],"4":[25,0,0,0]}},"orfèvrerie":{"t":"Campement","r":"","l":{"1":[25,0,0,0],"2":[25,0,0,0],"3":[25,0,0,0],"4":[25,0,0,0]}},"Monuments du portail":{"t":"Campement","r":"","l":{"1":[8,0,430,0]}},"Temple des Dunes":{"t":"Campement","r":"","l":{"1":[24,0,0,0],"2":[35,0,0,0],"3":[48,0,0,0],"4":[63,0,0,0]}},"Manifestation d'eau":{"t":"Campement","r":"","l":{"1":[18,0,0,0],"2":[18,0,0,0],"3":[18,0,0,0]}},"Manifestation de terre":{"t":"Campement","r":"","l":{"1":[16,0,0,0],"2":[16,0,0,0],"3":[16,0,0,0]}},"Manifestation de feu":{"t":"Campement","r":"","l":{"1":[24,0,0,0],"2":[24,0,0,0],"3":[24,0,0,0]}},"Manifestation d'air":{"t":"Campement","r":"","l":{"1":[24,0,0,0],"2":[24,0,0,0],"3":[24,0,0,0]}},"Portail des éléments":{"t":"Campement","r":"","l":{"1":[40,0,0,0],"2":[48,0,0,0],"3":[56,0,0,0],"4":[64,0,0,0]}},"Ferme des Halfelins":{"t":"Campement","r":"","l":{"1":[9,0,0,0],"2":[9,0,0,0],"3":[9,0,0,0],"4":[9,0,0,0]}},"Bosquet Printanier":{"t":"Campement","r":"","l":{"1":[6,0,0,0],"2":[12,0,0,0],"3":[20,0,0,0],"4":[30,0,0,0]}},"Faculté de nécromancie":{"t":"Campement","r":"","l":{"1":[25,0,0,0],"2":[25,0,0,0],"3":[25,0,0,0],"4":[25,0,0,0]}},"Faculté d'alchimie":{"t":"Campement","r":"","l":{"1":[16,0,0,0],"2":[16,0,0,0],"3":[16,0,0,0],"4":[16,0,0,0]}},"Faculté des arcanes":{"t":"Campement","r":"","l":{"1":[24,0,0,0],"2":[24,0,0,0],"3":[24,0,0,0],"4":[24,0,0,0]}},"Campus":{"t":"Campement","r":"","l":{"1":[49,0,0,0],"2":[64,0,0,0],"3":[81,0,0,0],"4":[100,0,0,0]}},"Raffinerie de planches":{"t":"Campement","r":"","l":{"1":[9,0,0,0]}},"Raffinerie d'acier":{"t":"Campement","r":"","l":{"1":[6,0,0,0]}},"Raffinerie de marbre":{"t":"Campement","r":"","l":{"1":[6,0,0,0]}},"Fabrication forestière":{"t":"Campement","r":"","l":{"1":[16,0,0,0],"2":[16,0,0,0],"3":[16,0,0,0],"4":[16,0,0,0]}},"Ferme nocturne":{"t":"Campement","r":"","l":{"1":[14,0,0,0],"2":[14,0,0,0],"3":[14,0,0,0],"4":[14,0,0,0]}},"Portail des nains":{"t":"Campement","r":"","l":{"1":[4,0,0,0],"2":[9,0,0,0],"3":[16,0,0,0],"4":[25,0,0,0]}},"Terrain d'entrainement":{"t":"Militaire","r":"","l":{"1":[9,25,0,0],"2":[9,29,90,0],"3":[9,33,104,0],"4":[9,38,119,0],"5":[12,44,137,0],"6":[12,50,158,0],"7":[12,58,181,0],"8":[12,67,208,0],"9":[15,77,240,0],"10":[15,88,276,0],"11":[15,101,317,0],"12":[15,117,365,0],"13":[18,134,419,0],"14":[18,154,482,0],"15":[18,177,554,0],"16":[18,204,638,0],"17":[20,234,733,0],"18":[20,270,843,0],"19":[20,310,970,0],"20":[20,357,1115,0],"21":[24,410,1282,0],"22":[24,472,1475,0],"23":[24,542,1696,0],"24":[24,624,1950,0],"25":[28,2332,4116,0],"26":[28,806,1902,0],"27":[28,899,2098,0],"28":[28,1004,2313,0],"29":[30,1473,3807,0],"30":[30,1694,4378,0],"31":[30,1948,5035,0],"32":[30,2241,5790,0],"33":[30,4209,4988,0]}},"Camp des mercenaires":{"t":"Militaire","r":"","l":{"1":[16,100,0,0],"2":[16,115,250,0],"3":[16,132,288,0],"4":[16,152,331,0],"5":[18,175,380,0],"6":[18,201,437,0],"7":[18,231,503,0],"8":[18,266,578,0],"9":[20,306,665,0],"10":[20,352,765,0],"11":[20,405,880,0],"12":[20,465,1012,0],"13":[24,535,1163,0],"14":[24,615,1338,0],"15":[24,708,1539,0],"16":[24,814,1769,0],"17":[25,821,2394,0],"18":[25,942,2875,0],"19":[25,1081,3454,0],"20":[25,1240,4149,0],"21":[30,1548,3966,0],"22":[30,1781,4560,0],"23":[28,2048,5244,0],"24":[28,2355,6031,0],"25":[30,612,7429,0],"26":[32,5000,13000,0]}},"Manufacture de gemmes":{"t":"Manufacture","r":"Pièces, Elixir, Poussière magique","l":{"1":[12,173,0,56],"2":[12,19,23,75],"3":[12,21,22,91],"4":[16,103,54,151],"5":[16,35,43,176],"6":[16,39,16,204],"7":[16,56,17,232],"8":[20,194,69,323],"9":[20,85,27,361],"10":[20,107,30,395],"11":[20,129,33,430],"12":[20,172,37,464],"13":[20,174,41,502],"14":[20,179,46,537],"15":[20,222,51,571],"16":[20,460,31,618],"17":[20,333,97,665],"18":[20,384,114,719],"19":[20,443,135,775],"20":[24,1280,369,1004],"21":[24,708,226,1083],"22":[24,817,267,1167],"23":[24,943,314,1262]}},"Manufacture poussière magique":{"t":"Manufacture","r":"Pièces, Elixir, Gemmes","l":{"1":[12,192,0,0],"2":[16,120,27,0],"3":[16,143,31,0],"4":[16,190,33,0],"5":[16,195,38,0],"6":[16,198,42,0],"7":[16,246,46,0],"8":[16,271,77,0],"9":[20,333,97,0],"10":[20,384,114,0],"11":[20,443,135,0],"12":[20,21,21,0],"13":[20,1280,369,0],"14":[20,708,226,0],"15":[20,817,267,0],"16":[20,943,314,0],"17":[20,1427,473,0],"18":[20,1307,456,0],"19":[20,24,20,0],"20":[24,114,49,0],"21":[24,39,39,0],"22":[24,44,14,0],"23":[24,62,16,0],"24":[25,215,62,0],"25":[25,94,25,0],"27":[25,0,0,0],"28":[30,0,0,0],"29":[30,0,0,0],"30":[30,0,0,0],"31":[30,0,0,0],"32":[35,0,0,0],"33":[35,0,0,0],"34":[35,0,0,0],"35":[35,0,0,0]}},"Résidence":{"t":"Résidence","r":"Pièces","l":{"1":[4,31,0,1920],"2":[4,35,3,2832],"3":[4,40,4,3552],"4":[6,68,12,6264],"5":[6,78,11,7536],"6":[6,88,6,8952],"7":[6,100,4,10200],"8":[9,170,27,17208],"9":[9,190,7,19464],"10":[9,220,9,21720],"11":[9,250,7,24000],"12":[9,290,6,27408],"13":[9,330,7,30528],"14":[9,370,8,33384],"15":[9,420,7,36000],"16":[8,440,37,40320],"17":[8,470,17,42456],"18":[8,510,18,44616],"19":[8,550,20,46968],"20":[12,850,137,73968],"21":[12,900,35,77904],"22":[12,1090,46,82200],"23":[12,1200,47,86688],"24":[15,1650,181,114312],"25":[15,1820,68,120552],"26":[15,2000,76,127248],"27":[15,2200,83,134664],"28":[16,2600,158,151776],"29":[16,2800,108,159144],"30":[16,3100,120,168600],"31":[16,3400,131,177576],"32":[15,3500,49,179112],"33":[15,3900,150,186264],"34":[15,4300,209,196464],"35":[15,4700,236,207624],"36":[20,6800,1480,294528],"37":[20,7500,1041,310896],"38":[20,8400,460,324744],"39":[20,9200,499,345984],"40":[20,10100,548,385992],"41":[20,11100,602,430992],"42":[24,14700,2129,577992],"43":[24,16200,874,645984],"44":[24,17800,923,721992],"45":[24,19500,1100,805992]}},"Manufacture de Bois":{"t":"Manufacture","r":"Planches","l":{"1":[2,22,0,9],"2":[2,24,2,13],"3":[2,27,4,16],"4":[2,30,6,19],"5":[2,34,9,22],"6":[2,37,10,25],"7":[4,85,22,56],"8":[4,98,25,66],"9":[4,111,28,72],"10":[4,127,31,78],"11":[6,220,51,129],"12":[6,260,57,138],"13":[6,300,63,151],"14":[6,340,70,160],"15":[6,391,78,173],"16":[10,752,152,298],"17":[10,868,179,320],"18":[10,1002,211,345],"19":[10,1156,249,373],"20":[18,2160,588,725],"21":[18,2492,694,781],"22":[18,2875,819,841],"23":[18,3317,967,910],"24":[20,4252,1203,0],"25":[20,4905,1347,0],"26":[20,5659,1509,0],"27":[20,6529,1690,0],"28":[25,10116,2540,0],"29":[25,11598,3054,0],"30":[25,13298,3672,0],"31":[25,15246,4415,0],"32":[24,16794,5863,0],"33":[24,20321,7094,0],"34":[24,25000,8600,0],"35":[24,30000,10400,0]}},"Manufacture de parchemins":{"t":"Manufacture","r":"Parchemins","l":{"1":[9,113,0,41],"2":[9,13,15,56],"3":[9,14,14,69],"4":[9,16,20,85],"5":[9,17,21,100],"6":[12,83,34,154],"7":[12,37,11,173],"8":[12,43,13,195],"9":[12,45,14,217],"10":[16,201,68,317],"11":[16,91,24,345],"12":[16,120,26,373],"13":[16,122,29,402],"14":[16,125,32,430],"15":[16,155,35,458],"16":[20,720,116,618],"17":[20,295,85,665],"18":[20,339,100,719],"19":[20,392,119,775],"20":[20,419,139,835],"21":[20,516,165,901],"22":[20,596,194,973],"23":[20,687,230,1048],"24":[24,1984,625,0],"25":[24,1098,384,0],"26":[24,1266,452,0],"27":[24,1461,534,0],"28":[30,6394,2086,0],"29":[30,1658,1650,0],"30":[30,1815,2138,0],"31":[30,1989,2770,0]}}};
+    const TYPES_CONSOMMATEURS = ["Production", "Manufacture", "Campement", "Militaire", "Marchand", "Portée légère", "Mêlée lourde"];
+
+
+    /* La base de référence est publiée par l'assistant de remaniement ; à défaut, cette copie locale sert de secours. */
+    function BDD() { const r = (lirePartage().reference || {}).batiments; return (r && Object.keys(r).length) ? r : BATIMENTS_DB_LOCAL; }
+    function FF() { const r = (lirePartage().reference || {}).fermesFees; return r && r.portail ? r : FERMES_FEES_LOCAL; }
+    function trouverBat(nom) {
+        const n = normN(nom);
+        if (!n) return null;
+        let cle = Object.keys(BDD()).find(k => normN(k) === n);
+        if (!cle) { const c = Object.keys(BDD()).filter(k => normN(k).startsWith(n) || (n.length > 5 && normN(k).includes(n))); if (c.length === 1) cle = c[0]; }
+        return cle ? Object.assign({ nom: cle }, BDD()[cle]) : null;
+    }
+    function typePopDe(t) { return t === "Résidence" ? "res" : (TYPES_CONSOMMATEURS.includes(t) ? "cons" : "aucun"); }
+    function fmtN(x) { return Number(x).toLocaleString("fr-FR"); }
+
+    function blocCoteSimu(cote, titre, couleur, d) {
+        const p = "calc" + cote;
+        return `
+        <div style="background:var(--input-bg); padding:12px; border-radius:6px; border:1px solid var(--border-col);">
+            <b style="color:${couleur};">${titre}</b>
+            <div style="margin-top:10px; display:flex; flex-direction:column; gap:8px; font-size:13px;">
+                <label>Nom : <input type="text" id="${p}Nom" list="listeBatSimu" value="${escHtml(d[p + "Nom"])}" style="width:100%;" oninput="syncCalcInputs('${cote}')"></label>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <label>Niveau : <input type="number" id="${p}Niv" value="${d[p + "Niv"]}" min="1" style="width:60px;" oninput="syncCalcInputs('${cote}')"></label>
+                    <label>Qté : <input type="number" id="${p}Qte" value="${d[p + "Qte"]}" min="1" style="width:55px;" oninput="syncCalcInputs()"></label>
+                </div>
+                <div id="${p}Info" style="font-size:12px; opacity:.85;"></div>
+                <div style="font-size:12px; opacity:.8;">Valeurs <b>par bâtiment</b> (modifiables) :</div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <label>Cases <input type="number" id="${p}Cases" value="${d[p + "Cases"]}" style="width:65px;" oninput="syncCalcInputs()"></label>
+                    <label>Culture <input type="number" id="${p}Cult" value="${d[p + "Cult"]}" style="width:75px;" oninput="syncCalcInputs()"></label>
+                    <label>Population <input type="number" id="${p}Pop" value="${d[p + "Pop"]}" style="width:75px;" oninput="syncCalcInputs()"></label>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <label>Production / jour <input type="number" id="${p}Prod" value="${d[p + "Prod"]}" style="width:95px;" oninput="syncCalcInputs()"></label>
+                    <label>de quoi ? <input type="text" id="${p}Res" value="${escHtml(d[p + "Res"])}" placeholder="pièces, matériaux…" style="width:120px;" oninput="syncCalcInputs()"></label>
+                </div>
+                <label>Population : <select id="${p}Type" onchange="syncCalcInputs()">
+                    <option value="aucun" ${d[p + "Type"] === "aucun" ? "selected" : ""}>ne compte pas / inconnue</option>
+                    <option value="res" ${d[p + "Type"] === "res" ? "selected" : ""}>fournie (résidence)</option>
+                    <option value="cons" ${d[p + "Type"] === "cons" ? "selected" : ""}>requise (production, manufacture…)</option>
+                </select></label>
+            </div>
+        </div>`;
+    }
+
+    function createCalculatriceContent() {
+        const d = getActiveData();
+        const container = document.createElement("div");
+        container.innerHTML = `
+            <p style="font-size:13px; color:var(--muted); margin-top:0;">
+                Choisissez le bâtiment à supprimer et celui à poser : l'assistant compare <b>ce que chacun vous rapporte</b> (culture, population, production) et ce que vous gagnez ou perdez, au lieu de ne regarder que la surface.
+                Les valeurs se remplissent seules pour les bâtiments connus de l'assistant (valeurs du jeu relevées par la communauté, à vérifier dans l'infobulle) ; pour les autres, saisissez-les.
+            </p>
+            <datalist id="listeBatSimu">${Object.keys(BDD()).sort((a, b) => a.localeCompare(b, "fr")).map(k => `<option value="${escHtml(k)}">`).join("")}</datalist>
+            <div style="background:var(--input-bg); padding:10px 14px; border-radius:6px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; font-size:13px;">
+                <label><b>🎵 Votre solde de culture actuel dans le jeu :</b></label>
+                <input type="number" id="stockCultureActuel" value="${d.stockCultureActuel}" style="width:100px; text-align:center;" oninput="syncCalcInputs()">
+            </div>
+            <div class="calc-grid">
+                ${blocCoteSimu("Suppr", "❌ Bâtiment(s) à SUPPRIMER :", "var(--danger)", d)}
+                ${blocCoteSimu("Pose", "➕ Bâtiment(s) à POSER :", "var(--primary)", d)}
+            </div>
+            <div id="calcResultat" class="action-box" style="margin-top:15px;"></div>`;
+        setTimeout(() => { majInfosSimu(); calculerBilanSubst(); }, 50);
+        return container;
+    }
+
+    function majInfosSimu() {
+        const d = getActiveData();
+        for (const cote of ["Suppr", "Pose"]) {
+            const p = "calc" + cote, box = document.getElementById(p + "Info");
+            if (!box) continue;
+            const b = trouverBat(d[p + "Nom"]);
+            if (!b) { box.textContent = d[p + "Nom"] ? "⚠ Absent de la base de l'assistant : saisissez les valeurs ci-dessous." : ""; continue; }
+            const niveaux = Object.keys(b.l).map(Number).sort((x, y) => x - y);
+            box.textContent = b.l[String(d[p + "Niv"])]
+                ? `✔ Valeurs de la base de l'assistant : ${b.nom}, niveau ${d[p + "Niv"]} (${b.t || "type inconnu"}${b.r ? ", produit : " + b.r : ""}).`
+                : `⚠ « ${b.nom} » : niveau ${d[p + "Niv"]} absent de la base (niveaux ${niveaux[0]} à ${niveaux[niveaux.length - 1]}).`;
+        }
+    }
+
+    /* origine = "Suppr" ou "Pose" quand on change le nom ou le niveau : on remplit alors les valeurs depuis la base */
+    function syncCalcInputs(origine) {
+        const d = getActiveData();
+        const lire = (id) => document.getElementById(id);
+        d.stockCultureActuel = parseInt(lire("stockCultureActuel").value) || 0;
+        for (const cote of ["Suppr", "Pose"]) {
+            const p = "calc" + cote;
+            d[p + "Nom"] = lire(p + "Nom").value;
+            d[p + "Niv"] = parseInt(lire(p + "Niv").value) || 1;
+            d[p + "Qte"] = parseInt(lire(p + "Qte").value) || 1;
+            if (origine === cote) {
+                const b = trouverBat(d[p + "Nom"]);
+                const v = b && b.l[String(d[p + "Niv"])];
+                if (v) {
+                    lire(p + "Cases").value = v[0]; lire(p + "Pop").value = v[1]; lire(p + "Cult").value = v[2]; lire(p + "Prod").value = v[3];
+                    lire(p + "Res").value = b.r || ""; lire(p + "Type").value = typePopDe(b.t);
+                }
+            }
+            d[p + "Cases"] = parseFloat(lire(p + "Cases").value) || 0;
+            d[p + "Cult"] = parseFloat(lire(p + "Cult").value) || 0;
+            d[p + "Pop"] = parseFloat(lire(p + "Pop").value) || 0;
+            d[p + "Prod"] = parseFloat(lire(p + "Prod").value) || 0;
+            d[p + "Res"] = lire(p + "Res").value.trim();
+            d[p + "Type"] = lire(p + "Type").value;
+        }
+        saveState();
+        majInfosSimu();
+        calculerBilanSubst();
+    }
+
+    function calculerBilanSubst() {
+        const d = getActiveData();
+        const resBox = document.getElementById('calcResultat');
+        if (!resBox) return;
+        const T = (c) => ({
+            nom: d["calc" + c + "Nom"] || (c === "Suppr" ? "bâtiment supprimé" : "bâtiment posé"), qte: d["calc" + c + "Qte"],
+            cases: d["calc" + c + "Qte"] * d["calc" + c + "Cases"], cult: d["calc" + c + "Qte"] * d["calc" + c + "Cult"],
+            pop: d["calc" + c + "Qte"] * d["calc" + c + "Pop"], popType: d["calc" + c + "Type"],
+            prod: d["calc" + c + "Qte"] * d["calc" + c + "Prod"], res: d["calc" + c + "Res"] || "production"
+        });
+        const S = T("Suppr"), P = T("Pose");
+        const deltaCulture = P.cult - S.cult, deltaCases = P.cases - S.cases;
+        const nouveauStock = d.stockCultureActuel + deltaCulture;
+        const signe = (t) => t === "res" ? 1 : (t === "cons" ? -1 : 0);
+        const popConnue = S.popType !== "aucun" && P.popType !== "aucun";
+        const deltaPop = P.pop * signe(P.popType) - S.pop * signe(S.popType);
+        const memeRes = normN(S.res) === normN(P.res);
+        const libPop = (t, n) => t === "res" ? `${fmtN(n)} fournis` : (t === "cons" ? `${fmtN(n)} requis` : `${fmtN(n)} (sens inconnu)`);
+        const col = (x, bonPositif = true) => x === 0 ? "inherit" : ((x > 0) === bonPositif ? "var(--primary)" : "var(--danger)");
+        const sg = (x) => (x > 0 ? "+" : "") + fmtN(x);
+
+        let html = `<b>📊 CE QUE VOUS GAGNEZ ET CE QUE VOUS PERDEZ</b>
+          <table style="width:100%; border-collapse:collapse; font-size:13px; margin:8px 0;">
+            <tr style="text-align:left; border-bottom:1px solid var(--border-col);"><th></th><th>❌ ${escHtml(S.nom)} ×${S.qte}</th><th>➕ ${escHtml(P.nom)} ×${P.qte}</th><th>Écart</th></tr>
+            <tr><td>Culture</td><td>${fmtN(S.cult)}</td><td>${fmtN(P.cult)}</td><td style="color:${col(deltaCulture)}"><b>${sg(deltaCulture)}</b></td></tr>
+            <tr><td>Population</td><td>${libPop(S.popType, S.pop)}</td><td>${libPop(P.popType, P.pop)}</td><td style="color:${col(deltaPop)}"><b>${popConnue ? sg(deltaPop) : "?"}</b></td></tr>`;
+        if (memeRes) {
+            const dp = P.prod - S.prod;
+            html += `<tr><td>Production / jour (${escHtml(P.res)})</td><td>${fmtN(S.prod)}</td><td>${fmtN(P.prod)}</td><td style="color:${col(dp)}"><b>${sg(dp)}</b></td></tr>`;
+        } else {
+            html += `<tr><td>Production / jour</td><td>${fmtN(S.prod)} ${escHtml(S.res)}</td><td>${fmtN(P.prod)} ${escHtml(P.res)}</td><td><i>ressources différentes</i></td></tr>`;
+        }
+        html += `<tr><td>Cases occupées</td><td>${fmtN(S.cases)}</td><td>${fmtN(P.cases)}</td><td style="color:${col(deltaCases, false)}"><b>${sg(deltaCases)}</b></td></tr></table>`;
+        html += `• <b>Solde de culture après échange :</b> <b style="color:${nouveauStock >= 0 ? 'var(--accent)' : 'var(--danger)'};">${fmtN(nouveauStock)} pts</b><br><br>`;
+
+        /* lecture en mots : gains et pertes réels */
+        const gains = [], pertes = [];
+        if (deltaCulture !== 0) (deltaCulture > 0 ? gains : pertes).push(`${fmtN(Math.abs(deltaCulture))} pts de culture`);
+        if (popConnue && deltaPop !== 0) (deltaPop > 0 ? gains : pertes).push(`${fmtN(Math.abs(deltaPop))} de population ${deltaPop > 0 ? "disponible en plus" : "disponible en moins"}`);
+        if (memeRes) { const dp = P.prod - S.prod; if (dp !== 0) (dp > 0 ? gains : pertes).push(`${fmtN(Math.abs(dp))} ${P.res}/jour`); }
+        else { if (S.prod > 0) pertes.push(`${fmtN(S.prod)} ${S.res}/jour`); if (P.prod > 0) gains.push(`${fmtN(P.prod)} ${P.res}/jour`); }
+        if (deltaCases < 0) gains.push(`${fmtN(-deltaCases)} cases libérées`);
+        else if (deltaCases > 0) pertes.push(`${fmtN(deltaCases)} cases de plus occupées`);
+
+        html += `<b>🎯 LECTURE DU COACH :</b><br>`;
+        if (nouveauStock < 0) {
+            resBox.className = "action-box alerte-box";
+            html += `🔴 <b style="color:var(--danger);">NE PAS FAIRE :</b> votre solde de culture passerait à ${fmtN(nouveauStock)} (négatif) : vos manufactures perdraient leur bonus de production.`;
+        } else if (nouveauStock < 500) {
+            resBox.className = "action-box alerte-box";
+            html += `🟠 <b style="color:var(--accent);">RISQUÉ :</b> il ne resterait que ${fmtN(nouveauStock)} pts de culture : la moindre variation vous mettrait en crise culturelle.`;
+        } else if (!gains.length && !pertes.length) {
+            resBox.className = "action-box";
+            html += `⚪ <b>Aucune différence mesurable</b> avec les valeurs renseignées : complétez la culture, la population ou la production des deux bâtiments pour obtenir une comparaison.`;
+        } else if (!pertes.length) {
+            resBox.className = "action-box transition-box";
+            html += `🟢 <b>Vous gagnez ${gains.join(", ")} sans rien perdre</b> sur les valeurs renseignées.`;
+        } else if (!gains.length) {
+            resBox.className = "action-box alerte-box";
+            html += `🟠 <b>Vous perdez ${pertes.join(", ")} sans rien gagner en échange</b> : à éviter, sauf besoin précis.`;
+        } else {
+            resBox.className = "action-box";
+            html += `⚖ <b>C'est un compromis.</b> Vous gagnez ${gains.join(", ")} ; mais vous perdez ${pertes.join(", ")}.`;
+            if (deltaCases < 0 && memeRes && P.prod < S.prod) html += `<br>• Chaque case libérée vous coûte environ <b>${fmtN(Math.round((S.prod - P.prod) / -deltaCases))} ${escHtml(P.res)}/jour</b> : à comparer à ce qu'une case vous rapporterait ailleurs.`;
+            html += `<br>• À vous de décider selon votre besoin du moment (place, ressource, culture).`;
+        }
+        html += `<br><br><span style="font-size:11px; opacity:.75;">Calcul d'après les valeurs affichées (base de l'assistant ou saisie). Les bonus de voisinage, de bénédictions, de quêtes ou de merveilles ne sont pas pris en compte.</span>`;
+        resBox.innerHTML = html;
+    }
+
+    function createTechContent() {
+        const d = getActiveData();
+        const container = document.createElement("div");
+        const grid = document.createElement("div");
+        grid.className = "tech-grid";
+
+        const techs = RECHERCHES_PAR_CHAPITRE[d.chapitre] || [
+            { id: "base", nom: "Technologies Générales du chapitre " + d.chapitre },
+            { id: "fin", nom: "⭐ Recherche finale du chapitre " + d.chapitre }
+        ];
+
+        techs.forEach(t => {
+            const fullId = `chap_${d.chapitre}_${t.id}`;
+            const isChecked = !!d.techsObtenues[fullId];
+            const label = document.createElement("label");
+            label.className = "tech-item";
+            if(isChecked) label.style.opacity = "0.5";
+
+            const chk = document.createElement("input");
+            chk.type = "checkbox"; 
+            chk.checked = isChecked;
+            
+            chk.onchange = (e) => { 
+                if (t.id === "fin" && e.target.checked && d.chapitre === 6) {
+                    e.target.checked = false; 
+                    ouvrirModalAudit();
+                } else {
+                    d.techsObtenues[fullId] = e.target.checked; 
+                    saveState(); 
+                    render(); 
+                }
+            };
+
+            label.append(chk, document.createTextNode(t.nom));
+            grid.append(label);
+        });
+
+        container.append(grid);
+        if (d.chapitre !== 6) {
+            const note = document.createElement("div");
+            note.style.cssText = "font-size:12px;opacity:.8;margin-top:8px";
+            note.textContent = "Liste indicative : l'ordre exact dépend de votre arbre de recherche. L'audit de fin de chapitre (calculs détaillés) n'existe pour l'instant que pour le chapitre 6 ; pour ce chapitre, voyez « Conseils du coach » et « Que faire de votre portail ? ».";
+            container.append(note);
+        }
+        return container;
+    }
+
+    function createMerveillesContent() {
+        const d = getActiveData();
+        merveillesRef = [...DEFAULT_MERVEILLES, ...(d.customMerveilles || [])];
+
+        const container = document.createElement("div");
+
+        const topActions = document.createElement("div");
+        topActions.style.cssText = "display: flex; gap: 10px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; font-size: 13px;";
+        
+        const searchContainer = document.createElement("div");
+        searchContainer.className = "search-container";
+
+        const searchInput = document.createElement("input");
+        searchInput.type = "text";
+        searchInput.id = "merveilleSearchInput";
+        searchInput.placeholder = "🔍 Chercher une Merveille ou une catégorie (ex: Aiguilles, nains, Amuni...)";
+        searchInput.style.width = "100%";
+
+        const suggestionsBox = document.createElement("div");
+        suggestionsBox.className = "search-suggestions";
+        suggestionsBox.id = "merveilleSuggestions";
+
+        searchInput.oninput = (e) => {
+            const query = e.target.value.toLowerCase().trim();
+            suggestionsBox.innerHTML = "";
+            selectedSearchId = "";
+
+            if(query.length === 0) {
+                suggestionsBox.classList.remove("visible");
+                return;
+            }
+
+            const matches = merveillesRef.filter(m => !d.possession[m.id] && (m.nom + ' ' + (m.cat || '')).toLowerCase().includes(query)).sort((a, b) => (a.prio || 99) - (b.prio || 99));
+
+            if(matches.length === 0) {
+                const div = document.createElement("div");
+                div.className = "suggestion-item";
+                div.style.color = "var(--muted)";
+                div.textContent = "Aucune Merveille trouvée...";
+                suggestionsBox.append(div);
+            } else {
+                matches.forEach(m => {
+                    const div = document.createElement("div");
+                    div.className = "suggestion-item";
+                    
+                    const spanName = document.createElement("span");
+                    spanName.textContent = m.nom + (m.cat ? ' — ' + m.cat : '') + (m.type === 'piege' ? ' (⚠️ Piège)' : '');
+
+                    const btnInfo = document.createElement("button");
+                    btnInfo.className = "secondary";
+                    btnInfo.style.cssText = "padding: 2px 6px; font-size: 11px;";
+                    btnInfo.textContent = "👁️ Voir la Fiche";
+                    btnInfo.onclick = (event) => {
+                        event.stopPropagation();
+                        showPreviewMerveille(m);
+                    };
+
+                    div.append(spanName, btnInfo);
+
+                    div.onclick = () => {
+                        searchInput.value = m.nom;
+                        selectedSearchId = m.id;
+                        showPreviewMerveille(m);
+                        suggestionsBox.classList.remove("visible");
+                    };
+                    suggestionsBox.append(div);
+                });
+            }
+            suggestionsBox.classList.add("visible");
+        };
+
+        searchContainer.append(searchInput, suggestionsBox);
+
+        const btnAdd = document.createElement("button");
+        btnAdd.textContent = "➕ Installer";
+        btnAdd.title = "Installe la merveille sélectionnée dans la recherche ci-contre dans votre suivi actif.";
+        btnAdd.onclick = () => {
+            if(selectedSearchId) {
+                d.possession[selectedSearchId] = true;
+                if(!d.niveauxMerveilles[selectedSearchId]) d.niveauxMerveilles[selectedSearchId] = 1;
+                selectedSearchId = "";
+                hidePreviewMerveille();
+                saveState(); render();
+            } else {
+                alert("❌ Veuillez d'abord sélectionner une Merveille dans la liste déroulante.");
+            }
+        };
+
+        const btnToggleForm = document.createElement("button");
+        btnToggleForm.className = "secondary";
+        btnToggleForm.title = "Permet d'ajouter manuellement une merveille oubliée ou non répertoriée par Inno/wiki (nom, effet, diagnostic).";
+        btnToggleForm.textContent = "✨ Ajouter une Merveille Oubliée / Perso";
+        btnToggleForm.onclick = () => {
+            const formBox = document.getElementById("customMerveilleFormBox");
+            if(formBox) formBox.classList.toggle("visible");
+        };
+
+        topActions.append(searchContainer, btnAdd, btnToggleForm);
+        container.append(topActions);
+
+        const previewBox = document.createElement("div");
+        previewBox.id = "previewBox";
+        previewBox.className = "preview-box";
+        container.append(previewBox);
+
+        const customFormBox = document.createElement("div");
+        customFormBox.id = "customMerveilleFormBox";
+        customFormBox.className = "custom-merveille-form";
+        customFormBox.innerHTML = `
+            <b style="color:var(--purple-accent); font-size:14px;">📝 Fiche de Saisie d'une Merveille Personnalisée ou Oubliée</b>
+            <p style="font-size:12px; color:var(--muted); margin: 6px 0 12px 0;">
+                Renseigne les informations ci-dessous pour enregistrer définitivement ta merveille dans l'outil et éviter les oublis dus aux wikis non mis à jour par Inno :
+            </p>
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; font-size:13px; margin-bottom:10px;">
+                <label>Nom de la Merveille :<br><input type="text" id="customNom" placeholder="ex: Monolithe antique" style="width:100%; margin-top:4px;"></label>
+                <label>Type / Évaluation :<br>
+                    <select id="customType" style="width:100%; margin-top:4px;">
+                        <option value="top">🟢 Utile / Rentable</option>
+                        <option value="moyen">🟡 Selon votre jeu</option>
+                        <option value="piege">🔴 Piège / Non rentable</option>
+                    </select>
+                </label>
+            </div>
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; font-size:13px; margin-bottom:10px;">
+                <label>Catégorie (ex: Licornes) :<br><input type="text" id="customCat" placeholder="ex: Merveilles des Licornes" style="width:100%; margin-top:4px;"></label>
+                <label>Priorité (1 = à améliorer en premier) :<br><input type="number" id="customPrio" value="9" min="0" max="20" step="0.1" style="width:100%; margin-top:4px;"></label>
+            </div>
+            <div style="font-size:13px; margin-bottom:10px;">
+                <label>Effet Principal :<br><input type="text" id="customEffet" placeholder="ex: Production de Mana + Boost d'unités légères" style="width:100%; margin-top:4px;"></label>
+            </div>
+            <div style="font-size:13px; margin-bottom:15px;">
+                <label>Conseil / Diagnostic du Coach :<br><input type="text" id="customConseil" placeholder="ex: 🟢 EXCELLENT : Sécurise un flux stable de Mana." style="width:100%; margin-top:4px;"></label>
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:10px;">
+                <button class="secondary" onclick="document.getElementById('customMerveilleFormBox').classList.remove('visible')">✖ Annuler</button>
+                <button onclick="enregistrerMerveillePersonnalisee()">💾 Enregistrer et Activer</button>
+            </div>
+        `;
+        container.append(customFormBox);
+
+        const grid = document.createElement("div");
+        grid.className = "merveilles-grid";
+
+        merveillesRef.filter(m => d.possession[m.id]).sort((a, b) => (a.prio || 99) - (b.prio || 99)).forEach((m, rang) => {
+            const box = document.createElement("div");
+            box.className = `merveille-card possedee ${m.type === 'piege' ? 'piege' : (m.type === 'moyen' ? 'moyen' : '')}`;
+            
+            const nivActuel = d.niveauxMerveilles[m.id] || 1;
+
+            box.innerHTML = `
+                <div class="merveille-header" style="display:flex; justify-content:space-between; align-items:center;">
+                    <span><span class="badge-choix" title="Classement des merveilles posées dans votre cité : Choix 1 = à améliorer en premier.">Choix ${rang + 1}</span><b>${m.nom}</b><br><span class="cat-merveille">${m.cat || ''}</span></span>
+                    <button class="secondary" style="padding:2px 6px; font-size:10px;" onclick="retirerMerveille('${m.id}')">🗑️ Retirer</button>
+                </div>
+                <div style="font-size: 12px; display: flex; align-items: center; gap: 8px;">
+                    <label><b>Niveau :</b></label>
+                    <input type="number" value="${nivActuel}" min="1" max="35" style="width: 50px; text-align: center;" onchange="updateNiveauMerveille('${m.id}', this.value)">
+                </div>
+                <div class="conseil-box ${m.type === 'piege' ? 'alerte' : ''}"><b>Effet :</b> ${m.effet}<br><b>Diagnostic :</b> ${m.conseil}</div>
+            `;
+            grid.append(box);
+        });
+
+        container.append(grid);
+        return container;
+    }
+
+    function enregistrerMerveillePersonnalisee() {
+        const d = getActiveData();
+        const nom = document.getElementById("customNom").value.trim();
+        const type = document.getElementById("customType").value;
+        const effet = document.getElementById("customEffet").value.trim();
+        const conseil = document.getElementById("customConseil").value.trim();
+        const cat = document.getElementById("customCat").value.trim();
+        const prio = parseFloat(document.getElementById("customPrio").value);
+
+        if(!nom) {
+            alert("❌ Veuillez renseigner au moins le nom de la Merveille.");
+            return;
+        }
+
+        const idM = "custom_" + Date.now();
+        const nouvelle = {
+            id: idM,
+            nom: nom,
+            type: type,
+            cat: cat,
+            prio: isNaN(prio) ? 9 : prio,
+            effet: effet || "Effet personnalisé",
+            conseil: conseil || (type === 'piege' ? "🔴 PIÈGE : Enregistré par vos soins." : "🟢 UTILE : Enregistré par vos soins.")
+        };
+
+        if(!d.customMerveilles) d.customMerveilles = [];
+        d.customMerveilles.push(nouvelle);
+        d.possession[idM] = true;
+        d.niveauxMerveilles[idM] = 1;
+
+        saveState();
+        render();
+    }
+
+    function showPreviewMerveille(m) {
+        const box = document.getElementById("previewBox");
+        if(!box) return;
+        selectedSearchId = m.id;
+
+        const isPiege = m.type === 'piege';
+        box.className = "preview-box visible";
+        box.style.borderColor = isPiege ? "var(--danger)" : "var(--accent)";
+        
+        box.innerHTML = `
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <b style="color: ${isPiege ? 'var(--danger)' : 'var(--accent)'}; font-size: 14px;">🔍 CONSULTATION PREALABLE : ${m.nom}</b>
+                <button class="secondary" style="padding: 2px 8px; font-size: 11px;" onclick="hidePreviewMerveille()">✖ Masquer</button>
+            </div>
+            <div style="font-size: 13px; line-height: 1.5;">
+                <b>Catégorie :</b> ${m.cat || 'non précisée'}<br><b>Effet :</b> ${m.effet}<br><br>
+                <div class="conseil-box ${isPiege ? 'alerte' : ''}">
+                    <b>💡 Diagnostic du Coach :</b><br>${m.conseil}
+                </div>
+            </div>
+        `;
+    }
+
+    function hidePreviewMerveille() {
+        const box = document.getElementById("previewBox");
+        if(box) {
+            box.classList.remove("visible");
+            box.innerHTML = "";
+        }
+    }
+
+    function updateNiveauMerveille(id, val) {
+        const d = getActiveData();
+        if(!d.niveauxMerveilles) d.niveauxMerveilles = {};
+        d.niveauxMerveilles[id] = parseInt(val) || 1;
+        saveState();
+    }
+
+    function retirerMerveille(id) {
+        const d = getActiveData();
+        if(confirm("Souhaitez-vous retirer cette Merveille de votre suivi ?")) {
+            d.possession[id] = false;
+            saveState();
+            render();
+        }
+    }
+
+    function ouvrirModalAudit() {
+        const modal = document.getElementById("modalAudit");
+        const resDiv = document.getElementById("resultatAudit");
+        const btnForcer = document.getElementById("btnForcerValidation");
+        if(resDiv) resDiv.style.display = "none";
+        if(btnForcer) btnForcer.style.display = "none";
+        if(modal) modal.classList.add("visible");
+    }
+
+    function fermerModalAudit() {
+        const modal = document.getElementById("modalAudit");
+        if(modal) modal.classList.remove("visible");
+        render();
+    }
+
+    function calculerAuditTransition() {
+        const d = getActiveData();
+        const resDiv = document.getElementById("resultatAudit");
+        const btnForcer = document.getElementById("btnForcerValidation");
+        
+        const granitSaisi = parseInt(document.getElementById("auditGranit").value) || 0;
+        const cuivreSaisi = parseInt(document.getElementById("auditCuivre").value) || 0;
+        const surfaceActuelle = d.espaceLarg * d.espaceHaut;
+
+        let erreures = [];
+        let conseils = [];
+
+        if (d.portailNiv < 4) {
+            erreures.push(`❌ <b>Portail Nain sous-dimensionné (Niveau ${d.portailNiv}/4) :</b> Il est impératif de le monter au Niveau 4.`);
+        } else {
+            conseils.push("✔ Portail Nain au Niveau 4 (Capacité maximale débloquée).");
+        }
+
+        if (granitSaisi < 20000) {
+            erreures.push(`⚠️ <b>Stock de Granit un peu juste (${granitSaisi} / 27 000) :</b> Risque de pénurie au démarrage des Fées.`);
+        } else {
+            conseils.push(`✔ Stock de Granit suffisant (${granitSaisi}).`);
+        }
+
+        if (cuivreSaisi < 900) {
+            erreures.push(`⚠️ <b>Stock de Cuivre faible (${cuivreSaisi} / 1 120) :</b> Coffre trop juste pour financer l'ère suivante.`);
+        } else {
+            conseils.push(`✔ Stock de Cuivre confortable (${cuivreSaisi}).`);
+        }
+
+        if (surfaceActuelle < 250) {
+            erreures.push(`❌ <b>Surface géométrique insuffisante (${surfaceActuelle} / 250 cases) :</b> Espace trop réduit pour les Fermes de Fées.`);
+        } else {
+            conseils.push(`✔ Espace au sol suffisant (${surfaceActuelle} cases).`);
+        }
+
+        resDiv.style.display = "block";
+
+        if (erreures.length === 0) {
+            resDiv.className = "action-box transition-box";
+            resDiv.innerHTML = `
+                <b style="color:#7bc59d; font-size:14px;">🟢 FEU VERT TOTAL DU COACH !</b><br>
+                Toutes les conditions sont réunies pour sauter vers le Chapitre 7 sereinement.<br><br>
+                ${conseils.map(c => '• ' + c).join('<br>')}<br><br>
+                <b>Validation en cours...</b>
+            `;
+            btnForcer.style.display = "none";
+            setTimeout(() => { forcerValidationTransition(); }, 1500);
+        } else {
+            resDiv.className = "action-box alerte-box";
+            resDiv.innerHTML = `
+                <b style="color:var(--danger); font-size:14px;">🔴 ATTENTION : SAUT RISQUÉ</b><br>
+                L'assistant décèle des points de blocage :<br><br>
+                ${erreures.map(e => '• ' + e).join('<br>')}<br><br>
+                ${conseils.map(c => '• ' + c).join('<br>')}
+            `;
+            btnForcer.style.display = "inline-block";
+        }
+    }
+
+    function forcerValidationTransition() {
+        const d = getActiveData();
+        d.techsObtenues["fin"] = true;
+        saveState();
+        fermerModalAudit();
+        render();
+    }
+
+    function syncInputs() {
+        const d = getActiveData();
+        let changed = false;
+
+        [1,2,3,4].forEach(n => {
+            const el = document.getElementById(`inpQ${n}`);
+            if (el) {
+                const val = parseInt(el.value) || 0;
+                if (d[`qte${n}`] !== val) { d[`qte${n}`] = val; changed = true; }
+            }
+            const elC = document.getElementById(`inpCuivre${n}`);
+            if (elC) {
+                const val = parseInt(elC.value) || 0;
+                if (d[`cuivre${n}`] !== val) { d[`cuivre${n}`] = val; changed = true; }
+            }
+        });
+
+        saveState();
+        if (changed) render(); else updateCalculs();
+    }
+
+    function syncEspace() {
+        const d = getActiveData();
+        d.espaceLarg = parseInt(document.getElementById('inpLarg').value) || 10;
+        d.espaceHaut = parseInt(document.getElementById('inpHaut').value) || 10;
+        saveState();
+        render();
+    }
+
+    function updateCalculs() {
+        const d = getActiveData();
+        if (d.chapitre !== 6) return;
+
+        const baseGranit = { 1: 20, 2: 30, 3: 42, 4: 56 };
+        const baseCuivre = { 1: 10, 2: 16, 3: 24, 4: 35 };
+        const mult = { 1: 1.0, 2: 1.10, 3: 1.20, 4: 1.30 }[d.portailNiv];
+
+        let totGranit = 0;
+        let totCuivre = 0;
+
+        const tbodyG = document.getElementById("tbodyGranit");
+        if (tbodyG) {
+            tbodyG.innerHTML = "";
+            [1,2,3,4].forEach(n => {
+                const qte = d[`qte${n}`] || 0;
+                const prodH = Math.round(qte * baseGranit[n] * mult);
+                totGranit += prodH;
+
+                if (qte > 0) {
+                    const tr = document.createElement("tr");
+                    tr.innerHTML = `
+                        <td><span class="info-bulle" data-tooltip="Emprise au sol : 3×2 cases">Mine de Granit</span></td>
+                        <td>Niveau ${n}</td>
+                        <td>${baseGranit[n]} / h</td>
+                        <td><input type="number" id="inpQ${n}" value="${qte}" min="0" onchange="syncInputs()"></td>
+                        <td>${prodH} / h</td>
+                    `;
+                    tbodyG.append(tr);
+                }
+            });
+            if (tbodyG.children.length === 0) {
+                tbodyG.innerHTML = `<tr><td colspan="5" style="color:var(--muted); font-style:italic;">Aucune mine de granit active.</td></tr>`;
+            }
+        }
+
+        const tbodyC = document.getElementById("tbodyCuivre");
+        if (tbodyC) {
+            tbodyC.innerHTML = "";
+            [1,2,3,4].forEach(n => {
+                const qte = d[`cuivre${n}`] || 0;
+                const prodH = Math.round(qte * baseCuivre[n] * mult);
+                totCuivre += prodH;
+
+                if (qte > 0) {
+                    const tr = document.createElement("tr");
+                    const tailleCuivre = (n >= 3) ? "2×3 cases" : "2×3 cases";
+                    tr.innerHTML = `
+                        <td><span class="info-bulle" data-tooltip="Emprise au sol : ${tailleCuivre}">Fonderie de Cuivre</span></td>
+                        <td>Niveau ${n}</td>
+                        <td>${baseCuivre[n]} / h</td>
+                        <td><input type="number" id="inpCuivre${n}" value="${qte}" min="0" onchange="syncInputs()"></td>
+                        <td>${prodH} / h</td>
+                    `;
+                    tbodyC.append(tr);
+                }
+            });
+            if (tbodyC.children.length === 0) {
+                tbodyC.innerHTML = `<tr><td colspan="5" style="color:var(--muted); font-style:italic;">Aucune fonderie de cuivre active.</td></tr>`;
+            }
+        }
+
+        if(document.getElementById('prodTotale')) {
+            document.getElementById('prodTotale').textContent = `${totGranit} Granit/h | ${totCuivre} Cuivre/h`;
+        }
+
+        const directiveEl = document.getElementById('directiveAction');
+        if(directiveEl) {
+            const cardParent = directiveEl.closest('.card');
+            const jauge = document.getElementById("jaugeStatus");
+            let htmlConseil = "<b>💡 Diagnostic Personnalisé du Coach :</b><br>";
+            const totalMinesGranit = d.qte1 + d.qte2 + d.qte3 + d.qte4;
+            const totalFonderiesCuivre = d.cuivre1 + d.cuivre2 + d.cuivre3 + d.cuivre4;
+            const consoGranitEstimee = totalFonderiesCuivre * 45;
+
+            if(cardParent) cardParent.classList.remove("status-vert", "status-orange", "status-rouge");
+
+            if (d.portailNiv < 4) {
+                htmlConseil += `<span style="color: var(--accent);">👉 OBJECTIF PORTAIL :</span> Portail à N${d.portailNiv}. Visant le <b>Niveau 4</b> pour la fin d'ère.<br>`;
+            }
+
+            if (totalMinesGranit === 0) {
+                if(cardParent) cardParent.classList.add("status-rouge");
+                jauge.textContent = "🔴 DANGER : Aucune Mine de Granit";
+                jauge.style.cssText = "background: #c94a4a; color: #fff;";
+                htmlConseil += "Aucune production de Granit active.";
+            } 
+            else if (totalFonderiesCuivre > 0 && totGranit < consoGranitEstimee) {
+                if(cardParent) cardParent.classList.add("status-rouge");
+                jauge.textContent = "🔴 CRITIQUE : Déficit en Granit";
+                jauge.style.cssText = "background: #c94a4a; color: #fff;";
+                htmlConseil += "Vos fonderies consomment plus que vos mines ne produisent.";
+            } 
+            else if (totalFonderiesCuivre === 0 && totalMinesGranit >= 6) {
+                if(cardParent) cardParent.classList.add("status-orange");
+                jauge.textContent = "🟠 ATTENTION : Trop de Granit / Zero Cuivre";
+                jauge.style.cssText = "background: #e5b15d; color: #000;";
+                htmlConseil += "Pensez à basculer sur un équilibre de 4 Mines / 4 Fonderies.";
+            }
+            else {
+                if(cardParent) cardParent.classList.add("status-vert");
+                jauge.textContent = "🟢 PARFAIT : Équilibre Validé";
+                jauge.style.cssText = "background: #458a57; color: #fff;";
+                htmlConseil += "Votre production tourne dans de superbes conditions.";
+            }
+            directiveEl.innerHTML = htmlConseil;
+        }
+    }
+
+    function checkGlobalCityData() {
+      try {
+        const rawData = localStorage.getItem('elvenar_shared_dashboard');
+        const banner = document.getElementById('syncBanner');
+        if(rawData && banner) {
+          const data = JSON.parse(rawData);
+          banner.style.display = 'block';
+          banner.innerHTML = `📡 <b>Cité connectée :</b> ${data.unlockedSpaces} cases débloquées | <b>${data.freeSpaces} espaces libres</b>`;
+        } else if(banner) {
+          banner.style.display = 'none';
+        }
+      } catch(e) {}
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        render();
+        setInterval(() => { checkGlobalCityData(); if (synchroniserVille()) render(); }, 3000);
+    });
+</script>
+<script data-goatcounter="https://assistants-elvenar.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js">
+</body>
+</html>
