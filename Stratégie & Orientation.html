@@ -830,11 +830,11 @@
             race: "Fées", portail: "Portail des fées", motsPortail: /portail des f[ée]es|fairy portal/i,
             conseils: [
                 { t: "Le portail doit rester relié à l'Hôtel de Ville", d: "Par une rue normale, en permanence. Les deux fermes (jour et nuit) se relient, elles, au portail par des allées fleuries, une voie spéciale.", s: SRC_OFFICIEL },
-                { t: "Les deux fermes dépendent l'une de l'autre", d: "Leurs productions s'alimentent mutuellement : construisez les deux et reliez-les au portail.", s: SRC_OFFICIEL },
+                { t: "Les deux fermes dépendent l'une de l'autre", d: "L'aide officielle indique que chacune a besoin de ressources produites par l'autre (par exemple, selon un joueur, des velours de la ferme de jour servent à poser une ferme de nuit). Construisez les deux et reliez-les au portail.", s: SRC_OFFICIEL },
                 { t: "Ambroisie et essence de nuit : stockage limité", d: "L'excédent doit être utilisé, stocké ailleurs ou jeté : ne comptez pas sur une réserve illimitée.", s: SRC_OFFICIEL },
                 { t: "Montez le portail en niveau : c'est le bon réflexe", d: "L'aide officielle le juge essentiel. D'après les valeurs du jeu relevées par la communauté : bonus de production de +20 % au niveau 2, +40 % au niveau 3, +60 % au niveau 4, et des capacités de stockage qui augmentent (ambroisie 300, 600 puis 900 ; essence de la nuit 150 puis 300 aux niveaux 3 et 4). Le niveau 4 coûte 760 000 pièces et 53 000 matériaux.", s: SRC_DONNEES },
                 { t: "Tailles à prévoir : le portail grandit à chaque niveau", d: "Portail : 4 cases au niveau 1, 9 au niveau 2, 16 au niveau 3, 25 au niveau 4 (soit 5×5 si le bâtiment est carré). Ferme de jour : 20 cases. Ferme de nuit : 14 cases. Réservez la place du niveau 4 dès maintenant, sinon vous devrez déplacer des bâtiments.", s: SRC_DONNEES },
-                { t: "Combien de fermes de jour et de nuit ?", d: "Un guide de joueurs conseille 4 à 6 fermes de jour et de nuit, en construisant les fermes de jour d'abord. Je n'ai trouvé aucune source qui valide un rapport de 1 jour pour 2 nuits : utilisez le calculateur d'équilibre ci-dessous avec les chiffres affichés dans votre jeu.", s: SRC_JOUEURS },
+                { t: "Combien de fermes de jour et de nuit ?", d: "Un guide de joueurs conseille 4 à 6 fermes de jour et de nuit, en construisant les fermes de jour d'abord. Je n'ai trouvé aucune source qui valide un rapport de 1 jour pour 2 nuits. Regardez dans le jeu ce que coûte la pose de chaque ferme, et surveillez la réserve du portail avec le calculateur ci-dessous.", s: SRC_JOUEURS },
                 { t: "Supprimer le portail ne vide pas vos ressources", d: "L'aide officielle précise que les ressources de fées déjà stockées sont conservées. Gardez-le quand même jusqu'à la fin des quêtes des fées (recommandation donnée pour le portail des orcs).", s: SRC_OFFICIEL }
             ]
         },
@@ -876,10 +876,16 @@
        Productions : base de référence (niveaux 1 à 4). Les CONSOMMATIONS (cocons pour la nuit, lucioles pour le jour) ne sont pas dans la base :
        il faut les lire dans le jeu (info du bâtiment) et les taper ci-dessous. */
     const FERMES_FEES_LOCAL = {
-        portail: { cases: [4, 9, 16, 25], boost: [0, 20, 40, 60] },
+        portail: { cases: [4, 9, 16, 25], boost: [0, 20, 40, 60], capAmbroisie: [0, 300, 600, 900], capEssence: [0, 0, 150, 300] },
         jour: { cases: 20, cocons5h: [40, 60, 80, 100], ambroisie10h: [10, 15, 20, 25], velours3h: [60, 90, 120, 150], tournesols1h: [100, 150, 200, 250] },
         nuit: { cases: 14, lucioles4h: [200, 300, 400, 500], mouton7h: [50, 75, 100, 125], essence15h: [5, 7, 10, 12], morelle1h: [120, 180, 240, 300] }
     };
+    /* La base publiée par Remaniement peut être plus ancienne et ne pas contenir les capacités du portail : on complète avec la copie locale. */
+    function FFC() { const r = FF(); return r.portail && r.portail.capAmbroisie ? r : FERMES_FEES_LOCAL; }
+
+    /* ---------- Réserve du portail des fées : ambroisie et essence nocturne ----------
+       Le portail sert de réserve à ces deux produits (capacité limitée selon son niveau). Le joueur tape ce qu'il lit dans le jeu ;
+       l'assistant dit en combien de temps la réserve sera pleine, car l'excédent est perdu (aide officielle). */
     function createEquilibreFermes() {
         const e = state.equilibreFermes;
         const vf = fermesDeLaVille();
@@ -890,18 +896,26 @@
             if (vf.nivNuit) e.nivNuit = vf.nivNuit;
             if (vf.nivPortail) e.nivPortail = vf.nivPortail;
         }
+        const champ = (id, lib, val, min, max) => `<label style="display:inline-block;margin:4px 12px 4px 0">${lib} <input type="number" id="eq_${id}" value="${val}" min="${min}" ${max ? 'max="' + max + '"' : ""} style="width:80px" oninput="majEquilibre(true)"></label>`;
         const box = document.createElement("div");
         box.className = "action-box";
-        const champ = (id, lib, val, min, max) => `<label style="display:inline-block;margin:4px 12px 4px 0">${lib} <input type="number" id="eq_${id}" value="${val}" min="${min}" ${max ? 'max="' + max + '"' : ""} style="width:70px" oninput="majEquilibre(true)"></label>`;
-        box.innerHTML = `<b>⚖ Équilibre de vos fermes de jour et de nuit</b>
+        box.innerHTML = `<b>🏺 Réserve de votre portail : ambroisie et essence nocturne</b>
             <div id="eqInfoCite" style="font-size:13px;margin:4px 0">${htmlInfoCite()}</div>
-            <div style="font-size:12px;opacity:.85;margin:4px 0">Les productions viennent de la base de l'assistant (valeurs du jeu relevées par la communauté). Les consommations n'y figurent pas : ouvrez une ferme dans le jeu, lisez ce qu'elle consomme à chaque cycle, ramenez-le à 24 h, et tapez-le ci-dessous.</div>
+            <div style="font-size:12px;opacity:.85;margin:4px 0">Le portail sert de réserve à ces deux produits, mais sa capacité est limitée et dépend de son niveau : ce qui dépasse est perdu. Lisez les deux stocks dans le portail, dans le jeu, et tapez-les ci-dessous.</div>
+            <div>${champ("ambroisie", "Ambroisie en stock", e.ambroisie || 0, 0)}${champ("essence", "Essence nocturne en stock", e.essence || 0, 0)}</div>
             <div>${champ("nJour", "Fermes de jour", e.nJour, 0)}${champ("nNuit", "Fermes de nuit", e.nNuit, 0)}</div>
-            <div>${champ("nivJour", "Niveau ferme de jour (1-4)", e.nivJour, 1, 4)}${champ("nivNuit", "Niveau ferme de nuit (1-4)", e.nivNuit, 1, 4)}${champ("nivPortail", "Niveau du portail (1-4)", e.nivPortail, 1, 4)}</div>
-            <div>${champ("cocons", "Cocons consommés par jour par ferme de nuit", e.cocons, 0)}${champ("lucioles", "Lucioles consommées par jour par ferme de jour", e.lucioles, 0)}</div>
+            <div>${champ("nivJour", "Niveau fermes de jour (1-4)", e.nivJour, 1, 4)}${champ("nivNuit", "Niveau fermes de nuit (1-4)", e.nivNuit, 1, 4)}${champ("nivPortail", "Niveau du portail (1-4)", e.nivPortail, 1, 4)}</div>
+            <label style="font-size:12px"><input type="checkbox" id="eq_bonus" ${e.bonus ? "checked" : ""} onchange="majEquilibre(true)"> Compter le bonus de production du portail (à cocher si vos fermes produisent plus que la valeur de base)</label>
             <div id="eqResultat" style="margin-top:8px"></div>`;
         setTimeout(() => majEquilibre(false), 30);
         return box;
+    }
+    function dureeLisible(jours) {
+        if (!isFinite(jours)) return "jamais";
+        const h = Math.round(jours * 24);
+        if (h < 1) return "moins d'une heure";
+        const j = Math.floor(h / 24), r = h % 24;
+        return (j ? j + " j " : "") + (r ? r + " h" : "").trim();
     }
     function majEquilibre(deLUtilisateur) {
         const g = (id) => parseInt(document.getElementById("eq_" + id).value, 10) || 0;
@@ -909,34 +923,31 @@
         if (deLUtilisateur) e.manuel = true;
         e.nJour = g("nJour"); e.nNuit = g("nNuit");
         e.nivJour = Math.min(4, Math.max(1, g("nivJour"))); e.nivNuit = Math.min(4, Math.max(1, g("nivNuit"))); e.nivPortail = Math.min(4, Math.max(1, g("nivPortail")));
-        e.cocons = g("cocons"); e.lucioles = g("lucioles");
+        e.ambroisie = g("ambroisie"); e.essence = g("essence");
+        e.bonus = !!document.getElementById("eq_bonus").checked;
         saveState();
         const ic = document.getElementById("eqInfoCite"); if (ic) ic.innerHTML = htmlInfoCite();
-        const F = FF(), bj = e.nivJour - 1, bn = e.nivNuit - 1, boost = 1 + F.portail.boost[e.nivPortail - 1] / 100;
-        const cocProd = Math.round(e.nJour * F.jour.cocons5h[bj] * 24 / 5 * boost);
-        const lucProd = Math.round(e.nNuit * F.nuit.lucioles4h[bn] * 24 / 4 * boost);
-        const cocBesoin = e.nNuit * e.cocons, lucBesoin = e.nJour * e.lucioles;
-        const cases = e.nJour * F.jour.cases + e.nNuit * F.nuit.cases + F.portail.cases[e.nivPortail - 1];
+        const F = FFC(), bj = e.nivJour - 1, bn = e.nivNuit - 1, bp = e.nivPortail - 1;
+        const boost = e.bonus ? 1 + F.portail.boost[bp] / 100 : 1;
         const f = (x) => Number(x).toLocaleString("fr-FR");
-        const ligne = (nom, prod, besoin, connu) => {
-            if (!connu) return `<li><b>${nom} :</b> ${f(prod)} produits par jour. Besoin inconnu : tapez la consommation lue dans le jeu.</li>`;
-            const bilan = prod - besoin;
-            return `<li><b>${nom} :</b> ${f(prod)} produits, ${f(besoin)} consommés par jour → <b style="color:${bilan >= 0 ? "var(--primary)" : "var(--danger)"}">${bilan >= 0 ? "surplus de " + f(bilan) : "MANQUE " + f(-bilan)}</b> par jour.</li>`;
+        const prodAmb = e.nJour * F.jour.ambroisie10h[bj] * 24 / 10 * boost;
+        const prodEss = e.nNuit * F.nuit.essence15h[bn] * 24 / 15 * boost;
+        const ligne = (nom, stock, cap, prod, fermes) => {
+            if (cap === 0) return `<li><b>${nom} :</b> le portail de niveau ${e.nivPortail} ne stocke pas encore ce produit (la capacité apparaît à un niveau supérieur).</li>`;
+            if (fermes === 0 || prod === 0) return `<li><b>${nom} :</b> capacité ${f(cap)}, aucune production avec vos fermes actuelles.</li>`;
+            const reste = cap - stock;
+            if (stock > cap) return `<li><b>${nom} :</b> vous indiquez ${f(stock)} pour une capacité de ${f(cap)} : vérifiez le niveau du portail saisi.</li>`;
+            if (reste === 0) return `<li><b>${nom} :</b> réserve <b style="color:var(--danger)">PLEINE</b> (${f(cap)}) : votre production de ${f(Math.round(prod))} par jour est perdue tant que vous n'utilisez pas le stock.</li>`;
+            const dur = reste / prod;
+            const alerte = dur < 1 ? "var(--danger)" : (dur < 3 ? "var(--accent)" : "var(--primary)");
+            return `<li><b>${nom} :</b> ${f(stock)} sur ${f(cap)} (${Math.round(stock / cap * 100)} %). Production d'environ ${f(Math.round(prod))} par jour : réserve pleine dans <b style="color:${alerte}">${dureeLisible(dur)}</b>. Ensuite, la production est perdue.</li>`;
         };
-        let conclusion = "";
-        if (e.cocons > 0 && e.lucioles > 0) {
-            const manqueCoc = cocProd < cocBesoin, manqueLuc = lucProd < lucBesoin;
-            if (manqueCoc && manqueLuc) conclusion = "Les deux sens manquent : ajoutez des fermes des deux types ou montez leur niveau.";
-            else if (manqueCoc) conclusion = "Ce sont les <b>cocons (fermes de jour)</b> qui limitent : vos fermes de nuit seront à l'arrêt une partie du temps. Ajoutez une ferme de jour ou montez leur niveau.";
-            else if (manqueLuc) conclusion = "Ce sont les <b>lucioles (fermes de nuit)</b> qui limitent : vos fermes de jour seront à l'arrêt une partie du temps. Ajoutez une ferme de nuit ou montez leur niveau.";
-            else conclusion = "Aucun des deux échanges ne manque avec ces chiffres : votre répartition tient. Le plus gros surplus indique le type de ferme en trop, donc de la place qu'on pourrait économiser.";
-        }
+        const cases = e.nJour * F.jour.cases + e.nNuit * F.nuit.cases + F.portail.cases[bp];
         document.getElementById("eqResultat").innerHTML =
-            `<ul style="margin:4px 0 0 18px">${ligne("Cocons", cocProd, cocBesoin, e.cocons > 0)}${ligne("Lucioles", lucProd, lucBesoin, e.lucioles > 0)}
-              <li><b>Place occupée :</b> ${f(cases)} cases (${e.nJour} × ${F.jour.cases} + ${e.nNuit} × ${F.nuit.cases} + portail ${F.portail.cases[e.nivPortail - 1]}), sans compter les allées fleuries.</li>
-              <li style="font-size:12px;opacity:.8">Bonus du portail pris en compte : +${F.portail.boost[e.nivPortail - 1]} % sur les productions (si ce bonus ne s'applique pas à votre cas, mettez le portail au niveau 1).</li></ul>${conclusion ? `<div style="margin-top:6px">${conclusion}</div>` : ""}`;
+            `<ul style="margin:4px 0 0 18px">${ligne("Ambroisie", e.ambroisie, F.portail.capAmbroisie[bp], prodAmb, e.nJour)}${ligne("Essence nocturne", e.essence, F.portail.capEssence[bp], prodEss, e.nNuit)}
+              <li><b>Place occupée :</b> ${f(cases)} cases (${e.nJour} × ${F.jour.cases} + ${e.nNuit} × ${F.nuit.cases} + portail ${F.portail.cases[bp]}), sans compter les allées fleuries.</li>
+              <li style="font-size:12px;opacity:.8">Productions de base (valeurs du jeu relevées par la communauté, niveaux 1 à 4). Les capacités du portail aussi.</li></ul>`;
     }
-
 
     /* Ce que la cité du joueur (publiée par l'assistant de remaniement) dit de ses fermes de fées */
     function fermesDeLaVille() {
@@ -1130,7 +1141,7 @@
         calcPoseProd: saved.calcPoseProd !== undefined ? saved.calcPoseProd : 0,
         calcPoseRes: saved.calcPoseRes || "",
         calcPoseType: saved.calcPoseType || "aucun",
-        equilibreFermes: saved.equilibreFermes || { nJour: 1, nNuit: 1, nivJour: 1, nivNuit: 1, nivPortail: 1, cocons: 0, lucioles: 0, manuel: false },
+        equilibreFermes: saved.equilibreFermes || { nJour: 1, nNuit: 1, nivJour: 1, nivNuit: 1, nivPortail: 1, ambroisie: 0, essence: 0, bonus: false, manuel: false },
 
         collapsedCards: saved.collapsedCards || {},
         isSimulating: false
