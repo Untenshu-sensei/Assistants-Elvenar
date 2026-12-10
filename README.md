@@ -6,13 +6,13 @@ Que vous soyez débutant ou joueur expérimenté, ces assistants vous aident à 
 
 ## 🛠 Les assistants disponibles
 
-- 📐 [Optimiseur de Cité](Optimiseur_Cit%C3%A9.html)
-- 🧪 [Académie](Academie.html)
-- 🔨 [Artisanat](Artisanat.html)
-- 👑 [Assistant Stratégique & Orientation](Assistant%20Strat%C3%A9gique%20%26%20Orientation.html)
-- ⚡ [Module Tactique Express](Module%20Tactique%20Express.html)
-- 🤝 [Assistant Négociations](Negociation.html)
-- ⚔️ [Assistant Combats](Combats.html)
+- 📐 [Assistant de remaniement](https://untenshu-sensei.github.io/Assistants-Elvenar/Assistant_de_remaniement.html)
+- 🧪 [Académie](https://untenshu-sensei.github.io/Assistants-Elvenar/Academie.html)
+- 🔨 [Artisanat](https://untenshu-sensei.github.io/Assistants-Elvenar/Artisanat.html)
+- 👑 [Assistant stratégique & orientation](https://untenshu-sensei.github.io/Assistants-Elvenar/Strat%C3%A9gie%20%26%20Orientation.html)
+- ⚡ [Module Tactique Express](https://untenshu-sensei.github.io/Assistants-Elvenar/Module%20Tactique%20Express.html)
+- 🤝 [Assistant Négociations](https://untenshu-sensei.github.io/Assistants-Elvenar/Negociation.html)
+- ⚔️ [Assistant Combats](https://untenshu-sensei.github.io/Assistants-Elvenar/Combats.html)
 
 ---
 
