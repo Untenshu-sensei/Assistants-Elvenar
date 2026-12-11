@@ -891,9 +891,7 @@
         const vf = fermesDeLaVille();
         const cite = vf && (vf.nJour || vf.nNuit);
         if (cite && !e.manuel) {
-            e.nJour = vf.nJour; e.nNuit = vf.nNuit;
-            if (vf.nivJour) e.nivJour = vf.nivJour;
-            if (vf.nivNuit) e.nivNuit = vf.nivNuit;
+            e.repJour = vf.repJour; e.repNuit = vf.repNuit;
             if (vf.nivPortail) e.nivPortail = vf.nivPortail;
         }
         const champ = (id, lib, val, min, max) => `<label style="display:inline-block;margin:4px 12px 4px 0">${lib} <input type="number" id="eq_${id}" value="${val}" min="${min}" ${max ? 'max="' + max + '"' : ""} style="width:80px" oninput="majEquilibre(true)"></label>`;
@@ -903,8 +901,9 @@
             <div id="eqInfoCite" style="font-size:13px;margin:4px 0">${htmlInfoCite()}</div>
             <div style="font-size:12px;opacity:.85;margin:4px 0">Le portail sert de réserve à ces deux produits, mais sa capacité est limitée et dépend de son niveau : ce qui dépasse est perdu. Lisez les deux stocks dans le portail, dans le jeu, et tapez-les ci-dessous.</div>
             <div>${champ("ambroisie", "Ambroisie en stock", e.ambroisie || 0, 0)}${champ("essence", "Essence nocturne en stock", e.essence || 0, 0)}</div>
-            <div>${champ("nJour", "Fermes de jour", e.nJour, 0)}${champ("nNuit", "Fermes de nuit", e.nNuit, 0)}</div>
-            <div>${champ("nivJour", "Niveau fermes de jour (1-4)", e.nivJour, 1, 4)}${champ("nivNuit", "Niveau fermes de nuit (1-4)", e.nivNuit, 1, 4)}${champ("nivPortail", "Niveau du portail (1-4)", e.nivPortail, 1, 4)}</div>
+            <div style="font-size:12px;opacity:.85;margin:4px 0">Vos fermes peuvent être de niveaux différents : indiquez combien de fermes de chaque niveau vous possédez (ou voulez simuler). Le total et la production en tiennent compte.</div>
+            <div>${champ("j1", "Fermes de jour niv. 1", (e.repJour[1] || 0), 0)}${champ("j2", "niv. 2", (e.repJour[2] || 0), 0)}${champ("j3", "niv. 3", (e.repJour[3] || 0), 0)}${champ("j4", "niv. 4", (e.repJour[4] || 0), 0)}</div>
+            <div>${champ("n1", "Fermes de nuit niv. 1", (e.repNuit[1] || 0), 0)}${champ("n2", "niv. 2", (e.repNuit[2] || 0), 0)}${champ("n3", "niv. 3", (e.repNuit[3] || 0), 0)}${champ("n4", "niv. 4", (e.repNuit[4] || 0), 0)}${champ("nivPortail", "Niveau du portail (1-4)", e.nivPortail, 1, 4)}</div>
             <label style="font-size:12px"><input type="checkbox" id="eq_bonus" ${e.bonus ? "checked" : ""} onchange="majEquilibre(true)"> Compter le bonus de production du portail (à cocher si vos fermes produisent plus que la valeur de base)</label>
             <div id="eqResultat" style="margin-top:8px"></div>`;
         setTimeout(() => majEquilibre(false), 30);
@@ -921,17 +920,20 @@
         const g = (id) => parseInt(document.getElementById("eq_" + id).value, 10) || 0;
         const e = state.equilibreFermes;
         if (deLUtilisateur) e.manuel = true;
-        e.nJour = g("nJour"); e.nNuit = g("nNuit");
-        e.nivJour = Math.min(4, Math.max(1, g("nivJour"))); e.nivNuit = Math.min(4, Math.max(1, g("nivNuit"))); e.nivPortail = Math.min(4, Math.max(1, g("nivPortail")));
+        e.repJour = { 1: g("j1"), 2: g("j2"), 3: g("j3"), 4: g("j4") };
+        e.repNuit = { 1: g("n1"), 2: g("n2"), 3: g("n3"), 4: g("n4") };
+        e.nivPortail = Math.min(4, Math.max(1, g("nivPortail")));
         e.ambroisie = g("ambroisie"); e.essence = g("essence");
         e.bonus = !!document.getElementById("eq_bonus").checked;
         saveState();
         const ic = document.getElementById("eqInfoCite"); if (ic) ic.innerHTML = htmlInfoCite();
-        const F = FFC(), bj = e.nivJour - 1, bn = e.nivNuit - 1, bp = e.nivPortail - 1;
+        const F = FFC(), bp = e.nivPortail - 1;
+        const nJour = [1, 2, 3, 4].reduce((n, l) => n + (e.repJour[l] || 0), 0);
+        const nNuit = [1, 2, 3, 4].reduce((n, l) => n + (e.repNuit[l] || 0), 0);
         const boost = e.bonus ? 1 + F.portail.boost[bp] / 100 : 1;
         const f = (x) => Number(x).toLocaleString("fr-FR");
-        const prodAmb = e.nJour * F.jour.ambroisie10h[bj] * 24 / 10 * boost;
-        const prodEss = e.nNuit * F.nuit.essence15h[bn] * 24 / 15 * boost;
+        const prodAmb = [1, 2, 3, 4].reduce((n, l) => n + (e.repJour[l] || 0) * F.jour.ambroisie10h[l - 1], 0) * 24 / 10 * boost;
+        const prodEss = [1, 2, 3, 4].reduce((n, l) => n + (e.repNuit[l] || 0) * F.nuit.essence15h[l - 1], 0) * 24 / 15 * boost;
         const ligne = (nom, stock, cap, prod, fermes) => {
             if (cap === 0) return `<li><b>${nom} :</b> le portail de niveau ${e.nivPortail} ne stocke pas encore ce produit (la capacité apparaît à un niveau supérieur).</li>`;
             if (fermes === 0 || prod === 0) return `<li><b>${nom} :</b> capacité ${f(cap)}, aucune production avec vos fermes actuelles.</li>`;
@@ -942,10 +944,12 @@
             const alerte = dur < 1 ? "var(--danger)" : (dur < 3 ? "var(--accent)" : "var(--primary)");
             return `<li><b>${nom} :</b> ${f(stock)} sur ${f(cap)} (${Math.round(stock / cap * 100)} %). Production d'environ ${f(Math.round(prod))} par jour : réserve pleine dans <b style="color:${alerte}">${dureeLisible(dur)}</b>. Ensuite, la production est perdue.</li>`;
         };
-        const cases = e.nJour * F.jour.cases + e.nNuit * F.nuit.cases + F.portail.cases[bp];
+        const distTxt = (rep) => [1, 2, 3, 4].filter(l => (rep[l] || 0) > 0).map(l => (rep[l]) + " de niv. " + l).join(", ") || "aucune";
+        const cases = nJour * F.jour.cases + nNuit * F.nuit.cases + F.portail.cases[bp];
         document.getElementById("eqResultat").innerHTML =
-            `<ul style="margin:4px 0 0 18px">${ligne("Ambroisie", e.ambroisie, F.portail.capAmbroisie[bp], prodAmb, e.nJour)}${ligne("Essence nocturne", e.essence, F.portail.capEssence[bp], prodEss, e.nNuit)}
-              <li><b>Place occupée :</b> ${f(cases)} cases (${e.nJour} × ${F.jour.cases} + ${e.nNuit} × ${F.nuit.cases} + portail ${F.portail.cases[bp]}), sans compter les allées fleuries.</li>
+            `<ul style="margin:4px 0 0 18px">${ligne("Ambroisie", e.ambroisie, F.portail.capAmbroisie[bp], prodAmb, nJour)}${ligne("Essence nocturne", e.essence, F.portail.capEssence[bp], prodEss, nNuit)}
+              <li><b>Vos fermes :</b> jour — ${distTxt(e.repJour)} ; nuit — ${distTxt(e.repNuit)}.</li>
+              <li><b>Place occupée :</b> ${f(cases)} cases (${nJour} × ${F.jour.cases} + ${nNuit} × ${F.nuit.cases} + portail ${F.portail.cases[bp]}), sans compter les allées fleuries.</li>
               <li style="font-size:12px;opacity:.8">Productions de base (valeurs du jeu relevées par la communauté, niveaux 1 à 4). Les capacités du portail aussi.</li></ul>`;
     }
 
@@ -955,16 +959,17 @@
         if (!v || !Array.isArray(v.batiments)) return null;
         const trouve = (re) => v.batiments.filter(b => re.test(normN(b.nom)));
         const somme = (l) => l.reduce((n, x) => n + (x.nb || 0), 0);
-        const niveau = (l) => l.length ? Math.min(4, Math.max(1, parseInt(l.slice().sort((a, b) => (b.nb || 0) - (a.nb || 0))[0].niveau, 10) || 1)) : null;
+        const rep = (l) => { const r = { 1: 0, 2: 0, 3: 0, 4: 0 }; l.forEach(x => { const n = Math.min(4, Math.max(1, parseInt(x.niveau, 10) || 1)); r[n] += (x.nb || 0); }); return r; };
         const jour = trouve(/ferme (diurne|de jour)|day farm/), nuit = trouve(/ferme (nocturne|de nuit)|night farm/);
         const port = (v.portails || []).find(p => /portail des f[ée]es|fairy portal/i.test(p.nom || ""));
-        return { nJour: somme(jour), nNuit: somme(nuit), nivJour: niveau(jour), nivNuit: niveau(nuit), nivPortail: port ? Math.min(4, Math.max(1, parseInt(port.niveau, 10) || 1)) : null };
+        return { nJour: somme(jour), nNuit: somme(nuit), repJour: rep(jour), repNuit: rep(nuit), nivPortail: port ? Math.min(4, Math.max(1, parseInt(port.niveau, 10) || 1)) : null };
     }
 
     function htmlInfoCite() {
         const e = state.equilibreFermes, vf = fermesDeLaVille(), cite = vf && (vf.nJour || vf.nNuit);
+        const dist = (rep) => [1, 2, 3, 4].filter(l => (rep[l] || 0) > 0).map(l => "<b>" + (rep[l]) + "</b> de niv. " + l).join(", ") || "aucune";
         return cite
-            ? `📡 Repris de votre cité : <b>${vf.nJour}</b> ferme(s) de jour, <b>${vf.nNuit}</b> ferme(s) de nuit${vf.nivPortail ? ", portail niveau " + vf.nivPortail : ""}. ${e.manuel ? '<button class="btn" onclick="reprendreCiteFermes()">Reprendre ma cité</button>' : "Modifiez les nombres pour simuler un projet."}`
+            ? `📡 Repris de votre cité : fermes de jour — ${dist(vf.repJour)} ; fermes de nuit — ${dist(vf.repNuit)}${vf.nivPortail ? ", portail niveau " + vf.nivPortail : ""}. ${e.manuel ? '<button class="btn" onclick="reprendreCiteFermes()">Reprendre ma cité</button>' : "Modifiez les nombres pour simuler un projet."}`
             : "Votre cité n'est pas connue de cet assistant, ou vos fermes n'ont pas encore de nom dans les fiches de Remaniement : saisissez les nombres à la main.";
     }
     function reprendreCiteFermes() { state.equilibreFermes.manuel = false; saveState(); render(); }
@@ -1146,6 +1151,18 @@
         collapsedCards: saved.collapsedCards || {},
         isSimulating: false
     };
+    /* Migration : répartition des fermes par niveau (plusieurs niveaux possibles) */
+    (function(){
+        const e = state.equilibreFermes;
+        if (!e.repJour || typeof e.repJour !== "object") {
+            e.repJour = { 1: 0, 2: 0, 3: 0, 4: 0 };
+            e.repJour[Math.min(4, Math.max(1, e.nivJour || 1))] = e.nJour || 0;
+        }
+        if (!e.repNuit || typeof e.repNuit !== "object") {
+            e.repNuit = { 1: 0, 2: 0, 3: 0, 4: 0 };
+            e.repNuit[Math.min(4, Math.max(1, e.nivNuit || 1))] = e.nNuit || 0;
+        }
+    })();
 
     let simuState = null;
     let selectedSearchId = "";
