@@ -36,6 +36,10 @@ button.s{background:#0002;color:var(--t)}
 .tbl th,.tbl td{padding:5px 6px;border-bottom:1px solid #0001;text-align:left;vertical-align:top}
 .tbl th{color:var(--a);font-weight:600;font-size:.95em}
 .perdu{text-decoration:line-through;opacity:.65}
+.ensug{position:relative;display:inline-block}
+.suglst{position:absolute;top:100%;left:0;min-width:100%;z-index:30;background:var(--c);border:1px solid var(--a);border-radius:6px;max-height:220px;overflow-y:auto;box-shadow:0 3px 8px #0004;display:none}
+.suglst div{padding:6px 8px;cursor:pointer;font-size:.9em;white-space:nowrap}
+.suglst div:hover,.suglst div.act{background:var(--p)}
 </style>
 </head>
 <body>
@@ -141,13 +145,46 @@ function norm(s){
 /* Reconnaissance d'un nom d'ennemi (accents, majuscules et variantes tolérés) */
 function find(v){
   var n=norm(v);
-  if(!n.trim()) return null;
+  var q=n.trim();
+  if(!q) return null;
   var b=null;
+
+  /* D'abord, conserver la reconnaissance habituelle d'un nom complet. */
   KNOWN.forEach(function(x){
     var k=norm(x[0]);
     if(k.trim() && n.indexOf(k)>=0 && (!b || k.length>b[2].length)) b=[x[0],x[1],k];
   });
-  return b;
+  if(b) return b;
+
+  /* Puis reconnaître progressivement le début d'un nom, dès 3 lettres.
+     En cas de catégories différentes possibles, attendre davantage de saisie. */
+  if(q.length<3) return null;
+  var candidats=[];
+  KNOWN.forEach(function(x){
+    var k=norm(x[0]);
+    if(k.trim().indexOf(q)===0) candidats.push([x[0],x[1],k]);
+  });
+  if(!candidats.length) return null;
+  var classe=candidats[0][1];
+  if(candidats.some(function(x){return x[1]!==classe;})) return null;
+  candidats.sort(function(a,b){return b[2].length-a[2].length;});
+  return candidats[0];
+}
+
+/* Suggestions à afficher sous le champ, dès la première lettre tapée
+   (indépendant du navigateur : remplace la liste déroulante native) */
+function sugFor(v){
+  var q=norm(v).trim();
+  if(!q) return [];
+  var m=[], m2=[];
+  KNOWN.forEach(function(x){
+    var k=norm(x[0]).trim();
+    if(k.indexOf(q)===0) m.push(x[0]);
+    else if(k.indexOf(q)>=0) m2.push(x[0]);
+  });
+  var out=[], vu={};
+  m.concat(m2).forEach(function(n){ if(!vu[n]){ vu[n]=1; out.push(n); } });
+  return out.slice(0,8);
 }
 
 /* =========================================================================
@@ -551,7 +588,13 @@ function mk(t,f){ var b=el("button",{cls:"s"},t); b.onclick=f; return b; }
 function adviceNodes(v){
   if(!String(v||"").trim()) return [];
   var f=find(v);
-  if(!f) return [el("span",{cls:"b e1"},"nom non reconnu")];
+  if(!f){
+    var q=norm(v).trim(), nb=0;
+    if(q.length>=2) KNOWN.forEach(function(x){ if(norm(x[0]).trim().indexOf(q)===0) nb++; });
+    return [el("span",{cls:"b e1"},
+      nb>1 ? "plusieurs unités commencent par ces lettres : précisez"
+           : "nom non reconnu")];
+  }
   var c=f[1], r=bestFor(c);
   var out=[el("span",{cls:"m"},"→ "+CLS[c]+" · ")];
   if(!r.best){
@@ -622,13 +665,44 @@ function render(){
     c2.append(el("div",{style:"margin-top:8px"},
       el("b",{},"Vague "+(wi+1)+(wi===S.cur&&!S.fini?"  ◀ en cours":(wi<S.cur?"  ✔ terminée":"")))));
     w.forEach(function(v,i){
-      var inp=el("input",{list:"dl",value:v,placeholder:"Unité ennemie",style:"width:230px"});
+      var box=el("span",{cls:"ensug"});
+      var inp=el("input",{value:v,placeholder:"Unité ennemie",style:"width:230px"});
+      var lst=el("div",{cls:"suglst"});
+      box.append(inp,lst);
+      var act=-1;
+      var hide=function(){ lst.style.display="none"; act=-1; };
+      var choisir=function(n){
+        inp.value=n; w[i]=n; save(); maj(); hide();
+      };
+      var show=function(){
+        var sugg=sugFor(inp.value);
+        lst.replaceChildren.apply(lst,sugg.map(function(n){
+          var d=el("div",{},n);
+          d.onmousedown=function(ev){ ev.preventDefault(); choisir(n); };
+          return d;
+        }));
+        act=-1;
+        lst.style.display=sugg.length?"block":"none";
+      };
       var out=el("span",{});
       var up=function(){ out.replaceChildren.apply(out,adviceNodes(w[i])); };
       updaters.push(up);
-      inp.oninput=function(){ w[i]=inp.value; save(); maj(); };
+      inp.oninput=function(){ w[i]=inp.value; save(); maj(); show(); };
+      inp.onfocus=show;
+      inp.onblur=function(){ setTimeout(hide,150); };
+      inp.onkeydown=function(ev){
+        var items=lst.style.display==="none"?[]:[].slice.call(lst.children);
+        if(ev.key==="ArrowDown"||ev.key==="ArrowUp"){
+          if(!items.length) return;
+          ev.preventDefault();
+          act=ev.key==="ArrowDown"?(act+1)%items.length:(act-1+items.length)%items.length;
+          items.forEach(function(d,j){ d.className=j===act?"act":""; });
+        } else if(ev.key==="Enter"){
+          if(act>=0 && items[act]){ ev.preventDefault(); choisir(items[act].innerText||items[act].textContent); }
+        } else if(ev.key==="Escape"){ hide(); }
+      };
       up();
-      c2.append(el("div",{cls:"row"},inp,out));
+      c2.append(el("div",{cls:"row"},box,out));
     });
     var ad=el("button",{cls:"s"},"+ un ennemi");
     ad.onclick=function(){ if(w.length<8){ w.push(""); save(); render(); } };
@@ -988,6 +1062,6 @@ setInterval(checkGlobalCityData, 3000);
 </script>
 <script data-goatcounter="https://assistants-elvenar.goatcounter.com/count"
         async src="//gc.zgo.at/count.js">
+</script>
 </body>
 </html>
-
