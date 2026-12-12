@@ -350,8 +350,16 @@ footer { margin-top: 1.5rem; color: var(--muted); font-size: 0.85rem; }
   .bubble { font-size: 0.8rem; }
 }
 </style>
+<style id="site-navigation-style">
+#site-navigation{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:7px 12px;margin:0 0 10px;background:#202a33;color:#fff;border-bottom:2px solid #c69a50;font:13px/1.3 Arial,sans-serif;position:sticky;top:0;z-index:1000}
+#site-navigation a{color:#f3d28a;text-decoration:none;font-weight:700;white-space:nowrap}
+#site-navigation select{max-width:100%;font:inherit;padding:5px 8px;border-radius:5px;border:1px solid #b9a16c;background:#fff;color:#222}
+#site-navigation a:focus,#site-navigation select:focus{outline:2px solid #f3d28a;outline-offset:2px}
+#toolbar #site-navigation{position:static;margin:0;padding:0;border:0;background:transparent;z-index:auto}
+</style>
 </head>
 <body>
+<nav id="site-navigation" aria-label="Navigation des assistants"><a href="index.html">⌂ Accueil</a><label for="site-navigation-select">Aller à : </label><select id="site-navigation-select" aria-label="Choisir un assistant" onchange="if(this.value)window.location.href=this.value"><option value="">Choisir un assistant…</option><option value="Academie.html">Académie</option><option value="Artisanat.html">Artisanat</option><option value="Assistant_de_remaniement.html">Remaniement</option><option value="Combats.html">Combats</option><option value="Module%20Tactique%20Express.html">Tactique Express</option><option value="Negociation.html">Négociations</option><option value="Stock_et_Conseils.html">Stock et conseils</option><option value="Strat%C3%A9gie%20%26%20Orientation.html">Stratégie & Orientation</option></select></nav>
 <div id="elvbar" style="position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:#7a4b1e;color:#fff">
 <button data-a="dash">⬅ Tableau de bord</button><button data-a="m">A−</button><button data-a="p">A+</button><button data-a="v">🔊 Lire</button><button data-a="c">◐ Contraste</button></div>
 <style>#elvbar button{font:inherit;padding:6px 10px;border:0;border-radius:6px;background:#fff3;color:#fff;cursor:pointer}html.hc{filter:invert(1) hue-rotate(180deg)}</style>
