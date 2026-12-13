@@ -845,7 +845,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&extPlacing)stopExtP
   }
   const sansLiaison=b=>{
    const f=familyOf(b),t=types[b.entityId];
-   if(isRoadForOptim(b)||b.type==='guardian'||f===FAM_PORTAIL||f==='Donjon')return false;
+   if(noRoadNeeded(b)||/portail/i.test(f)||f==='Donjon')return false;
    const besoin=!!(b.needsRoad||(t&&t.needsRoad)||f===FAM_CULT_RES);
    if(!besoin||!th)return false;
    for(let dx=0;dx<b.w;dx++)for(let dy=0;dy<b.h;dy++){
