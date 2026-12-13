@@ -1275,7 +1275,9 @@ function checkGlobalCityData() {
         banner.style.cssText = "background:#0f3460; border:1px solid #3498db; padding:8px; margin:10px auto; border-radius:4px; font-size:11px; color:#8f8; text-align:center; max-width:800px;";
         document.body.insertBefore(banner, document.body.firstChild);
       }
-      banner.innerHTML = `📡 <b>Cité connectée :</b> ${data.unlockedSpaces} cases débloquées au total | <b>${data.freeSpaces} espaces libres</b> (Mise à jour à ${data.lastUpdate})`;
+      const dateMaj = data.maj ? new Date(data.maj) : (data.lastUpdate ? new Date(data.lastUpdate) : null);
+      const dateAffichee = dateMaj && !isNaN(dateMaj.getTime()) ? dateMaj.toLocaleString("fr-FR") : "date inconnue";
+      banner.innerHTML = `📡 <b>Cité connectée :</b> ${data.unlockedSpaces} cases débloquées au total | <b>${data.freeSpaces} espaces libres</b> (Mise à jour le ${dateAffichee})`;
     }
   } catch(e) {
     console.log("Erreur lecture synchro :", e);
