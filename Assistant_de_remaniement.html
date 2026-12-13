@@ -818,6 +818,42 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&extPlacing)stopExtP
    ctx.setLineDash([]);ctx.fillStyle='#9fd3f7';ctx.font='bold 12px sans-serif';ctx.fillText('Place réservée : prochain portail',offsetX+R.x*scale+6,offsetY+R.y*scale+16);
    ctx.restore();
   }
+  /* Repérer les bâtiments qui exigent une rue reliée à l'Hôtel de Ville. */
+  const th=findTownHall(buildings);
+  const rues=new Set();
+  const rueParBatiment=buildings.filter(b=>{
+   const f=familyOf(b);
+   return f==='Rue'||((b.type==='street'||b.isRoad)&&f!==CHEMIN&&f!=='Portail / Marchandises');
+  });
+  for(const r of rueParBatiment){
+   for(let dx=0;dx<r.w;dx++)for(let dy=0;dy<r.h;dy++)rues.add((r.x+dx)+','+(r.y+dy));
+  }
+  const reliees=new Set(),file=[];
+  if(th&&rues.size){
+   for(let dx=0;dx<th.w;dx++)for(let dy=0;dy<th.h;dy++){
+    const x=th.x+dx,y=th.y+dy;
+    for(const [nx,ny] of [[x+1,y],[x-1,y],[x,y+1],[x,y-1]]){
+     const k=nx+','+ny;if(rues.has(k)&&!reliees.has(k)){reliees.add(k);file.push([nx,ny])}
+    }
+   }
+   for(let i=0;i<file.length;i++){
+    const [x,y]=file[i];
+    for(const [nx,ny] of [[x+1,y],[x-1,y],[x,y+1],[x,y-1]]){
+     const k=nx+','+ny;if(rues.has(k)&&!reliees.has(k)){reliees.add(k);file.push([nx,ny])}
+    }
+   }
+  }
+  const sansLiaison=b=>{
+   const f=familyOf(b),t=types[b.entityId];
+   if(isRoadForOptim(b)||b.type==='guardian'||f===FAM_PORTAIL||f==='Donjon')return false;
+   const besoin=!!(b.needsRoad||(t&&t.needsRoad)||f===FAM_CULT_RES);
+   if(!besoin||!th)return false;
+   for(let dx=0;dx<b.w;dx++)for(let dy=0;dy<b.h;dy++){
+    const x=b.x+dx,y=b.y+dy;
+    if(reliees.has((x+1)+','+y)||reliees.has((x-1)+','+y)||reliees.has(x+','+(y+1))||reliees.has(x+','+(y-1)))return false;
+   }
+   return true;
+  };
   /* croix rouge sur les bâtiments temporaires arrivés à échéance, cadre orange pour ceux qui le seront dans moins de 24 h */
   for(const b of buildings){
    const ti=tempInfo(b);if(!ti||(!ti.expired&&!ti.soon))continue;
@@ -833,6 +869,19 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&extPlacing)stopExtP
     ctx.setLineDash([6,4]);ctx.strokeStyle='#ff8c00';ctx.lineWidth=3;ctx.strokeRect(x+1,y+1,w-2,h-2);ctx.setLineDash([]);
    }
    ctx.restore();
+  }
+  /* Une petite croix jaune fluo par case signale l'absence de liaison routière à l'HdV. */
+  for(const b of buildings){
+   if(!sansLiaison(b))continue;
+   for(let dx=0;dx<b.w;dx++)for(let dy=0;dy<b.h;dy++){
+    const x=offsetX+(b.x+dx)*scale,y=offsetY+(b.y+dy)*scale;
+    const m=Math.max(2,scale*0.18),x1=x+m,y1=y+m,x2=x+scale-m,y2=y+scale-m;
+    ctx.save();ctx.lineCap='round';
+    ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.moveTo(x2,y1);ctx.lineTo(x1,y2);
+    ctx.strokeStyle='rgba(0,0,0,0.9)';ctx.lineWidth=Math.max(3,Math.min(7,scale*0.23));ctx.stroke();
+    ctx.strokeStyle='#fff000';ctx.lineWidth=Math.max(2,Math.min(5,scale*0.15));ctx.stroke();
+    ctx.restore();
+   }
   }
   refreshTempBadge();
   if(!extPlacing)return;
