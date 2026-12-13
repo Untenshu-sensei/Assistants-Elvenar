@@ -320,16 +320,8 @@
         }
         @media(max-width: 768px) { .calc-grid { grid-template-columns: 1fr; } }
     </style>
-<style id="site-navigation-style">
-#site-navigation{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:7px 12px;margin:0 0 10px;background:#202a33;color:#fff;border-bottom:2px solid #c69a50;font:13px/1.3 Arial,sans-serif;position:sticky;top:0;z-index:1000}
-#site-navigation a{color:#f3d28a;text-decoration:none;font-weight:700;white-space:nowrap}
-#site-navigation select{max-width:100%;font:inherit;padding:5px 8px;border-radius:5px;border:1px solid #b9a16c;background:#fff;color:#222}
-#site-navigation a:focus,#site-navigation select:focus{outline:2px solid #f3d28a;outline-offset:2px}
-#toolbar #site-navigation{position:static;margin:0;padding:0;border:0;background:transparent;z-index:auto}
-</style>
 </head>
 <body>
-<nav id="site-navigation" aria-label="Navigation des assistants"><a href="index.html">⌂ Accueil</a><label for="site-navigation-select">Aller à : </label><select id="site-navigation-select" aria-label="Choisir un assistant" onchange="if(this.value)window.location.href=this.value"><option value="">Choisir un assistant…</option><option value="Academie.html">Académie</option><option value="Artisanat.html">Artisanat</option><option value="Assistant_de_remaniement.html">Remaniement</option><option value="Combats.html">Combats</option><option value="Module%20Tactique%20Express.html">Tactique Express</option><option value="Negociation.html">Négociations</option><option value="Stock_et_Conseils.html">Stock et conseils</option><option value="Strat%C3%A9gie%20%26%20Orientation.html">Stratégie & Orientation</option></select></nav>
 
 <main id="app">
     <div id="syncBanner"></div>
@@ -824,15 +816,31 @@
        Rien n'est inventé : un chapitre sans données affiche « pas encore documenté ».
        Pour ajouter un chapitre : ajouter une entrée dans NOMS_CHAPITRES et dans CHAPITRES_INFO.
        ===================================================================================== */
-    const NOMS_CHAPITRES = { 6: "Nains", 7: "Fées", 8: "Orcs et Gobelins" };
+    /* Noms des chapitres : races invitées (VI-XXV) + chapitres initiaux (I-V, noms EN officiels, FR à confirmer dans le jeu) */
+    const NOMS_CHAPITRES = { 1: "The Arrival (EN)", 2: "Evolving (EN)", 3: "Ascending Magic (EN)", 4: "Wisdom and Wonders (EN)", 5: "A Path to Heritage (EN)", 6: "Nains", 7: "Fées", 8: "Orcs et Gobelins", 9: "Elfes sylvains", 10: "Sorciers et Dragons", 11: "Halfelins", 12: "Élémentaires", 13: "Amuni", 14: "Construits", 15: "Elvenars", 16: "Ambassades", 17: "Marchands d'Unur", 18: "Team Spirit (EN)", 19: "Revenge of the Exile (EN)", 20: "The Power of Music (EN)" };
+    /* badgeSource : couleur par défaut pour les sources inconnues ; Elvenarchy (EN) utilise la couleur "données" */
     const SRC_OFFICIEL = "Aide officielle InnoGames, vérifiée le 02/12/2026";
     const SRC_EQUIPE = "Messages de l'équipe du jeu (2020-2022), à confirmer dans votre quête";
     const SRC_JOUEURS = "Guide de joueurs (non officiel)";
     const SRC_DONNEES = "Valeurs du jeu relevées par la communauté (wiki), à vérifier dans l'infobulle du jeu";
     const SRC_ASSISTANT = "Donnée de cet assistant (non revérifiée)";
     const AVIS_ASSISTANT = "Avis de l'assistant (déduit des sources, non officiel)";
+    const SRC_ELVENARCHY = "Elvenarchy (données du jeu, site EN, équilibrage 19/10/2026)";
 
     const CHAPITRES_INFO = {
+        1: { race: "Chapitre initial", portail: "(aucun)", motsPortail: /$^/,
+            conseils: [
+                { t: "Les chapitres 1 à 5 n'ont pas de race invitée", d: "Pas de portail ni de fermes ici : le jeu débloque au fil de ces chapitres l'entraide de voisinage, la guilde (communauté), l'Artisanat, le tournoi et la Flèche de l'éternité.", s: SRC_ELVENARCHY },
+                { t: "Objectif : préparer la place des nains (chapitre 6)", d: "Suivez les quêtes, gardez vos résidences et ateliers à niveau, et réservez de l'espace : dès le chapitre 6, le portail des nains et ses mines de granit demandent de la place.", s: SRC_ASSISTANT }
+            ] },
+        2: { race: "Chapitre initial", portail: "(aucun)", motsPortail: /$^/, conseils: [
+                { t: "Chapitre sans race invitée", d: "Comme les chapitres 1 à 5 : pas de portail. Faites monter résidences, ateliers et vos trois manufactures boostées ; c'est la base de tout le reste du jeu.", s: SRC_ELVENARCHY } ] },
+        3: { race: "Chapitre initial", portail: "(aucun)", motsPortail: /$^/, conseils: [
+                { t: "Chapitre sans race invitée", d: "Continuez sur la même logique : quêtes, manufactures boostées, espace réservé. Les chapitres suivants accélèrent vite.", s: SRC_ELVENARCHY } ] },
+        4: { race: "Chapitre initial", portail: "(aucun)", motsPortail: /$^/, conseils: [
+                { t: "Chapitre sans race invitée", d: "Le jeu vous fait découvrir les merveilles antiques et la coopération de guilde. Gardez vos points de connaissance pour la recherche.", s: SRC_ELVENARCHY } ] },
+        5: { race: "Chapitre initial", portail: "(aucun)", motsPortail: /$^/, conseils: [
+                { t: "Dernier chapitre avant les nains", d: "Profitez-en pour finir vos recherches et stocker pièces et matériaux : le chapitre 6 (portail des nains, mines de granit) arrive ensuite. Utilisez le simulateur de réserve ci-dessous pour vos besoins propres.", s: SRC_ASSISTANT } ] },
         6: { race: "Nains", portail: "Portail des nains", motsPortail: /portail des nains|dwarven portal/i, conseils: [] },
         7: {
             race: "Fées", portail: "Portail des fées", motsPortail: /portail des f[ée]es|fairy portal/i,
@@ -843,6 +851,7 @@
                 { t: "Montez le portail en niveau : c'est le bon réflexe", d: "L'aide officielle le juge essentiel. D'après les valeurs du jeu relevées par la communauté : bonus de production de +20 % au niveau 2, +40 % au niveau 3, +60 % au niveau 4, et des capacités de stockage qui augmentent (ambroisie 300, 600 puis 900 ; essence de la nuit 150 puis 300 aux niveaux 3 et 4). Le niveau 4 coûte 760 000 pièces et 53 000 matériaux.", s: SRC_DONNEES },
                 { t: "Tailles à prévoir : le portail grandit à chaque niveau", d: "Portail : 4 cases au niveau 1, 9 au niveau 2, 16 au niveau 3, 25 au niveau 4 (soit 5×5 si le bâtiment est carré). Ferme de jour : 20 cases. Ferme de nuit : 14 cases. Réservez la place du niveau 4 dès maintenant, sinon vous devrez déplacer des bâtiments.", s: SRC_DONNEES },
                 { t: "Combien de fermes de jour et de nuit ?", d: "Un guide de joueurs conseille 4 à 6 fermes de jour et de nuit, en construisant les fermes de jour d'abord. Je n'ai trouvé aucune source qui valide un rapport de 1 jour pour 2 nuits. Regardez dans le jeu ce que coûte la pose de chaque ferme, et surveillez la réserve du portail avec le calculateur ci-dessous.", s: SRC_JOUEURS },
+                { t: "Moins de fermes, mieux montées : l'avis qui revient le plus", d: "Sur le forum international, plusieurs joueurs rapportent qu'avec peu de fermes mais montées en niveau, ça suffit largement : « 4 fermes de jour passées niveau 4 et 4 fermes de nuit niveaux 2-3 » (monter les fermes coûte assez peu de matériaux), ou « 7 jour / 5 nuit » selon les joueurs. Le vrai réflexe cité partout : donner la priorité à la montée du portail, et surveiller la réserve d'ambroisie. Si le portail se remplit avant la fin du chapitre (votre cas : 6+6 fermes), c'est le signe qu'on peut retirer une ferme de jour et monter les autres en niveau : testez dans le calculateur ci-dessous avant de démolir.", s: SRC_JOUEURS },
                 { t: "Supprimer le portail ne vide pas vos ressources", d: "L'aide officielle précise que les ressources de fées déjà stockées sont conservées. Gardez-le quand même jusqu'à la fin des quêtes des fées (recommandation donnée pour le portail des orcs).", s: SRC_OFFICIEL }
             ]
         },
@@ -855,6 +864,106 @@
                 { t: "Chaque activité du point de ralliement demande des entrées différentes", d: "Temps libre : pièces et provisions. Fête sauvage et parcours d'obstacles : champignons magiques. Raid : champignons et armement.", s: SRC_OFFICIEL },
                 { t: "Réservez de la place", d: "Le portail passe de 3×4 à 4×6 cases au fil de ses niveaux, d'après un guide de joueurs.", s: SRC_JOUEURS },
                 { t: "Vendre le portail garde vos marchandises", d: "Les marchandises stockées sont conservées, mais l'aide officielle recommande de le garder jusqu'à avoir terminé toutes les quêtes des orcs.", s: SRC_OFFICIEL }
+            ]
+        },
+        9: {
+            race: "Elfes sylvains", portail: "Clairière de la forêt", motsPortail: /clairi[eè]re de la for[eê]t|portail des elfes|woodelves? portal/i,
+            conseils: [
+                { t: "Le portail s'appelle la Clairière de la forêt", d: "À relier à l'Hôtel de Ville par une rue normale. Il évolue jusqu'au niveau 4. Le sentier forestier relie la Clairière aux raffineries et aux fabrications forestières.", s: SRC_JOUEURS },
+                { t: "Le mana arrive avec ce chapitre", d: "Il faut du Mana pour les recherches et certaines productions. La culture « Saule pleureur » (5×5) en produit régulièrement ; le guide conseille d'en placer 10. Attention : chaque nuit, votre stock de mana perd 10 % de sa valeur.", s: SRC_JOUEURS },
+                { t: "Fabrications forestières : 6 conseillées", d: "Elles évoluent jusqu'au niveau 4 (même dimensions) et produisent larmes de mana, esprits sylvains, carillons à vent et pousses de tréants.", s: SRC_JOUEURS },
+                { t: "Raffineries (non évolutives)", d: "Guide de confrérie : 6 raffineries de marbre (2×3), 6 raffineries d'acier (3×2) et 4 raffineries de planches (3×3).", s: SRC_JOUEURS },
+                { t: "Utilisez le simulateur de réserve ci-dessous", d: "Recopiez la capacité et la production lues dans le jeu pour la ressource stockée du chapitre.", s: SRC_ASSISTANT }
+            ]
+        },
+        10: {
+            race: "Sorciers et Dragons", portail: "Campus des sorciers", motsPortail: /campus|portail des sorciers|sorcerers? portal/i,
+            conseils: [
+                { t: "Le portail est le Campus des sorciers", d: "Une université : plus elle est grande (jusqu'à 10×10 au niveau 4), plus il y a d'apprentis, et plus vous gagnez de connaissances. La Place de la sagesse (6×2) complète le campement.", s: SRC_ELVENARCHY },
+                { t: "Trois facultés, trois diplômés", d: "Chaque apprentis étudie une discipline et devient Arcaniste, Alchimiste ou Nécromancien : Faculté de l'Arcane (4×6), d'Alchimie (4×4), de Nécromancie (5×5). Chaque diplômé peut ensuite faire une seconde étude dans une autre discipline.", s: SRC_ELVENARCHY },
+                { t: "Ordre de grandeur du campement", d: "D'après les dispositions types du site de données : ~2 facultés de Nécromancie, 2 d'Alchimie, 3 d'Arcane en version compacte (18×18 cases), et jusqu'à 4/4/6 en version production maximale.", s: SRC_ELVENARCHY },
+                { t: "Utilisez le simulateur de réserve ci-dessous", d: "Recopiez la capacité et la production lues dans le jeu.", s: SRC_ASSISTANT }
+            ]
+        },
+        11: {
+            race: "Halfelins", portail: "Bosquet printanier", motsPortail: /bosquet printanier|portail des halfelins|halflings? portal/i,
+            conseils: [
+                { t: "Le portail s'appelle le Bosquet printanier", d: "À relier à l'Hôtel de Ville par une rue normale. Il grandit à chaque niveau : 2×3 au niveau 1, 3×4 au niveau 2, 4×5 au niveau 3, 5×6 au niveau 4 (attention : 5 de large et 6 de haut, pas l'inverse).", s: SRC_JOUEURS },
+                { t: "Fermes et champs : la chaîne Halfeline", d: "Les fermes (3×3 à tous les niveaux, 4 niveaux) sont reliées au Bosquet par des canaux d'irrigation. Les champs (4×4, un type par niveau : céréales, carottes, citrouilles, pommes) doivent toucher une ferme pour produire. Le guide conseille de commencer avec 6 fermes plutôt que 8.", s: SRC_JOUEURS },
+                { t: "Les Graines divines", d: "Nouvelle ressource déclinante : chaque province complétée envoie des Graines divines à votre marchand chaque jour. Plus vous complétez de provinces, plus la livraison quotidienne est grosse.", s: SRC_JOUEURS },
+                { t: "Utilisez le simulateur de réserve ci-dessous", d: "Recopiez la capacité et la production lues dans le jeu.", s: SRC_ASSISTANT }
+            ]
+        },
+        12: {
+            race: "Élémentaires", portail: "Portail des éléments", motsPortail: /portail des [ée]l[ée]ments|portail des [ée]l[ée]mentaires|elementals? portal/i,
+            conseils: [
+                { t: "Le portail des éléments (8×8 au niveau 4)", d: "Les Élémentaires vous prennent pour les Elvenar originels et s'installent dans votre cité. Le campement est relié par des canaux (Est-Ouest 2×6, Nord-Sud 6×2).", s: SRC_ELVENARCHY },
+                { t: "Quatre Manifestations à relier par les canaux", d: "Manifestation de l'Air (6×4), du Feu (4×6), de la Terre (4×4), de l'Eau (3×6). Dispositions types : 3 à 4 Air, 3 Feu, 5 Terre, 4 Eau.", s: SRC_ELVENARCHY },
+                { t: "Marchandises sensibles et Péage", d: "Ce chapitre introduit les Marchandises sensibles (Platine, Pierres de lune, Gomme d'arbre elfique) produites avec les Graines divines des Halfelins. Les ressources du campement (Péage, Essence) sont à stockage limité : utilisez le simulateur.", s: SRC_ELVENARCHY }
+            ]
+        },
+        13: {
+            race: "Amuni", portail: "Temple des dunes", motsPortail: /temple des dunes|portail d'?amuni|amuni portal/i,
+            conseils: [
+                { t: "Le portail est le Temple des dunes", d: "Le campement des Amuni assèche les terres alentour (désert) et honore leur déesse féline Bastet. Le Temple évolue sur 4 niveaux et grandit : 6×4 au niveau 1, 7×5, 8×6, puis 9×7 au niveau 4.", s: SRC_ELVENARCHY },
+                { t: "Bâtiments du campement (tailles)", d: "Piliers du Temple (4×2, ×4), Jardins de palmiers (3×3, ×3), Temples de la durabilité (5×5, ×2), Orfèvres (5×5, ×8 et plus), Fabricants de pièges (5×5, ×4 et plus).", s: SRC_ELVENARCHY },
+                { t: "Ressources à stockage limité", d: "Offrandes funéraires et Pièges : ce qui dépasse la capacité est perdu. Utilisez le simulateur de réserve ci-dessous.", s: SRC_ELVENARCHY }
+            ]
+        },
+        14: {
+            race: "Construits", portail: "Noyau (D000)", motsPortail: /portail des construits|noyau|constructs? portal/i,
+            conseils: [
+                { t: "Les Construits (Constructs) viennent d'Unur", d: "Des êtres fabriqués par les Elvenar (leurs « Hauts Hommes »), arrivés sur une île flottante au-dessus de votre cité. Le campement est un ensemble de « ports » : Port de l'île centrale, Ports des îles de production.", s: SRC_ELVENARCHY },
+                { t: "Bâtiments du campement (tailles au niveau 4)", d: "Noyau « Core » (7×8), Moteur « Engine » (5×6, ×4 ou plus), Jardin « Garden » (7×4, ×4 ou plus), Assemblage « Assembly » (6×4, ×4), Zoo (4×5, ×4).", s: SRC_ELVENARCHY },
+                { t: "Ressources et recherches", d: "Le campement produit les ressources Nutri (Nutria à Nutrid) ; les recherches demandent aussi beaucoup d'Elvarium et Humanium, et ~160 millions de pièces au total. Utilisez le simulateur pour la réserve.", s: SRC_ELVENARCHY }
+            ]
+        },
+        16: {
+            race: "Ambassades", portail: "Sénat", motsPortail: /s[ée]nat|portail des ambassades|embass(y|ies) portal/i,
+            conseils: [
+                { t: "Le portail est le Sénat", d: "Il consomme beaucoup de pièces et de provisions : assurez-vous d'avoir des revenus confortables avant de lancer le chapitre.", s: SRC_ELVENARCHY },
+                { t: "Deux ambassades, deux chaînes", d: "Ambassade naine et Ambassade féerique, prolongées par des bâtiments qui doivent se toucher en chaîne : les Festivals de bière des nains (18 cases) touchent l'Ambassade naine, et chacun peut toucher le précédent ; côté fées, la Maison de thé.", s: SRC_ELVENARCHY },
+                { t: "Ressources du chapitre", d: "Lois, Amendements (nains/fées, avec versions « propositions ») : le campement n'en produit qu'une partie, le reste vient des manufactures et échanges. Utilisez le simulateur pour les réserves.", s: SRC_ELVENARCHY }
+            ]
+        },
+        17: {
+            race: "Marchands d'Unur", portail: "Centre de négoce", motsPortail: /centre de n[ée]goce|trading center|marchands d'?unur|traders? of unur/i,
+            conseils: [
+                { t: "Le portail est le Centre de négoce (Trading Center)", d: "8×8 au niveau 4 dans les dispositions types. Le campement est une flotte de navires marchands reliés au portail.", s: SRC_ELVENARCHY },
+                { t: "Les navires (tailles et nombres types)", d: "Perle rouge (9×4), Douce Sorena (6×6), Espéria (4×9), grands navires : Pirate 7×4, Gourmet 5×5, Collectionneur 4×7 ; petits navires : Pirate 5×3 (×3 à 14), Gourmet 4×4 (×6 à 14), Collectionneur 3×5 (×4 à 15) selon la production visée.", s: SRC_ELVENARCHY },
+                { t: "Ressources du chapitre", d: "Productions de luxe (Luxures/Délices/Artefacts — noms FR à confirmer dans le jeu) ; le résumé du site indique ~636 à 912 cases utilisées selon la disposition. Utilisez le simulateur pour les réserves.", s: SRC_ELVENARCHY }
+            ]
+        },
+        18: {
+            race: "Team Spirit (nom EN officiel)", portail: "portail vers la dimension des Élémentaires", motsPortail: /$^/,
+            conseils: [
+                { t: "Chapitre 18 — Team Spirit", d: "Le conflit avec les Elvenar s'intensifie : avec l'Unurium, les Construits apprennent aux Humains et aux Elfes à construire un portail vers la dimension des Élémentaires. Recherche plus longue (≈5 000 points de connaissance au total) : gardez le rythme des points de connaissance.", s: SRC_ELVENARCHY },
+                { t: "Structure générique + simulateur", d: "Détail du campement non documenté ici : utilisez le simulateur de réserve ci-dessous avec les valeurs lues dans le jeu.", s: SRC_ASSISTANT }
+            ]
+        },
+        19: {
+            race: "Revenge of the Exile (nom EN officiel)", portail: "(à confirmer)", motsPortail: /$^/,
+            conseils: [
+                { t: "Chapitre 19 — Revenge of the Exile", d: "Arrivée des Marchandises ascendantes raffinées (2e groupe), échangées via le Marchand : il faut un Marchand de niveau 8. Dans l'histoire, le sorcier sylvain Peregrim menace la cité et on lui construit un repaire.", s: SRC_ELVENARCHY },
+                { t: "Structure générique + simulateur", d: "Détail du campement non documenté ici : utilisez le simulateur de réserve ci-dessous.", s: SRC_ASSISTANT }
+            ]
+        },
+        20: {
+            race: "The Power of Music (nom EN officiel)", portail: "(à confirmer)", motsPortail: /$^/,
+            conseils: [
+                { t: "Chapitre 20 — The Power of Music", d: "Dernier groupe de Marchandises ascendantes (précieuses), toujours via le Marchand : il faut un Marchand de niveau 9. Une sylvaine, Luania, lève une malédiction par la musique depuis une petite scène dressée dans la cité.", s: SRC_ELVENARCHY },
+                { t: "Structure générique + simulateur", d: "Détail du campement non documenté ici : utilisez le simulateur de réserve ci-dessous.", s: SRC_ASSISTANT }
+            ]
+        },
+        15: {
+            race: "Elvenars", portail: "Salle du conseil", motsPortail: /salle du conseil|elvenars? portal|council hall/i,
+            conseils: [
+                { t: "Le portail des Elvenars s'appelle la Salle du conseil", d: "Elle se relie à l'Hôtel de Ville par une rue normale et sert de réserve aux ressources du campement. Elle fait 8×8 cases à tous ses niveaux (4 niveaux). Chaque niveau augmente le stockage (Collections et Manifestes, humains et elfes) et donne un bonus aux bâtiments de production du campement.", s: SRC_JOUEURS },
+                { t: "L'Académie est le cœur de la production (5×5, 4 niveaux)", d: "Les académies produisent les Idées (avec des Pièces ou du Mana) et la Main-d'œuvre (avec des Matériaux et des Orcs). Elles sont la base de toute production Elvenar : les académies doivent toucher la Salle du conseil.", s: SRC_JOUEURS },
+                { t: "Les autres bâtiments (tous 4×7, non améliorables)", d: "Galerie (Tableaux vivants et Sculptures), Agriculture (Boules de cristal et Plantes), Usine (Modèles et Créateurs). Chacun doit toucher une académie.", s: SRC_JOUEURS },
+                { t: "Le Coffre de la sagesse (6×4, 4 niveaux)", d: "Il transforme les productions en Manifestes et Collections (spécifiques à chaque race, humains ou elfes). Il doit toucher à la fois une galerie, une agriculture et une usine. La fonction d'échange entre races est disponible à partir de son niveau 2.", s: SRC_JOUEURS },
+                { t: "Combien en construire ? (guide de confrérie)", d: "Au fil du chapitre : 4 académies, 2 galeries, 2 agricultures, 2 usines, 2 coffres de la sagesse. Astuce du même guide : poser un maximum d'académies (8) au départ et monter la Salle du conseil niveau 2 ; ensuite, les académies en trop peuvent être déplacées car leurs productions ne servent qu'aux premières recherches.", s: SRC_JOUEURS },
+                { t: "Chaîne de production", d: "Académie (Idées, Main-d'œuvre) → Galerie / Agriculture / Usine → Coffre de la sagesse (Manifestes et Collections). Tous les bâtiments touchent des académies, et tous les coffres touchent chaque type de bâtiment.", s: SRC_JOUEURS }
             ]
         }
     };
@@ -909,13 +1018,50 @@
             <div id="eqInfoCite" style="font-size:13px;margin:4px 0">${htmlInfoCite()}</div>
             <div style="font-size:12px;opacity:.85;margin:4px 0">Le portail sert de réserve à ces deux produits, mais sa capacité est limitée et dépend de son niveau : ce qui dépasse est perdu. Lisez les deux stocks dans le portail, dans le jeu, et tapez-les ci-dessous.</div>
             <div>${champ("ambroisie", "Ambroisie en stock", e.ambroisie || 0, 0)}${champ("essence", "Essence nocturne en stock", e.essence || 0, 0)}</div>
-            <div style="font-size:12px;opacity:.85;margin:4px 0">Vos fermes peuvent être de niveaux différents : indiquez combien de fermes de chaque niveau vous possédez (ou voulez simuler). Le total et la production en tiennent compte.</div>
-            <div>${champ("j1", "Fermes de jour niv. 1", (e.repJour[1] || 0), 0)}${champ("j2", "niv. 2", (e.repJour[2] || 0), 0)}${champ("j3", "niv. 3", (e.repJour[3] || 0), 0)}${champ("j4", "niv. 4", (e.repJour[4] || 0), 0)}</div>
-            <div>${champ("n1", "Fermes de nuit niv. 1", (e.repNuit[1] || 0), 0)}${champ("n2", "niv. 2", (e.repNuit[2] || 0), 0)}${champ("n3", "niv. 3", (e.repNuit[3] || 0), 0)}${champ("n4", "niv. 4", (e.repNuit[4] || 0), 0)}${champ("nivPortail", "Niveau du portail (1-4)", e.nivPortail, 1, 4)}</div>
+            <div style="font-size:12px;opacity:.85;margin:4px 0">Vos fermes peuvent être de niveaux différents : une ligne par groupe de fermes du même niveau. Ajoutez une ferme avec le bouton « + » (le niveau le plus élevé est proposé, car on monte généralement les fermes en même temps), et retirez-la avec la croix. Les quantités ne s'affichent que pour les lignes existantes.</div>
+            <div><b>Fermes de jour (Day Farm)</b><div id="eqRowsJour"></div><button class="btn" onclick="eqAddRow('j')">＋ Ajouter une ferme de jour</button></div>
+            <div style="margin-top:4px"><b>Fermes de nuit (Night Farm)</b><div id="eqRowsNuit"></div><button class="btn" onclick="eqAddRow('n')">＋ Ajouter une ferme de nuit</button></div>
+            <div>${champ("nivPortail", "Niveau du portail (1-4)", e.nivPortail, 1, 4)}</div>
             <label style="font-size:12px"><input type="checkbox" id="eq_bonus" ${e.bonus ? "checked" : ""} onchange="majEquilibre(true)"> Compter le bonus de production du portail (à cocher si vos fermes produisent plus que la valeur de base)</label>
             <div id="eqResultat" style="margin-top:8px"></div>`;
-        setTimeout(() => majEquilibre(false), 30);
+        setTimeout(() => { eqRenderRows(); majEquilibre(false); }, 30);
         return box;
+    }
+    /* --- lignes dynamiques de fermes : une ligne par groupe de niveau, + pour ajouter, croix pour retirer --- */
+    function eqRowsFrom(rep) { const r = []; [1, 2, 3, 4].forEach(l => { if ((rep[l] || 0) > 0) r.push({ niv: l, nb: rep[l] }); }); return r.length ? r : [{ niv: 1, nb: 0 }]; }
+    function eqRenderRows() {
+        const e = state.equilibreFermes;
+        const dessine = (cid, rep, label) => {
+            const cont = document.getElementById(cid); if (!cont) return;
+            const rows = eqRowsFrom(rep);
+            cont.innerHTML = rows.map((r, i) =>
+                `<div class="eqRow" style="margin:4px 0"><label>${label} niveau
+                    <select onchange="eqSyncRows(true)" style="width:60px">${[1,2,3,4].map(l => `<option value="${l}" ${l === r.niv ? "selected" : ""}>${l}</option>`).join("")}</select>
+                    × <input type="number" min="0" value="${r.nb}" style="width:70px" oninput="eqSyncRows(true)">
+                    <button class="btn" title="Retirer cette ligne de fermes" style="padding:2px 8px" onclick="eqDelRow('${cid}',${i})">✕</button></label></div>`).join("");
+        };
+        dessine("eqRowsJour", e.repJour, "Fermes de jour");
+        dessine("eqRowsNuit", e.repNuit, "Fermes de nuit");
+    }
+    function eqAddRow(kind) {
+        const e = state.equilibreFermes, rep = kind === 'j' ? e.repJour : e.repNuit;
+        const niveaux = [1, 2, 3, 4].filter(l => (rep[l] || 0) > 0);
+        const niv = Math.min(4, (niveaux.length ? Math.max(...niveaux) : 0) + 1); // on monte généralement les fermes ensemble : niveau suivant proposé
+        rep[niv] = (rep[niv] || 0) + 1;
+        e.manuel = true; saveState(); eqRenderRows(); majEquilibre(false);
+    }
+    function eqDelRow(cid, index) {
+        const e = state.equilibreFermes, rep = cid === 'eqRowsJour' ? e.repJour : e.repNuit;
+        const rows = eqRowsFrom(rep);
+        const r = rows[index]; if (!r) return;
+        rep[r.niv] = Math.max(0, (rep[r.niv] || 0) - r.nb);
+        e.manuel = true; saveState(); eqRenderRows(); majEquilibre(false);
+    }
+    function eqSyncRows(deLUtilisateur) {
+        const e = state.equilibreFermes;
+        const lire = (cid) => { const out = { 1: 0, 2: 0, 3: 0, 4: 0 }; const cont = document.getElementById(cid); if (!cont) return out; cont.querySelectorAll(".eqRow").forEach(row => { const niv = parseInt(row.querySelector("select").value, 10) || 1; const nb = parseInt(row.querySelector("input").value, 10) || 0; if (nb > 0) out[niv] += nb; }); return out; };
+        e.repJour = lire("eqRowsJour"); e.repNuit = lire("eqRowsNuit");
+        majEquilibre(deLUtilisateur);
     }
     function dureeLisible(jours) {
         if (!isFinite(jours)) return "jamais";
@@ -928,8 +1074,7 @@
         const g = (id) => parseInt(document.getElementById("eq_" + id).value, 10) || 0;
         const e = state.equilibreFermes;
         if (deLUtilisateur) e.manuel = true;
-        e.repJour = { 1: g("j1"), 2: g("j2"), 3: g("j3"), 4: g("j4") };
-        e.repNuit = { 1: g("n1"), 2: g("n2"), 3: g("n3"), 4: g("n4") };
+        /* les fermes sont lues depuis les lignes dynamiques (eqSyncRows met déjà e.repJour/e.repNuit à jour) */
         e.nivPortail = Math.min(4, Math.max(1, g("nivPortail")));
         e.ambroisie = g("ambroisie"); e.essence = g("essence");
         e.bonus = !!document.getElementById("eq_bonus").checked;
@@ -961,6 +1106,58 @@
               <li style="font-size:12px;opacity:.8">Productions de base (valeurs du jeu relevées par la communauté, niveaux 1 à 4). Les capacités du portail aussi.</li></ul>`;
     }
 
+    /* ---------- Simulateur de réserve universel (tous les chapitres sans calculateur dédié) ----------
+       Pour chaque race invitée, le portail (ou un bâtiment du chapitre) sert de réserve à une ou deux
+       ressources dont la capacité est limitée. Les valeurs changent à chaque chapitre : je ne les invente pas.
+       Le joueur les lit dans le jeu (capacité, stock, production) et le simulateur calcule le temps avant saturation. */
+    function createReserveGenerique(ch) {
+        if (!state.reserveGen) state.reserveGen = { p1: { nom: "", cap: 0, stock: 0, prod: 0 }, p2: { nom: "", cap: 0, stock: 0, prod: 0 } };
+        const rg = state.reserveGen;
+        const champ = (p, f, lib, ph) => `<input type="number" id="rg_${p}_${f}" value="${rg[p][f] || ""}" placeholder="${ph || ""}" style="width:90px" oninput="majReserveGen(true)">`;
+        const box = document.createElement("div");
+        box.className = "action-box";
+        box.innerHTML = `<b>🧮 Simulateur de réserve (chapitre ${ch})</b>
+            <div style="font-size:12px;opacity:.85;margin:4px 0">Les valeurs exactes de ce chapitre ne sont pas dans cet assistant : lisez-les dans le jeu (infobulle du portail ou du bâtiment concerné) et tapez-les ici. Le simulateur calcule le temps avant que chaque réserve soit pleine (au-delà, la production est perdue).</div>
+            <div style="display:flex;gap:18px;flex-wrap:wrap">
+                <fieldset style="border:1px solid var(--border-col);border-radius:6px;min-width:240px"><legend>Réserve 1</legend>
+                    <label>Nom <input type="text" id="rg_p1_nom" value="${escHtml(rg.p1.nom)}" placeholder="ex. sagesse des champignons" style="width:180px" oninput="majReserveGen(true)"></label><br>
+                    <label>Capacité ${champ("p1", "cap")}</label> <label>Stock ${champ("p1", "stock")}</label> <label>Production/jour ${champ("p1", "prod")}</label>
+                </fieldset>
+                <fieldset style="border:1px solid var(--border-col);border-radius:6px;min-width:240px"><legend>Réserve 2 (facultative)</legend>
+                    <label>Nom <input type="text" id="rg_p2_nom" value="${escHtml(rg.p2.nom)}" placeholder="ex. butin" style="width:180px" oninput="majReserveGen(true)"></label><br>
+                    <label>Capacité ${champ("p2", "cap")}</label> <label>Stock ${champ("p2", "stock")}</label> <label>Production/jour ${champ("p2", "prod")}</label>
+                </fieldset>
+            </div>
+            <div id="rgResultat" style="margin-top:8px;font-size:13px"></div>`;
+        setTimeout(() => majReserveGen(false), 30);
+        return box;
+    }
+    function majReserveGen(deLUtilisateur) {
+        const g = (id) => document.getElementById("rg_" + id);
+        if (!g("p1_cap")) return;
+        const rg = state.reserveGen;
+        const lire = (p) => {
+            rg[p].nom = (g(p + "_nom").value || "").trim();
+            rg[p].cap = parseInt(g(p + "_cap").value, 10) || 0;
+            rg[p].stock = parseInt(g(p + "_stock").value, 10) || 0;
+            rg[p].prod = parseInt(g(p + "_prod").value, 10) || 0;
+        };
+        lire("p1"); lire("p2");
+        if (deLUtilisateur) { saveState(); }
+        const f = (x) => Number(x).toLocaleString("fr-FR");
+        const ligne = (p) => {
+            const r = rg[p];
+            if (!r.nom && !r.cap) return "";
+            if (!r.cap || !r.prod) return `<li><b>${escHtml(r.nom || "Réserve")} :</b> complétez la capacité et la production par jour.</li>`;
+            if (r.stock > r.cap) return `<li><b>${escHtml(r.nom)} :</b> stock ${f(r.stock)} supérieur à la capacité ${f(r.cap)} : vérifiez les valeurs saisies.</li>`;
+            if (r.stock >= r.cap) return `<li><b>${escHtml(r.nom)} :</b> réserve <b style="color:var(--danger)">PLEINE</b> (${f(r.cap)}) : votre production est perdue tant que vous n'utilisez pas le stock.</li>`;
+            if (r.cap - r.stock >= r.prod) return `<li><b>${escHtml(r.nom)} :</b> ${f(r.stock)} / ${f(r.cap)}. La réserve tient plus d'un jour de production (${f(r.prod)}/j) : rien d'urgent.</li>`;
+            const reste = r.cap - r.stock, h = Math.round(reste / r.prod * 24);
+            return `<li><b>${escHtml(r.nom)} :</b> ${f(r.stock)} / ${f(r.cap)}. Réserve pleine dans environ <b style="color:${h < 24 ? "var(--danger)" : "var(--accent)"}">${dureeLisible(reste / r.prod)}</b> (production ${f(r.prod)}/j). Ensuite, la production est perdue.</li>`;
+        };
+        const out = ligne("p1") + ligne("p2");
+        document.getElementById("rgResultat").innerHTML = out ? `<ul style="margin:0 0 0 18px">${out}</ul>` : "<span style='opacity:.7'>Renseignez au moins une réserve pour voir le calcul.</span>";
+    }
     /* Ce que la cité du joueur (publiée par l'assistant de remaniement) dit de ses fermes de fées */
     function fermesDeLaVille() {
         const v = lirePartage().ville;
@@ -985,7 +1182,7 @@
     function chapitreDetecte() {
         const v = lirePartage().ville;
         if (!v || !Array.isArray(v.portails)) return null;
-        for (const c of [8, 7, 6]) {
+        for (const c of [17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6]) {
             const re = CHAPITRES_INFO[c].motsPortail;
             if (v.portails.some(p => re.test(p.nom || "") || re.test(p.id || ""))) return c;
         }
@@ -1058,10 +1255,10 @@
         }
         box.innerHTML =
             `<b>🏛 Que faire de votre ${escHtml(info.portail)} ?</b><br>` +
-            `<div style="margin:6px 0">${situation}<br>${tp}</div>` +
-            `<div style="margin:6px 0"><b>${AVIS_ASSISTANT} :</b> ${avis}</div>` +
+            `<div style="margin:6px 0">${escHtml(appliquerNomsPers(situation))}<br>${escHtml(appliquerNomsPers(tp))}</div>` +
+            `<div style="margin:6px 0"><b>${AVIS_ASSISTANT} :</b> ${escHtml(appliquerNomsPers(avis))}</div>` +
             `<details style="margin-top:6px"><summary style="cursor:pointer">Pourquoi cet avis ? (faits et sources)</summary><ul style="margin:6px 0 0 18px">` +
-            FAITS_PORTAIL.map(f => `<li style="margin-bottom:4px">${escHtml(f.t)}${badgeSource(f.s)}</li>`).join("") +
+            FAITS_PORTAIL.map(f => `<li style="margin-bottom:4px">${escHtml(appliquerNomsPers(f.t))}${badgeSource(f.s)}</li>`).join("") +
             `</ul></details>`;
         return box;
     }
@@ -1083,10 +1280,11 @@
         box.className = "action-box";
         box.innerHTML = `<b>💡 Conseils du coach — ${escHtml(nom)}</b>` +
             `<ul style="margin:8px 0 0 18px">` +
-            info.conseils.map(c => `<li style="margin-bottom:8px"><b>${escHtml(c.t)}</b>${badgeSource(c.s)}<br>${escHtml(c.d)}</li>`).join("") + `</ul>`;
+            info.conseils.map(c => `<li style="margin-bottom:8px"><b>${escHtml(appliquerNomsPers(c.t))}</b>${badgeSource(c.s)}<br>${escHtml(appliquerNomsPers(c.d))}</li>`).join("") + `</ul>`;
         container.append(box);
         if (ch === 7) container.append(createEquilibreFermes());
-        container.append(createBlocPortail(ch));
+        else container.append(createReserveGenerique(ch));
+        if (info.portail && info.portail.charAt(0) !== "(") container.append(createBlocPortail(ch));
         return container;
     }
 
@@ -1155,6 +1353,8 @@
         calcPoseRes: saved.calcPoseRes || "",
         calcPoseType: saved.calcPoseType || "aucun",
         equilibreFermes: saved.equilibreFermes || { nJour: 1, nNuit: 1, nivJour: 1, nivNuit: 1, nivPortail: 1, ambroisie: 0, essence: 0, bonus: false, manuel: false },
+        reserveGen: saved.reserveGen || { p1: { nom: "", cap: 0, stock: 0, prod: 0 }, p2: { nom: "", cap: 0, stock: 0, prod: 0 } },
+        nomsPers: Array.isArray(saved.nomsPers) ? saved.nomsPers : [],
 
         collapsedCards: saved.collapsedCards || {},
         isSimulating: false
@@ -1345,7 +1545,7 @@
         controlsDiv.style.cssText = "display: flex; gap: 15px; align-items: center; flex-wrap: wrap; font-size: 13px;";
         
         let htmlSel = `<button onclick="location.href='index.html'" style="background:#273d2b;color:#e2ebd8;border:1px solid #458a57;padding:6px 10px;border-radius:6px;cursor:pointer;margin-right:10px;">⬅ Accueil</button><label title="Permet de basculer l'assistant vers l'ère sur laquelle se trouve ta cité pour adapter les calculateurs."><b>Chapitre :</b></label><select id="selChapitre">`;
-        for (let i = 6; i <= 25; i++) {
+        for (let i = 1; i <= 25; i++) {
             const nomChap = NOMS_CHAPITRES[i] || "à documenter";
             htmlSel += `<option value="${i}" ${i === state.chapitre ? 'selected' : ''}>Ch. ${i} (${nomChap})</option>`;
         }
@@ -1376,8 +1576,44 @@
         btnSimu.onclick = toggleSimulation;
 
         btnDiv.append(btnSimu);
-        header.append(infoDiv, controlsDiv, btnDiv);
+        /* Cartouche « Noms » : deux petites cases pour remplacer un nom (souvent EN) par le nom que VOUS préférez */
+        const nomsDiv = document.createElement("div");
+        nomsDiv.style.cssText = "display:flex;align-items:center;border-left:1px solid var(--border-col);padding-left:12px;font-size:12px;";
+        nomsDiv.innerHTML = `<details><summary style="cursor:pointer;white-space:nowrap" title="Remplacez un nom (souvent anglais) par le nom français — ou tout autre nom — que vous préférez. Appliqué automatiquement dans les conseils.">🏷️ Noms <span id="nomsCount" style="opacity:.7"></span></summary>
+            <div style="display:flex;gap:4px;margin-top:6px;flex-wrap:wrap">
+                <input id="nomPersEn" placeholder="nom du jeu (EN)" style="width:130px">
+                <input id="nomPersFr" placeholder="votre nom" style="width:130px">
+                <button class="btn" title="Enregistrer cette correspondance" onclick="ajouterNomPers()">✔</button>
+            </div>
+            <div id="listeNomsPers" style="margin-top:4px;max-width:300px"></div>
+        </details>`;
+        header.append(infoDiv, controlsDiv, btnDiv, nomsDiv);
+        setTimeout(afficherNomsPers, 0);
         return header;
+    }
+    /* ---------- Noms personnalisés : EN → votre nom, appliqué dans les conseils ---------- */
+    function echapperRegex(s) { return String(s || "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+    function appliquerNomsPers(txt) {
+        let t = String(txt || "");
+        (state.nomsPers || []).forEach(p => { if (p.en && p.fr) t = t.replace(new RegExp(echapperRegex(p.en), "gi"), p.fr); });
+        return t;
+    }
+    function ajouterNomPers() {
+        const en = (document.getElementById("nomPersEn").value || "").trim();
+        const fr = (document.getElementById("nomPersFr").value || "").trim();
+        if (!en || !fr) { alert("Renseignez les deux cases : le nom du jeu (par exemple en anglais) et le nom que vous voulez afficher."); return; }
+        state.nomsPers = (state.nomsPers || []).filter(p => p.en.toLowerCase() !== en.toLowerCase());
+        state.nomsPers.push({ en: en, fr: fr });
+        saveState();
+        document.getElementById("nomPersEn").value = ""; document.getElementById("nomPersFr").value = "";
+        afficherNomsPers(); render();
+    }
+    function supprimerNomPers(i) { state.nomsPers.splice(i, 1); saveState(); afficherNomsPers(); render(); }
+    function afficherNomsPers() {
+        const c = document.getElementById("nomsCount"), l = document.getElementById("listeNomsPers");
+        if (c) c.textContent = (state.nomsPers || []).length ? "(" + state.nomsPers.length + ")" : "";
+        if (l) l.innerHTML = (state.nomsPers || []).map((p, i) =>
+            `<div style="display:flex;gap:6px;align-items:center;margin:2px 0"><span title="${escHtml(p.en)} → ${escHtml(p.fr)}">${escHtml(p.en)} → <b>${escHtml(p.fr)}</b></span><button class="btn" style="padding:1px 6px" onclick="supprimerNomPers(${i})">✕</button></div>`).join("");
     }
 
     function createCampementContent() {
