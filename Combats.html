@@ -857,6 +857,58 @@ function render(){
 
   /* ---------- 5 · Suivi ---------- */
   app.append(carteSuivi());
+  app.append(carteTransfert());
+}
+
+function carteTransfert(){
+  var c=el("div",{cls:"card"},el("h2",{},"6 · Transférer mon historique"));
+  c.append(el("p",{cls:"m"},"Exportez les résultats mémorisés dans cet assistant pour les importer dans une autre copie. Seuls les résultats de combats enregistrés sont transférés ; vos effectifs et vos réglages restent inchangés."));
+  var fichier=el("input",{type:"file",accept:".json,application/json",style:"display:none"});
+  var exp=el("button",{},"⬇ Exporter mes résultats (.json)");
+  exp.disabled=!Array.isArray(S.res)||!S.res.length;
+  exp.onclick=function(){
+    if(!S.res.length){alert("Aucun résultat à exporter.");return;}
+    var paquet={format:"elvenar-combats-resultats",version:1,results:S.res};
+    var blob=new Blob([JSON.stringify(paquet,null,2)],{type:"application/json;charset=utf-8"});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement("a");
+    a.href=url;a.download="Historique-combats-Elvenar.json";
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url);},1000);
+  };
+  var imp=el("button",{cls:"s"},"⬆ Importer un historique (.json)");
+  imp.onclick=function(){fichier.click();};
+  fichier.onchange=function(){
+    var file=fichier.files&&fichier.files[0];
+    if(!file)return;
+    var reader=new FileReader();
+    reader.onload=function(){
+      try{
+        var data=JSON.parse(String(reader.result||""));
+        if(!data||data.format!=="elvenar-combats-resultats"||data.version!==1||!Array.isArray(data.results))
+          throw new Error("Format non reconnu.");
+        var valides=data.results.filter(function(x){
+          return x&&typeof x==="object"&&
+            (x.r==="Victoire"||x.r==="Défaite")&&
+            (x.v==="F"||x.v==="S"||x.v==="R");
+        });
+        if(!valides.length)throw new Error("Aucun résultat de combat valide dans ce fichier.");
+        var avant=S.res.length, cles={};
+        S.res.forEach(function(x){cles[JSON.stringify(x)]=true;});
+        valides.forEach(function(x){var k=JSON.stringify(x);if(!cles[k]){S.res.push(x);cles[k]=true;}});
+        var ajoutes=S.res.length-avant;
+        save();render();
+        alert(ajoutes
+          ? ajoutes+" résultat(s) ajouté(s). Les résultats déjà présents n'ont pas été dupliqués."
+          : "Tous ces résultats étaient déjà présents : aucun doublon ajouté.");
+      }catch(e){alert("Importation impossible : "+e.message);}
+      fichier.value="";
+    };
+    reader.onerror=function(){alert("Impossible de lire ce fichier.");fichier.value="";};
+    reader.readAsText(file,"UTF-8");
+  };
+  c.append(el("div",{cls:"row"},exp,imp),fichier);
+  return c;
 }
 
 function carteSuivi(){
