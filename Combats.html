@@ -624,7 +624,7 @@ function render(){
   updaters=[];
   var app=document.getElementById("app");
   app.replaceChildren();
-  app.append(el("h1",{},"Elvenar · Assistant Combats ",el("span",{cls:"pill"},"v0.6")));
+  app.append(el("h1",{},"Elvenar · Assistant Combats"));
 
   var sv=function(){ applyAcc(A); try{ localStorage.setItem("elvAcc",JSON.stringify(A)); }catch(e){} };
   var barre=el("div",{cls:"card row"});
