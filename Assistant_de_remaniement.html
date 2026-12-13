@@ -12,6 +12,7 @@ body{overflow:hidden;touch-action:none;font-family:sans-serif}
 #toolbar button,#toolbar label{padding:6px 10px;border-radius:4px;background:#333;color:#fff;border:none;cursor:pointer;font-size:13px}
 #toolbar button:active{background:#555}
 #toolbar .stat{font-size:11px;color:#aaa;margin-left:auto}
+#stats .stats-menu{position:relative;display:inline-block}#stats .stats-menu summary{cursor:pointer;list-style:none;padding:4px 7px;border:1px solid #596078;border-radius:4px;color:#eee;white-space:nowrap}#stats .stats-menu summary::-webkit-details-marker{display:none}#stats .stats-menu summary::after{content:' ▾';color:#aaa}#stats .stats-menu[open] summary::after{content:' ▴'}#stats .stats-menu .stats-content{position:absolute;right:0;top:calc(100% + 4px);z-index:30;min-width:190px;padding:8px 10px;background:#16213e;border:1px solid #596078;border-radius:5px;box-shadow:0 4px 12px rgba(0,0,0,.45);line-height:1.9;white-space:nowrap}
 #toolbar .export-reminder{display:inline-block;padding:4px 7px;border-radius:4px;background:#fff200;color:#202020;font-size:11px;font-weight:700;line-height:1.25}
 #toolbar .chk{display:flex;align-items:center;gap:4px;font-size:12px}
 #list{position:fixed;top:50px;left:0;width:280px;max-height:calc(100vh - 60px);overflow-y:auto;background:#16213e;color:#fff;padding:8px;z-index:9;font-size:12px}
@@ -1097,11 +1098,12 @@ function updateStats(){
  const pctBat=surf>0?Math.round((casesBat/surf)*100):0;
  const pctRues=surf>0?Math.round((casesRues/surf)*100):0;
  statsEl.innerHTML=
-  '<span style="color:#2ecc71" title="Occupation totale (bâtiments + rues)">📊 Total : '+pctTot+'%</span>'+
-  ' <span style="color:#3498db" title="Bâtiments">🏠 '+pctBat+'%</span>'+
-  ' <span style="color:#f39c12" title="Rues">🛣️ '+pctRues+'%</span>'+
-  (casesRails?' <span style="color:#d0d98a" title="Chemins d\'ensemble (ne sont pas des rues)">🛤️ '+Math.round(casesRails/surf*100)+'%</span>':'')+
-  ' <span style="color:#aaa" title="Surface débloquée">('+surf+' cases)</span>';
+  '<details class="stats-menu"><summary>📊 Pourcentages</summary><div class="stats-content">'+
+  '<div style="color:#2ecc71" title="Occupation totale (bâtiments + rues)">📊 Total : '+pctTot+'%</div>'+
+  '<div style="color:#3498db" title="Bâtiments">🏠 Bâtiments : '+pctBat+'%</div>'+
+  '<div style="color:#f39c12" title="Rues">🛣️ Rues : '+pctRues+'%</div>'+
+  (casesRails?'<div style="color:#d0d98a" title="Chemins d\'ensemble (ne sont pas des rues)">🛤️ Chemins : '+Math.round(casesRails/surf*100)+'%</div>':'')+
+  '</div></details> <span style="color:#aaa">('+surf+' cases)</span>';
 }
 
 /* ---------- DESSIN ---------- */
