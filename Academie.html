@@ -17,7 +17,61 @@ table{border-collapse:collapse}td,th{border:1px solid #0003;padding:4px 10px;tex
 #toolbar #site-navigation{position:static;margin:0;padding:0;border:0;background:transparent;z-index:auto}
 </style>
 </head><body>
-<nav id="site-navigation" aria-label="Navigation des assistants"><a href="index.html">⌂ Accueil</a><label for="site-navigation-select">Aller à : </label><select id="site-navigation-select" aria-label="Choisir un assistant" onchange="if(this.value)window.location.href=this.value"><option value="">Choisir un assistant…</option><option value="Academie.html">Académie</option><option value="Artisanat.html">Artisanat</option><option value="Assistant_de_remaniement.html">Remaniement</option><option value="Combats.html">Combats</option><option value="Module%20Tactique%20Express.html">Tactique Express</option><option value="Negociation.html">Négociations</option><option value="Stock_et_Conseils.html">Stock et conseils</option><option value="Strat%C3%A9gie%20%26%20Orientation.html">Stratégie & Orientation</option></select></nav><main id="app"></main><script>
+<nav id="site-navigation" aria-label="Navigation des assistants"><a href="index.html">⌂ Accueil</a><label for="site-navigation-select">Aller à : </label><select id="site-navigation-select" aria-label="Choisir un assistant" onchange="if(this.value)window.location.href=this.value"><option value="">Choisir un assistant…</option><option value="Academie.html">Académie</option><option value="Artisanat.html">Artisanat</option><option value="Assistant_de_remaniement.html">Remaniement</option><option value="Combats.html">Combats</option><option value="Module%20Tactique%20Express.html">Tactique Express</option><option value="Negociation.html">Négociations</option><option value="Stock_et_Conseils.html">Stock et conseils</option><option value="Strat%C3%A9gie%20%26%20Orientation.html">Stratégie & Orientation</option></select></nav><!-- Sauvegarde universelle Assistants Elvenar -->
+<section id="backup-universel-elvenar" style="margin:22px auto 28px;max-width:980px;padding:14px 16px;border:1px solid #8b7654;border-radius:10px;background:rgba(35,29,22,.92);color:#f4ead8;font:14px/1.5 Arial,sans-serif">
+  <h2 style="margin:0 0 6px;font-size:1.15rem">💾 Sauvegarder et retrouver mes données</h2>
+  <p style="margin:0 0 10px">Exportez vos données dans un fichier JSON pour les conserver où vous le souhaitez ou les récupérer sur un autre appareil.</p>
+  <button type="button" id="backup-export" style="padding:7px 12px;margin:3px;border-radius:6px;cursor:pointer">📤 Exporter mes données (.json)</button>
+  <label for="backup-file" style="display:inline-block;padding:7px 12px;margin:3px;border-radius:6px;background:#ddd;color:#222;cursor:pointer">📂 Importer une sauvegarde</label>
+  <input type="file" id="backup-file" accept=".json,application/json" style="display:none">
+  <p style="margin:8px 0 0;font-size:.88em;opacity:.85">La sauvegarde reste sur votre appareil. Vous choisissez vous-même où la conserver et quand la transférer.</p>
+</section>
+<script>
+(function(){
+"use strict";
+var APP="academie", LABEL="Académie", KEYS=["elvAcad"], MERGE=[];
+var exp=document.getElementById("backup-export"), inp=document.getElementById("backup-file");
+if(!exp||!inp)return;
+exp.addEventListener("click",function(){
+  var data={};
+  try{KEYS.forEach(function(k){var v=localStorage.getItem(k);if(v!==null)data[k]=JSON.parse(v);});}
+  catch(e){alert("Impossible de lire les données à sauvegarder : "+e.message);return;}
+  if(!Object.keys(data).length){alert("Aucune donnée personnelle enregistrée à sauvegarder pour le moment.");return;}
+  var pack={format:"Assistants Elvenar - sauvegarde",version:1,assistant:APP,nom:LABEL,date:new Date().toISOString(),donnees:data};
+  var blob=new Blob([JSON.stringify(pack,null,2)],{type:"application/json"});
+  var url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="sauvegarde_"+APP+"_"+new Date().toISOString().slice(0,10)+".json";
+  document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);
+});
+inp.addEventListener("change",function(){
+  var file=inp.files&&inp.files[0];if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    try{
+      var pack=JSON.parse(reader.result);
+      if(!pack||pack.format!=="Assistants Elvenar - sauvegarde"||pack.version!==1||pack.assistant!==APP||!pack.donnees||typeof pack.donnees!=="object")throw new Error("Ce fichier n'est pas une sauvegarde compatible de "+LABEL+".");
+      var presentes=Object.keys(pack.donnees).filter(function(k){return KEYS.indexOf(k)!==-1;});
+      if(!presentes.length)throw new Error("Aucune donnée reconnue dans cette sauvegarde.");
+      if(!confirm("Importer "+presentes.length+" élément(s) de sauvegarde dans "+LABEL+" ?\n\nLes données locales correspondantes seront remplacées. Les autres données de vos assistants seront conservées."))return;
+      presentes.forEach(function(k){
+        if(MERGE.indexOf(k)!==-1){
+          var ancien={};try{ancien=JSON.parse(localStorage.getItem(k)||"{}")||{};}catch(e){}
+          var entrant=pack.donnees[k]||{};
+          localStorage.setItem(k,JSON.stringify(Object.assign({},ancien,entrant)));
+        }else localStorage.setItem(k,JSON.stringify(pack.donnees[k]));
+      });
+      alert("Sauvegarde importée. L'assistant va se recharger pour reprendre les données.");
+      location.reload();
+    }catch(e){alert("Importation impossible : "+e.message);}
+    finally{inp.value="";}
+  };
+  reader.onerror=function(){alert("Impossible de lire ce fichier.");inp.value="";};
+  reader.readAsText(file,"UTF-8");
+});
+})();
+</script>
+<!-- Fin sauvegarde universelle Assistants Elvenar -->
+<main id="app"></main><script>
 const $=id=>document.getElementById(id);
 const el=(t,a,...c)=>{const e=document.createElement(t);for(const k in a||{})k==="cls"?e.className=a[k]:e.setAttribute(k,a[k]);c.flat().forEach(x=>x!=null&&e.append(x));return e};
 const ACC0={fs:15,ls:0,lh:1.45,ff:"Arial,sans-serif",hc:false};
@@ -51,7 +105,7 @@ const save=()=>{try{localStorage.setItem("elvAcad",JSON.stringify(S))}catch(e){}
 const mn=t=>{const m=/^(\d{1,2}):(\d{2})$/.exec(t||"");return m?+m[1]*60+ +m[2]:null};
 const hh=x=>{x=((Math.round(x)%1440)+1440)%1440;return String(Math.floor(x/60)).padStart(2,"0")+":"+String(x%60).padStart(2,"0")};
 const num=x=>{const n=parseFloat(String(x).replace(",","."));return isNaN(n)?null:n};
-function render(){const a=$("app");a.replaceChildren(el("h1",{},"Elvenar · Assistant Académie de magie ",el("span",{cls:"pill"},"v0.5 (construction)")));a.append(toolbar());
+function render(){const a=$("app");a.replaceChildren(el("h1",{},"Elvenar · Assistant Académie de magie ",));a.append(toolbar());
  a.append(el("div",{cls:"card m"},PR?"Profil « "+PR.profil+" » repris du tableau de bord : chapitre "+PR.chap+", race "+PR.race+", style "+PR.style+(PR.goals&&PR.goals.acad?" · objectif « Optimiser l’Académie » coché.":"."):"Aucun profil trouvé : ouvrez cet assistant depuis le tableau de bord pour reprendre votre profil. Tout fonctionne aussi seul.","  Source des conseils : onglet « Tuto Académie de magie » du classeur."));
  // 1
  const ls=el("select",{});LV.forEach(([l])=>ls.append(el("option",{value:l},"Niveau "+l)));ls.value=S.lvl;ls.onchange=()=>{S.lvl=+ls.value;save();render()};
@@ -125,60 +179,7 @@ setInterval(checkGlobalCityData, 3000);
         async src="//gc.zgo.at/count.js">
 </script>
 
-<!-- Sauvegarde universelle Assistants Elvenar -->
-<section id="backup-universel-elvenar" style="margin:22px auto 28px;max-width:980px;padding:14px 16px;border:1px solid #8b7654;border-radius:10px;background:rgba(35,29,22,.92);color:#f4ead8;font:14px/1.5 Arial,sans-serif">
-  <h2 style="margin:0 0 6px;font-size:1.15rem">💾 Sauvegarder et retrouver mes données</h2>
-  <p style="margin:0 0 10px">Exportez vos données dans un fichier JSON pour les conserver où vous le souhaitez ou les récupérer sur un autre appareil.</p>
-  <button type="button" id="backup-export" style="padding:7px 12px;margin:3px;border-radius:6px;cursor:pointer">📤 Exporter mes données (.json)</button>
-  <label for="backup-file" style="display:inline-block;padding:7px 12px;margin:3px;border-radius:6px;background:#ddd;color:#222;cursor:pointer">📂 Importer une sauvegarde</label>
-  <input type="file" id="backup-file" accept=".json,application/json" style="display:none">
-  <p style="margin:8px 0 0;font-size:.88em;opacity:.85">La sauvegarde reste sur votre appareil. Vous choisissez vous-même où la conserver et quand la transférer.</p>
-</section>
-<script>
-(function(){
-"use strict";
-var APP="academie", LABEL="Académie", KEYS=["elvAcad"], MERGE=[];
-var exp=document.getElementById("backup-export"), inp=document.getElementById("backup-file");
-if(!exp||!inp)return;
-exp.addEventListener("click",function(){
-  var data={};
-  try{KEYS.forEach(function(k){var v=localStorage.getItem(k);if(v!==null)data[k]=JSON.parse(v);});}
-  catch(e){alert("Impossible de lire les données à sauvegarder : "+e.message);return;}
-  if(!Object.keys(data).length){alert("Aucune donnée personnelle enregistrée à sauvegarder pour le moment.");return;}
-  var pack={format:"Assistants Elvenar - sauvegarde",version:1,assistant:APP,nom:LABEL,date:new Date().toISOString(),donnees:data};
-  var blob=new Blob([JSON.stringify(pack,null,2)],{type:"application/json"});
-  var url=URL.createObjectURL(blob),a=document.createElement("a");
-  a.href=url;a.download="sauvegarde_"+APP+"_"+new Date().toISOString().slice(0,10)+".json";
-  document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);
-});
-inp.addEventListener("change",function(){
-  var file=inp.files&&inp.files[0];if(!file)return;
-  var reader=new FileReader();
-  reader.onload=function(){
-    try{
-      var pack=JSON.parse(reader.result);
-      if(!pack||pack.format!=="Assistants Elvenar - sauvegarde"||pack.version!==1||pack.assistant!==APP||!pack.donnees||typeof pack.donnees!=="object")throw new Error("Ce fichier n'est pas une sauvegarde compatible de "+LABEL+".");
-      var presentes=Object.keys(pack.donnees).filter(function(k){return KEYS.indexOf(k)!==-1;});
-      if(!presentes.length)throw new Error("Aucune donnée reconnue dans cette sauvegarde.");
-      if(!confirm("Importer "+presentes.length+" élément(s) de sauvegarde dans "+LABEL+" ?\n\nLes données locales correspondantes seront remplacées. Les autres données de vos assistants seront conservées."))return;
-      presentes.forEach(function(k){
-        if(MERGE.indexOf(k)!==-1){
-          var ancien={};try{ancien=JSON.parse(localStorage.getItem(k)||"{}")||{};}catch(e){}
-          var entrant=pack.donnees[k]||{};
-          localStorage.setItem(k,JSON.stringify(Object.assign({},ancien,entrant)));
-        }else localStorage.setItem(k,JSON.stringify(pack.donnees[k]));
-      });
-      alert("Sauvegarde importée. L'assistant va se recharger pour reprendre les données.");
-      location.reload();
-    }catch(e){alert("Importation impossible : "+e.message);}
-    finally{inp.value="";}
-  };
-  reader.onerror=function(){alert("Impossible de lire ce fichier.");inp.value="";};
-  reader.readAsText(file,"UTF-8");
-});
-})();
-</script>
-<!-- Fin sauvegarde universelle Assistants Elvenar -->
+
 
 </body>
 </html>
