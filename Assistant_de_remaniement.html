@@ -12,6 +12,7 @@ body{overflow:hidden;touch-action:none;font-family:sans-serif}
 #toolbar button,#toolbar label{padding:6px 10px;border-radius:4px;background:#333;color:#fff;border:none;cursor:pointer;font-size:13px}
 #toolbar button:active{background:#555}
 #toolbar .stat{font-size:11px;color:#aaa;margin-left:auto}
+#toolbar .export-reminder{display:inline-block;padding:4px 7px;border-radius:4px;background:#fff200;color:#202020;font-size:11px;font-weight:700;line-height:1.25}
 #toolbar .chk{display:flex;align-items:center;gap:4px;font-size:12px}
 #list{position:fixed;top:50px;left:0;width:280px;max-height:calc(100vh - 60px);overflow-y:auto;background:#16213e;color:#fff;padding:8px;z-index:9;font-size:12px}
 #list h3{font-size:13px;margin-bottom:6px}
@@ -101,6 +102,7 @@ body{overflow:hidden;touch-action:none;font-family:sans-serif}
 <label class="chk"><input type="checkbox" id="chkLabels" checked> Noms</label>
 <label class="chk" title="Sélection multiple : un clic ajoute ou retire un bâtiment de la sélection (sur ordinateur : Ctrl ou Maj + clic)"><input type="checkbox" id="chkMulti"> ☑ Multi</label>
 <label class="chk" title="Petit triangle blanc dans le coin d'un bâtiment qui n'a pas besoin d'être relié à une rue : il peut être placé n'importe où."><input type="checkbox" id="chkFree" checked> ◥ Sans rue</label>
+<span class="export-reminder" title="Le fichier JSON créé par « Exporter » pourra être rechargé plus tard avec le bouton « Fichier ».">💾 Exportez régulièrement votre cité (.json) pour retrouver vos bâtiments renseignés avec « Fichier ».</span>
 <span class="stat" id="stats"></span>
 </div>
 <div id="list">
