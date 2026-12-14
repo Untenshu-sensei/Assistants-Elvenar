@@ -124,8 +124,9 @@ body{overflow:hidden;touch-action:none;font-family:sans-serif}
 <h3 id="panelTitle">Bâtiment</h3>
 <div class="info" id="panelInfo"></div>
 <div style="margin-top:6px;padding:6px 8px;border-left:3px solid #f39c12;background:rgba(243,156,18,.08);font-size:12px;"><b>Tous les bâtiments de ce type</b> (<span id="nbType">1</span>)</div>
-<label>Nom affiché</label>
-<input id="fName" placeholder="Ex: Résidence">
+<label>Nom affiché dans votre assistant (personnel)</label>
+<input id="fName" placeholder="Ex. : Mairie, Hôtel de Ville…">
+<div style="font-size:11px;color:#aebbd0;margin-top:-5px;margin-bottom:8px;line-height:1.4;">Vous pouvez choisir le nom qui vous convient. Cette appellation est enregistrée uniquement dans votre navigateur et sera conservée lors des prochains imports.</div>
 <label>Catégorie</label>
 <select id="fFamily">
 <option value="">Choisir une catégorie</option>
@@ -428,7 +429,7 @@ function ficheBibliothequePour(entityId, level){
  const family=categorieBibliotheque(f.type);
  const durees=Array.isArray(f.durees_bonus_secondes)?f.durees_bonus_secondes:[];
  return {
-  name:f.nom||id, family, w, h, nextW:w, nextH:h,
+  name:f.nom_fr||f.nom||id, family, w, h, nextW:w, nextH:h,
   /* La liaison à l'HdV n'est pas renseignée dans cette source : ne pas inventer sa valeur. */
   temp:false, duration:0, startDate:'', locked:false, level:Number(level)||1,
   sizes:{[String(Number(level)||1)]:{w,h}}, configured:true, referenceTrouvee:true,
@@ -2819,7 +2820,7 @@ multiApply:"APPLIQUER CE NIVEAU — Remplace le niveau de chaque bâtiment séle
 multiPlus:"+1 NIVEAU — Augmente d'un niveau chacun des bâtiments sélectionnés.",
 multiClear:"DÉSÉLECTIONNER — Retire tous les bâtiments de la sélection multiple. Aucun bâtiment n'est supprimé.",
 btnClosePanel:"FERMER LA FICHE — Masque le panneau de réglages. Les réglages déjà enregistrés restent conservés.",
-fName:"NOM AFFICHÉ — Nom utilisé pour reconnaître ce type de bâtiment dans la liste et sur la grille.",
+fName:"NOM PERSONNEL — Modifiez librement le nom utilisé dans votre assistant. Cette appellation reste personnelle, enregistrée dans votre navigateur, et ne modifie pas la bibliothèque commune.",
 fFamily:"CATÉGORIE — Fonction du bâtiment. Cette catégorie permet à l'assistant d'appliquer les règles de placement et de liaison adaptées : résidence, militaire, marchandises, rue, portail, chemin d'ensemble, bâtiment autonome, etc.",
 fRoad:"RELIER À L'HÔTEL DE VILLE ? — Oui si le bâtiment doit toucher le réseau de rues relié à l'Hôtel de Ville ; Non s'il peut être placé sans liaison routière.",
 fLevel:"NIVEAU DU BÂTIMENT — Niveau actuel dans le jeu. Si les dimensions de ce niveau sont connues, la largeur et la hauteur peuvent être mises à jour automatiquement. Vérifiez-les avant d'enregistrer.",
