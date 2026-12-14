@@ -124,9 +124,12 @@ body{overflow:hidden;touch-action:none;font-family:sans-serif}
 <h3 id="panelTitle">Bâtiment</h3>
 <div class="info" id="panelInfo"></div>
 <div style="margin-top:6px;padding:6px 8px;border-left:3px solid #f39c12;background:rgba(243,156,18,.08);font-size:12px;"><b>Tous les bâtiments de ce type</b> (<span id="nbType">1</span>)</div>
-<div style="display:flex;align-items:center;gap:8px;margin:4px 0 7px;">
-<label style="margin:0;flex:1;">Nom affiché dans votre assistant (personnel)</label>
-<label title="Débloquer les renseignements fournis par la bibliothèque afin de corriger une erreur. Les corrections restent personnelles." style="font-size:11px;white-space:nowrap;cursor:pointer;"><input type="checkbox" id="fUnlockLibrary" style="width:auto;margin-right:4px;"> Débloquer pour correction</label>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:5px;margin:4px 0 7px;min-width:0;">
+<label style="display:block!important;flex:1 1 auto;min-width:0;margin:0!important;">Nom affiché dans votre assistant (personnel)</label>
+<label for="fUnlockLibrary" title="Débloquer les renseignements fournis par la bibliothèque afin de corriger une erreur. Les corrections restent personnelles." style="display:inline-flex!important;flex:0 0 auto;align-items:center;gap:4px;margin:0!important;font-size:10px;white-space:nowrap;cursor:pointer;color:#ffd27a!important;">
+<input type="checkbox" id="fUnlockLibrary" style="appearance:checkbox;-webkit-appearance:checkbox;display:inline-block;width:14px!important;height:14px;margin:0!important;padding:0;flex:0 0 14px;opacity:1;">
+Débloquer
+</label>
 </div>
 <input id="fName" placeholder="Ex. : Mairie, Hôtel de Ville…">
 <div id="libraryLockInfo" style="font-size:11px;color:#aebbd0;margin:3px 0 8px;line-height:1.4;">Les renseignements provenant de la bibliothèque sont protégés. Cochez « Débloquer pour correction » pour les modifier.</div>
