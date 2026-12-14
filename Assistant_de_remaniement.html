@@ -124,9 +124,12 @@ body{overflow:hidden;touch-action:none;font-family:sans-serif}
 <h3 id="panelTitle">Bâtiment</h3>
 <div class="info" id="panelInfo"></div>
 <div style="margin-top:6px;padding:6px 8px;border-left:3px solid #f39c12;background:rgba(243,156,18,.08);font-size:12px;"><b>Tous les bâtiments de ce type</b> (<span id="nbType">1</span>)</div>
-<label>Nom affiché dans votre assistant (personnel)</label>
+<div style="display:flex;align-items:center;gap:8px;margin:4px 0 7px;">
+<label style="margin:0;flex:1;">Nom affiché dans votre assistant (personnel)</label>
+<label title="Débloquer les renseignements fournis par la bibliothèque afin de corriger une erreur. Les corrections restent personnelles." style="font-size:11px;white-space:nowrap;cursor:pointer;"><input type="checkbox" id="fUnlockLibrary" style="width:auto;margin-right:4px;"> Débloquer pour correction</label>
+</div>
 <input id="fName" placeholder="Ex. : Mairie, Hôtel de Ville…">
-<div style="font-size:11px;color:#aebbd0;margin-top:-5px;margin-bottom:8px;line-height:1.4;">Vous pouvez choisir le nom qui vous convient. Cette appellation est enregistrée uniquement dans votre navigateur et sera conservée lors des prochains imports.</div>
+<div id="libraryLockInfo" style="font-size:11px;color:#aebbd0;margin:3px 0 8px;line-height:1.4;">Les renseignements provenant de la bibliothèque sont protégés. Cochez « Débloquer pour correction » pour les modifier.</div>
 <label>Catégorie</label>
 <select id="fFamily">
 <option value="">Choisir une catégorie</option>
@@ -429,7 +432,7 @@ function ficheBibliothequePour(entityId, level){
  const family=categorieBibliotheque(f.type);
  const durees=Array.isArray(f.durees_bonus_secondes)?f.durees_bonus_secondes:[];
  return {
-  name:f.nom_fr||f.nom||id, family, w, h, nextW:w, nextH:h,
+  name:f.nom_fr||f.nom||id, family, w, h, nextW:w, nextH:h, referenceBibliotheque:true,
   /* La liaison à l'HdV n'est pas renseignée dans cette source : ne pas inventer sa valeur. */
   temp:false, duration:0, startDate:'', locked:false, level:Number(level)||1,
   sizes:{[String(Number(level)||1)]:{w,h}}, configured:true, referenceTrouvee:true,
@@ -442,7 +445,7 @@ function ficheBibliothequePour(entityId, level){
 
 function writeTypeMemory(){
  try{const mem=readTypeMemory();
-  for(const k in types){const t=types[k];if(t.configured)mem[k]={name:t.name,family:t.family||'',w:t.w,h:t.h,nextW:t.nextW,nextH:t.nextH,needsRoad:t.needsRoad,temp:t.temp,duration:t.duration,startDate:t.startDate,locked:t.locked,level:t.level,sizes:t.sizes||{}};}
+  for(const k in types){const t=types[k];if(t.configured)mem[k]={name:t.name,family:t.family||'',w:t.w,h:t.h,nextW:t.nextW,nextH:t.nextH,needsRoad:t.needsRoad,temp:t.temp,duration:t.duration,startDate:t.startDate,locked:t.locked,level:t.level,sizes:t.sizes||{},referenceBibliotheque:!!t.referenceBibliotheque};}
   localStorage.setItem(TYPES_KEY,JSON.stringify(mem));}catch(e){}
 }
 /* Un bâtiment dont l'identifiant a changé (nouvel âge, niveau…) reprend les réglages d'un « frère » déjà renseigné :
@@ -585,12 +588,12 @@ function loadCity(data,savedConfigs,savedPositions,savedRoadList,savedAreas,save
   const realH = Number(ms&&ms.h) || Number(mem.h) || Number(s.height) || Number(s.h) || 1;
   const realFam = mem.family || (isRoad ? 'Rue' : (isOffGrid ? 'Donjon' : ''));
   
-  const b={id:uniqueId,entityId:entityId,x:x,y:y,w:realW,h:realH,nextW:realW,nextH:realH,name:mem.name||entityId,type:type,level:level,needsRoad:mem.needsRoad!==undefined?mem.needsRoad:!isRoad,temp:mem.temp||false,duration:mem.duration||0,startDate:mem.startDate||'',aUnBonus:mem.aUnBonus??null,dureesBonusSecondes:mem.dureesBonusSecondes||[],detailsBonus:mem.detailsBonus||null,raceBibliotheque:mem.race||null,typeBibliotheque:mem.typeBibliotheque||null,color:'#7f8c8d',isRoad:isRoad,family:realFam,locked:locked};
+  const b={id:uniqueId,entityId:entityId,referenceBibliotheque:!!INDEX_BIBLIOTHEQUE_BATIMENTS[entityId]||!!mem.referenceBibliotheque,x:x,y:y,w:realW,h:realH,nextW:realW,nextH:realH,name:mem.name||entityId,type:type,level:level,needsRoad:mem.needsRoad!==undefined?mem.needsRoad:!isRoad,temp:mem.temp||false,duration:mem.duration||0,startDate:mem.startDate||'',aUnBonus:mem.aUnBonus??null,dureesBonusSecondes:mem.dureesBonusSecondes||[],detailsBonus:mem.detailsBonus||null,raceBibliotheque:mem.race||null,typeBibliotheque:mem.typeBibliotheque||null,color:'#7f8c8d',isRoad:isRoad,family:realFam,locked:locked};
   b.color=colorForBuilding(b);
   buildings.push(b);
 
   if(!types[entityId]){
-   types[entityId]={key:entityId,name:mem.name||entityId,type:type,level:level,w:realW,h:realH,nextW:realW,nextH:realH,needsRoad:mem.needsRoad!==undefined?mem.needsRoad:!isRoad,temp:mem.temp||false,duration:mem.duration||0,startDate:'',aUnBonus:mem.aUnBonus??null,dureesBonusSecondes:mem.dureesBonusSecondes||[],detailsBonus:mem.detailsBonus||null,raceBibliotheque:mem.race||null,typeBibliotheque:mem.typeBibliotheque||null,count:0,configured:mem.configured||false,family:realFam,locked:locked}
+   types[entityId]={key:entityId,referenceBibliotheque:!!INDEX_BIBLIOTHEQUE_BATIMENTS[entityId]||!!mem.referenceBibliotheque,name:mem.name||entityId,type:type,level:level,w:realW,h:realH,nextW:realW,nextH:realH,needsRoad:mem.needsRoad!==undefined?mem.needsRoad:!isRoad,temp:mem.temp||false,duration:mem.duration||0,startDate:'',aUnBonus:mem.aUnBonus??null,dureesBonusSecondes:mem.dureesBonusSecondes||[],detailsBonus:mem.detailsBonus||null,raceBibliotheque:mem.race||null,typeBibliotheque:mem.typeBibliotheque||null,count:0,configured:mem.configured||false,family:realFam,locked:locked}
   }
   types[entityId].count++;
  }
@@ -690,6 +693,15 @@ function buildList(){
  refreshCheminList();
 }
 
+function appliquerVerrouBibliotheque(protegee){
+ const debloque=document.getElementById('fUnlockLibrary').checked;
+ for(const id of ['fName','fFamily','fW','fH']){
+  const el=document.getElementById(id);el.disabled=protegee&&!debloque;el.style.opacity=el.disabled?'0.72':'1';
+ }
+ document.getElementById('libraryLockInfo').textContent=protegee?(debloque?'Correction autorisée : vos modifications seront enregistrées uniquement dans votre navigateur.':'Les renseignements provenant de la bibliothèque sont protégés. Cochez « Débloquer pour correction » pour les modifier.'):'Cette fiche ne dispose pas de données protégées provenant de la bibliothèque.';
+}
+document.getElementById('fUnlockLibrary').addEventListener('change',()=>{const t=selectedType&&types[selectedType];if(t)appliquerVerrouBibliotheque(!!t.referenceBibliotheque)});
+
 function openPanel(key){
  const t=types[key];if(!t)return;selectedType=key;
  panel.style.display='block';
@@ -702,6 +714,8 @@ function openPanel(key){
  document.getElementById('lblAll').style.display=t.count>1?'block':'none';
  document.getElementById('fApplyAll').checked=false;
  document.getElementById('fName').value=t.name;
+ document.getElementById('fUnlockLibrary').checked=false;
+ appliquerVerrouBibliotheque(!!t.referenceBibliotheque);
  document.getElementById('fFamily').value=(t.family==='Culture')?(t.needsRoad?'Culture (/Résidentiel)':'Culture (/Résidentiel) Autonome'):(t.family||'');
  document.getElementById('fRoad').value=t.needsRoad?'true':'false';
  document.getElementById('fLevel').value=sb?sb.level:(t.level||1);
@@ -720,14 +734,14 @@ document.getElementById('btnSaveType').onclick=()=>{
  if(!fam){alert('Choisis une catégorie.');return;}
  pushUndo();
  // --- ce qui concerne TOUS les bâtiments du type : nom, catégorie, « relier à l'HdV »
- t.name=document.getElementById('fName').value||t.name;
- t.family=fam;
+ const correctionBibliotheque=!t.referenceBibliotheque||document.getElementById('fUnlockLibrary').checked;
+ if(correctionBibliotheque){t.name=document.getElementById('fName').value||t.name;t.family=fam;}
  t.needsRoad=document.getElementById('fRoad').value==='true';
  // --- ce qui est propre à UN bâtiment : niveau, taille, verrouillage, dates
  const nl=Math.max(1,Math.min(35,parseInt(document.getElementById('fLevel').value)||1));
  const lk=document.getElementById('fLocked').checked;
- const w=Math.max(1,Math.min(20,parseInt(document.getElementById('fW').value)||1));
- const h=Math.max(1,Math.min(20,parseInt(document.getElementById('fH').value)||1));
+ const w=correctionBibliotheque?Math.max(1,Math.min(20,parseInt(document.getElementById('fW').value)||1)):t.w;
+ const h=correctionBibliotheque?Math.max(1,Math.min(20,parseInt(document.getElementById('fH').value)||1)):t.h;
  const tp=document.getElementById('fTemp').value==='true';
  const sd=document.getElementById('fStartDate').value||'';
  const du=Math.max(0,parseInt(document.getElementById('fDuration').value)||0);
