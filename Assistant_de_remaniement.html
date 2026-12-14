@@ -126,11 +126,12 @@ body{overflow:hidden;touch-action:none;font-family:sans-serif}
 <h3 id="panelHeading" style="position:relative;z-index:12;display:flex;align-items:center;gap:7px;min-width:0;padding-right:42px;margin-top:24px!important;">
 <span id="panelTitle" style="flex:0 1 auto;min-width:0;">Bâtiment</span>
 <span style="position:relative;z-index:30;display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;margin:0;padding:5px 4px;color:#ffd27a;font-size:11px;white-space:nowrap;cursor:pointer;">
-<input type="checkbox" id="fUnlockLibrary" aria-label="Débloquer les renseignements de la bibliothèque pour correction" title="Débloquer les renseignements de la bibliothèque pour corriger une erreur. Vos corrections restent personnelles." style="position:relative;z-index:31;display:inline-block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;appearance:checkbox;-webkit-appearance:checkbox;width:17px!important;height:17px!important;min-width:17px;margin:0!important;padding:0!important;accent-color:#ffd27a;cursor:pointer;">
+<input type="checkbox" id="fUnlockLibrary" aria-label="Débloquer les renseignements de la fiche" title="Cochez pour autoriser la saisie et la modification de tous les champs de la fiche. Décochez pour tout verrouiller." onchange="document.getElementById('panelFields').disabled=!this.checked" style="position:relative;z-index:31;display:inline-block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;appearance:checkbox;-webkit-appearance:checkbox;width:17px!important;height:17px!important;min-width:17px;margin:0!important;padding:0!important;accent-color:#ffd27a;cursor:pointer;">
 <label for="fUnlockLibrary" style="display:inline!important;position:relative;z-index:31;margin:0!important;padding:0!important;color:#ffd27a!important;cursor:pointer;pointer-events:auto;">Débloquer</label>
 </span>
 </h3>
 <div class="info" id="panelInfo"></div>
+<fieldset id="panelFields" disabled style="border:0;padding:0;margin:0;min-width:0;">
 <div style="margin-top:6px;padding:6px 8px;border-left:3px solid #f39c12;background:rgba(243,156,18,.08);font-size:12px;"><b>Tous les bâtiments de ce type</b> (<span id="nbType">1</span>)</div>
 
 <input id="fName" placeholder="Ex. : Mairie, Hôtel de Ville…">
@@ -174,6 +175,7 @@ body{overflow:hidden;touch-action:none;font-family:sans-serif}
 <button id="btnAddDuplicate" style="background:#2980b9; margin-top:10px;">📋 Dupliquer / Ajouter un exemplaire</button>
 <button id="btnSaveType" style="background:#27ae60; margin-top:6px;">✅ Enregistrer</button>
 <button id="btnDeleteBuilding" style="background:#c0392b; margin-top:6px;">🗑️ Supprimer cet élément</button>
+</fieldset>
 </div>
 
 <!-- Modale Notice d'utilisation -->
@@ -729,6 +731,7 @@ function openPanel(key){
  document.getElementById('fApplyAll').checked=false;
  document.getElementById('fName').value=t.name;
  document.getElementById('fUnlockLibrary').checked=false;
+ document.getElementById('panelFields').disabled=true;
  appliquerVerrouFiche(false);
  document.getElementById('fFamily').value=(t.family==='Culture')?(t.needsRoad?'Culture (/Résidentiel)':'Culture (/Résidentiel) Autonome'):(t.family||'');
  document.getElementById('fRoad').value=t.needsRoad?'true':'false';
