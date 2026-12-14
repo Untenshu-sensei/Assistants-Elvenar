@@ -413,51 +413,47 @@ function readTypeMemory(){return Object.assign({},EMBEDDED_FICHES,readUserTypeMe
    Les données personnelles déjà enregistrées restent prioritaires sur la référence. */
 let BIBLIOTHEQUE_BATIMENTS = { schema_version:1, batiments:[] };
 let INDEX_BIBLIOTHEQUE_BATIMENTS = Object.create(null);
-/* Adresse du service commun : à renseigner après le déploiement du Worker Cloudflare. */
-const CONTRIBUTIONS_API_URL='';
+/* Service commun : Worker Cloudflare relié à la base D1. */
+const CONTRIBUTIONS_API_URL='https://assistants-elvenar-reception.untenshu.workers.dev';
 const CONTRIBUTION_QUEUE_KEY='elvenar_bibliotheque_contributions_v1';
-const CONTRIBUTOR_KEY='elvenar_contributor_id_v1';
+const CLE_PSEUDO_CONTRIBUTEUR='assistants.elvenar.pseudo';
 const BIBLIOTHEQUE_PRETE = fetch(new URL('bibliotheque_batiments.json', document.baseURI), {cache:'no-cache'})
  .then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
  .then(async data=>{
   BIBLIOTHEQUE_BATIMENTS=data;
   INDEX_BIBLIOTHEQUE_BATIMENTS=Object.create(null);
   (Array.isArray(data.batiments)?data.batiments:[]).forEach(f=>{if(f&&f.id)INDEX_BIBLIOTHEQUE_BATIMENTS[String(f.id)]=f});
-  if(CONTRIBUTIONS_API_URL){
-   try{
-    const rep=await fetch(CONTRIBUTIONS_API_URL.replace(/\\/$/,'')+'/v1/library',{cache:'no-cache'});
-    if(rep.ok){
-     const commun=await rep.json();
-     (Array.isArray(commun.items)?commun.items:[]).forEach(item=>{
-      if(!item||!item.id)return;
-      let f=INDEX_BIBLIOTHEQUE_BATIMENTS[String(item.id)];
-      if(!f){f={id:String(item.id),nom:String(item.id),largeur:item.largeur,longueur:item.longueur,type:null,race:null,liaison_hdv:null};BIBLIOTHEQUE_BATIMENTS.batiments.push(f);INDEX_BIBLIOTHEQUE_BATIMENTS[String(item.id)]=f;}
-      f.tailles_niveaux=f.tailles_niveaux||{};
-      f.tailles_niveaux[String(item.level)]={largeur:Number(item.largeur),longueur:Number(item.longueur)};
-      if(Number(item.level)===1||!(Number(f.largeur)>0&&Number(f.longueur)>0)){f.largeur=Number(item.largeur);f.longueur=Number(item.longueur);}
-      if(typeof item.categorie==='string'&&item.categorie)f.categorie_fr=item.categorie;
-      if(typeof item.needsRoad==='boolean')f.needsRoad=item.needsRoad;
-     });
-    }
-   }catch(err){console.warn('Contributions communes momentanément indisponibles :',err);}
-  }
+  try{
+   const rep=await fetch(CONTRIBUTIONS_API_URL+'/library',{cache:'no-cache'});
+   if(rep.ok){
+    const commun=await rep.json();
+    (Array.isArray(commun.buildings)?commun.buildings:[]).forEach(item=>{
+     if(!item||!item.entity_id)return;
+     const id=String(item.entity_id);
+     let f=INDEX_BIBLIOTHEQUE_BATIMENTS[id];
+     if(!f){f={id:id,nom:id,largeur:Number(item.width),longueur:Number(item.height),type:null,race:null,liaison_hdv:null};BIBLIOTHEQUE_BATIMENTS.batiments.push(f);INDEX_BIBLIOTHEQUE_BATIMENTS[id]=f;}
+     f.tailles_niveaux=f.tailles_niveaux||{};
+     f.tailles_niveaux[String(item.level)]={largeur:Number(item.width),longueur:Number(item.height)};
+     if(Number(item.level)===1||!(Number(f.largeur)>0&&Number(f.longueur)>0)){f.largeur=Number(item.width);f.longueur=Number(item.height);}
+     if(typeof item.category==='string'&&item.category)f.categorie_fr=item.category;
+     if(item.needs_road===0||item.needs_road===1)f.needsRoad=!!item.needs_road;
+    });
+   }
+  }catch(err){console.warn('Bibliothèque commune momentanément indisponible :',err);}
   return data;
  })
  .catch(err=>{console.warn('Bibliothèque des bâtiments indisponible :',err);return null});
 
-function identifiantContributeur(){
- try{
-  let id=localStorage.getItem(CONTRIBUTOR_KEY);
-  if(!id){id=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(16)+Math.random().toString(16).slice(2)+Math.random().toString(16).slice(2)).replace(/-/g,'').toLowerCase();localStorage.setItem(CONTRIBUTOR_KEY,id);}
-  return id;
- }catch(e){return null;}
+function pseudoContributeur(){
+ try{return (localStorage.getItem(CLE_PSEUDO_CONTRIBUTEUR)||'').trim().slice(0,40);}
+ catch(e){return '';}
 }
 function lireFileContributions(){try{return JSON.parse(localStorage.getItem(CONTRIBUTION_QUEUE_KEY)||'[]')||[]}catch(e){return []}}
 function enregistrerFileContributions(file){try{localStorage.setItem(CONTRIBUTION_QUEUE_KEY,JSON.stringify(file.slice(-100)))}catch(e){}}
 async function transmettreContribution(item,keepalive){
  if(!CONTRIBUTIONS_API_URL)return false;
  try{
-  const rep=await fetch(CONTRIBUTIONS_API_URL.replace(/\\/$/,'')+'/v1/contributions',{
+  const rep=await fetch(CONTRIBUTIONS_API_URL+'/contributions',{
    method:'POST',headers:{'Content-Type':'application/json'},
    body:JSON.stringify(item),keepalive:!!keepalive
   });
@@ -465,16 +461,16 @@ async function transmettreContribution(item,keepalive){
  }catch(e){return false;}
 }
 async function envoyerContributionsEnAttente(keepalive){
- if(!CONTRIBUTIONS_API_URL)return;
+ const pseudo=pseudoContributeur();if(!pseudo)return;
  const file=lireFileContributions(),reste=[];
- for(const item of file){if(!(await transmettreContribution(item,keepalive)))reste.push(item);}
+ for(const item of file){if(!(await transmettreContribution(Object.assign({},item,{pseudo:pseudo}),keepalive)))reste.push(item);}
  enregistrerFileContributions(reste);
 }
 function proposerContributionBatiment(entityId,level,width,height,category,needsRoad){
- if(!CONTRIBUTIONS_API_URL)return;
- const contributorId=identifiantContributeur();if(!contributorId)return;
- const item={contributorId,entityId:String(entityId),level:Number(level),width:Number(width),height:Number(height),category:String(category||''),needsRoad:!!needsRoad};
- const file=lireFileContributions().filter(x=>!(x.entityId===item.entityId&&Number(x.level)===item.level));
+ const pseudo=pseudoContributeur();
+ if(!CONTRIBUTIONS_API_URL||!pseudo)return;
+ const item={pseudo:pseudo,entity_id:String(entityId),level:Number(level),width:Number(width),height:Number(height),category:String(category||'Non classé'),needs_road:!!needsRoad};
+ const file=lireFileContributions().filter(x=>!(x.entity_id===item.entity_id&&Number(x.level)===item.level));
  file.push(item);enregistrerFileContributions(file);
  envoyerContributionsEnAttente(false);
 }
