@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administration — Bibliothèque Elvenar</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:24px;font:16px Arial,sans-serif;background:#f3f0e8;color:#29251f}
+main{max-width:1000px;margin:auto;background:#fff;padding:24px;border-radius:12px;box-shadow:0 3px 18px #0001}
+h1{margin-top:0;color:#493b2c}p{line-height:1.5}.bar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+input{padding:11px;min-width:240px;flex:1;border:1px solid #aaa;border-radius:6px}
+button{padding:10px 15px;border:0;border-radius:6px;background:#57462f;color:white;cursor:pointer}
+button.refuse{background:#8b3434}button:disabled{opacity:.5;cursor:wait}
+#message{padding:10px 0;color:#57462f}.proposal{border:1px solid #ddd;border-radius:8px;padding:15px;margin:12px 0}
+.meta{color:#655f57;font-size:14px}.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.empty{padding:20px;background:#f5f5f5;border-radius:8px}
+</style>
+</head>
+<body><main>
+<h1>Administration de la bibliothèque</h1>
+<p>Les propositions restent privées. Rien n'est publié sans ton approbation.</p>
+<div class="bar">
+<input id="password" type="password" autocomplete="current-password" placeholder="Mot de passe administrateur">
+<button id="connect">Afficher les propositions</button>
+</div>
+<div id="message" role="status">Entre le mot de passe administrateur pour consulter les propositions.</div>
+<section id="proposals"></section>
+</main>
+<script>
+const API="https://assistants-elvenar-reception.untenshu.workers.dev";
+const password=document.getElementById("password");
+const message=document.getElementById("message");
+const list=document.getElementById("proposals");
+let secret="";
+function auth(){return {Authorization:"Bearer "+secret,"Content-Type":"application/json"}}
+function esc(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function load(){
+ secret=password.value.trim();
+ if(!secret){message.textContent="Mot de passe obligatoire.";return}
+ message.textContent="Chargement…";list.innerHTML="";
+ try{
+  const r=await fetch(API+"/admin/contributions",{headers:auth()});
+  const d=await r.json();
+  if(!r.ok)throw new Error(d.error||"Erreur de connexion.");
+  message.textContent=d.proposals.length+" proposition(s) en attente.";
+  if(!d.proposals.length){list.innerHTML='<div class="empty">Aucune proposition à examiner.</div>';return}
+  list.innerHTML=d.proposals.map((p,i)=>'<article class="proposal"><strong>'+esc(p.entity_id)+'</strong> — niveau '+esc(p.level)+
+   '<div class="meta">Dimensions : '+esc(p.width)+' × '+esc(p.height)+' | Catégorie : '+esc(p.category)+
+   ' | Route nécessaire : '+(p.needs_road?'Oui':'Non')+'</div><p><strong>'+esc(p.supporters)+
+   ' joueur(s) distinct(s)</strong> ont proposé cette caractéristique.</p><div class="actions">'+
+   '<button data-action="approve" data-index="'+i+'">Approuver et publier</button>'+
+   '<button class="refuse" data-action="reject" data-index="'+i+'">Refuser</button></div></article>').join("");
+  list.querySelectorAll("button[data-action]").forEach(b=>b.addEventListener("click",()=>review(d.proposals[Number(b.dataset.index)],b.dataset.action,b)));
+ }catch(e){message.textContent=e.message;secret="";list.innerHTML="";password.focus()}
+}
+async function review(p,action,button){
+ const label=action==="approve"?"Approuver cette donnée et la publier ?":"Refuser cette proposition ?";
+ if(!confirm(label))return;
+ button.disabled=true;
+ try{
+  const r=await fetch(API+"/admin/review",{method:"POST",headers:auth(),body:JSON.stringify({...p,action})});
+  const d=await r.json();if(!r.ok)throw new Error(d.error||"Opération impossible.");
+  message.textContent=d.message;await load();
+ }catch(e){message.textContent=e.message;button.disabled=false}
+}
+document.getElementById("connect").addEventListener("click",load);
+password.addEventListener("keydown",e=>{if(e.key==="Enter")load()});
+</script></body></html>
