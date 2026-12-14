@@ -413,15 +413,71 @@ function readTypeMemory(){return Object.assign({},EMBEDDED_FICHES,readUserTypeMe
    Les données personnelles déjà enregistrées restent prioritaires sur la référence. */
 let BIBLIOTHEQUE_BATIMENTS = { schema_version:1, batiments:[] };
 let INDEX_BIBLIOTHEQUE_BATIMENTS = Object.create(null);
+/* Adresse du service commun : à renseigner après le déploiement du Worker Cloudflare. */
+const CONTRIBUTIONS_API_URL='';
+const CONTRIBUTION_QUEUE_KEY='elvenar_bibliotheque_contributions_v1';
+const CONTRIBUTOR_KEY='elvenar_contributor_id_v1';
 const BIBLIOTHEQUE_PRETE = fetch(new URL('bibliotheque_batiments.json', document.baseURI), {cache:'no-cache'})
  .then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
- .then(data=>{
+ .then(async data=>{
   BIBLIOTHEQUE_BATIMENTS=data;
   INDEX_BIBLIOTHEQUE_BATIMENTS=Object.create(null);
   (Array.isArray(data.batiments)?data.batiments:[]).forEach(f=>{if(f&&f.id)INDEX_BIBLIOTHEQUE_BATIMENTS[String(f.id)]=f});
+  if(CONTRIBUTIONS_API_URL){
+   try{
+    const rep=await fetch(CONTRIBUTIONS_API_URL.replace(/\\/$/,'')+'/v1/library',{cache:'no-cache'});
+    if(rep.ok){
+     const commun=await rep.json();
+     (Array.isArray(commun.items)?commun.items:[]).forEach(item=>{
+      if(!item||!item.id)return;
+      let f=INDEX_BIBLIOTHEQUE_BATIMENTS[String(item.id)];
+      if(!f){f={id:String(item.id),nom:String(item.id),largeur:item.largeur,longueur:item.longueur,type:null,race:null,liaison_hdv:null};BIBLIOTHEQUE_BATIMENTS.batiments.push(f);INDEX_BIBLIOTHEQUE_BATIMENTS[String(item.id)]=f;}
+      f.tailles_niveaux=f.tailles_niveaux||{};
+      f.tailles_niveaux[String(item.level)]={largeur:Number(item.largeur),longueur:Number(item.longueur)};
+      if(Number(item.level)===1||!(Number(f.largeur)>0&&Number(f.longueur)>0)){f.largeur=Number(item.largeur);f.longueur=Number(item.longueur);}
+      if(typeof item.categorie==='string'&&item.categorie)f.categorie_fr=item.categorie;
+      if(typeof item.needsRoad==='boolean')f.needsRoad=item.needsRoad;
+     });
+    }
+   }catch(err){console.warn('Contributions communes momentanément indisponibles :',err);}
+  }
   return data;
  })
  .catch(err=>{console.warn('Bibliothèque des bâtiments indisponible :',err);return null});
+
+function identifiantContributeur(){
+ try{
+  let id=localStorage.getItem(CONTRIBUTOR_KEY);
+  if(!id){id=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(16)+Math.random().toString(16).slice(2)+Math.random().toString(16).slice(2)).replace(/-/g,'').toLowerCase();localStorage.setItem(CONTRIBUTOR_KEY,id);}
+  return id;
+ }catch(e){return null;}
+}
+function lireFileContributions(){try{return JSON.parse(localStorage.getItem(CONTRIBUTION_QUEUE_KEY)||'[]')||[]}catch(e){return []}}
+function enregistrerFileContributions(file){try{localStorage.setItem(CONTRIBUTION_QUEUE_KEY,JSON.stringify(file.slice(-100)))}catch(e){}}
+async function transmettreContribution(item,keepalive){
+ if(!CONTRIBUTIONS_API_URL)return false;
+ try{
+  const rep=await fetch(CONTRIBUTIONS_API_URL.replace(/\\/$/,'')+'/v1/contributions',{
+   method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify(item),keepalive:!!keepalive
+  });
+  return rep.ok;
+ }catch(e){return false;}
+}
+async function envoyerContributionsEnAttente(keepalive){
+ if(!CONTRIBUTIONS_API_URL)return;
+ const file=lireFileContributions(),reste=[];
+ for(const item of file){if(!(await transmettreContribution(item,keepalive)))reste.push(item);}
+ enregistrerFileContributions(reste);
+}
+function proposerContributionBatiment(entityId,level,width,height,category,needsRoad){
+ if(!CONTRIBUTIONS_API_URL)return;
+ const contributorId=identifiantContributeur();if(!contributorId)return;
+ const item={contributorId,entityId:String(entityId),level:Number(level),width:Number(width),height:Number(height),category:String(category||''),needsRoad:!!needsRoad};
+ const file=lireFileContributions().filter(x=>!(x.entityId===item.entityId&&Number(x.level)===item.level));
+ file.push(item);enregistrerFileContributions(file);
+ envoyerContributionsEnAttente(false);
+}
 function categorieBibliotheque(type){
  switch(type){
   case 'culture': return 'Culture';
@@ -434,12 +490,15 @@ function categorieBibliotheque(type){
 function ficheBibliothequePour(entityId, level){
  const id=String(entityId||''), f=INDEX_BIBLIOTHEQUE_BATIMENTS[id];
  if(!f)return null;
- const w=Number(f.largeur), h=Number(f.longueur);
+ const niveau=Number(level)||1;
+ const taille=(f.tailles_niveaux&&f.tailles_niveaux[String(niveau)])||null;
+ const w=Number(taille&&taille.largeur)||Number(f.largeur), h=Number(taille&&taille.longueur)||Number(f.longueur);
  if(!(w>0&&h>0))return null;
- const family=categorieBibliotheque(f.type);
+ const family=f.categorie_fr||categorieBibliotheque(f.type);
  const durees=Array.isArray(f.durees_bonus_secondes)?f.durees_bonus_secondes:[];
  return {
   name:f.nom_fr||f.nom||id, family, w, h, nextW:w, nextH:h, referenceBibliotheque:true,
+  needsRoad:typeof f.needsRoad==='boolean'?f.needsRoad:(typeof f.liaison_hdv==='boolean'?f.liaison_hdv:undefined),
   /* La liaison à l'HdV n'est pas renseignée dans cette source : ne pas inventer sa valeur. */
   temp:false, duration:0, startDate:'', locked:false, level:Number(level)||1,
   sizes:{[String(Number(level)||1)]:{w,h}}, configured:true, referenceTrouvee:true,
@@ -781,6 +840,8 @@ document.getElementById('btnSaveType').onclick=()=>{
  if(all||same.length<=1){t.w=w;t.h=h;t.locked=lk;t.temp=tp;t.startDate=sd;t.duration=du;t.level=nl}
  t.configured=true;
  computeGrid();buildList();updateStats();draw();saveToStorage();
+ // La contribution commune ne contient ni le nom personnel, ni la cité, ni les positions.
+ proposerContributionBatiment(selectedType,nl,w,h,fam,t.needsRoad);
  openPanel(selectedType);
  flash(all?"✅ Enregistré pour les "+same.length+" bâtiments de ce type.":"✅ Enregistré pour ce bâtiment seulement (les autres du même type ne changent pas).");
 };
