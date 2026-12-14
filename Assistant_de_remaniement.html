@@ -644,7 +644,13 @@ function loadCity(data,savedConfigs,savedPositions,savedRoadList,savedAreas,save
   if(usedIds.has(String(uniqueId))) uniqueId = entityId+'_'+x+'_'+y+'_'+i;
   usedIds.add(String(uniqueId));
 
-  const mem = readUserTypeMemory()[entityId] || ficheBibliothequePour(entityId,level) || EMBEDDED_FICHES[entityId] || siblingMemory(entityId) || {};
+  const ficheReference = ficheBibliothequePour(entityId,level) || {};
+  const ficheIntegree = EMBEDDED_FICHES[entityId] || {};
+  const ficheVoisine = siblingMemory(entityId) || {};
+  const ficheLocale = readUserTypeMemory()[entityId] || {};
+  // La référence complète les fiches locales anciennes ou partielles ; les réglages réellement saisis localement restent prioritaires.
+  const mem = Object.assign({},ficheReference,ficheIntegree,ficheVoisine,ficheLocale);
+  mem.sizes = Object.assign({},ficheReference.sizes||{},ficheIntegree.sizes||{},ficheVoisine.sizes||{},ficheLocale.sizes||{});
   const ms = (mem.sizes && mem.sizes[level]) || null;
   const realW = Number(ms&&ms.w) || Number(mem.w) || Number(s.width) || Number(s.w) || 1;
   const realH = Number(ms&&ms.h) || Number(mem.h) || Number(s.height) || Number(s.h) || 1;
