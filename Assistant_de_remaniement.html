@@ -701,19 +701,19 @@ function buildList(){
 function ficheIssueBibliotheque(t){
  return !!(t&&(t.referenceBibliotheque||(selectedType&&INDEX_BIBLIOTHEQUE_BATIMENTS[selectedType])));
 }
-function appliquerVerrouBibliotheque(protegee, debloque){
- const autorise=!protegee||!!debloque;
- for(const id of ['fName','fFamily','fRoad','fW','fH']){
-  const el=document.getElementById(id);
+function appliquerVerrouFiche(debloque){
+ const autorise=!!debloque;
+ document.querySelectorAll('#panel input:not(#fUnlockLibrary), #panel select, #panel textarea').forEach(el=>{
   el.disabled=!autorise;
-  el.style.opacity=el.disabled?'0.72':'1';
-  el.style.cursor=el.disabled?'not-allowed':'';
- }
- document.getElementById('libraryLockInfo').textContent=protegee?(autorise?'Correction autorisée : vos modifications seront enregistrées uniquement dans votre navigateur.':'Les renseignements provenant de la bibliothèque sont protégés. Cochez « Débloquer pour correction » pour les modifier.'):'Cette fiche ne dispose pas de données protégées provenant de la bibliothèque.';
+  el.style.opacity=autorise?'1':'0.72';
+  el.style.cursor=autorise?'':'not-allowed';
+ });
+ document.getElementById('libraryLockInfo').textContent=autorise
+  ?'Fiche déverrouillée : vous pouvez renseigner ou corriger tous les champs. Vos modifications restent personnelles dans votre navigateur.'
+  :'Fiche verrouillée : cochez « Débloquer » pour pouvoir renseigner ou modifier les champs.';
 }
 document.getElementById('fUnlockLibrary').addEventListener('change',e=>{
- const t=selectedType&&types[selectedType];
- appliquerVerrouBibliotheque(ficheIssueBibliotheque(t),e.currentTarget.checked);
+ appliquerVerrouFiche(e.currentTarget.checked);
 });
 
 function openPanel(key){
@@ -729,7 +729,7 @@ function openPanel(key){
  document.getElementById('fApplyAll').checked=false;
  document.getElementById('fName').value=t.name;
  document.getElementById('fUnlockLibrary').checked=false;
- appliquerVerrouBibliotheque(ficheIssueBibliotheque(t),false);
+ appliquerVerrouFiche(false);
  document.getElementById('fFamily').value=(t.family==='Culture')?(t.needsRoad?'Culture (/Résidentiel)':'Culture (/Résidentiel) Autonome'):(t.family||'');
  document.getElementById('fRoad').value=t.needsRoad?'true':'false';
  document.getElementById('fLevel').value=sb?sb.level:(t.level||1);
@@ -743,19 +743,23 @@ function openPanel(key){
 
 document.getElementById('btnSaveType').onclick=()=>{
  if(!selectedType||!types[selectedType])return;
+ if(!document.getElementById('fUnlockLibrary').checked){
+  flash('Fiche verrouillée : cochez « Débloquer » avant de modifier ou d’enregistrer les renseignements.');
+  return;
+ }
  const t=types[selectedType];
  const fam=document.getElementById('fFamily').value;
  if(!fam){alert('Choisis une catégorie.');return;}
  pushUndo();
  // --- ce qui concerne TOUS les bâtiments du type : nom, catégorie, « relier à l'HdV »
- const correctionBibliotheque=!ficheIssueBibliotheque(t)||document.getElementById('fUnlockLibrary').checked;
- if(correctionBibliotheque){t.name=document.getElementById('fName').value||t.name;t.family=fam;}
- if(correctionBibliotheque)t.needsRoad=document.getElementById('fRoad').value==='true';
+ t.name=document.getElementById('fName').value||t.name;
+ t.family=fam;
+ t.needsRoad=document.getElementById('fRoad').value==='true';
  // --- ce qui est propre à UN bâtiment : niveau, taille, verrouillage, dates
  const nl=Math.max(1,Math.min(35,parseInt(document.getElementById('fLevel').value)||1));
  const lk=document.getElementById('fLocked').checked;
- const w=correctionBibliotheque?Math.max(1,Math.min(20,parseInt(document.getElementById('fW').value)||1)):t.w;
- const h=correctionBibliotheque?Math.max(1,Math.min(20,parseInt(document.getElementById('fH').value)||1)):t.h;
+ const w=Math.max(1,Math.min(20,parseInt(document.getElementById('fW').value)||1));
+ const h=Math.max(1,Math.min(20,parseInt(document.getElementById('fH').value)||1));
  const tp=document.getElementById('fTemp').value==='true';
  const sd=document.getElementById('fStartDate').value||'';
  const du=Math.max(0,parseInt(document.getElementById('fDuration').value)||0);
