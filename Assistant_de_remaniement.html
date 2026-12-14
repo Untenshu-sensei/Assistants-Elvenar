@@ -123,12 +123,12 @@ body{overflow:hidden;touch-action:none;font-family:sans-serif}
 </div>
 <div id="panel">
 <button id="btnClosePanel">✕</button>
-<h3 style="display:flex;align-items:center;gap:7px;min-width:0;padding-right:34px;">
+<h3 id="panelHeading" style="position:relative;z-index:12;display:flex;align-items:center;gap:7px;min-width:0;padding-right:42px;margin-top:24px!important;">
 <span id="panelTitle" style="flex:0 1 auto;min-width:0;">Bâtiment</span>
-<label for="fUnlockLibrary" title="Débloquer les renseignements de la bibliothèque pour corriger une erreur. Vos corrections restent personnelles." style="position:relative;z-index:20;display:inline-flex!important;flex:0 0 auto;align-items:center;gap:5px;margin:0!important;padding:4px 3px!important;font-size:11px;white-space:nowrap;cursor:pointer;color:#ffd27a!important;pointer-events:auto;">
-<input type="checkbox" id="fUnlockLibrary" style="appearance:auto;-webkit-appearance:checkbox;display:inline-block;width:16px!important;height:16px!important;margin:0!important;padding:0;flex:0 0 16px;accent-color:#ffd27a;cursor:pointer;pointer-events:auto;">
-Débloquer
-</label>
+<span style="position:relative;z-index:30;display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;margin:0;padding:5px 4px;color:#ffd27a;font-size:11px;white-space:nowrap;cursor:pointer;">
+<input type="checkbox" id="fUnlockLibrary" aria-label="Débloquer les renseignements de la bibliothèque pour correction" title="Débloquer les renseignements de la bibliothèque pour corriger une erreur. Vos corrections restent personnelles." style="position:relative;z-index:31;display:inline-block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;appearance:checkbox;-webkit-appearance:checkbox;width:17px!important;height:17px!important;min-width:17px;margin:0!important;padding:0!important;accent-color:#ffd27a;cursor:pointer;">
+<label for="fUnlockLibrary" style="display:inline!important;position:relative;z-index:31;margin:0!important;padding:0!important;color:#ffd27a!important;cursor:pointer;pointer-events:auto;">Débloquer</label>
+</span>
 </h3>
 <div class="info" id="panelInfo"></div>
 <div style="margin-top:6px;padding:6px 8px;border-left:3px solid #f39c12;background:rgba(243,156,18,.08);font-size:12px;"><b>Tous les bâtiments de ce type</b> (<span id="nbType">1</span>)</div>
