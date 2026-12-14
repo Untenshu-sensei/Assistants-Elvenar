@@ -28,6 +28,9 @@ button.refuse{background:#8b3434}button:disabled{opacity:.5;cursor:wait}
 </main>
 <script>
 const API="https://assistants-elvenar-reception.untenshu.workers.dev";
+/* Seuils d'aide à la décision : ils ne déclenchent jamais une publication automatique. */
+const SEUIL_CORROBORE=5;
+const SEUIL_FORTEMENT_CORROBORE=10;
 const password=document.getElementById("password");
 const message=document.getElementById("message");
 const list=document.getElementById("proposals");
@@ -42,14 +45,23 @@ async function load(){
   const r=await fetch(API+"/admin/contributions",{headers:auth()});
   const d=await r.json();
   if(!r.ok)throw new Error(d.error||"Erreur de connexion.");
-  message.textContent=d.proposals.length+" proposition(s) en attente.";
+  message.textContent=d.proposals.length+" proposition(s) en attente. Seuils indicatifs : 5 et 10 joueurs distincts ; aucune publication automatique.";
   if(!d.proposals.length){list.innerHTML='<div class="empty">Aucune proposition à examiner.</div>';return}
-  list.innerHTML=d.proposals.map((p,i)=>'<article class="proposal"><strong>'+esc(p.entity_id)+'</strong> — niveau '+esc(p.level)+
+  list.innerHTML=d.proposals.map((p,i)=>{
+   const n=Number(p.supporters)||0;
+   const niveau=n>=SEUIL_FORTEMENT_CORROBORE
+    ?'<strong style="color:#247044">Très fortement corroborée (10+)</strong>'
+    :n>=SEUIL_CORROBORE
+     ?'<strong style="color:#8a641c">Corroborée (5 à 9)</strong>'
+     :'<span class="meta">Encore peu de confirmations (moins de 5)</span>';
+   return '<article class="proposal"><strong>'+esc(p.entity_id)+'</strong> — niveau '+esc(p.level)+
    '<div class="meta">Dimensions : '+esc(p.width)+' × '+esc(p.height)+' | Catégorie : '+esc(p.category)+
-   ' | Route nécessaire : '+(p.needs_road?'Oui':'Non')+'</div><p><strong>'+esc(p.supporters)+
-   ' joueur(s) distinct(s)</strong> ont proposé cette caractéristique.</p><div class="actions">'+
+   ' | Route nécessaire : '+(p.needs_road?'Oui':'Non')+'</div><p><strong>'+esc(n)+
+   ' joueur(s) distinct(s)</strong> ont proposé cette caractéristique.<br>'+niveau+
+   '</p><div class="actions">'+
    '<button data-action="approve" data-index="'+i+'">Approuver et publier</button>'+
-   '<button class="refuse" data-action="reject" data-index="'+i+'">Refuser</button></div></article>').join("");
+   '<button class="refuse" data-action="reject" data-index="'+i+'">Refuser</button></div></article>';
+  }).join("");
   list.querySelectorAll("button[data-action]").forEach(b=>b.addEventListener("click",()=>review(d.proposals[Number(b.dataset.index)],b.dataset.action,b)));
  }catch(e){message.textContent=e.message;secret="";list.innerHTML="";password.focus()}
 }
