@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Première base de dimensions issue de buildings.json. Les champs non confirmés restent null et ne doivent pas être interprétés comme faux. Les effets explicitement présents dans buildings.json ont été ajoutés : bonus d'ensemble, effets temporaires, effets d'alimentation et récompenses pondérées. Les durées sont conservées en secondes. Les informations de race et de liaison à l'Hôtel de ville restent null tant que non fournies par la source. Les noms français sont des propositions indicatives modifiables individuellement par chaque joueur dans son assistant.",
+  "description": "Première base de dimensions issue de buildings.json. Les champs non confirmés restent null et ne doivent pas être interprétés comme faux. Les effets explicitement présents dans buildings.json ont été ajoutés : bonus d'ensemble, effets temporaires, effets d'alimentation et récompenses pondérées. Les durées sont conservées en secondes. Les informations de race et de liaison à l'Hôtel de ville restent null tant que non fournies par la source. Les noms français sont des propositions indicatives modifiables individuellement par chaque joueur dans son assistant. Les noms français proposés seront ajoutés à partir des appellations françaises vérifiées ou de traductions rédigées naturellement ; aucun nom français automatique approximatif n'est conservé comme référence.",
   "origine": "buildings.json du dépôt Assistants-Elvenar",
   "total_fiches": 688,
   "champs": [
@@ -28,8 +28,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Baronne Estrella's mascarade"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_1Halloween_Xvii",
@@ -43,8 +42,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Hanté cimetière"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_2August_Xvii",
@@ -58,8 +56,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Grand festivité de Mendaci"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_2Halloween_Xvii",
@@ -73,8 +70,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Moulin à vent de maléfique"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Alien_Egg",
@@ -88,8 +84,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Mystérieux œuf"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Anniversary_XXV_Timeless_Bond",
@@ -103,8 +98,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Intemporel lien"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Astronomi_XVIII_DruidFairyCircle",
@@ -118,8 +112,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Magical fée cercles"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Astronomi_XVIII_StoneOfTheStars",
@@ -133,8 +126,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Pierre de étoiles"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_August_XXII_Eclipse_Bridge",
@@ -148,8 +140,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Éclipse pont"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_August_XXII_Lunar_Factory",
@@ -163,8 +154,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Lunaire fabrique"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_August_XXII_Solar_Training_Grounds",
@@ -178,8 +168,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Solaire entraînement terrain"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_August_XXII_Warriors_Gate",
@@ -193,8 +182,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Guerriers porte"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Auto_GoodOrcs",
@@ -208,8 +196,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Orque nid"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Auto_Lizard",
@@ -223,8 +210,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Vallorien vaillance"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Auto_OrcStrategist",
@@ -238,8 +224,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Terrain de orque stratège"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Autumn_XVIII_Archway_Temple",
@@ -279,8 +264,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Temple entrée"
+      }
     },
     {
       "id": "A_Evt_Autumn_XVIII_Black_Lotus",
@@ -294,8 +278,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Noir lotus"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Autumn_XVIII_Burning_Man",
@@ -309,8 +292,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Ardent homme"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Autumn_XVIII_Corn_Fields",
@@ -324,8 +306,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Champs de or"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Autumn_XVIII_Feasting_Crowd",
@@ -339,8 +320,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Festin cercle"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Autumn_XVIII_Golden_Ball",
@@ -391,8 +371,7 @@
             "26": 0
           }
         }
-      },
-      "nom_fr": "Monument de Ancient savoir"
+      }
     },
     {
       "id": "A_Evt_Autumn_XVIII_Grand_Prize_I",
@@ -432,8 +411,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Corne d'abondance sanctuaire"
+      }
     },
     {
       "id": "A_Evt_Autumn_XVIII_Grand_Prize_II",
@@ -468,8 +446,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Kirit, belette God de nuit fruit"
+      }
     },
     {
       "id": "A_Evt_Autumn_XVIII_Grand_Prize_III",
@@ -504,8 +481,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Krarak, oiseau God de soleil récolte"
+      }
     },
     {
       "id": "A_Evt_Autumn_XVIII_Green_Pond",
@@ -519,8 +495,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Étang de automne"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Autumn_XVIII_Harvest_Cart",
@@ -534,8 +509,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Récolte voyageurs"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Autumn_XVIII_Moon_Mirror",
@@ -589,8 +563,7 @@
           "format": "default",
           "description": "Gives additional Event Currency when collecting city treasures."
         }
-      },
-      "nom_fr": "Lune miroir"
+      }
     },
     {
       "id": "A_Evt_Autumn_XVIII_Moon_Shrine",
@@ -625,8 +598,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Sanctuaire de Kirit"
+      }
     },
     {
       "id": "A_Evt_Autumn_XVIII_Moon_Weasel_Temple",
@@ -666,8 +638,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Lune temple complexe"
+      }
     },
     {
       "id": "A_Evt_Autumn_XVIII_Mushrooms",
@@ -681,8 +652,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Champignons forêt"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Autumn_XVIII_Storage_Temple",
@@ -722,8 +692,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Récolte entrepôt"
+      }
     },
     {
       "id": "A_Evt_Autumn_XVIII_Sun_Bird_Temple",
@@ -763,8 +732,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Soleil temple complexe"
+      }
     },
     {
       "id": "A_Evt_Autumn_XVIII_Sun_Shrine",
@@ -799,8 +767,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Sanctuaire de Krarak"
+      }
     },
     {
       "id": "A_Evt_Autumn_XVIII_Tomato_Jury",
@@ -814,8 +781,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Tomate concours"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Autumn_XXII_Bear_Booster_A",
@@ -829,8 +795,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Ursa totem"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Autumn_XXII_Bear_Booster_B",
@@ -844,8 +809,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Doux festin"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Autumn_XXII_Bear_Booster_C",
@@ -859,8 +823,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Royal gelée"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Autumn_XXII_Luscious_Cakes",
@@ -874,8 +837,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Luscious gâteaux"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Autumn_XXII_Succulent_Crabs",
@@ -889,8 +851,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Succulent crabes"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Autumn_XXII_The_Flying_Chopsticks",
@@ -904,8 +865,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Volant baguettes"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Autumn_XXII_The_Ingenious_Bakery",
@@ -919,8 +879,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Ingénieux boulangerie"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Bday_2019_Unicorn",
@@ -934,8 +893,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Anniversaire licorne"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Bday_2020_Unicorn_Glade",
@@ -949,8 +907,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Licorne clairière"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_BlackFriday_Phantom_Rose_Unicorn",
@@ -964,8 +921,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Fantôme rose licorne"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_BlackFriday_XIX_Gift_Unicorn",
@@ -979,8 +935,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Sombre licorne"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_BlackFriday_XXI_Gift_Dragon",
@@ -994,8 +949,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Terre dragon"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_BlackFriday_XX_Gift_Unicorn",
@@ -1009,8 +963,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Nightfur licorne"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Black_Friday_XXIV",
@@ -1024,8 +977,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Ours famille"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Black_Friday_XXV",
@@ -1039,8 +991,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Doux bain"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_BlueTree",
@@ -1054,8 +1005,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Père arbre"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Blue_Egg",
@@ -1069,8 +1019,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Galactical phénix œuf"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Car_XIX_Beauty_Puppet",
@@ -1084,8 +1033,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Prince charmant flotteur"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Car_XIX_Dancing_People",
@@ -1099,8 +1047,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Carnaval chorégraphie"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Car_XIX_Dragon_Balloon",
@@ -1114,8 +1061,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Ballon de dragon"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Car_XIX_Elven_Wagon",
@@ -1129,8 +1075,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Elfique flotteur"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Car_XIX_Flower_Balloon",
@@ -1144,8 +1089,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Fleur flotteur"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Car_XIX_Orc_Wagon",
@@ -1159,8 +1103,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Orque flotteur"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Car_XIX_Set_A_Candies",
@@ -1190,8 +1133,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Défilé groupe"
+      }
     },
     {
       "id": "A_Evt_Car_XIX_Set_A_Fireworks",
@@ -1221,8 +1163,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Festif feux d'artifice"
+      }
     },
     {
       "id": "A_Evt_Car_XIX_Set_A_Fountain",
@@ -1262,8 +1203,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Fêtards fontaine"
+      }
     },
     {
       "id": "A_Evt_Car_XIX_Set_A_Tavern",
@@ -1298,8 +1238,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Bouffons taverne"
+      }
     },
     {
       "id": "A_Evt_Car_XIX_Set_A_Tent",
@@ -1334,8 +1273,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Banquet"
+      }
     },
     {
       "id": "A_Evt_Car_XIX_Ugly_Puppet",
@@ -1349,8 +1287,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Troll flotteur"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Car_XX_Bubble_Mask",
@@ -1364,8 +1301,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "A flotteur de bulles"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Car_XX_Constructs_Wagon",
@@ -1379,8 +1315,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Flotteur de constructions"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Car_XX_Deers_Golems",
@@ -1394,8 +1329,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Woodelven flotteur"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Car_XX_Dragon_Puppet",
@@ -1409,8 +1343,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Dragon flotteur"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Car_XX_Dwarven_Wagon",
@@ -1424,8 +1357,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Char de nain brasserie"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Car_XX_Halfling_Wagon",
@@ -1439,8 +1371,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "A halfelin carrosse"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Chicken_Glade",
@@ -1454,8 +1385,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Poulet clairière"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Community_GravityInn",
@@ -1469,8 +1399,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Gravité auberge"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Community_Whirling_Visage",
@@ -1484,8 +1413,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Tourbillonnant visage"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_DauntingPumpkins",
@@ -1499,8 +1427,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Daunting citrouilles"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_December_XXII_Brisk_Market",
@@ -1514,8 +1441,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Vif marché"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_December_XXII_Cryomana",
@@ -1569,8 +1495,7 @@
           "format": "percentage",
           "description": "Decreases the Decay of Mana."
         }
-      },
-      "nom_fr": "Cryomana"
+      }
     },
     {
       "id": "A_Evt_December_XXII_Cryonurium",
@@ -1624,8 +1549,7 @@
           "format": "percentage",
           "description": "Decreases the decay of Unurium."
         }
-      },
-      "nom_fr": "Cryonurium"
+      }
     },
     {
       "id": "A_Evt_December_XXII_Cryoseeds",
@@ -1679,8 +1603,7 @@
           "format": "percentage",
           "description": "Decreases the decay of Seeds."
         }
-      },
-      "nom_fr": "Cryoseeds"
+      }
     },
     {
       "id": "A_Evt_December_XXII_Fragile_Bubble",
@@ -1694,8 +1617,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Fragile bulle"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_December_XXII_Vibrant_Village",
@@ -1709,8 +1631,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Éclatant village"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_December_XXI_Frostberry_Bar",
@@ -1724,8 +1645,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Frostberry bar"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_December_XXI_Magical_Supply_Station",
@@ -1739,8 +1659,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Magical ravitaillement station"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_December_XXI_Sled_Tunnel_Network",
@@ -1754,8 +1673,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Traîneau tunnel réseau"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_December_XXI_Snowball_Hut",
@@ -1769,8 +1687,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Boule de neige hutte"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_December_XX_FrozenOwlCave",
@@ -1784,8 +1701,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Gelé hibou grotte"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_December_XX_GoblinGiftShop",
@@ -1799,8 +1715,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Gobelin cadeau boutique"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_December_XX_GoblinSleigh",
@@ -1814,8 +1729,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Gobelin traîneau"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_December_XX_IceCreamConeFram",
@@ -1829,8 +1743,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Glace crème cône ferme"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_December_XX_Seeker_Of_Knowledge",
@@ -1844,8 +1757,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Chercheur de savoir"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Djinn",
@@ -4019,8 +3931,7 @@
             ]
           }
         ]
-      },
-      "nom_fr": "Génie"
+      }
     },
     {
       "id": "A_Evt_Dragon_Wagons",
@@ -4034,8 +3945,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Mère dragon"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_EC_Plus_One",
@@ -4089,8 +3999,7 @@
           "format": "default",
           "description": "Gives additional Event Currency when collecting city treasures."
         }
-      },
-      "nom_fr": "Événement avant-poste"
+      }
     },
     {
       "id": "A_Evt_Easter_Flower_Cage",
@@ -4104,8 +4013,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Printemps fleur cage"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Easter_Lighthouse",
@@ -4145,8 +4053,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Phénix phare"
+      }
     },
     {
       "id": "A_Evt_Easter_Pavillion",
@@ -4186,8 +4093,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Phénix pavillon"
+      }
     },
     {
       "id": "A_Evt_Easter_Pond",
@@ -4227,8 +4133,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Cultist's place"
+      }
     },
     {
       "id": "A_Evt_Easter_Vii_1GrandPrize",
@@ -4242,8 +4147,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Mystérieux magie œuf"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Easter_Vii_2GrandPrize",
@@ -4257,8 +4161,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Violet phénix œuf"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Easter_Vii_3GrandPrize",
@@ -4272,8 +4175,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Essor de phénix"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Easter_Vii_BurningEgg",
@@ -4287,8 +4189,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Ardent œuf"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Easter_Vii_FireTower",
@@ -4302,8 +4203,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Tour de feu"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Easter_Vii_PhoenixFire",
@@ -4317,8 +4217,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Sculpture de phénix"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Easter_Vii_TentBig",
@@ -4332,8 +4231,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Phénix culte"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Easter_Vii_TentSmall",
@@ -4347,8 +4245,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Phénix excursion"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Easter_XXIII_Auric_Shrine",
@@ -4362,8 +4259,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Auric sanctuaire"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Easter_XXIII_Signum_Mentis",
@@ -4417,8 +4313,7 @@
           "format": "default",
           "description": "Increases the Basic Training Capacity depending on your current Squadsize."
         }
-      },
-      "nom_fr": "Signum Mentis"
+      }
     },
     {
       "id": "A_Evt_Easter_XXIII_Temple_of_Mind",
@@ -4432,8 +4327,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Temple de esprit"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Easter_XXII_Infirmary_of_the_White_Flame",
@@ -4447,8 +4341,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Infirmerie de blanc flamme"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Easter_XXII_Ludibria_Ventis",
@@ -4502,8 +4395,7 @@
           "format": "percentage",
           "description": "Gives additional units every time you collect them from your Barracks, Training Grounds or Mercenary Camp."
         }
-      },
-      "nom_fr": "Ludibria Ventis"
+      }
     },
     {
       "id": "A_Evt_Easter_XXII_Rod_of_Ascleptius",
@@ -4517,8 +4409,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Bâton de Ascleptius"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Easter_XXII_Shamanic_Healing_Grounds",
@@ -4532,8 +4423,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Chamanique guérison terrain"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Easter_XXII_Voice_of_the_Prophet",
@@ -4547,8 +4437,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Voix de prophète"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Easter_XX_Phoenix_Anatomy",
@@ -4562,8 +4451,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Phénix anatomiste"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Easter_XX_Phoenix_Lava",
@@ -4577,8 +4465,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Lave œuf"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Easter_XX_Phoenix_Painting",
@@ -4592,8 +4479,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Phénix peintre"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Easter_XX_Phoenix_Sculptor",
@@ -4607,8 +4493,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Phénix sculpteur"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Egg_Pavillions",
@@ -4622,8 +4507,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Printemps pavillons"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Evo_Autumn_XIX_Bear_Brown",
@@ -4664,8 +4548,7 @@
           "title": "Unit Production Boost",
           "description": "Gives additional Units everytime you pick up Units from the Barracks, the Training Grounds or the Mercenary Camp."
         }
-      },
-      "nom_fr": "Brun ours"
+      }
     },
     {
       "id": "A_Evt_Evo_Autumn_XIX_Bear_Ice",
@@ -4706,8 +4589,7 @@
           "title": "Tournament Cool-down Reduction",
           "description": "Reduces the cool-down time between Tournament rounds."
         }
-      },
-      "nom_fr": "Polaire ours"
+      }
     },
     {
       "id": "A_Evt_Evo_Autumn_XIX_Bear_Panda",
@@ -4749,8 +4631,7 @@
           "title": "Additional Goods per Pet Feeding",
           "description": "Gives additional Marble, Steel and Planks for every Pet Food consumed while the effect is active."
         }
-      },
-      "nom_fr": "Panda ours"
+      }
     },
     {
       "id": "A_Evt_Evo_Autumn_XXII_WittyCoon",
@@ -4790,8 +4671,7 @@
           "title": "Self-Production Boost",
           "description": "Boost this Building's production while the effect is active."
         }
-      },
-      "nom_fr": "Spirituel raton laveur"
+      }
     },
     {
       "id": "A_Evt_Evo_Car_XX_Burukbrak_Gaelagil",
@@ -4805,8 +4685,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Valentine flotteur"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Evo_December_XXII_Chromafrost_Glacier",
@@ -4820,8 +4699,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Chromafrost glacier"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Evo_December_XXI_Boblins_Express_Service",
@@ -4835,8 +4713,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Boblin's Express service"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Evo_December_XX_Watchful_Winter_Owl",
@@ -4878,8 +4755,7 @@
           "title": "Reward per Neighborly Help Chest",
           "description": "Adds random boosted Standard Goods to Neighborly Help Chests."
         }
-      },
-      "nom_fr": "Watchful hiver hibou"
+      }
     },
     {
       "id": "A_Evt_Evo_Easter_XIX_Phoenix_Blue",
@@ -4921,8 +4797,7 @@
           "title": "Magical Manufactoring Boost",
           "description": "Provides additional on \"Magical Manufactoring\" enchantment."
         }
-      },
-      "nom_fr": "Tempête phénix"
+      }
     },
     {
       "id": "A_Evt_Evo_Easter_XIX_Phoenix_Red",
@@ -4963,8 +4838,7 @@
           "title": "Units Damage Boost",
           "description": "Increases the damage dealt by your Units."
         }
-      },
-      "nom_fr": "Feu phénix"
+      }
     },
     {
       "id": "A_Evt_Evo_Easter_XIX_Phoenix_Yellow",
@@ -5005,8 +4879,7 @@
           "title": "Standard Goods Production Boost",
           "description": "Increases your production for all three boosted Standard Goods."
         }
-      },
-      "nom_fr": "Aureate phénix"
+      }
     },
     {
       "id": "A_Evt_Evo_Easter_XXIII_Astral_Phoenix",
@@ -5046,8 +4919,7 @@
           "title": "Spire Diplomacy Discount",
           "description": "Feeding the Astral Phoenix will reduce the cost of Diplomacy on Spire."
         }
-      },
-      "nom_fr": "Astral phénix"
+      }
     },
     {
       "id": "A_Evt_Evo_Easter_XXII_Twilight_Phoenix",
@@ -5087,8 +4959,7 @@
           "title": "Healing",
           "description": "Automatically heals injured Units after battle"
         }
-      },
-      "nom_fr": "Crépuscule phénix"
+      }
     },
     {
       "id": "A_Evt_Evo_Easter_XX_Phoenix_Coldfire",
@@ -5129,8 +5000,7 @@
           "title": "Knowledge Points on Scout",
           "description": "Grants extra Knowledge Points whenever you start scouting."
         }
-      },
-      "nom_fr": "Coldfire phénix"
+      }
     },
     {
       "id": "A_Evt_Evo_February_XXII_Echoes_of_the_Forgotten",
@@ -5144,8 +5014,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Échos de oublié"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Evo_February_XXI_Everblossom_Sleigh",
@@ -5159,8 +5028,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Everblossom traîneau"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Evo_January_XXIII_Steam_Golem",
@@ -5174,8 +5042,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Vapeur golem"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Evo_July_XXII_Glory_of_the_Nimble",
@@ -16812,8 +16679,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Gloire de Nimble"
+      }
     },
     {
       "id": "A_Evt_Evo_July_XXI_Triumph_of_Tides",
@@ -16827,8 +16693,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Triumph de marées"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Evo_July_XX_Wise_Golem",
@@ -16842,8 +16707,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Sage golem"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Evo_MM_XIX_WaterTower",
@@ -16857,8 +16721,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Sirènes paradis"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Evo_March_XXI_Ashen_Phoenix",
@@ -16898,8 +16761,7 @@
           "title": "Additional event currency from event quests",
           "description": "Gives additional Event Currency per finished Sequential or Episodic Event Quest while the effect is active."
         }
-      },
-      "nom_fr": "Ashen phénix"
+      }
     },
     {
       "id": "A_Evt_Evo_May_XXIII_Juuls_Traveling_Kitchen",
@@ -28776,8 +28638,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Juul's itinérant cuisine"
+      }
     },
     {
       "id": "A_Evt_Evo_May_XXII_Flower_Goblin_Epiphany",
@@ -28791,8 +28652,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Fleur gobelin Epiphany"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Evo_May_XXI_Queen_Fairys_Retreat",
@@ -28806,8 +28666,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Reine Fairy’s retraite"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Evo_May_XX_May_Tree",
@@ -28821,8 +28680,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Festif May arbre"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Evo_Merge_Dwarvengame_XXIII_Solunar_Nexus",
@@ -28836,8 +28694,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Solunar nexus"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Evo_Merge_Dwarvengame_XXIV_Tower_of_Unity",
@@ -28851,8 +28708,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Tour de unité"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Evo_Merge_Dwarvengame_XXV_Frostgem_Foundry",
@@ -28866,8 +28722,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Frostgem fonderie"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Evo_Merge_Kitchen_XXVI_Boarback_Cookwagon",
@@ -28881,8 +28736,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Boarback Cookwagon"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Evo_Merge_Kitchen_XXV_Elvarian_Cook_Off",
@@ -28896,8 +28750,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Elvarian cuisine Off"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Evo_October_XXII_Witch_Doctor",
@@ -28911,8 +28764,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Sorcière médecin"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Evo_October_XXI_Witch_Summoning_Circle",
@@ -28926,8 +28778,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Sorcière invocation cercle"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Evo_October_XX_Witches_Hut",
@@ -28941,8 +28792,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Sorcière de hutte"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Evo_Scroll_Aquatic_XXIV_Puffs_Nautical_Theater",
@@ -28956,8 +28806,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Puff's maritime théâtre"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Evo_Scroll_Aquatic_XXVI_Bubblebeat_Galleon",
@@ -36666,8 +36515,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Bubblebeat galion"
+      }
     },
     {
       "id": "A_Evt_Evo_Scroll_Aquatic_XXV_Ceremonial_Pools",
@@ -44856,8 +44704,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Cérémoniel bassins"
+      }
     },
     {
       "id": "A_Evt_Evo_Scroll_Sorcerers_XXIV_Arcane_Arena",
@@ -44871,8 +44718,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Arcanique arène"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Evo_Scroll_Sorcerers_XXIV_Chthonic_Circle",
@@ -44886,8 +44732,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Chthonic cercle"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Evo_Scroll_Sorcerers_XXIV_Potionmakers_Pedestal",
@@ -44901,8 +44746,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Potionmaker's piédestal"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Evo_Scroll_Sorcerers_XXVII_Hall_of_Misplaced_Doors",
@@ -44955,8 +44799,7 @@
           "iconID": "craft_spell_fragments",
           "format": "trigger_chance"
         }
-      },
-      "nom_fr": "Salle de égaré portes"
+      }
     },
     {
       "id": "A_Evt_Evo_Scroll_Sorcerers_XXVI_Endless_Feast",
@@ -45009,8 +44852,7 @@
           "iconID": "spell_pet_food_1",
           "format": "default"
         }
-      },
-      "nom_fr": "Sans fin festin"
+      }
     },
     {
       "id": "A_Evt_Evo_Scroll_Sorcerers_XXV_Place_of_Convergence",
@@ -45063,8 +44905,7 @@
           "iconID": "combiningcatalyst",
           "format": "default"
         }
-      },
-      "nom_fr": "Place de convergence"
+      }
     },
     {
       "id": "A_Evt_Evo_September_XXI_Red_Panda_Master",
@@ -45105,8 +44946,7 @@
           "title": "Additional Vision Vapor for completed crafting",
           "description": "Gives additional Vision Vapor for every completed crafting recipe while the effect is active."
         }
-      },
-      "nom_fr": "Rouge panda maître"
+      }
     },
     {
       "id": "A_Evt_Evo_September_XX_Moon_Bear",
@@ -45148,8 +44988,7 @@
           "title": "Additional Knowledge Points per Neighborly Help Chest",
           "description": "Gives additional Knowledge Points for every Neighborly Help Chest while the effect is active."
         }
-      },
-      "nom_fr": "Lune ours"
+      }
     },
     {
       "id": "A_Evt_Evo_Set_Shuffle_Postal_XXIV_The_Act_of_Giving",
@@ -45189,8 +45028,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Acte de don"
+      }
     },
     {
       "id": "A_Evt_Evo_Set_Tile_Mistyforest_XXIII_Soul_Lab",
@@ -45230,8 +45068,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Âme laboratoire"
+      }
     },
     {
       "id": "A_Evt_Evo_Shuffle_Garden_XXIII_Dragonheart_Estate",
@@ -45245,8 +45082,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Dragonheart domaine"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Evo_Shuffle_Postal_XXIII_Hearthbloom",
@@ -45260,8 +45096,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Hearthbloom"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Evo_Shuffle_Postal_XXVI_Grand_Parcel_Dispatch",
@@ -45314,8 +45149,7 @@
           "iconID": "ins_tr_amt_120",
           "format": "default"
         }
-      },
-      "nom_fr": "Grand colis expédition"
+      }
     },
     {
       "id": "A_Evt_Evo_Shuffle_Postal_XXV_Winters_True_Heart",
@@ -53024,8 +52858,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Hiver de véritable cœur"
+      }
     },
     {
       "id": "A_Evt_Evo_Summer_XIX_Stonehenge",
@@ -53039,8 +52872,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Stonehenge"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Evo_Theater_Easter_XXIV_Verdant_Phoenix",
@@ -53081,8 +52913,7 @@
           "title": "Additional Petals per Daily Chest",
           "description": "Gives additional Petals for every Daily Chest while the effect and a Season are active."
         }
-      },
-      "nom_fr": "Verdant phénix"
+      }
     },
     {
       "id": "A_Evt_Evo_Theater_Easter_XXVI_Cosmic_Phoenix",
@@ -53123,8 +52954,7 @@
           "title": "Additional Rune Shard",
           "description": "Chance to earn 1 additional Rune Shard from won Tournament encounters."
         }
-      },
-      "nom_fr": "Cosmique phénix"
+      }
     },
     {
       "id": "A_Evt_Evo_Theater_Easter_XXV_Azure_Phoenix",
@@ -53165,8 +52995,7 @@
           "title": "Tournament Points Boost",
           "description": "Increases the amount of Tournament Points you receive after solving a Tournament Encounter."
         }
-      },
-      "nom_fr": "Azur phénix"
+      }
     },
     {
       "id": "A_Evt_Evo_Theater_Zodiac_XXIII_Tinlug_The_Star_Serpent",
@@ -53207,8 +53036,7 @@
           "title": "Additional Combining Catalyst every few Tournament Encounters",
           "description": "Gives one Combining Catalyst after solving a few Tournament Encounters. Evolving the building reduces the number of Encounters needed."
         }
-      },
-      "nom_fr": "Tinlug, étoile serpent"
+      }
     },
     {
       "id": "A_Evt_Evo_Theater_Zodiac_XXIV_Gludo_The_Dreamweaver",
@@ -53250,8 +53078,7 @@
           "description": "Feeding this unicorn will grant you additional basic goods of your chapter per Spire chest.",
           "frogId": "frog_gludo"
         }
-      },
-      "nom_fr": "Glido, tisseur de rêves"
+      }
     },
     {
       "id": "A_Evt_Evo_Theater_Zodiac_XXVI_Veloria_The_Painted_Starwing",
@@ -53292,8 +53119,7 @@
           "title": "Guardian Recall",
           "description": "Shortens cooldowns for all Guardians currently resting."
         }
-      },
-      "nom_fr": "Veloria, peint Starwing"
+      }
     },
     {
       "id": "A_Evt_Evo_Theater_Zodiac_XXV_Shellux_The_Dragonsnail",
@@ -53334,8 +53160,7 @@
           "title": "Increased Training Speed",
           "description": "Increases the Training Speed of Units in all facilities"
         }
-      },
-      "nom_fr": "Shellux, Dragonsnail"
+      }
     },
     {
       "id": "A_Evt_Evo_Tile_Amuni_XXIV_Purring_Sanctum",
@@ -53349,8 +53174,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Ronronnant sanctuaire"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Evo_Tile_Amuni_XXV_Everflowing_Cascade",
@@ -53364,8 +53188,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Intarissable cascade"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Evo_Tile_Mistyforest_XXIV_Moonlight_Party",
@@ -53379,8 +53202,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Clair de lune fête"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Evo_Winter_XIX_Gingerbread_Mansion",
@@ -53394,8 +53216,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Pain d'épices manoir"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Exp_May_XXIII_Crystal_Caps",
@@ -53449,8 +53270,7 @@
           "format": "percentage",
           "description": "Increases your manufactory production for Refined Standard Goods."
         }
-      },
-      "nom_fr": "Cristal Caps"
+      }
     },
     {
       "id": "A_Evt_Exp_May_XXIII_Mystic_Mycology",
@@ -53504,8 +53324,7 @@
           "format": "percentage",
           "description": "Increases your manufactory production for Precious Standard Goods."
         }
-      },
-      "nom_fr": "Mystique Mycology"
+      }
     },
     {
       "id": "A_Evt_Exp_May_XXIII_SteelInfused_Fungi",
@@ -53559,8 +53378,7 @@
           "format": "percentage",
           "description": "Increases your manufactory production for Basic Standard Goods."
         }
-      },
-      "nom_fr": "Steel-Infused Fungi"
+      }
     },
     {
       "id": "A_Evt_Exp_Merge_Dwarvengame_XXIII_Queens_Idol",
@@ -53614,8 +53432,7 @@
           "format": "percentage",
           "description": "Increases all base Coins Production in your City."
         }
-      },
-      "nom_fr": "Reine de idole"
+      }
     },
     {
       "id": "A_Evt_Exp_Merge_Dwarvengame_XXIV_Die_of_Fortune",
@@ -55789,8 +55606,7 @@
             ]
           }
         ]
-      },
-      "nom_fr": "Die de fortune"
+      }
     },
     {
       "id": "A_Evt_Exp_Merge_Dwarvengame_XXV_Dwarven_Ironhorn",
@@ -55844,8 +55660,7 @@
           "format": "sign_percentage",
           "description": "Doubles Spirit Orbs reward from Spire boss encounters"
         }
-      },
-      "nom_fr": "Nain Ironhorn"
+      }
     },
     {
       "id": "A_Evt_Exp_Scroll_Aquatic_XXVI_Bubble_Bumper_Pier",
@@ -55896,8 +55711,7 @@
             "26": 0
           }
         }
-      },
-      "nom_fr": "Bulle pare-chocs jetée"
+      }
     },
     {
       "id": "A_Evt_Exp_Scroll_Sorcerers_XXVII_Key_Sorting_Rotunda",
@@ -55948,8 +55762,7 @@
             "26": 0
           }
         }
-      },
-      "nom_fr": "Clé tri rotonde"
+      }
     },
     {
       "id": "A_Evt_Exp_Scroll_Sorcerers_XXVII_Wayward_Portal_Stop",
@@ -56000,8 +55813,7 @@
             "26": 0
           }
         }
-      },
-      "nom_fr": "Égaré portail arrêt"
+      }
     },
     {
       "id": "A_Evt_Exp_Set_Scroll_Aquatic_XXIV_Abyssal_Pearls",
@@ -56065,8 +55877,7 @@
           "format": "percentage",
           "description": "Increases base production of all Refined Goods in your city."
         }
-      },
-      "nom_fr": "Abyssal perles"
+      }
     },
     {
       "id": "A_Evt_Exp_Set_Scroll_Aquatic_XXIV_Azure_Shard",
@@ -56130,8 +55941,7 @@
           "format": "sign_percentage",
           "description": "Increases the damage dealt by your Heavy and Light Ranged Units."
         }
-      },
-      "nom_fr": "Azur éclat"
+      }
     },
     {
       "id": "A_Evt_Exp_Set_Scroll_Aquatic_XXIV_Neptunes_Trove",
@@ -56195,8 +56005,7 @@
           "format": "percentage",
           "description": "Increases base production of all Precious Goods in your city."
         }
-      },
-      "nom_fr": "Neptune's trésor"
+      }
     },
     {
       "id": "A_Evt_Exp_Set_Scroll_Aquatic_XXIV_Opaline_Shell",
@@ -56260,8 +56069,7 @@
           "format": "sign_percentage",
           "description": "Increases the damage dealt by your Heavy and Light Melee Units."
         }
-      },
-      "nom_fr": "Opaline coquillage"
+      }
     },
     {
       "id": "A_Evt_Exp_Set_Scroll_Aquatic_XXIV_Sunset_Kelp",
@@ -56325,8 +56133,7 @@
           "format": "percentage",
           "description": "Increases base production of all Basic Goods in your city."
         }
-      },
-      "nom_fr": "Coucher de soleil varech"
+      }
     },
     {
       "id": "A_Evt_Exp_Set_Scroll_Aquatic_XXIV_Tidal_Hoarder",
@@ -56408,8 +56215,7 @@
           },
           "format": "default"
         }
-      },
-      "nom_fr": "Tidal Hoarder"
+      }
     },
     {
       "id": "A_Evt_Exp_Shuffle_Garden_XXV_Turbo_Harvester",
@@ -56463,8 +56269,7 @@
           "format": "percentage",
           "description": "Increases the Divine Seeds production of your city."
         }
-      },
-      "nom_fr": "Turbo moissonneur"
+      }
     },
     {
       "id": "A_Evt_Exp_Shuffle_Postal_XXIII_Glacial_Blossom",
@@ -56518,8 +56323,7 @@
           "format": "sign_percentage",
           "description": "Increases the Effect of the \"Power of Provision\" Enchantment."
         }
-      },
-      "nom_fr": "Glacial floraison"
+      }
     },
     {
       "id": "A_Evt_Exp_Shuffle_Postal_XXIII_Gleaming_Blocks",
@@ -56573,8 +56377,7 @@
           "format": "sign_percentage",
           "description": "Increases the Effect of the \"Magical Manufacturing\" Enchantment."
         }
-      },
-      "nom_fr": "Gleaming blocs"
+      }
     },
     {
       "id": "A_Evt_Exp_Shuffle_Postal_XXIII_Glittering_Baubles",
@@ -56628,8 +56431,7 @@
           "format": "sign_percentage",
           "description": "Increases the Effect of the \"Ensorcelled Endowment\" Enchantment."
         }
-      },
-      "nom_fr": "Scintillant Baubles"
+      }
     },
     {
       "id": "A_Evt_Exp_Shuffle_Postal_XXVI_Yeti_Signal_Car",
@@ -56680,8 +56482,7 @@
             "26": 0
           }
         }
-      },
-      "nom_fr": "Yéti signal voiture"
+      }
     },
     {
       "id": "A_Evt_Exp_Theater_Yulecat_XXVI_Little_Leaf_Pier",
@@ -56732,8 +56533,7 @@
             "26": 0
           }
         }
-      },
-      "nom_fr": "Petit feuille jetée"
+      }
     },
     {
       "id": "A_Evt_Exp_Theater_Yulecat_XXVI_Otterstone_Skipcourt",
@@ -56784,8 +56584,7 @@
             "26": 0
           }
         }
-      },
-      "nom_fr": "Otterstone Skipcourt"
+      }
     },
     {
       "id": "A_Evt_Exp_Theater_Zodiac_XXVI_Inktrail_Banner_Rack",
@@ -56836,8 +56635,7 @@
             "26": 0
           }
         }
-      },
-      "nom_fr": "Inktrail bannière étagère"
+      }
     },
     {
       "id": "A_Evt_Exp_Tile_Amuni_XXIV_Perfect_Planning_Solutions",
@@ -56891,8 +56689,7 @@
           "format": "percentage",
           "description": "Increases the production of most Settlement Resources."
         }
-      },
-      "nom_fr": "Parfait planification solutions"
+      }
     },
     {
       "id": "A_Evt_Exp_Tile_Amuni_XXV_Glyph_Weaver_Workshop",
@@ -56944,8 +56741,7 @@
           },
           "format": "default"
         }
-      },
-      "nom_fr": "Glyph tisserand atelier"
+      }
     },
     {
       "id": "A_Evt_Expiring_AutoMana",
@@ -56959,8 +56755,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Magical mana hutte"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Expiring_DwarvenArmorer",
@@ -57014,8 +56809,7 @@
           "format": "sign_percentage",
           "description": "Increases the Health of all your Units. "
         }
-      },
-      "nom_fr": "Nain armurier"
+      }
     },
     {
       "id": "A_Evt_Expiring_HeavyMelee_Boost",
@@ -57069,8 +56863,7 @@
           "format": "sign_percentage",
           "description": "Increases the damage dealt by your Heavy Melee Units."
         }
-      },
-      "nom_fr": "Lourd corps à corps sanctuaire"
+      }
     },
     {
       "id": "A_Evt_Expiring_HeavyRanged_Boost",
@@ -57124,8 +56917,7 @@
           "format": "sign_percentage",
           "description": "Increases the damage dealt by your Heavy Ranged Units."
         }
-      },
-      "nom_fr": "Lourd à distance Powerup"
+      }
     },
     {
       "id": "A_Evt_Expiring_Library",
@@ -57176,8 +56968,7 @@
             "26": 0
           }
         }
-      },
-      "nom_fr": "Mobile bibliothèque"
+      }
     },
     {
       "id": "A_Evt_Expiring_LightMelee_Boost",
@@ -57231,8 +57022,7 @@
           "format": "sign_percentage",
           "description": "Increases the damage dealt by your Light Melee Units."
         }
-      },
-      "nom_fr": "Lumière corps à corps monument"
+      }
     },
     {
       "id": "A_Evt_Expiring_LightRanged_Boost",
@@ -57286,8 +57076,7 @@
           "format": "sign_percentage",
           "description": "Increases the damage dealt by your Light Ranged Units."
         }
-      },
-      "nom_fr": "Enlightened lumière portée"
+      }
     },
     {
       "id": "A_Evt_Expiring_Mage_Boost",
@@ -57341,8 +57130,7 @@
           "format": "sign_percentage",
           "description": "Increases the damage dealt by your Mage Units."
         }
-      },
-      "nom_fr": "Magnificent mage multiplicateur"
+      }
     },
     {
       "id": "A_Evt_Expiring_PortalBoost",
@@ -57394,8 +57182,7 @@
           },
           "format": "default"
         }
-      },
-      "nom_fr": "Commerce avant-poste"
+      }
     },
     {
       "id": "A_Evt_Expiring_RefundTech",
@@ -57446,8 +57233,7 @@
             "26": 0
           }
         }
-      },
-      "nom_fr": "Carting bibliothèque"
+      }
     },
     {
       "id": "A_Evt_Expiring_TradingStation",
@@ -57499,8 +57285,7 @@
           },
           "format": "default"
         }
-      },
-      "nom_fr": "Commerce station"
+      }
     },
     {
       "id": "A_Evt_Expiring_UnitHealth_Boost",
@@ -57554,8 +57339,7 @@
           "format": "sign_percentage",
           "description": "Increases the Health of all your Units. "
         }
-      },
-      "nom_fr": "Unleashed unité amélioration"
+      }
     },
     {
       "id": "A_Evt_Fake_Egg",
@@ -57569,8 +57353,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Obtrusive phénix œuf"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Fake_House",
@@ -57584,8 +57367,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Unobtrusive maison"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_February_XXIII_Golden_Tears",
@@ -57599,8 +57381,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Doré larmes"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_February_XXIII_Mule_Lifter",
@@ -57614,8 +57395,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Mule élévateur"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_February_XXIII_Pyramid_of_Reunion",
@@ -57629,8 +57409,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Pyramide de réunion"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_February_XXIII_Rhythm_of_War",
@@ -57684,8 +57463,7 @@
           "format": "percentage",
           "description": "Increases the production of Orcs in your city."
         }
-      },
-      "nom_fr": "Rythme de guerre"
+      }
     },
     {
       "id": "A_Evt_February_XXII_Amuni_Bar",
@@ -57699,8 +57477,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Amuni bar"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_February_XXII_Desert_Watchtower",
@@ -57714,8 +57491,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Désert tour de guet"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_February_XXII_Furry_Sands",
@@ -57729,8 +57505,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Furry sables"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_February_XXII_Gates_to_the_Depths",
@@ -57744,8 +57519,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Portes to profondeurs"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_February_XXI_Aureate_Willow",
@@ -57759,8 +57533,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Aureate saule"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_February_XXI_Dawn_Of_Spring_Shrine",
@@ -57774,8 +57547,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Aube de printemps sanctuaire"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_February_XXI_Elder_Snowman",
@@ -57789,8 +57561,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Ancien bonhomme de neige"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_February_XXI_Lifeblood_Cone",
@@ -57804,8 +57575,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Lifeblood cône"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_February_XXI_Sun_Loop",
@@ -57819,8 +57589,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Soleil boucle"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_February_XXI_Yeti_Hot_Spring",
@@ -57834,8 +57603,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Yéti chaud printemps"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_FlowerCageBlue",
@@ -57849,8 +57617,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Été fleur cage"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_FlowerCageRainbow",
@@ -57864,8 +57631,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Arc-en-ciel fleur cage"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_FlowerCageSpring",
@@ -57879,8 +57645,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Tonnelle de printemps fleurs"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_FriendshipDay",
@@ -57894,8 +57659,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Joyeux place de amitié"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_FrozenOrcPortal",
@@ -57930,8 +57694,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Gelé orque vortex"
+      }
     },
     {
       "id": "A_Evt_Frozen_Shipwreck",
@@ -57945,8 +57708,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Gelé épave"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Generic_Arcane_Ferris_Wheel",
@@ -57998,8 +57760,7 @@
           },
           "format": "default"
         }
-      },
-      "nom_fr": "Arcanique Ferris roue"
+      }
     },
     {
       "id": "A_Evt_Generic_Celestial_Titan",
@@ -58013,8 +57774,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Céleste titan"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Generic_EC_Plus_One",
@@ -58068,8 +57828,7 @@
           "format": "default",
           "description": "Gives additional Event Currency when collecting city treasures."
         }
-      },
-      "nom_fr": "Réserve avant-poste"
+      }
     },
     {
       "id": "A_Evt_Generic_Ferris_Wheel",
@@ -58121,8 +57880,7 @@
           },
           "format": "default"
         }
-      },
-      "nom_fr": "Ferris roue Galore"
+      }
     },
     {
       "id": "A_Evt_Generic_Festive_Fountain",
@@ -58136,8 +57894,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Festif fontaine"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Generic_Quackpool",
@@ -58151,8 +57908,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Quackpool"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Generic_Warriors_Plaza",
@@ -58204,8 +57960,7 @@
           },
           "format": "default"
         }
-      },
-      "nom_fr": "Du guerrier place"
+      }
     },
     {
       "id": "A_Evt_GloriousStatueBannerBig",
@@ -58219,8 +57974,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Héroïque bannière"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_GloriousStatueBannerSmall",
@@ -58234,8 +57988,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Noble bannière"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Goat_Rocks",
@@ -58249,8 +58002,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Chèvre rochers"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Godess_Of_Wishes",
@@ -60184,8 +59936,7 @@
             ]
           }
         ]
-      },
-      "nom_fr": "Déesse de vœux"
+      }
     },
     {
       "id": "A_Evt_Golden_Palace",
@@ -60199,8 +59950,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Doré palais"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Gong_Rock",
@@ -60214,8 +59964,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Printemps montagne temple"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_GorgeousGarden",
@@ -60229,8 +59978,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Glossy jardin"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Green_Phoenix",
@@ -60244,8 +59992,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Phénix nid"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Halloween_XIX",
@@ -60259,8 +60006,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Dr. Freakenspleen"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Halloween_Xviii",
@@ -60274,8 +60020,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Sans tête Halloween"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Hazeltown",
@@ -60289,8 +60034,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Hazeltown"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_HolyCodexGreen",
@@ -60304,8 +60048,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Feuille codex"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_HolyCodexRed",
@@ -60319,8 +60062,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Lave codex"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_HolyCodexYellow",
@@ -60334,8 +60076,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Soleil codex"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_IceVillage",
@@ -60349,8 +60090,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Glace village"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_January_XXIII_Brewing_Institute",
@@ -60364,8 +60104,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Brassage institut"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_January_XXIII_Experimental_Distillery",
@@ -60379,8 +60118,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Expérimental distillerie"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_January_XXIII_Mana_Rune",
@@ -60434,8 +60172,7 @@
           "format": "percentage",
           "description": "Increases the Mana production of your city."
         }
-      },
-      "nom_fr": "Mana rune"
+      }
     },
     {
       "id": "A_Evt_January_XXIII_Potion_Distribution_Post",
@@ -60449,8 +60186,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Potion distribution poste"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_January_XXII_Ancient_Taste",
@@ -60464,8 +60200,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Ancient goût"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_January_XXII_Mystic_Fiddler",
@@ -60479,8 +60214,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Mystique violoniste"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_January_XXII_Spectral_Moths",
@@ -60494,8 +60228,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Spectral papillons de nuit"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_January_XXII_The_Sleepy_Titan",
@@ -60546,8 +60279,7 @@
             "26": 0
           }
         }
-      },
-      "nom_fr": "Endormi titan"
+      }
     },
     {
       "id": "A_Evt_July_XXII_Azure_Stables",
@@ -60561,8 +60293,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Azur écuries"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_July_XXII_Coral_Fountain",
@@ -60576,8 +60307,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Corail fontaine"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_July_XXII_Savory_Bites",
@@ -60628,8 +60358,7 @@
             "26": 0
           }
         }
-      },
-      "nom_fr": "Salé Bites"
+      }
     },
     {
       "id": "A_Evt_July_XXII_Winners_Parade",
@@ -60643,8 +60372,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Vainqueurs parade"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_July_XXI_Diving_Platform",
@@ -60658,8 +60386,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Plongée plateforme"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_July_XXI_Leviathan_Ferry",
@@ -60673,8 +60400,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Leviathan ferry"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_July_XXI_Manta_Boat",
@@ -60688,8 +60414,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Raie manta bateau"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_July_XXI_Mechanical_Seahorse",
@@ -60703,8 +60428,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Mécanique hippocampe"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_July_XX_Arcane_Trinket_Shop",
@@ -60718,8 +60442,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Arcanique breloque boutique"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_July_XX_Astral_Crevice",
@@ -60733,8 +60456,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Astral crevasse"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_July_XX_Copper_Dragon",
@@ -60748,8 +60470,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Cuivre dragon"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_July_XX_Golem_Cave",
@@ -60763,8 +60484,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Golem grotte"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_July_XX_Hedge_Beard_Treant",
@@ -60778,8 +60498,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Haie-barbu Treant"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_July_XX_Mana_Crystal_Merchant",
@@ -60793,8 +60512,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Mana cristal marchand"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_July_XX_Sorcerers_Gathering",
@@ -60808,8 +60526,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Sorciers rassemblement"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_July_XX_Wizard_Spell_Shop",
@@ -60823,8 +60540,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Sorcier sort boutique"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_June_XVIII_Pre_Festival",
@@ -60838,8 +60554,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Festival stand"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_June_XXI_Active_Fissure",
@@ -60853,8 +60568,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Actif crevasse"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_June_XXI_Body_Transmutation",
@@ -60868,8 +60582,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Corps transmutation"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_June_XXI_Hungry_Treasure",
@@ -60883,8 +60596,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Affamé trésor"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_June_XXI_Unexpected_Morning",
@@ -60898,8 +60610,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Inattendu matin"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_June_XX_Amuni_Ship",
@@ -60913,8 +60624,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Amuni navires"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_June_XX_Dwarf_Ship",
@@ -60928,8 +60638,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Nain navire"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_June_XX_Elven_Ship",
@@ -60943,8 +60652,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Elfique navire"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_June_XX_Fairy_Ship",
@@ -60958,8 +60666,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Fée navire"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_June_XX_Human_Ship",
@@ -60973,8 +60680,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Humain navire"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_June_XX_Orc_Ship",
@@ -60988,8 +60694,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Orque navire"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_June_XX_Set_Bar",
@@ -61024,8 +60729,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Port marché"
+      }
     },
     {
       "id": "A_Evt_June_XX_Set_Food_Stand",
@@ -61060,8 +60764,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Nourriture stand"
+      }
     },
     {
       "id": "A_Evt_June_XX_Set_Main_Dock",
@@ -61101,8 +60804,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Principal quais"
+      }
     },
     {
       "id": "A_Evt_June_XX_Set_Repair_Dock",
@@ -61132,8 +60834,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Réparation embarcadère"
+      }
     },
     {
       "id": "A_Evt_June_XX_Set_Trading_Dock",
@@ -61163,8 +60864,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Commerce embarcadère"
+      }
     },
     {
       "id": "A_Evt_June_XX_Sorcerer_Ship",
@@ -61178,8 +60878,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Sorciers navire"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_June_XX_Wood_Elf_Ship",
@@ -61193,8 +60892,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Bois elfe navire"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_MM_XIX_Baywatch",
@@ -61208,8 +60906,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Côte garde"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_MM_XIX_BeachBar",
@@ -61223,8 +60920,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Plage bar"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_MM_XIX_Corals",
@@ -61238,8 +60934,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Palourde falaises"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_MM_XIX_CrabHotel",
@@ -61253,8 +60948,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Crabe hôtel de luxe"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_MM_XIX_Lagoon",
@@ -61268,8 +60962,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Caché lagon"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_MM_XIX_MantaRay",
@@ -61283,8 +60976,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Raie manta Ray"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_MM_XIX_Seahorse",
@@ -61298,8 +60990,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Hippocampe monument"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_MM_XIX_SharkTower",
@@ -61313,8 +61004,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Sharkapalooza"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_MM_XIX_ShellSinger",
@@ -61328,8 +61018,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Sirène in a coquillage"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_MM_XIX_WaterBubble",
@@ -61343,8 +61032,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Eau bulle complexe"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_MPE_Trophy_Four",
@@ -61358,8 +61046,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Mémorial de héros"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_MPE_Trophy_One",
@@ -61373,8 +61060,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Glorieux arche de Triumph"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_MPE_Trophy_Three",
@@ -61388,8 +61074,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Grand monument de prospérité"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_MPE_Trophy_Two",
@@ -61403,8 +61088,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Magnificent Triumphal colonne"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_MagicDome",
@@ -61418,8 +61102,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Observatoire"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Magic_Stub",
@@ -61433,8 +61116,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Spheric Stub"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_ManaIcicle",
@@ -61448,8 +61130,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Glace temple"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_ManaMill",
@@ -61463,8 +61144,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Mana scierie"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_March_XXI_Eggshell_Pavillon",
@@ -61478,8 +61158,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Coquille d'œuf pavillon"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_March_XXI_Eggshell_Shrine",
@@ -61493,8 +61172,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Coquille d'œuf sanctuaire"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_March_XXI_Phoenix_Chick",
@@ -61508,8 +61186,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Phénix poussin"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_March_XXI_Phoenix_Rider",
@@ -61523,8 +61200,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Phénix cavalier"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_March_XXI_Phoenix_Water_Mill",
@@ -61538,8 +61214,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Phénix selle forge"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_March_XXI_Temple_of_Embers",
@@ -61553,8 +61228,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Temple de braises"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_May_XXIII_Orcish_Delight",
@@ -61568,8 +61242,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Orque délice"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_May_XXIII_The_Simmering_Soup",
@@ -61583,8 +61256,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Mijotant soupe"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_May_XXIII_Tusks_and_Tablecloths",
@@ -61598,8 +61270,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Défenses et nappes"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_May_XXII_Decorative_Flower_A",
@@ -61653,8 +61324,7 @@
           "format": "sign_percentage",
           "description": "Increases the Amount of Goods you receive when accepting a Wholesaler Offer."
         }
-      },
-      "nom_fr": "Rouge Begonia champs"
+      }
     },
     {
       "id": "A_Evt_May_XXII_Decorative_Flower_B",
@@ -61708,8 +61378,7 @@
           "format": "sign_time",
           "description": "Increases the Duration of the \"Power of Provision\" Enchantment."
         }
-      },
-      "nom_fr": "Jaune Amaryllis champ"
+      }
     },
     {
       "id": "A_Evt_May_XXII_Decorative_Flower_C",
@@ -61763,8 +61432,7 @@
           "format": "sign_time",
           "description": "Increases the duration of the \"Ensorcelled Endowment\" Enchantment."
         }
-      },
-      "nom_fr": "Bleu Amaryllis champ"
+      }
     },
     {
       "id": "A_Evt_May_XXII_Decorative_Flower_D",
@@ -61818,8 +61486,7 @@
           "format": "default",
           "description": "Increases the Training Capacity Bonus for every Armory Level in your city."
         }
-      },
-      "nom_fr": "Jardin pierres"
+      }
     },
     {
       "id": "A_Evt_May_XXII_Decorative_Flower_E",
@@ -61873,8 +61540,7 @@
           "format": "sign_time",
           "description": "Increases the duration of the \"Magical Manufacturing\" Enchantment."
         }
-      },
-      "nom_fr": "Rouge Amaryllis champ"
+      }
     },
     {
       "id": "A_Evt_May_XXII_Decorative_Flower_F",
@@ -61928,8 +61594,7 @@
           "format": "sign_time",
           "description": "Increases the Duration of received Neighborly Help on Cultural Buildings."
         }
-      },
-      "nom_fr": "Bleu Begonia champs"
+      }
     },
     {
       "id": "A_Evt_May_XXII_Hummingbird_Temple",
@@ -61943,8 +61608,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Colibri temple"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_May_XXII_Primordial_Gecko",
@@ -61958,8 +61622,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Primordial gecko"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_May_XXII_Soothing_Pond",
@@ -61973,8 +61636,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Apaisant étang"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_May_XXII_Tender_Tag_Team",
@@ -61988,8 +61650,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Tendre Tag équipe"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_May_XXI_Blossom_Light_post",
@@ -62003,8 +61664,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Floraison lumière poste"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_May_XXI_Bumblebee_Stables",
@@ -62018,8 +61678,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Bourdon écuries"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_May_XXI_Dragonfly_Pond",
@@ -62033,8 +61692,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Libellule étang"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_May_XXI_Faerie_Inn",
@@ -62048,8 +61706,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Fée auberge"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_May_XXI_Faerie_Sand_Garden",
@@ -62063,8 +61720,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Fée sable jardin"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_May_XXI_Petal_Bridge",
@@ -62078,8 +61734,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Pétale pont"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_May_XX_Cake_Counter",
@@ -62093,8 +61748,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Gâteau marché étals"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_May_XX_Cotton_Candy_Magic",
@@ -62108,8 +61762,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Coton bonbon magie"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_May_XX_Elegant_Carriage",
@@ -62123,8 +61776,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Romantique rural vie"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_May_XX_Food_Market",
@@ -62138,8 +61790,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Salé nourriture marché"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_May_XX_Halfling_Stage",
@@ -62153,8 +61804,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Halfelin folklorique groupe"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_May_XX_Merry_Go_Round",
@@ -62168,8 +61818,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Joyeux-Go-rond"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_May_XX_Public_Stage",
@@ -62183,8 +61832,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "May festival scène"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_May_XX_Sheep_Shenanigans",
@@ -62198,8 +61846,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Shenanigans with mouton"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Menhiroks_Barrow",
@@ -62213,8 +61860,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Menhirok's brouette"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Merge_Dwarvengame_XXIII_Bouldersurge",
@@ -62228,8 +61874,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Bouldersurge"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Merge_Dwarvengame_XXIII_Perpetual_Slider",
@@ -62243,8 +61888,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Perpetual toboggan"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Merge_Dwarvengame_XXIII_Super_Jumper_Tower",
@@ -62258,8 +61902,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Super sauteur tour"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Merge_Dwarvengame_XXIII_Target_Shooting",
@@ -62273,8 +61916,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Cible tir"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Merge_Dwarvengame_XXIV_Linked_Ramparts",
@@ -62288,8 +61930,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Relié remparts"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Merge_Dwarvengame_XXVI_Bonk_Corner",
@@ -62340,8 +61981,7 @@
             "26": 0
           }
         }
-      },
-      "nom_fr": "Du champion cloche"
+      }
     },
     {
       "id": "A_Evt_Merge_Dwarvengame_XXVI_Precision_Arena",
@@ -62355,8 +61995,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Précision arène"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Merge_Dwarvengame_XXVI_Stubborn_Bridge",
@@ -62407,8 +62046,7 @@
             "26": 0
           }
         }
-      },
-      "nom_fr": "Obstiné pont"
+      }
     },
     {
       "id": "A_Evt_Merge_Dwarvengame_XXV_Blast_Works",
@@ -62459,8 +62097,7 @@
             "26": 0
           }
         }
-      },
-      "nom_fr": "Explosion usine"
+      }
     },
     {
       "id": "A_Evt_Merge_Dwarvengame_XXV_Gleaming_Gambit",
@@ -62474,8 +62111,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Gleaming Gambit"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Merge_Dwarvengame_XXV_Stoneface_Pathway",
@@ -62489,8 +62125,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Stoneface chemin"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Merge_Kitchen_XXVI_Burrow_Ketch_Market",
@@ -62541,8 +62176,7 @@
             "26": 0
           }
         }
-      },
-      "nom_fr": "Terrier ketch marché"
+      }
     },
     {
       "id": "A_Evt_Merge_Kitchen_XXVI_Fizzy_Tap_Kiosk",
@@ -62556,8 +62190,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Fizzy Tap kiosque"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Merge_Kitchen_XXV_Cooking_Fest_Gate",
@@ -62571,8 +62204,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Cuisine fête porte"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Merge_Kitchen_XXV_Eating_Contest",
@@ -62586,8 +62218,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Repas concours"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Merge_Kitchen_XXV_Food_Truck_Fest",
@@ -62601,8 +62232,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Nourriture camion fête"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_NutCave",
@@ -62616,8 +62246,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Florissant Nut grotte"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_NutMonument",
@@ -62631,8 +62260,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Bois de branche de noix"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Nut_Village",
@@ -62646,8 +62274,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Eldrasil's village"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_October_XXII_Anima_Dolls",
@@ -62661,8 +62288,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Anima poupées"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_October_XXII_Creepy_Clinic",
@@ -62676,8 +62302,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Effrayant clinique"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_October_XXII_Lost_Outpost",
@@ -62728,8 +62353,7 @@
             "26": 0
           }
         }
-      },
-      "nom_fr": "Perdu avant-poste"
+      }
     },
     {
       "id": "A_Evt_October_XXII_Skulls_of_Splendor",
@@ -62743,8 +62367,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Crânes de splendeur"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_October_XXII_Zombie_Impact_Massage",
@@ -62758,8 +62381,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Zombie impact massage"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_October_XXI_Lost_Cemetry",
@@ -62773,8 +62395,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Perdu cimetière"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_October_XXI_Phantom_Bear",
@@ -62788,8 +62409,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Fantôme ours"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_October_XXI_Spirit_Moose_Family",
@@ -62803,8 +62423,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Élan marais"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_October_XXI_Spirit_Wolf_Pack",
@@ -62818,8 +62437,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Esprit loup meute"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_October_XX_Disturbed_Coffins",
@@ -62833,8 +62451,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Troublé reposant place"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_October_XX_Gargoyle_Fountain",
@@ -62848,8 +62465,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Gargouille fontaine"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_October_XX_Mausoleum_Wedding",
@@ -62863,8 +62479,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Mausolée mariage"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_October_XX_Scarecrow",
@@ -62878,8 +62493,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Solitaire épouvantail"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_October_XX_Scarriage",
@@ -62893,8 +62507,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Scare carrosse"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_October_XX_Smiling_Pumpkins",
@@ -62908,8 +62521,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Citrouille parcelle"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Passageway",
@@ -62923,8 +62535,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Passage de acolytes"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Phoenix_Gong",
@@ -62964,8 +62575,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Phénix adoration"
+      }
     },
     {
       "id": "A_Evt_Phoenix_Lake",
@@ -62979,8 +62589,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Ardent bassin"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Phoenix_Temple",
@@ -63020,8 +62629,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Temple de phénix"
+      }
     },
     {
       "id": "A_Evt_Prod_NutBowl",
@@ -63035,8 +62643,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Bol de noix"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Prod_NutMill",
@@ -63050,8 +62657,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Eldrasil's scierie"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Prod_NutStub",
@@ -63065,8 +62671,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Noisette Stubs"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Prod_Nutcracker",
@@ -63080,8 +62685,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Magical casse-noisette"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_QueenOfFish",
@@ -63095,8 +62699,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Mauriel - reine de mers"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Redbeard_Kitchen",
@@ -63121,8 +62724,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Redbeard's cuisine"
+      }
     },
     {
       "id": "A_Evt_Redbeard_Throne",
@@ -63147,8 +62749,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Redbeard's fauteuil"
+      }
     },
     {
       "id": "A_Evt_Rocky_Close",
@@ -63162,8 +62763,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Rocheux enclos"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_ScreamOfHalloween",
@@ -63177,8 +62777,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Cri de Halloween"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Scroll_Aquatic_XXIII_Fin_Stop",
@@ -63192,8 +62791,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Nageoire arrêt"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Scroll_Aquatic_XXIII_Squid_Lounge",
@@ -63207,8 +62805,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Calmar salon"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Scroll_Aquatic_XXIV_OctoBalance",
@@ -63222,8 +62819,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Octo-équilibre"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Scroll_Aquatic_XXIV_Symphony_of_the_Sirens",
@@ -63237,8 +62833,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Symphonie de sirènes"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Scroll_Aquatic_XXIV_Torrent_of_Teamwork",
@@ -63252,8 +62847,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Torrent de travail d'équipe"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Scroll_Aquatic_XXVI_Tidepool_Dive_School",
@@ -63267,8 +62861,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Tidepool plongée école"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Scroll_Aquatic_XXV_Hermits_Maze",
@@ -63282,8 +62875,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Hermit's labyrinthe"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Scroll_Aquatic_XXV_Octo_Sweeper",
@@ -63297,8 +62889,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Octo balayeur"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Scroll_Aquatic_XXV_Pufferfish_Bounce",
@@ -63312,8 +62903,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Poisson-globe rebond"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Scroll_Sorcerers_XXIV_Firefly_Pond",
@@ -63327,8 +62917,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Luciole étang"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Scroll_Sorcerers_XXIV_Floral_Ringlet",
@@ -63342,8 +62931,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Floral Ringlet"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Scroll_Sorcerers_XXIV_Infinite_Drop",
@@ -63357,8 +62945,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Infini goutte"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Scroll_Sorcerers_XXIV_Pristine_Tree",
@@ -63372,8 +62959,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Immaculé arbre"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Scroll_Sorcerers_XXIV_Sorcerers_Witness_Auditorium",
@@ -63387,8 +62973,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Sorciers témoin auditorium"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Scroll_Sorcerers_XXVI_Good_Boys_Banquet",
@@ -63402,8 +62987,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Bon garçons' banquet"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Scroll_Sorcerers_XXVI_Smash_Kitchen",
@@ -63417,8 +63001,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Casse cuisine"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Scroll_Sorcerers_XXV_Froggy_Soda",
@@ -63432,8 +63015,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Froggy soda"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Scroll_Sorcerers_XXV_Scorching_Snacks",
@@ -63447,8 +63029,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Brûlant collations"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Scroll_Sorcerers_XXV_Scrying_Stream",
@@ -63462,8 +63043,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Broomball nuit"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Season_Dreams_XXII_Burning_Pool",
@@ -63477,8 +63057,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Somnial bassin"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Season_Dreams_XXIV_The_Slumber_Tree",
@@ -63492,8 +63071,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Sommeil arbre"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Season_Dreams_XXV_A_Dream_of_Thorns",
@@ -63507,8 +63085,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "A rêve de épines"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Season_Joy_XXIII_Pond_of_Spring",
@@ -63522,8 +63099,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Étang de printemps"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Season_Joy_XXIV_Cradle_of_Seeds",
@@ -63537,8 +63113,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Berceau de graines"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Season_Secrets_XXIII_The_Door_of_Secrets",
@@ -63552,8 +63127,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Porte de secrets"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Season_Secrets_XXIV_Ghost_Ship",
@@ -63567,8 +63141,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Fantôme navire"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Season_Triumph_XXIII_Glorious_Auction",
@@ -63582,8 +63155,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Glorieux vente aux enchères"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Season_Triumph_XXIV_Aqua_Weaver",
@@ -63597,8 +63169,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Aqua tisserand"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Season_Triumph_XXV_Call_of_Destiny",
@@ -63612,8 +63183,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Call de destin"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_September_XXI_Bamboo_Fountain",
@@ -63627,8 +63197,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Bambou fontaine"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_September_XXI_Bonsai_Garden",
@@ -63642,8 +63211,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Bonsaï jardin"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_September_XXI_Calligraphy_Class",
@@ -63657,8 +63225,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Calligraphie classe"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_September_XXI_Training_Dojo",
@@ -63672,8 +63239,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Entraînement dojo"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_September_XX_Ancient_Pond_Statue",
@@ -63687,8 +63253,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Ancient étang statue"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_September_XX_Bell_Fountain",
@@ -63702,8 +63267,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Cloche fontaine"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_September_XX_Firefly_Lookout",
@@ -63717,8 +63281,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Luciole belvédère"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_September_XX_Kite_Outpost",
@@ -63732,8 +63295,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Cerf-volant avant-poste"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_September_XX_Pond_Pillar",
@@ -63747,8 +63309,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Étang pilier"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_September_XX_Prayer_Wheels",
@@ -63762,8 +63323,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Prière roues"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Set_A_ChessA",
@@ -63798,8 +63358,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Doré roi"
+      }
     },
     {
       "id": "A_Evt_Set_A_ChessB",
@@ -63829,8 +63388,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Solaire Rook"
+      }
     },
     {
       "id": "A_Evt_Set_A_ChessC",
@@ -63860,8 +63418,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Flamme chevalier"
+      }
     },
     {
       "id": "A_Evt_Set_A_ChessD",
@@ -63896,8 +63453,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Tome abbé"
+      }
     },
     {
       "id": "A_Evt_Set_August_XXII_Caves_of_Dusk",
@@ -63932,8 +63488,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Grottes de crépuscule"
+      }
     },
     {
       "id": "A_Evt_Set_August_XXII_Gaming_Lounge",
@@ -63963,8 +63518,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Jeu salon"
+      }
     },
     {
       "id": "A_Evt_Set_August_XXII_Gates_of_Dawn",
@@ -63999,8 +63553,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Portes de aube"
+      }
     },
     {
       "id": "A_Evt_Set_August_XXII_Golden_Wish",
@@ -64030,8 +63583,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Doré souhait"
+      }
     },
     {
       "id": "A_Evt_Set_August_XXII_Memorial_of_the_Savior",
@@ -64056,8 +63608,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Mémorial de sauveur"
+      }
     },
     {
       "id": "A_Evt_Set_August_XXII_Moon_Vendor",
@@ -64102,8 +63653,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Lune marchand"
+      }
     },
     {
       "id": "A_Evt_Set_August_XXII_Temple_of_Sun_and_Moon",
@@ -64138,8 +63688,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Temple de soleil et lune"
+      }
     },
     {
       "id": "A_Evt_Set_Crafting_Artistic_Reverie",
@@ -64169,8 +63718,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Artistique rêverie"
+      }
     },
     {
       "id": "A_Evt_Set_Crafting_Flowering_Walkway",
@@ -64200,8 +63748,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Fleuri passerelle"
+      }
     },
     {
       "id": "A_Evt_Set_Crafting_Rootwood_Haven",
@@ -64231,8 +63778,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Rootwood refuge"
+      }
     },
     {
       "id": "A_Evt_Set_Crafting_Sky_Wellspring",
@@ -64267,8 +63813,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Ciel Wellspring"
+      }
     },
     {
       "id": "A_Evt_Set_February_XXIII_Artifacts_of_Yore",
@@ -64298,8 +63843,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Artefacts de Yore"
+      }
     },
     {
       "id": "A_Evt_Set_February_XXIII_Endless_Pit",
@@ -64329,8 +63873,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Sans fin fosse"
+      }
     },
     {
       "id": "A_Evt_Set_February_XXIII_Gift_of_Ashni",
@@ -64365,8 +63908,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Cadeau de Ashni"
+      }
     },
     {
       "id": "A_Evt_Set_February_XXIII_Heart_of_Asim",
@@ -64401,8 +63943,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Cœur de Asim"
+      }
     },
     {
       "id": "A_Evt_Set_February_XXIII_Unearthed_History",
@@ -64432,8 +63973,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Unearthed History"
+      }
     },
     {
       "id": "A_Evt_Set_January_XXII_Enchanted_Crops",
@@ -64463,8 +64003,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Enchanté cultures"
+      }
     },
     {
       "id": "A_Evt_Set_January_XXII_Forbidden_Ruins",
@@ -64509,8 +64048,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Interdit ruines"
+      }
     },
     {
       "id": "A_Evt_Set_January_XXII_Magic_Dragon_Tamer",
@@ -64545,8 +64083,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Magie dragon dompteur"
+      }
     },
     {
       "id": "A_Evt_Set_January_XXII_Mystical_Dreams",
@@ -64576,8 +64113,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Mystique rêves"
+      }
     },
     {
       "id": "A_Evt_Set_January_XXII_Secluded_Pond",
@@ -64602,8 +64138,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Isolé étang"
+      }
     },
     {
       "id": "A_Evt_Set_January_XXII_Sorcerers_Feast",
@@ -64633,8 +64168,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Sorciers festin"
+      }
     },
     {
       "id": "A_Evt_Set_June_XXI_Fountain_Entrance",
@@ -64659,8 +64193,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Pilgrim's manoir fontaine entrée"
+      }
     },
     {
       "id": "A_Evt_Set_June_XXI_Galaxy_Plaza",
@@ -64685,8 +64218,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Pilgrim's place"
+      }
     },
     {
       "id": "A_Evt_Set_June_XXI_Pilgrims_Forge",
@@ -64716,8 +64248,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Pilgrim's forge"
+      }
     },
     {
       "id": "A_Evt_Set_June_XXI_Pilgrims_Manor",
@@ -64762,8 +64293,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Pilgrim's manoir"
+      }
     },
     {
       "id": "A_Evt_Set_June_XXI_Pilgrims_Stone_Mason",
@@ -64793,8 +64323,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Pilgrim's pierre maçon"
+      }
     },
     {
       "id": "A_Evt_Set_June_XXI_Pilgrims_Woodshop",
@@ -64824,8 +64353,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Pilgrim's menuiserie"
+      }
     },
     {
       "id": "A_Evt_Set_June_XXI_Tree_Entrance",
@@ -64850,8 +64378,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Pilgrim's manoir arbre entrée"
+      }
     },
     {
       "id": "A_Evt_Set_Scroll_Aquatic_XXIII_Bootleggers",
@@ -64886,8 +64413,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Bootleggers"
+      }
     },
     {
       "id": "A_Evt_Set_Scroll_Aquatic_XXIII_Hypnojelly",
@@ -64922,8 +64448,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Hypnojelly"
+      }
     },
     {
       "id": "A_Evt_Set_Scroll_Aquatic_XXIII_Sirens_Ballet",
@@ -64963,8 +64488,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Sirènes' ballet"
+      }
     },
     {
       "id": "A_Evt_Set_Scroll_Aquatic_XXIII_Skyfin_Rodeo",
@@ -65004,8 +64528,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Skyfin rodéo"
+      }
     },
     {
       "id": "A_Evt_Set_Scroll_Aquatic_XXIII_Wavecrest_Barrier",
@@ -65040,8 +64563,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Wavecrest barrière"
+      }
     },
     {
       "id": "A_Evt_Set_Scroll_Aquatic_XXIII_Windchasers_Finale",
@@ -65081,8 +64603,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Windchasers finale"
+      }
     },
     {
       "id": "A_Evt_Set_Seasons_XXVI_Azurefall_Backdrop",
@@ -65112,8 +64633,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Azurefall décor"
+      }
     },
     {
       "id": "A_Evt_Set_Seasons_XXVI_Bluewater_Serenade",
@@ -65143,8 +64663,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Bluewater sérénade"
+      }
     },
     {
       "id": "A_Evt_Set_Seasons_XXVI_Harp_Alcove",
@@ -65174,8 +64693,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Harpe alcôve"
+      }
     },
     {
       "id": "A_Evt_Set_Seasons_XXVI_Prima_Stage",
@@ -65205,8 +64723,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Prima scène"
+      }
     },
     {
       "id": "A_Evt_Set_Seasons_XXV_The_Blooming_Light",
@@ -65236,8 +64753,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "En fleurs lumière"
+      }
     },
     {
       "id": "A_Evt_Set_Seasons_XXV_The_Crowned_Arch",
@@ -65267,8 +64783,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Crowned arche"
+      }
     },
     {
       "id": "A_Evt_Set_Seasons_XXV_The_Quiet_Shade",
@@ -65298,8 +64813,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Paisible ombre"
+      }
     },
     {
       "id": "A_Evt_Set_Seasons_XXV_The_Sleeping_Root",
@@ -65329,8 +64843,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Endormi racine"
+      }
     },
     {
       "id": "A_Evt_Set_Shuffle_Garden_XXIV_Fiddlin_Foliage",
@@ -65360,8 +64873,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Fiddlin’ feuillage"
+      }
     },
     {
       "id": "A_Evt_Set_Shuffle_Garden_XXIV_Pollen_Pantry",
@@ -65391,8 +64903,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Pollen garde-manger"
+      }
     },
     {
       "id": "A_Evt_Set_Shuffle_Garden_XXIV_Pupa_Nest",
@@ -65422,8 +64933,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Chrysalide nid"
+      }
     },
     {
       "id": "A_Evt_Set_Shuffle_Garden_XXIV_Sentry_Post",
@@ -65458,8 +64968,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Sentinelle poste"
+      }
     },
     {
       "id": "A_Evt_Set_Shuffle_Garden_XXIV_The_Gilded_Jar",
@@ -65489,8 +64998,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Gilded bocal"
+      }
     },
     {
       "id": "A_Evt_Set_Shuffle_Garden_XXIV_The_High_Hive",
@@ -65535,8 +65043,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "High ruche"
+      }
     },
     {
       "id": "A_Evt_Set_Shuffle_Garden_XXVI_Boughsong_Assembling_Steps",
@@ -65576,8 +65083,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Assembling marches"
+      }
     },
     {
       "id": "A_Evt_Set_Shuffle_Garden_XXVI_Boughsong_Cueing_Stump",
@@ -65607,8 +65113,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Cueing souche"
+      }
     },
     {
       "id": "A_Evt_Set_Shuffle_Garden_XXVI_Boughsong_Drumming_Deck",
@@ -65643,8 +65148,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Drumming terrasse"
+      }
     },
     {
       "id": "A_Evt_Set_Shuffle_Garden_XXVI_Boughsong_Harping_Hollow",
@@ -65679,8 +65183,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Harping creux"
+      }
     },
     {
       "id": "A_Evt_Set_Shuffle_Garden_XXVI_Boughsong_Piping_Canopy",
@@ -65710,8 +65213,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Piping auvent"
+      }
     },
     {
       "id": "A_Evt_Set_Shuffle_Garden_XXV_Delta_Canal",
@@ -65746,8 +65248,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Delta canal"
+      }
     },
     {
       "id": "A_Evt_Set_Shuffle_Garden_XXV_Memory_Lattice",
@@ -65777,8 +65278,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Mémoire Lattice"
+      }
     },
     {
       "id": "A_Evt_Set_Shuffle_Garden_XXV_Menhiroks_Reverie",
@@ -65818,8 +65318,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Menhirok’s rêverie"
+      }
     },
     {
       "id": "A_Evt_Set_Shuffle_Garden_XXV_The_Flow_Engine",
@@ -65854,8 +65353,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Flow moteur"
+      }
     },
     {
       "id": "A_Evt_Set_Shuffle_Garden_XXV_The_Looming_Falls",
@@ -65885,8 +65383,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Looming chutes"
+      }
     },
     {
       "id": "A_Evt_Set_Shuffle_Postal_XXIV_A_Frosty_Fugue",
@@ -65916,8 +65413,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "A givré Fugue"
+      }
     },
     {
       "id": "A_Evt_Set_Shuffle_Postal_XXIV_Frostbeards_Monologue",
@@ -65952,8 +65448,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Frostbeard’s Monologue"
+      }
     },
     {
       "id": "A_Evt_Set_Shuffle_Postal_XXIV_Revelers_Banquet",
@@ -65988,8 +65483,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Fêtards' banquet"
+      }
     },
     {
       "id": "A_Evt_Set_Shuffle_Postal_XXIV_The_Cold_Corner",
@@ -66019,8 +65513,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Froid coin"
+      }
     },
     {
       "id": "A_Evt_Set_Tile_Mistyforest_XXIII_Endurance_Trials",
@@ -66050,8 +65543,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Endurance épreuves"
+      }
     },
     {
       "id": "A_Evt_Set_Tile_Mistyforest_XXIII_Lanterns_of_Contemplation",
@@ -66081,8 +65573,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Lanternes de contemplation"
+      }
     },
     {
       "id": "A_Evt_Set_Tile_Mistyforest_XXIII_Mirthful_Spirit",
@@ -66112,8 +65603,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Mirthful esprit"
+      }
     },
     {
       "id": "A_Evt_Set_Tile_Mistyforest_XXIII_Spooky_Tag_Game",
@@ -66143,8 +65633,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Effrayant Tag jeu"
+      }
     },
     {
       "id": "A_Evt_Sheep_Field",
@@ -66158,8 +65647,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Fruitful champs"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Shellhalls",
@@ -66173,8 +65661,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Eldrasil's sacré salles"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Shuffle_Garden_XXIII_Blossoming_Brute",
@@ -66188,8 +65675,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Épanoui Brute"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Shuffle_Garden_XXIII_Heavenly_Steed",
@@ -66203,8 +65689,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Céleste destrier"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Shuffle_Garden_XXIII_Mischievous_Fae",
@@ -66218,8 +65703,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Espiègle Fae"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Shuffle_Garden_XXIV_Banshee_Bramble",
@@ -66233,8 +65717,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Banshee ronce"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Shuffle_Garden_XXIV_Sweetcomb_Square",
@@ -66248,8 +65731,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Sweetcomb place"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Shuffle_Garden_XXVI_Carved_Idol_Stand",
@@ -66300,8 +65782,7 @@
             "26": 0
           }
         }
-      },
-      "nom_fr": "Sculpté idole stand"
+      }
     },
     {
       "id": "A_Evt_Shuffle_Garden_XXVI_Stringing_Roundhouse",
@@ -66352,8 +65833,7 @@
             "26": 0
           }
         }
-      },
-      "nom_fr": "Stringing Roundhouse"
+      }
     },
     {
       "id": "A_Evt_Shuffle_Garden_XXV_Drifting_Florist",
@@ -66367,8 +65847,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "À la dérive fleuriste"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Shuffle_Garden_XXV_The_Faux_Float",
@@ -66382,8 +65861,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Faux flotteur"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Shuffle_Garden_XXV_The_Rickety_Reaper",
@@ -66397,8 +65875,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Branlant faucheur"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Shuffle_Postal_XXIII_Adaptation_Workout",
@@ -66412,8 +65889,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Adaptation entraînement"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Shuffle_Postal_XXIII_Dancing_Blossom",
@@ -66427,8 +65903,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Dansant floraison"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Shuffle_Postal_XXIII_Winter_Logs",
@@ -66442,8 +65917,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Hiver bûches"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Shuffle_Postal_XXIV_Polar_Beats",
@@ -66457,8 +65931,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Polaire Beats"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Shuffle_Postal_XXIV_The_Discordant_Choir",
@@ -66472,8 +65945,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Discordant chœur"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Shuffle_Postal_XXVI_Runaway_Gift_Ramp",
@@ -66487,8 +65959,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Fugitif cadeau rampe"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Shuffle_Postal_XXV_Frostfire_Soup_Kitchen",
@@ -66539,8 +66010,7 @@
             "26": 0
           }
         }
-      },
-      "nom_fr": "Frostfire soupe cuisine"
+      }
     },
     {
       "id": "A_Evt_Shuffle_Postal_XXV_Glacier_Spa",
@@ -66554,8 +66024,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Glacier spa"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Shuffle_Postal_XXV_Skyshot_Springs",
@@ -66606,8 +66075,7 @@
             "26": 0
           }
         }
-      },
-      "nom_fr": "Skyshot sources"
+      }
     },
     {
       "id": "A_Evt_SignPostDark",
@@ -66621,8 +66089,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Sombre panneau"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_SleightForest",
@@ -66636,8 +66103,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "A sleighful de glace cubes"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_SnowHand",
@@ -66672,8 +66138,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Géant de main"
+      }
     },
     {
       "id": "A_Evt_Snow_Village",
@@ -66687,8 +66152,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Enneigé village"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Spire_Set_A_Endless_Scroll",
@@ -66723,8 +66187,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Sans fin parchemin"
+      }
     },
     {
       "id": "A_Evt_Spire_Set_A_Gum_Tree",
@@ -66754,8 +66217,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Gum arbre"
+      }
     },
     {
       "id": "A_Evt_Spire_Set_A_Mana_Plant",
@@ -66785,8 +66247,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Mana plante"
+      }
     },
     {
       "id": "A_Evt_Spire_Set_A_Moonstone_Gate",
@@ -66811,8 +66272,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Pierre de lune porte"
+      }
     },
     {
       "id": "A_Evt_Spire_Set_A_Moonstone_Library",
@@ -66852,8 +66312,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Pierre de lune bibliothèque"
+      }
     },
     {
       "id": "A_Evt_SquirrelTown",
@@ -66867,8 +66326,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Écureuil place"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_StatueWarriorsBronze",
@@ -66882,8 +66340,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Bronze gardes"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_StatueWarriorsSilver",
@@ -66897,8 +66354,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Argent gardes"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_StoneHengeBig",
@@ -66912,8 +66368,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Venar's rochers III"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_StoneHengeMedium",
@@ -66927,8 +66382,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Venar's rochers II"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_StoneHengeSmall",
@@ -66942,8 +66396,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Venar's rochers I"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Summer_XVIII_Bathroom",
@@ -66957,8 +66410,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Bains"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Summer_XVIII_Camping_Ground",
@@ -66972,8 +66424,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Festival camping terrain"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Summer_XVIII_Crowd_Ground",
@@ -67013,8 +66464,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Dansant terrain"
+      }
     },
     {
       "id": "A_Evt_Summer_XVIII_Elvees_Stage",
@@ -67028,8 +66478,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Elvees scène"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Summer_XVIII_Entrance",
@@ -67043,8 +66492,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Entrée zone"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Summer_XVIII_Ferris_Wheel",
@@ -67058,8 +66506,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Ferris roue"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Summer_XVIII_Grand_Prize_I",
@@ -67099,8 +66546,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "VIP salon"
+      }
     },
     {
       "id": "A_Evt_Summer_XVIII_Grand_Prize_II",
@@ -67140,8 +66586,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Lindworm zone"
+      }
     },
     {
       "id": "A_Evt_Summer_XVIII_Grand_Prize_III",
@@ -67181,8 +66626,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Principal scène"
+      }
     },
     {
       "id": "A_Evt_Summer_XVIII_Merchant",
@@ -67196,8 +66640,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Festival marchand"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Summer_XVIII_Monopteros",
@@ -67211,8 +66654,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Monopteros"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Summer_XVIII_Mosh_Pit",
@@ -67252,8 +66694,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Mosh fosse"
+      }
     },
     {
       "id": "A_Evt_Summer_XVIII_Mystical_Lace",
@@ -67267,8 +66708,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Mystique lac"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Summer_XVIII_Playground",
@@ -67282,8 +66722,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Orque aire de jeux"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Summer_XVIII_Poos_Place",
@@ -67297,8 +66736,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Smallest pièce"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Summer_XVIII_Solo_Stage",
@@ -67312,8 +66750,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Acrobat scène"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Summer_XVIII_Stretch_Limo",
@@ -67327,8 +66764,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Étirement carrosse"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Summer_XVIII_Techno_Tent",
@@ -67342,8 +66778,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Techno tente"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Summer_XVIII_Woodelvenstock",
@@ -67357,8 +66792,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Woodelvenstock"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Summer_XVII_1Grandprize",
@@ -67372,8 +66806,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Troupeaux rassemblement"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Summer_XVII_2Grandprize",
@@ -67387,8 +66820,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Grand vente aux enchères"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Summer_XVII_3Grandprize",
@@ -67402,8 +66834,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Confortable ferme"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Temp_Q1Goods",
@@ -67433,8 +66864,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Itinérant marchand I"
+      }
     },
     {
       "id": "A_Evt_Temp_Q2Goods",
@@ -67464,8 +66894,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Itinérant marchand II"
+      }
     },
     {
       "id": "A_Evt_Temp_Q3Goods",
@@ -67495,8 +66924,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Itinérant marchand III"
+      }
     },
     {
       "id": "A_Evt_Theater_Easter_XXIV_Eggnook",
@@ -67510,8 +66938,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Eggnook"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Theater_Easter_XXIV_Garden_of_Tales_and_Thorns",
@@ -67525,8 +66952,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Jardin de contes et épines"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Theater_Easter_XXIV_Peridot_Perch",
@@ -67540,8 +66966,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Peridot perchoir"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Theater_Easter_XXVI_Oracles_Chamber",
@@ -67555,8 +66980,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Oracles' chambre"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Theater_Easter_XXVI_Starseers_Platform",
@@ -67607,8 +67031,7 @@
             "26": 0
           }
         }
-      },
-      "nom_fr": "Starseer's plateforme"
+      }
     },
     {
       "id": "A_Evt_Theater_Easter_XXV_Cinderling",
@@ -67662,8 +67085,7 @@
           "format": "sign_percentage",
           "description": "Increases the damage dealt by your Units."
         }
-      },
-      "nom_fr": "Cinderling"
+      }
     },
     {
       "id": "A_Evt_Theater_Easter_XXV_Feather_Shrine",
@@ -67677,8 +67099,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Plume sanctuaire"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Theater_Easter_XXV_Painting_Tent",
@@ -67692,8 +67113,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Peinture tente"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Theater_Easter_XXV_Relic_Delver",
@@ -67707,8 +67127,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Relique Delver"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Theater_Yulecat_XXV_Autumn_Weave",
@@ -67722,8 +67141,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Automne tissage"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Theater_Yulecat_XXV_Harvest_Memory_Theater",
@@ -67737,8 +67155,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Récolte mémoire théâtre"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Theater_Yulecat_XXV_Nap_Hollow",
@@ -67752,8 +67169,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Sieste creux"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Theater_Yulecat_XXV_Nectar_Lodge",
@@ -67767,8 +67183,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Nectar gîte"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Theater_Zodiac_XXIII_Divine_Orrary",
@@ -67782,8 +67197,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Divin Orrery"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Theater_Zodiac_XXIII_Mirrors_of_the_Cosmos",
@@ -67797,8 +67211,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Miroirs de cosmos"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Theater_Zodiac_XXIII_Nebula_Passage",
@@ -67812,8 +67225,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Nébuleuse passage"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Theater_Zodiac_XXIV_Alcove_of_Sweet_Naps",
@@ -67827,8 +67239,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Alcôve de sucré siestes"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Theater_Zodiac_XXIV_Dreamers_Pillar",
@@ -67842,8 +67253,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Dreamers pilier"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Theater_Zodiac_XXVI_Stardust_Ink_Basin",
@@ -67857,8 +67267,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Poussière d'étoiles encre bassin"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Theater_Zodiac_XXV_Cosmic_Timekeeper",
@@ -67909,8 +67318,7 @@
             "26": 0
           }
         }
-      },
-      "nom_fr": "Cosmique Timekeeper"
+      }
     },
     {
       "id": "A_Evt_Theater_Zodiac_XXV_Fae_Falls",
@@ -67924,8 +67332,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Fae chutes"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Theater_Zodiac_XXV_Phantoms_Rest",
@@ -67939,8 +67346,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Fantôme de repos"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Tile_Amuni_XXIV_Mastabar_Cat_Cafe",
@@ -67954,8 +67360,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Masta-bar chat Café"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Tile_Amuni_XXIV_The_Feline_Feastery",
@@ -67969,8 +67374,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Félin Feastery"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Tile_Amuni_XXVI_Cascade_Aqueduct",
@@ -68021,8 +67425,7 @@
             "26": 0
           }
         }
-      },
-      "nom_fr": "Cascade aqueduc"
+      }
     },
     {
       "id": "A_Evt_Tile_Amuni_XXVI_Highstride_Lotus_Basin",
@@ -68036,8 +67439,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Highstride lotus bassin"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Tile_Amuni_XXV_Crystal_Pond",
@@ -68051,8 +67453,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Cristal étang"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Tile_Amuni_XXV_Dig_Site_Quarters",
@@ -68066,8 +67467,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Dig site quartiers"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Tile_Amuni_XXV_Travelling_Scriptorium",
@@ -68081,8 +67481,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Itinérant Scriptorium"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Tile_Mistyforest_XXIII_Gargantuan_Zombie",
@@ -68096,8 +67495,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Gargantuan zombie"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Tile_Mistyforest_XXIII_HideandSeek_Hollows",
@@ -68111,8 +67509,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Cache-cache-et-cherche cavités"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Tile_Mistyforest_XXIII_Pumpkins_Head_Rack",
@@ -68126,8 +67523,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Citrouille de tête étagère"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Tile_Mistyforest_XXIII_Wraith_Unicorn",
@@ -68141,8 +67537,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Wraith licorne"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Tile_Mistyforest_XXIV_Eternal_Rivals",
@@ -68156,8 +67551,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Éternel rivaux"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Tile_Mistyforest_XXIV_Nuisance_Burial_Service",
@@ -68171,8 +67565,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Nuisance funéraire service"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Tree_Enclosure",
@@ -68186,8 +67579,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Arbre enclos"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Tree_Enclosure_Blue",
@@ -68201,8 +67593,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Bleu arbre enclos"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Tree_Enclosure_Green",
@@ -68216,8 +67607,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Étincelant arbre enclos"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Tundra_Forest",
@@ -68231,8 +67621,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Pêche lieu"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_UnicornBlack",
@@ -68246,8 +67635,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Noir licorne"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_UnicornCrystal",
@@ -68261,8 +67649,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Cristal licorne"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_UnicornGoth",
@@ -68276,8 +67663,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Gothique licorne"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_UnicornRainbow",
@@ -68291,8 +67677,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Arc-en-ciel licorne"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_UnicornSilver",
@@ -68306,8 +67691,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Argent licorne"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Val_Balcony",
@@ -68321,8 +67705,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Gaelagil's balcon"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Val_Bridge",
@@ -68336,8 +67719,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Burukbrak's pont de amour"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Valentines_Wedding",
@@ -68351,8 +67733,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Mariage autel"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Valentines_Xix_Babies",
@@ -68366,8 +67747,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "A ferme et two bébé poussettes"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Venars_Rock",
@@ -68381,8 +67761,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Venar's spirituel nexus"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_WinterWell",
@@ -68417,8 +67796,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Gelé fontaine"
+      }
     },
     {
       "id": "A_Evt_Winter_1Crystal",
@@ -68432,8 +67810,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Gelé flamme bleu"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_1DailyReward",
@@ -68447,8 +67824,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Hiver étoile"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_1GrandPrize",
@@ -68462,8 +67838,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Flocons montagne"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_1Grave",
@@ -68477,8 +67852,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Forêt igloo"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_1Pond",
@@ -68492,8 +67866,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Lampion hiver étang"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_1Shrine",
@@ -68507,8 +67880,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Hiver sanctuaire"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_1Temple",
@@ -68522,8 +67894,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Temple de flamme"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_1Tree",
@@ -68537,8 +67908,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Père paillettes arbre"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_1Unicorn",
@@ -68552,8 +67922,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Gelé licorne"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_2Crystal",
@@ -68567,8 +67936,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Gelé flamme Orange"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_2DailyReward",
@@ -68582,8 +67950,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Gelé lac"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_2GrandPrize",
@@ -68597,8 +67964,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Château flocons"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_2Grave",
@@ -68612,8 +67978,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Gelé arbre souche magie"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_2Pond",
@@ -68627,8 +67992,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Hiver étang habitat"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_2Shrine",
@@ -68642,8 +68006,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Hiver forêt sanctuaire"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_2Temple",
@@ -68657,8 +68020,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Temple de gelé flamme"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_2Tree",
@@ -68672,8 +68034,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Père arbre de bonbon Canes"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_2Unicorn",
@@ -68687,8 +68048,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Bonbon canne licorne"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_3Crystal",
@@ -68702,8 +68062,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Gelé flamme Green"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_3DailyReward",
@@ -68717,8 +68076,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Boule de neige combat"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_3GrandPrize",
@@ -68732,8 +68090,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Tour de hiver roi"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_3Tree",
@@ -68747,8 +68104,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Gelé père arbre"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_3Unicorn",
@@ -68762,8 +68118,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Hiver cerf"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_4Crystal",
@@ -68777,8 +68132,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Gelé flamme violet"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_4DailyReward",
@@ -68792,8 +68146,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Paresseux bonhomme de neige"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_5DailyReward",
@@ -68807,8 +68160,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Igloo festival"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_Charming",
@@ -68822,8 +68174,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Enneigé charmant arbre"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_Cocoon",
@@ -68837,8 +68188,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Hiver Lampions"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_Garden",
@@ -68852,8 +68202,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Glacier jardin"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_XIX_Candy_Cane_Factory",
@@ -68867,8 +68216,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Bonbon canne fabrique"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_XIX_Chained_House",
@@ -68882,8 +68230,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Hanté maison de hiver"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_XIX_Crane",
@@ -68897,8 +68244,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Tonneau grue"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_XIX_Elvenade_Distributor",
@@ -68912,8 +68258,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Elvenade logistique centre"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_XIX_Ice_Track",
@@ -68927,8 +68272,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Glace toboggan"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_XIX_Lemonade_Brewery",
@@ -68942,8 +68286,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Elvenade brasserie"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_XIX_Three_Ghosts",
@@ -68957,8 +68300,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Fantômes de présent, passé, et avenir"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_XIX_Yeti_Conjurer",
@@ -68972,8 +68314,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Hiver conjuration"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_Xvii_1GrandPrize",
@@ -68987,8 +68328,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Gelé géants sanctuaire"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_Xvii_2GrandPrize",
@@ -69023,8 +68363,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Glace montagne troll"
+      }
     },
     {
       "id": "A_Evt_Winter_Xvii_3GrandPrize",
@@ -69038,8 +68377,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Glace géant Hag"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_Xviii_Advent_Candle",
@@ -69093,8 +68431,7 @@
           "format": "default",
           "description": "Gives additional Event Currency when collecting city treasures."
         }
-      },
-      "nom_fr": "Avent bougie"
+      }
     },
     {
       "id": "A_Evt_Winter_Xviii_Bird_Statue",
@@ -69108,8 +68445,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Sculpture de wonky gobelin cadeaux"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_Xviii_Candy_Hut",
@@ -69123,8 +68459,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Bonbon stand"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_Xviii_Christmas_Yeti",
@@ -69138,8 +68473,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Elvenade fabrique boutique"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_Xviii_Elvenate_Carriage",
@@ -69191,8 +68525,7 @@
           },
           "format": "default"
         }
-      },
-      "nom_fr": "Elvenade ravitaillement carrosse"
+      }
     },
     {
       "id": "A_Evt_Winter_Xviii_Ferris_Wheel",
@@ -69244,8 +68577,7 @@
           },
           "format": "default"
         }
-      },
-      "nom_fr": "Hiver Ferris roue"
+      }
     },
     {
       "id": "A_Evt_Winter_Xviii_Gingerbreadman",
@@ -69259,8 +68591,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Délicieux pain d'épices hommes"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_Xviii_Ice_Worm",
@@ -69311,8 +68642,7 @@
             "26": 0
           }
         }
-      },
-      "nom_fr": "Glace Lindworm"
+      }
     },
     {
       "id": "A_Evt_Winter_Xviii_Iceskaters",
@@ -69326,8 +68656,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Glace patinoire"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_Xviii_Set_A_Christmas_Fan",
@@ -69362,8 +68691,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Traîneau manège"
+      }
     },
     {
       "id": "A_Evt_Winter_Xviii_Set_A_Elvenade",
@@ -69398,8 +68726,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Elvenade stand"
+      }
     },
     {
       "id": "A_Evt_Winter_Xviii_Set_A_Ice_Tree",
@@ -69439,8 +68766,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Gel sculpté Noël arbre"
+      }
     },
     {
       "id": "A_Evt_Winter_Xviii_Set_A_Market_Stalls",
@@ -69470,8 +68796,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Marché étals"
+      }
     },
     {
       "id": "A_Evt_Winter_Xviii_Set_A_Stalls_Backside",
@@ -69501,8 +68826,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Hiver foire"
+      }
     },
     {
       "id": "A_Evt_Winter_Xviii_Set_B_Goblin_Factory",
@@ -69532,8 +68856,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Yéti Santas Noël fabrique"
+      }
     },
     {
       "id": "A_Evt_Winter_Xviii_Set_B_Ice_Ship",
@@ -69563,8 +68886,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Écurie de neige hibou"
+      }
     },
     {
       "id": "A_Evt_Winter_Xviii_Set_B_Owls",
@@ -69594,8 +68916,7 @@
             }
           ]
         }
-      },
-      "nom_fr": "Beffroi hiboux"
+      }
     },
     {
       "id": "A_Evt_Winter_Xviii_Snow_Pharaoh",
@@ -69609,8 +68930,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Neige sculpture"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Winter_Xviii_Yeti_Castle",
@@ -69624,8 +68944,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Yéti quartiers"
+      "details_bonus": null
     },
     {
       "id": "A_Evt_Wishing_Well",
@@ -71559,8 +70878,7 @@
             ]
           }
         ]
-      },
-      "nom_fr": "À souhaits puits"
+      }
     },
     {
       "id": "A_Evt_WonkyWalters",
@@ -71574,8 +70892,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Wonky Walters"
+      "details_bonus": null
     },
     {
       "id": "A_Sale_RedForest",
@@ -71589,8 +70906,7 @@
       "duree_bonus": null,
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
-      "details_bonus": null,
-      "nom_fr": "Rouge forêt"
+      "details_bonus": null
     },
     {
       "id": "B_Guardian_XXVI_Lutrion_the_Gleamkeeper",
@@ -71619,8 +70935,7 @@
           "format": "default",
           "description": "Gives a chance to double the daily exclusive reward collected from an event."
         }
-      },
-      "nom_fr": "Lutrion Gleamkeeper"
+      }
     },
     {
       "id": "B_Guardian_XXVI_Ursalith_the_Ascendant",
@@ -71649,8 +70964,7 @@
           "format": "default",
           "description": "Increases Spirit Essence gained from won Magical Barrier encounters in the Spire."
         }
-      },
-      "nom_fr": "Ursalith ascendant"
+      }
     },
     {
       "id": "B_Guardian_XXVI_Zeraphis_the_Highstride",
@@ -71679,8 +70993,7 @@
           "format": "default",
           "description": "Reduces Fellowship Adventure quest requirements."
         }
-      },
-      "nom_fr": "Zeraphis Highstride"
+      }
     },
     {
       "id": "B_Guardian_XXV_Naturion_the_Awakened",
@@ -71709,8 +71022,7 @@
           "format": "default",
           "description": "Gives additional event currency per finished sequential or episodic event quest while the effect is active."
         }
-      },
-      "nom_fr": "Naturion éveillé"
+      }
     }
   ],
   "statistiques": {
@@ -71718,8 +71030,6 @@
     "bonus_ensemble": 130,
     "effets_temporaires": 89,
     "effets_alimentation": 21,
-    "recompenses_ponderees": 9,
-    "noms_fr_proposes": 688,
-    "noms_fr_identiques_anglais": 30
+    "recompenses_ponderees": 9
   }
 }
