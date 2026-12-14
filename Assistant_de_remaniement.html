@@ -730,9 +730,12 @@ function openPanel(key){
  document.getElementById('lblAll').style.display=t.count>1?'block':'none';
  document.getElementById('fApplyAll').checked=false;
  document.getElementById('fName').value=t.name;
- document.getElementById('fUnlockLibrary').checked=false;
- document.getElementById('panelFields').disabled=true;
- appliquerVerrouFiche(false);
+ // Une fiche reconnue et renseignée par la bibliothèque est verrouillée par défaut.
+ // Le joueur peut la déverrouiller explicitement pour corriger ou personnaliser ses données.
+ const verrouillee=!!INDEX_BIBLIOTHEQUE_BATIMENTS[key];
+ document.getElementById('fUnlockLibrary').checked=!verrouillee;
+ document.getElementById('panelFields').disabled=verrouillee;
+ appliquerVerrouFiche(!verrouillee);
  document.getElementById('fFamily').value=(t.family==='Culture')?(t.needsRoad?'Culture (/Résidentiel)':'Culture (/Résidentiel) Autonome'):(t.family||'');
  document.getElementById('fRoad').value=t.needsRoad?'true':'false';
  document.getElementById('fLevel').value=sb?sb.level:(t.level||1);
