@@ -693,14 +693,23 @@ function buildList(){
  refreshCheminList();
 }
 
-function appliquerVerrouBibliotheque(protegee){
- const debloque=document.getElementById('fUnlockLibrary').checked;
- for(const id of ['fName','fFamily','fRoad','fW','fH']){
-  const el=document.getElementById(id);el.disabled=protegee&&!debloque;el.style.opacity=el.disabled?'0.72':'1';
- }
- document.getElementById('libraryLockInfo').textContent=protegee?(debloque?'Correction autorisée : vos modifications seront enregistrées uniquement dans votre navigateur.':'Les renseignements provenant de la bibliothèque sont protégés. Cochez « Débloquer pour correction » pour les modifier.'):'Cette fiche ne dispose pas de données protégées provenant de la bibliothèque.';
+function ficheIssueBibliotheque(t){
+ return !!(t&&(t.referenceBibliotheque||(selectedType&&INDEX_BIBLIOTHEQUE_BATIMENTS[selectedType])));
 }
-document.getElementById('fUnlockLibrary').addEventListener('change',()=>{const t=selectedType&&types[selectedType];if(t)appliquerVerrouBibliotheque(!!t.referenceBibliotheque)});
+function appliquerVerrouBibliotheque(protegee, debloque){
+ const autorise=!protegee||!!debloque;
+ for(const id of ['fName','fFamily','fRoad','fW','fH']){
+  const el=document.getElementById(id);
+  el.disabled=!autorise;
+  el.style.opacity=el.disabled?'0.72':'1';
+  el.style.cursor=el.disabled?'not-allowed':'';
+ }
+ document.getElementById('libraryLockInfo').textContent=protegee?(autorise?'Correction autorisée : vos modifications seront enregistrées uniquement dans votre navigateur.':'Les renseignements provenant de la bibliothèque sont protégés. Cochez « Débloquer pour correction » pour les modifier.'):'Cette fiche ne dispose pas de données protégées provenant de la bibliothèque.';
+}
+document.getElementById('fUnlockLibrary').addEventListener('change',e=>{
+ const t=selectedType&&types[selectedType];
+ appliquerVerrouBibliotheque(ficheIssueBibliotheque(t),e.currentTarget.checked);
+});
 
 function openPanel(key){
  const t=types[key];if(!t)return;selectedType=key;
@@ -715,7 +724,7 @@ function openPanel(key){
  document.getElementById('fApplyAll').checked=false;
  document.getElementById('fName').value=t.name;
  document.getElementById('fUnlockLibrary').checked=false;
- appliquerVerrouBibliotheque(!!t.referenceBibliotheque);
+ appliquerVerrouBibliotheque(ficheIssueBibliotheque(t),false);
  document.getElementById('fFamily').value=(t.family==='Culture')?(t.needsRoad?'Culture (/Résidentiel)':'Culture (/Résidentiel) Autonome'):(t.family||'');
  document.getElementById('fRoad').value=t.needsRoad?'true':'false';
  document.getElementById('fLevel').value=sb?sb.level:(t.level||1);
@@ -734,7 +743,7 @@ document.getElementById('btnSaveType').onclick=()=>{
  if(!fam){alert('Choisis une catégorie.');return;}
  pushUndo();
  // --- ce qui concerne TOUS les bâtiments du type : nom, catégorie, « relier à l'HdV »
- const correctionBibliotheque=!t.referenceBibliotheque||document.getElementById('fUnlockLibrary').checked;
+ const correctionBibliotheque=!ficheIssueBibliotheque(t)||document.getElementById('fUnlockLibrary').checked;
  if(correctionBibliotheque){t.name=document.getElementById('fName').value||t.name;t.family=fam;}
  if(correctionBibliotheque)t.needsRoad=document.getElementById('fRoad').value==='true';
  // --- ce qui est propre à UN bâtiment : niveau, taille, verrouillage, dates
