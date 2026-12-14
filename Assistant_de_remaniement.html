@@ -695,7 +695,7 @@ function buildList(){
 
 function appliquerVerrouBibliotheque(protegee){
  const debloque=document.getElementById('fUnlockLibrary').checked;
- for(const id of ['fName','fFamily','fW','fH']){
+ for(const id of ['fName','fFamily','fRoad','fW','fH']){
   const el=document.getElementById(id);el.disabled=protegee&&!debloque;el.style.opacity=el.disabled?'0.72':'1';
  }
  document.getElementById('libraryLockInfo').textContent=protegee?(debloque?'Correction autorisée : vos modifications seront enregistrées uniquement dans votre navigateur.':'Les renseignements provenant de la bibliothèque sont protégés. Cochez « Débloquer pour correction » pour les modifier.'):'Cette fiche ne dispose pas de données protégées provenant de la bibliothèque.';
@@ -736,7 +736,7 @@ document.getElementById('btnSaveType').onclick=()=>{
  // --- ce qui concerne TOUS les bâtiments du type : nom, catégorie, « relier à l'HdV »
  const correctionBibliotheque=!t.referenceBibliotheque||document.getElementById('fUnlockLibrary').checked;
  if(correctionBibliotheque){t.name=document.getElementById('fName').value||t.name;t.family=fam;}
- t.needsRoad=document.getElementById('fRoad').value==='true';
+ if(correctionBibliotheque)t.needsRoad=document.getElementById('fRoad').value==='true';
  // --- ce qui est propre à UN bâtiment : niveau, taille, verrouillage, dates
  const nl=Math.max(1,Math.min(35,parseInt(document.getElementById('fLevel').value)||1));
  const lk=document.getElementById('fLocked').checked;
