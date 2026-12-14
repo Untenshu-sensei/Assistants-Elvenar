@@ -403,9 +403,13 @@ function siblingMemory(entityId){
  try{
   const mem=readTypeMemory(),base=baseEntityId(entityId);
   if(!base)return null;
-  for(const k in mem){
-   if(k!==entityId&&baseEntityId(k)===base){const v=Object.assign({},mem[k]);v.configured=false;return v}
-  }
+  const candidats=Object.keys(mem).filter(k=>k!==entityId&&baseEntityId(k)===base);
+  /* Une seule fiche correspondante : reprise automatique.
+     Plusieurs fiches possibles : aucune sélection arbitraire, le rapprochement reste à vérifier. */
+  if(candidats.length!==1)return null;
+  const v=Object.assign({},mem[candidats[0]]);
+  v.configured=true;
+  return v;
  }catch(e){}
  return null;
 }
