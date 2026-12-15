@@ -127,7 +127,7 @@ body{overflow:hidden;touch-action:none;font-family:sans-serif}
 <span id="panelTitle" style="flex:0 1 auto;min-width:0;">Bâtiment</span>
 <span style="position:relative;z-index:30;display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;margin:0;padding:5px 4px;color:#ffd27a;font-size:11px;white-space:nowrap;cursor:pointer;">
 <input type="checkbox" id="fUnlockLibrary" aria-label="Débloquer les renseignements de la fiche" title="Cochez pour autoriser la saisie et la modification de tous les champs de la fiche. Décochez pour tout verrouiller." onchange="document.getElementById('panelFields').disabled=!this.checked" style="position:relative;z-index:31;display:inline-block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;appearance:checkbox;-webkit-appearance:checkbox;width:17px!important;height:17px!important;min-width:17px;margin:0!important;padding:0!important;accent-color:#ffd27a;cursor:pointer;">
-<label for="fUnlockLibrary" style="display:inline!important;position:relative;z-index:31;margin:0!important;padding:0!important;color:#ffd27a!important;cursor:pointer;pointer-events:auto;">Débloquer</label>
+<label for="fUnlockLibrary" style="display:inline!important;position:relative;z-index:31;margin:0!important;padding:0!important;color:#ffd27a!important;cursor:pointer;pointer-events:auto;">Débloquer la fiche</label>
 </span>
 </h3>
 <div class="info" id="panelInfo"></div>
@@ -137,7 +137,7 @@ body{overflow:hidden;touch-action:none;font-family:sans-serif}
 <input id="fNameEn" type="hidden" aria-hidden="true">
 <label>Nom en français</label>
 <input id="fName" placeholder="Saisir le nom français du bâtiment">
-<div id="libraryLockInfo" style="font-size:11px;color:#aebbd0;margin:3px 0 8px;line-height:1.4;">Les renseignements provenant de la bibliothèque sont protégés. Cochez « Débloquer pour correction » pour les modifier.</div>
+<div id="libraryLockInfo" style="font-size:11px;color:#aebbd0;margin:3px 0 8px;line-height:1.4;">Les renseignements provenant de la bibliothèque sont protégés. Cochez « Débloquer la fiche » pour les modifier.</div>
 <label>Catégorie</label>
 <select id="fFamily">
 <option value="">Choisir une catégorie</option>
@@ -840,7 +840,7 @@ function appliquerVerrouFiche(debloque){
  });
  document.getElementById('libraryLockInfo').textContent=autorise
   ?'Fiche déverrouillée : vous pouvez renseigner ou corriger tous les champs. Vos modifications restent personnelles dans votre navigateur.'
-  :'Fiche verrouillée : cochez « Débloquer » pour pouvoir renseigner ou modifier les champs.';
+  :'Fiche verrouillée : cochez « Débloquer la fiche » pour pouvoir renseigner ou modifier les champs.';
 }
 document.getElementById('fUnlockLibrary').addEventListener('change',e=>{
  appliquerVerrouFiche(e.currentTarget.checked);
@@ -879,7 +879,7 @@ function openPanel(key){
 document.getElementById('btnSaveType').onclick=()=>{
  if(!selectedType||!types[selectedType])return;
  if(!document.getElementById('fUnlockLibrary').checked){
-  flash('Fiche verrouillée : cochez « Débloquer » avant de modifier ou d’enregistrer les renseignements.');
+  flash('Fiche verrouillée : cochez « Débloquer la fiche » avant de modifier ou d’enregistrer les renseignements.');
   return;
  }
  const t=types[selectedType];
