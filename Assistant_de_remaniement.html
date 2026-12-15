@@ -537,12 +537,12 @@ function envoyerContributionsAvantFermeture(){
   try{navigator.sendBeacon(CONTRIBUTIONS_API_URL+'/contributions',new Blob([JSON.stringify(propre)],{type:'text/plain;charset=UTF-8'}));}catch(e){}
  }
 }
-function proposerContributionBatiment(entityId,level,width,height,category,needsRoad,temp,nameEn,nameFr,stage){
+function proposerContributionBatiment(entityId,level,width,height,category,needsRoad,temp,nameEn,nameFr){
  if(!CONTRIBUTIONS_API_URL)return;
  const ref=INDEX_BIBLIOTHEQUE_BATIMENTS[String(entityId)]||{};
- const name_en=String(entityId); // Référence unique du bâtiment, récupérée automatiquement depuis l'identifiant affiché en haut de la fiche.
+ const name_en=(typeof nameEn==='string'&&nameEn.trim())?nameEn.trim():nomOrigineBatiment(null,entityId);
  const submission_key=cleSoumissionContribution(entityId,level);
- const item={submission_key,entity_id:String(entityId),name_en:name_en||null,name_fr:(typeof nameFr==='string'&&nameFr.trim())?nameFr.trim():null,level:Number(level)||1,width:width===null?null:Number(width),height:height===null?null:Number(height),category:category||null,needs_road:typeof needsRoad==='boolean'?needsRoad:null,temp:typeof temp==='boolean'?temp:null,stage:stage===null||stage===undefined?null:Number(stage)};
+ const item={submission_key,entity_id:String(entityId),name_en:name_en||null,name_fr:(typeof nameFr==='string'&&nameFr.trim())?nameFr.trim():null,level:Number(level)||1,width:width===null?null:Number(width),height:height===null?null:Number(height),category:category||null,needs_road:typeof needsRoad==='boolean'?needsRoad:null,temp:typeof temp==='boolean'?temp:null};
  const file=lireFileContributions();
  const index=file.findIndex(x=>x&&x.submission_key===submission_key);
  if(index>=0)file[index]=Object.assign({},file[index],item);else file.push(item);
@@ -969,7 +969,7 @@ document.getElementById('btnSaveType').onclick=()=>{
   t.configured=ficheEstRenseignee(t);
  computeGrid();buildList();updateStats();draw();saveToStorage();
  // La contribution commune ne contient ni le nom personnel, ni la cité, ni les positions.
- proposerContributionBatiment(selectedType,nl,dimensionsKnown?w:null,dimensionsKnown?h:null,fam,t.needsRoad,tp,t.nameEn,t.nameFr||null,etape);
+ proposerContributionBatiment(selectedType,nl,dimensionsKnown?w:null,dimensionsKnown?h:null,fam,t.needsRoad,tp,t.nameEn,t.nameFr||null);
  if(saisieObligatoireEnCours){ouvrirFicheObligatoireSuivante();}
  else openPanel(selectedType);
  flash(all?"✅ Enregistré pour les "+same.length+" bâtiments de ce type.":"✅ Enregistré pour ce bâtiment seulement (les autres du même type ne changent pas).");
