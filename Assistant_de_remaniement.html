@@ -465,7 +465,7 @@ async function transmettreContribution(item,keepalive){
 }
 async function envoyerContributionsEnAttente(keepalive){
  const file=lireFileContributions(),reste=[];
- for(const item of file){if(!(await transmettreContribution(item,keepalive)))reste.push(item);}
+ for(const item of file){const propre=Object.assign({},item);delete propre.pseudo;delete propre.contributor_hash;if(!(await transmettreContribution(propre,keepalive)))reste.push(propre);}
  enregistrerFileContributions(reste);
 }
 function proposerContributionBatiment(entityId,level,width,height,category,needsRoad,temp){
