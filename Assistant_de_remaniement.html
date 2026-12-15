@@ -440,6 +440,7 @@ const BIBLIOTHEQUE_PRETE = fetch(new URL('bibliotheque_batiments.json', document
      if(typeof item.category==='string'&&item.category)f.categorie_fr=item.category;
      if(item.needs_road===0||item.needs_road===1)f.needsRoad=!!item.needs_road;
       if(item.temp===0||item.temp===1)f.temp=!!item.temp;
+      if(item.temp===0||item.temp===1)f.temp=!!item.temp;
     });
    }
   }catch(err){console.warn('Bibliothèque commune momentanément indisponible :',err);}
