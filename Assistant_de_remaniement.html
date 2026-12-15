@@ -73,7 +73,8 @@ body{overflow:hidden;touch-action:none;font-family:sans-serif}
 #panel h3{padding-right:34px}
 #panel{padding:9px;font-size:12px}
 /* Saisie obligatoire : la fiche occupe l'écran et la cité reste inaccessible jusqu'à son traitement. */
-body.saisie-obligatoire #toolbar,body.saisie-obligatoire #list,body.saisie-obligatoire #canvas{visibility:hidden!important;pointer-events:none!important}
+body.saisie-obligatoire{touch-action:pan-y}
+body.saisie-obligatoire #toolbar,body.saisie-obligatoire #list,body.saisie-obligatoire #canvas,body.saisie-obligatoire #multiBar,body.saisie-obligatoire #progress,body.saisie-obligatoire #saveBadge,body.saisie-obligatoire #tooltip{visibility:hidden!important;pointer-events:none!important}
 body.saisie-obligatoire #panel{display:block!important;inset:0;width:100vw;height:100vh;height:100dvh;max-height:none;overflow-y:auto;overflow-x:hidden;padding:clamp(16px,3vw,36px);z-index:10000;touch-action:pan-y;overscroll-behavior:contain}
 body.saisie-obligatoire #panel h3{max-width:900px;margin:12px auto 16px!important;font-size:clamp(20px,2.4vw,28px);padding-right:48px}
 body.saisie-obligatoire #panel .info,body.saisie-obligatoire #panel #panelFields{display:block;max-width:900px;margin-left:auto;margin-right:auto}
