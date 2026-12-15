@@ -137,7 +137,7 @@ export default {
              category = COALESCE(excluded.category, contributions_v2.category),
              needs_road = COALESCE(excluded.needs_road, contributions_v2.needs_road),
              temp = COALESCE(excluded.temp, contributions_v2.temp),
-             stage = COALESCE(excluded.stage, contributions_v2.stage),
+             stage = excluded.stage,
              submitted_at = CURRENT_TIMESTAMP`
         ).bind(entity_id, name_en, name_fr, submission_key, level, width, height, category, needs_road, temp, stage).run();
 
