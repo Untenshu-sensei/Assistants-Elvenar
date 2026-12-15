@@ -18,7 +18,7 @@ button.refuse{background:#8b3434}button:disabled{opacity:.5;cursor:wait}
 </head>
 <body><main>
 <h1>Administration de la bibliothèque</h1>
-<p>Les propositions restent privées. Rien n'est publié sans ton approbation.</p>
+<p>Les propositions sont anonymes et restent privées. Rien n'est publié sans ton approbation.</p>
 <div class="bar">
 <input id="password" type="password" autocomplete="current-password" placeholder="Mot de passe administrateur">
 <button id="connect">Afficher les propositions</button>
@@ -45,7 +45,7 @@ async function load(){
   const r=await fetch(API+"/admin/contributions",{headers:auth()});
   const d=await r.json();
   if(!r.ok)throw new Error(d.error||"Erreur de connexion.");
-  message.textContent=d.proposals.length+" proposition(s) en attente. Seuils indicatifs : 5 et 10 joueurs distincts ; aucune publication automatique.";
+  message.textContent=d.proposals.length+" proposition(s) en attente. Les nombres indiquent les propositions anonymes concordantes ; ils ne prouvent pas le nombre de personnes distinctes. Aucune publication automatique.";
   if(!d.proposals.length){list.innerHTML='<div class="empty">Aucune proposition à examiner.</div>';return}
   list.innerHTML=d.proposals.map((p,i)=>{
    const n=Number(p.supporters)||0;
@@ -56,8 +56,8 @@ async function load(){
      :'<span class="meta">Encore peu de confirmations (moins de 5)</span>';
    return '<article class="proposal"><strong>'+esc(p.entity_id)+'</strong> — niveau '+esc(p.level)+
    '<div class="meta">Dimensions : '+esc(p.width)+' × '+esc(p.height)+' | Catégorie : '+esc(p.category)+
-   ' | Route nécessaire : '+(p.needs_road?'Oui':'Non')+'</div><p><strong>'+esc(n)+
-   ' joueur(s) distinct(s)</strong> ont proposé cette caractéristique.<br>'+niveau+
+   ' | Route nécessaire : '+(p.needs_road===1?'Oui':p.needs_road===0?'Non':'À renseigner')+' | Temporaire : '+(p.temp===1?'Oui':p.temp===0?'Non':'À renseigner')+'</div><p><strong>'+esc(n)+
+   ' proposition(s) anonyme(s)</strong> concordent sur cette caractéristique.<br>'+niveau+
    '</p><div class="actions">'+
    '<button data-action="approve" data-index="'+i+'">Approuver et publier</button>'+
    '<button class="refuse" data-action="reject" data-index="'+i+'">Refuser</button></div></article>';
