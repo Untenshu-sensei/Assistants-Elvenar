@@ -155,7 +155,7 @@ body{overflow:hidden;touch-action:none;font-family:sans-serif}
 <option value="Chemin d'ensemble">Chemin d'ensemble</option>
 </select>
 <label>Relier à l'HdV ?</label>
-<select id="fRoad"><option value="true">Oui</option><option value="false">Non</option></select>
+<select id="fRoad"><option value="">À renseigner</option><option value="true">Oui</option><option value="false">Non</option></select>
 <div style="margin-top:10px;padding:6px 8px;border-left:3px solid #2ecc71;background:rgba(46,204,113,.08);font-size:12px;"><b>Ce bâtiment seulement</b> <span id="qui" style="opacity:.85"></span></div>
 <label>Niveau du bâtiment</label>
 <input id="fLevel" type="number" min="1" max="35" value="1">
@@ -166,7 +166,7 @@ body{overflow:hidden;touch-action:none;font-family:sans-serif}
 </div>
 <div class="row"><div><label>Largeur</label><input id="fW" type="number" min="1" max="20" value="1"></div><div><label>Hauteur</label><input id="fH" type="number" min="1" max="20" value="1"></div></div>
 <label>Temporaire ?</label>
-<select id="fTemp"><option value="false">Non</option><option value="true">Oui</option></select>
+<select id="fTemp"><option value="">À renseigner</option><option value="false">Non</option><option value="true">Oui</option></select>
 <label>Date et heure de départ</label>
 <input id="fStartDate" type="datetime-local">
 <label>Durée du bonus (en heures)</label>
@@ -461,16 +461,14 @@ async function transmettreContribution(item,keepalive){
  }catch(e){return false;}
 }
 async function envoyerContributionsEnAttente(keepalive){
- const pseudo=pseudoContributeur();if(!pseudo)return;
  const file=lireFileContributions(),reste=[];
- for(const item of file){if(!(await transmettreContribution(Object.assign({},item,{pseudo:pseudo}),keepalive)))reste.push(item);}
+ for(const item of file){if(!(await transmettreContribution(item,keepalive)))reste.push(item);}
  enregistrerFileContributions(reste);
 }
-function proposerContributionBatiment(entityId,level,width,height,category,needsRoad){
- const pseudo=pseudoContributeur();
- if(!CONTRIBUTIONS_API_URL||!pseudo)return;
- const item={pseudo:pseudo,entity_id:String(entityId),level:Number(level),width:Number(width),height:Number(height),category:String(category||'Non classé'),needs_road:!!needsRoad};
- const file=lireFileContributions().filter(x=>!(x.entity_id===item.entity_id&&Number(x.level)===item.level));
+function proposerContributionBatiment(entityId,level,width,height,category,needsRoad,temp){
+ if(!CONTRIBUTIONS_API_URL)return;
+ const item={entity_id:String(entityId),level:Number(level),width:width===null?null:Number(width),height:height===null?null:Number(height),category:category||null,needs_road:typeof needsRoad==='boolean'?needsRoad:null,temp:typeof temp==='boolean'?temp:null};
+ const file=lireFileContributions();
  file.push(item);enregistrerFileContributions(file);
  envoyerContributionsEnAttente(false);
 }
@@ -652,16 +650,19 @@ function loadCity(data,savedConfigs,savedPositions,savedRoadList,savedAreas,save
   const mem = Object.assign({},ficheReference,ficheIntegree,ficheVoisine,ficheLocale);
   mem.sizes = Object.assign({},ficheReference.sizes||{},ficheIntegree.sizes||{},ficheVoisine.sizes||{},ficheLocale.sizes||{});
   const ms = (mem.sizes && mem.sizes[level]) || null;
-  const realW = Number(ms&&ms.w) || Number(mem.w) || Number(s.width) || Number(s.w) || 1;
-  const realH = Number(ms&&ms.h) || Number(mem.h) || Number(s.height) || Number(s.h) || 1;
+  const sourceW=Number(ms&&ms.w)||Number(mem.w)||Number(s.width)||Number(s.w)||0;
+  const sourceH=Number(ms&&ms.h)||Number(mem.h)||Number(s.height)||Number(s.h)||0;
+  const dimensionsKnown=sourceW>0&&sourceH>0;
+  const realW=dimensionsKnown?sourceW:1;
+  const realH=dimensionsKnown?sourceH:1;
   const realFam = mem.family || (isRoad ? 'Rue' : (isOffGrid ? 'Donjon' : ''));
   
-  const b={id:uniqueId,entityId:entityId,referenceBibliotheque:!!INDEX_BIBLIOTHEQUE_BATIMENTS[entityId]||!!mem.referenceBibliotheque,x:x,y:y,w:realW,h:realH,nextW:realW,nextH:realH,name:mem.name||entityId,type:type,level:level,needsRoad:mem.needsRoad!==undefined?mem.needsRoad:!isRoad,temp:mem.temp||false,duration:mem.duration||0,startDate:mem.startDate||'',aUnBonus:mem.aUnBonus??null,dureesBonusSecondes:mem.dureesBonusSecondes||[],detailsBonus:mem.detailsBonus||null,raceBibliotheque:mem.race||null,typeBibliotheque:mem.typeBibliotheque||null,color:'#7f8c8d',isRoad:isRoad,family:realFam,locked:locked};
+  const b={id:uniqueId,entityId:entityId,referenceBibliotheque:!!INDEX_BIBLIOTHEQUE_BATIMENTS[entityId]||!!mem.referenceBibliotheque,x:x,y:y,w:realW,h:realH,dimensionsKnown:dimensionsKnown,nextW:realW,nextH:realH,name:mem.name||entityId,type:type,level:level,needsRoad:mem.needsRoad!==undefined?mem.needsRoad:!isRoad,temp:mem.temp||false,duration:mem.duration||0,startDate:mem.startDate||'',aUnBonus:mem.aUnBonus??null,dureesBonusSecondes:mem.dureesBonusSecondes||[],detailsBonus:mem.detailsBonus||null,raceBibliotheque:mem.race||null,typeBibliotheque:mem.typeBibliotheque||null,color:'#7f8c8d',isRoad:isRoad,family:realFam,locked:locked};
   b.color=colorForBuilding(b);
   buildings.push(b);
 
   if(!types[entityId]){
-   types[entityId]={key:entityId,referenceBibliotheque:!!INDEX_BIBLIOTHEQUE_BATIMENTS[entityId]||!!mem.referenceBibliotheque,name:mem.name||entityId,type:type,level:level,w:realW,h:realH,nextW:realW,nextH:realH,needsRoad:mem.needsRoad!==undefined?mem.needsRoad:!isRoad,temp:mem.temp||false,duration:mem.duration||0,startDate:'',aUnBonus:mem.aUnBonus??null,dureesBonusSecondes:mem.dureesBonusSecondes||[],detailsBonus:mem.detailsBonus||null,raceBibliotheque:mem.race||null,typeBibliotheque:mem.typeBibliotheque||null,count:0,configured:mem.configured||false,family:realFam,locked:locked}
+   types[entityId]={key:entityId,referenceBibliotheque:!!INDEX_BIBLIOTHEQUE_BATIMENTS[entityId]||!!mem.referenceBibliotheque,name:mem.name||entityId,type:type,level:level,w:realW,h:realH,nextW:realW,nextH:realH,needsRoad:mem.needsRoad!==undefined?mem.needsRoad:!isRoad,temp:mem.temp||false,duration:mem.duration||0,startDate:'',aUnBonus:mem.aUnBonus??null,dureesBonusSecondes:mem.dureesBonusSecondes||[],detailsBonus:mem.detailsBonus||null,raceBibliotheque:mem.race||null,typeBibliotheque:mem.typeBibliotheque||null,count:0,configured:mem.configured||false,dimensionsKnown:dimensionsKnown,family:realFam,locked:locked}
   }
   types[entityId].count++;
  }
@@ -798,12 +799,12 @@ function openPanel(key){
  document.getElementById('panelFields').disabled=verrouillee;
  appliquerVerrouFiche(!verrouillee);
  document.getElementById('fFamily').value=(t.family==='Culture')?(t.needsRoad?'Culture (/Résidentiel)':'Culture (/Résidentiel) Autonome'):(t.family||'');
- document.getElementById('fRoad').value=t.needsRoad?'true':'false';
+ document.getElementById('fRoad').value=t.needsRoad===true?'true':t.needsRoad===false?'false':'';
  document.getElementById('fLevel').value=sb?sb.level:(t.level||1);
  document.getElementById('fLocked').checked=sb?!!sb.locked:(t.locked||false);
  document.getElementById('fW').value=sb?sb.w:t.w;
  document.getElementById('fH').value=sb?sb.h:t.h;
- document.getElementById('fTemp').value=(sb?sb.temp:t.temp)?'true':'false';
+ document.getElementById('fTemp').value=(sb?sb.temp:t.temp)===true?'true':(sb?sb.temp:t.temp)===false?'false':'';
  document.getElementById('fStartDate').value=(sb?sb.startDate:t.startDate)||'';
  document.getElementById('fDuration').value=(sb?sb.duration:t.duration)||0;
 }
@@ -821,13 +822,16 @@ document.getElementById('btnSaveType').onclick=()=>{
  // --- ce qui concerne TOUS les bâtiments du type : nom, catégorie, « relier à l'HdV »
  t.name=document.getElementById('fName').value||t.name;
  t.family=fam;
- t.needsRoad=document.getElementById('fRoad').value==='true';
+ t.needsRoad=document.getElementById('fRoad').value===''?null:document.getElementById('fRoad').value==='true';
  // --- ce qui est propre à UN bâtiment : niveau, taille, verrouillage, dates
  const nl=Math.max(1,Math.min(35,parseInt(document.getElementById('fLevel').value)||1));
  const lk=document.getElementById('fLocked').checked;
- const w=Math.max(1,Math.min(20,parseInt(document.getElementById('fW').value)||1));
- const h=Math.max(1,Math.min(20,parseInt(document.getElementById('fH').value)||1));
- const tp=document.getElementById('fTemp').value==='true';
+ const rawW=document.getElementById('fW').value,rawH=document.getElementById('fH').value;
+ if((rawW===''||rawH==='')&&(rawW!==''||rawH!=='')){alert('Renseigne les deux dimensions, ou laisse les deux inconnues.');return;}
+ const dimensionsKnown=rawW!==''&&rawH!=='';
+ const w=dimensionsKnown?Math.max(1,Math.min(20,parseInt(rawW)||1)):1;
+ const h=dimensionsKnown?Math.max(1,Math.min(20,parseInt(rawH)||1)):1;
+ const tp=document.getElementById('fTemp').value===''?null:document.getElementById('fTemp').value==='true';
  const sd=document.getElementById('fStartDate').value||'';
  const du=Math.max(0,parseInt(document.getElementById('fDuration').value)||0);
  const all=document.getElementById('fApplyAll').checked;
@@ -835,15 +839,15 @@ document.getElementById('btnSaveType').onclick=()=>{
  const cible=all?same:[(selectedBuilding&&selectedBuilding.entityId===selectedType)?selectedBuilding:same[0]].filter(Boolean);
  for(const b of same){b.name=t.name;b.family=t.family;b.needsRoad=t.needsRoad;if(b.type==='custom')b.isRoad=(b.family==='Rue'||b.family===CHEMIN);b.color=colorForBuilding(b)}
  const olds=cible.map(b=>({b:b,w:b.w,h:b.h,level:b.level}));
- for(const b of cible){b.level=nl;b.locked=lk;b.w=w;b.h=h;b.temp=tp;b.startDate=sd;b.duration=du;b.color=colorForBuilding(b)}
+ for(const b of cible){b.level=nl;b.locked=lk;b.w=w;b.h=h;b.dimensionsKnown=dimensionsKnown;b.temp=tp;b.startDate=sd;b.duration=du;b.color=colorForBuilding(b)}
  const tailleOk=postResize(olds);
  // la taille d'un niveau est retenue : un nouvel import redonne la bonne taille à chaque niveau
- t.sizes=t.sizes||{};if(tailleOk)t.sizes[nl]={w:w,h:h};
+ t.sizes=t.sizes||{};t.dimensionsKnown=dimensionsKnown;if(tailleOk&&dimensionsKnown)t.sizes[nl]={w:w,h:h};
  if(all||same.length<=1){t.w=w;t.h=h;t.locked=lk;t.temp=tp;t.startDate=sd;t.duration=du;t.level=nl}
  t.configured=true;
  computeGrid();buildList();updateStats();draw();saveToStorage();
  // La contribution commune ne contient ni le nom personnel, ni la cité, ni les positions.
- proposerContributionBatiment(selectedType,nl,w,h,fam,t.needsRoad);
+ proposerContributionBatiment(selectedType,nl,dimensionsKnown?w:null,dimensionsKnown?h:null,fam,t.needsRoad,tp);
  openPanel(selectedType);
  flash(all?"✅ Enregistré pour les "+same.length+" bâtiments de ce type.":"✅ Enregistré pour ce bâtiment seulement (les autres du même type ne changent pas).");
 };
