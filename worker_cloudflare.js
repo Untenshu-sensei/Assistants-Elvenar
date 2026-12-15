@@ -84,7 +84,7 @@ export default {
     if (origin && origin !== SITE) return json({ error: "Origine non autorisée." }, 403, origin);
     const url = new URL(request.url);
     if (url.pathname === "/health" && request.method === "GET")
-      return json({ status: "ok", service: "Réception des fiches Assistants Elvenar" }, 200, origin);
+      return json({ status: "ok", version: 2, service: "Réception des fiches Assistants Elvenar" }, 200, origin);
     if (!env.DB) return json({ error: "Base de réception non reliée." }, 503, origin);
 
     try {
