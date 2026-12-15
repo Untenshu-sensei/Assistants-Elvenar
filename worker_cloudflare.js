@@ -48,7 +48,7 @@ function isAdmin(request, env) {
   const supplied = (request.headers.get("Authorization") || "").replace(/^Bearer\\s+/i, "");
   return typeof expected === "string" && expected.length >= 16 && supplied === expected;
 }
-function nullableBoolean(v) { return v === true ? 1 : v === false ? 0 : null; }
+function nullableBoolean(v) { return v === true || v === 1 ? 1 : v === false || v === 0 ? 0 : null; }
 function validDimension(v) {
   if (v === null || v === undefined || v === "") return null;
   const n = Number(v);
