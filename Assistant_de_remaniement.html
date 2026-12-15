@@ -442,8 +442,7 @@ function nomOrigineBatiment(source,entityId){
  for(const k of ['name_en','nameEn','english_name','original_name']){
   if(typeof s[k]==='string'&&s[k].trim())return s[k].trim();
  }
- const m=String(entityId||'').match(/_([IVXLCDM]{2,})_(.+)_([0-9]+)$/i);
- if(m)return m[2].replace(/_/g,' ').replace(/\s+/g,' ').trim();
+ // Un identifiant technique ne constitue pas un nom officiel : ne pas fabriquer de désignation anglaise.
  return null;
 }
 function cleSoumissionContribution(entityId,level){
@@ -461,6 +460,7 @@ function cleSoumissionContribution(entityId,level){
 }
 function lireFileContributions(){try{return JSON.parse(localStorage.getItem(CONTRIBUTION_QUEUE_KEY)||'[]')||[]}catch(e){return []}}
 function enregistrerFileContributions(file){try{localStorage.setItem(CONTRIBUTION_QUEUE_KEY,JSON.stringify(file.slice(-100)))}catch(e){}}
+let contributionWorkerV2=false;
 async function transmettreContribution(item,keepalive){
  if(!CONTRIBUTIONS_API_URL)return false;
  try{
@@ -469,7 +469,8 @@ async function transmettreContribution(item,keepalive){
   const controle=await fetch(CONTRIBUTIONS_API_URL+'/health',{cache:'no-store'});
   if(!controle.ok)return false;
   const version=await controle.json();
-  if(version.version!==2)return false;
+  if(version.version!==2){contributionWorkerV2=false;return false;}
+  contributionWorkerV2=true;
   const rep=await fetch(CONTRIBUTIONS_API_URL+'/contributions',{
    method:'POST',headers:{'Content-Type':'application/json'},
    body:JSON.stringify(item),keepalive:!!keepalive
@@ -503,7 +504,7 @@ async function envoyerContributionsEnAttente(keepalive){
 function envoyerContributionsAvantFermeture(){
  // sendBeacon ne fournit pas d'accusé de réception : on conserve donc la file locale.
  // Les clés stables empêchent les doublons lors de la prochaine ouverture.
- if(!navigator.sendBeacon)return;
+ if(!contributionWorkerV2||!navigator.sendBeacon)return;
  for(const item of lireFileContributions()){
   const propre=Object.assign({},item);delete propre.pseudo;delete propre.contributor_hash;
   try{navigator.sendBeacon(CONTRIBUTIONS_API_URL+'/contributions',new Blob([JSON.stringify(propre)],{type:'text/plain;charset=UTF-8'}));}catch(e){}
@@ -650,6 +651,7 @@ function saveToStorage(){
 }
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){saveToStorage();envoyerContributionsAvantFermeture();}});
 window.addEventListener('pagehide',()=>{saveToStorage();envoyerContributionsAvantFermeture();});
+window.addEventListener('load',()=>{envoyerContributionsEnAttente(false);});
 
 async function loadFromParsed(data){
  await BIBLIOTHEQUE_PRETE;
