@@ -134,7 +134,10 @@ body{overflow:hidden;touch-action:none;font-family:sans-serif}
 <fieldset id="panelFields" disabled style="border:0;padding:0;margin:0;min-width:0;">
 <div style="margin-top:6px;padding:6px 8px;border-left:3px solid #f39c12;background:rgba(243,156,18,.08);font-size:12px;"><b>Tous les bâtiments de ce type</b> (<span id="nbType">1</span>)</div>
 
-<input id="fName" placeholder="Ex. : Mairie, Hôtel de Ville…">
+<label>Nom d'origine (anglais)</label>
+<input id="fNameEn" readonly aria-label="Nom anglais ou désignation d'origine" style="opacity:.8">
+<label>Nom en français</label>
+<input id="fName" placeholder="Saisir le nom français du bâtiment">
 <div id="libraryLockInfo" style="font-size:11px;color:#aebbd0;margin:3px 0 8px;line-height:1.4;">Les renseignements provenant de la bibliothèque sont protégés. Cochez « Débloquer pour correction » pour les modifier.</div>
 <label>Catégorie</label>
 <select id="fFamily">
@@ -378,7 +381,7 @@ function compactSource(d){
  try{
   const ents=findEntities(d)||[];
   if(!ents.length)return d;
-  const keep=['id','cityentity_id','defId','entityId','entity_id','x','y','position','type','level','current_level','stage','upgrade_level','lvl','width','height','w','h'];
+  const keep=['id','cityentity_id','defId','entityId','entity_id','name_en','nameEn','english_name','original_name','x','y','position','type','level','current_level','stage','upgrade_level','lvl','width','height','w','h'];
   const out=ents.map(e=>{const o={};for(const k of keep){if(e&&e[k]!==undefined)o[k]=e[k]}return o});
   const res={city_map:{entities:out}};
   const ar=findAreas(d);if(ar)res.city_map.unlocked_areas=ar;
@@ -390,7 +393,7 @@ function compactSource(d){
 function buildPlanSnapshot(){
  const removed=Object.keys(originalPositions).filter(id=>!buildings.some(b=>String(b.id)===id));
  const configs={};
- for(const k in types){if(types[k].configured||types[k].referenceBibliotheque||types[k].family){const t=types[k];configs[k]={name:t.name,family:t.family||'',w:t.w,h:t.h,dimensionsKnown:t.dimensionsKnown!==false,nextW:t.nextW,nextH:t.nextH,needsRoad:t.needsRoad,temp:t.temp,duration:t.duration,startDate:t.startDate,locked:t.locked,level:t.level,sizes:t.sizes||{}}}}
+ for(const k in types){if(types[k].configured||types[k].referenceBibliotheque||types[k].family){const t=types[k];configs[k]={name:t.name,nameEn:t.nameEn||null,nameFr:t.nameFr||null,family:t.family||'',w:t.w,h:t.h,dimensionsKnown:t.dimensionsKnown!==false,nextW:t.nextW,nextH:t.nextH,needsRoad:t.needsRoad,temp:t.temp,duration:t.duration,startDate:t.startDate,locked:t.locked,level:t.level,sizes:t.sizes||{}}}}
  const addedTypes={};
  const addedKeys=new Set(buildings.filter(b=>b.added).map(b=>b.entityId));
  for(const k in types){if((addedKeys.has(k)||types[k].type==='custom')&&!addedTypes[k]){const t=types[k];addedTypes[k]={key:t.key,name:t.name,type:t.type,level:t.level,w:t.w,h:t.h,nextW:t.nextW,nextH:t.nextH,needsRoad:t.needsRoad,temp:t.temp,duration:t.duration,startDate:t.startDate,family:t.family,locked:t.locked,configured:true}}}
@@ -431,6 +434,30 @@ function pseudoContributeur(){
  try{return (localStorage.getItem(CLE_PSEUDO_CONTRIBUTEUR)||'').trim().slice(0,40);}
  catch(e){return '';}
 }
+function nomOrigineBatiment(source,entityId){
+ const ref=INDEX_BIBLIOTHEQUE_BATIMENTS[String(entityId)]||{};
+ if(typeof ref.nom==='string'&&ref.nom.trim())return ref.nom.trim();
+ const s=source&&typeof source==='object'?source:{};
+ for(const k of ['name_en','nameEn','english_name','original_name']){
+  if(typeof s[k]==='string'&&s[k].trim())return s[k].trim();
+ }
+ const m=String(entityId||'').match(/_([IVXLCDM]{2,})_(.+)_([0-9]+)$/i);
+ if(m)return m[2].replace(/_/g,' ').replace(/\s+/g,' ').trim();
+ return null;
+}
+function cleSoumissionContribution(entityId,level){
+ const k=String(entityId)+'|'+String(level||1);
+ try{
+  const map=JSON.parse(localStorage.getItem('elvenar_contribution_keys_v1')||'{}');
+  if(map[k])return map[k];
+  const token=(window.crypto&&typeof window.crypto.randomUUID==='function')?window.crypto.randomUUID():'ae-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+  map[k]=token;
+  const keys=Object.keys(map);
+  if(keys.length>500)for(const old of keys.slice(0,keys.length-500))delete map[old];
+  localStorage.setItem('elvenar_contribution_keys_v1',JSON.stringify(map));
+  return token;
+ }catch(e){return 'ae-'+String(entityId)+'-'+String(level||1)}
+}
 function lireFileContributions(){try{return JSON.parse(localStorage.getItem(CONTRIBUTION_QUEUE_KEY)||'[]')||[]}catch(e){return []}}
 function enregistrerFileContributions(file){try{localStorage.setItem(CONTRIBUTION_QUEUE_KEY,JSON.stringify(file.slice(-100)))}catch(e){}}
 async function transmettreContribution(item,keepalive){
@@ -448,13 +475,16 @@ async function envoyerContributionsEnAttente(keepalive){
  for(const item of file){const propre=Object.assign({},item);delete propre.pseudo;delete propre.contributor_hash;if(!(await transmettreContribution(propre,keepalive)))reste.push(propre);}
  enregistrerFileContributions(reste);
 }
-function proposerContributionBatiment(entityId,level,width,height,category,needsRoad,temp){
+function proposerContributionBatiment(entityId,level,width,height,category,needsRoad,temp,nameEn,nameFr){
  if(!CONTRIBUTIONS_API_URL)return;
  const ref=INDEX_BIBLIOTHEQUE_BATIMENTS[String(entityId)]||{};
- const name_en=typeof ref.nom==='string'&&ref.nom.trim()?ref.nom.trim():null;
- const item={entity_id:String(entityId),name_en,level:Number(level),width:width===null?null:Number(width),height:height===null?null:Number(height),category:category||null,needs_road:typeof needsRoad==='boolean'?needsRoad:null,temp:typeof temp==='boolean'?temp:null};
+ const name_en=(typeof nameEn==='string'&&nameEn.trim())?nameEn.trim():(typeof ref.nom==='string'&&ref.nom.trim()?ref.nom.trim():nomOrigineBatiment(null,entityId));
+ const submission_key=cleSoumissionContribution(entityId,level);
+ const item={submission_key,entity_id:String(entityId),name_en:name_en||null,name_fr:(typeof nameFr==='string'&&nameFr.trim())?nameFr.trim():null,level:Number(level)||1,width:width===null?null:Number(width),height:height===null?null:Number(height),category:category||null,needs_road:typeof needsRoad==='boolean'?needsRoad:null,temp:typeof temp==='boolean'?temp:null};
  const file=lireFileContributions();
- file.push(item);enregistrerFileContributions(file);
+ const index=file.findIndex(x=>x&&x.submission_key===submission_key);
+ if(index>=0)file[index]=Object.assign({},file[index],item);else file.push(item);
+ enregistrerFileContributions(file);
  envoyerContributionsEnAttente(false);
 }
 function categorieBibliotheque(type){
@@ -479,7 +509,7 @@ function ficheBibliothequePour(entityId, level){
  const temp=typeof f.temp==='boolean'?f.temp:null;
  const dimensionsKnown=!!(w>0&&h>0);
  return {
-  name:f.nom_fr||f.nom||id, family, w:w||undefined, h:h||undefined,
+  name:f.nom_fr||f.nom||id, nameEn:f.nom||null, nameFr:f.nom_fr||null, family, w:w||undefined, h:h||undefined,
   nextW:w||undefined, nextH:h||undefined, referenceBibliotheque:true,
   needsRoad, temp, duration:0, startDate:'', locked:false, level:niveau,
   sizes:dimensionsKnown?{[String(niveau)]:{w,h}}:{}, dimensionsKnown,
@@ -492,7 +522,7 @@ function ficheBibliothequePour(entityId, level){
 
 function writeTypeMemory(){
  try{const mem=readTypeMemory();
-  for(const k in types){const t=types[k];if(t.configured||t.referenceBibliotheque||t.family)mem[k]={name:t.name,family:t.family||'',w:t.w,h:t.h,nextW:t.nextW,nextH:t.nextH,needsRoad:t.needsRoad,temp:t.temp,duration:t.duration,startDate:t.startDate,locked:t.locked,level:t.level,sizes:t.sizes||{},referenceBibliotheque:!!t.referenceBibliotheque};}
+  for(const k in types){const t=types[k];if(t.configured||t.referenceBibliotheque||t.family)mem[k]={name:t.name,nameEn:t.nameEn||null,nameFr:t.nameFr||null,family:t.family||'',w:t.w,h:t.h,nextW:t.nextW,nextH:t.nextH,needsRoad:t.needsRoad,temp:t.temp,duration:t.duration,startDate:t.startDate,locked:t.locked,level:t.level,sizes:t.sizes||{},referenceBibliotheque:!!t.referenceBibliotheque};}
   localStorage.setItem(TYPES_KEY,JSON.stringify(mem));}catch(e){}
 }
 /* Un bâtiment dont l'identifiant a changé (nouvel âge, niveau…) reprend les réglages d'un « frère » déjà renseigné :
@@ -614,6 +644,7 @@ function loadCity(data,savedConfigs,savedPositions,savedRoadList,savedAreas,save
   const s = entities[i]||{};
   const rawId = s.cityentity_id!==undefined?s.cityentity_id:(s.defId!==undefined?s.defId:(s.entityId!==undefined?s.entityId:s.entity_id));
   const entityId = String(rawId!==undefined&&rawId!==null?rawId:'inconnu');
+  const nameEn = nomOrigineBatiment(s,entityId);
   const x = Number(s.x!==undefined?s.x:(s.position&&s.position.x))||0;
   const y = Number(s.y!==undefined?s.y:(s.position&&s.position.y))||0;
   const type = s.type || (entityId.startsWith('S_')?'street':'unknown');
@@ -647,12 +678,14 @@ function loadCity(data,savedConfigs,savedPositions,savedRoadList,savedAreas,save
   const realH=dimensionsKnown?sourceH:1;
   const realFam = mem.family || (isRoad ? 'Rue' : (isOffGrid ? 'Donjon' : ''));
   
-  const b={id:uniqueId,entityId:entityId,referenceBibliotheque:!!INDEX_BIBLIOTHEQUE_BATIMENTS[entityId]||!!mem.referenceBibliotheque,x:x,y:y,w:realW,h:realH,dimensionsKnown:dimensionsKnown,nextW:realW,nextH:realH,name:mem.name||entityId,type:type,level:level,needsRoad:mem.needsRoad!==undefined?mem.needsRoad:(isRoad?false:null),temp:mem.temp===undefined?null:mem.temp,duration:mem.duration||0,startDate:mem.startDate||'',aUnBonus:mem.aUnBonus??null,dureesBonusSecondes:mem.dureesBonusSecondes||[],detailsBonus:mem.detailsBonus||null,raceBibliotheque:mem.race||null,typeBibliotheque:mem.typeBibliotheque||null,color:'#7f8c8d',isRoad:isRoad,family:realFam,locked:locked};
+  const nameFr=typeof mem.nameFr==='string'&&mem.nameFr.trim()?mem.nameFr.trim():null;
+  const nameAffiche=nameFr||mem.name||nameEn||entityId;
+  const b={id:uniqueId,entityId:entityId,referenceBibliotheque:!!INDEX_BIBLIOTHEQUE_BATIMENTS[entityId]||!!mem.referenceBibliotheque,x:x,y:y,w:realW,h:realH,dimensionsKnown:dimensionsKnown,nextW:realW,nextH:realH,name:nameAffiche,nameEn:nameEn||mem.nameEn||null,nameFr:nameFr,type:type,level:level,needsRoad:mem.needsRoad!==undefined?mem.needsRoad:(isRoad?false:null),temp:mem.temp===undefined?null:mem.temp,duration:mem.duration||0,startDate:mem.startDate||'',aUnBonus:mem.aUnBonus??null,dureesBonusSecondes:mem.dureesBonusSecondes||[],detailsBonus:mem.detailsBonus||null,raceBibliotheque:mem.race||null,typeBibliotheque:mem.typeBibliotheque||null,color:'#7f8c8d',isRoad:isRoad,family:realFam,locked:locked};
   b.color=colorForBuilding(b);
   buildings.push(b);
 
   if(!types[entityId]){
-   types[entityId]={key:entityId,referenceBibliotheque:!!INDEX_BIBLIOTHEQUE_BATIMENTS[entityId]||!!mem.referenceBibliotheque,name:mem.name||entityId,type:type,level:level,w:realW,h:realH,nextW:realW,nextH:realH,needsRoad:mem.needsRoad!==undefined?mem.needsRoad:(isRoad?false:null),temp:mem.temp===undefined?null:mem.temp,duration:mem.duration||0,startDate:'',aUnBonus:mem.aUnBonus??null,dureesBonusSecondes:mem.dureesBonusSecondes||[],detailsBonus:mem.detailsBonus||null,raceBibliotheque:mem.race||null,typeBibliotheque:mem.typeBibliotheque||null,count:0,configured:mem.configured||false,dimensionsKnown:dimensionsKnown,family:realFam,locked:locked}
+   types[entityId]={key:entityId,referenceBibliotheque:!!INDEX_BIBLIOTHEQUE_BATIMENTS[entityId]||!!mem.referenceBibliotheque,name:nameAffiche,nameEn:nameEn||mem.nameEn||null,nameFr:nameFr,type:type,level:level,w:realW,h:realH,nextW:realW,nextH:realH,needsRoad:mem.needsRoad!==undefined?mem.needsRoad:(isRoad?false:null),temp:mem.temp===undefined?null:mem.temp,duration:mem.duration||0,startDate:'',aUnBonus:mem.aUnBonus??null,dureesBonusSecondes:mem.dureesBonusSecondes||[],detailsBonus:mem.detailsBonus||null,raceBibliotheque:mem.race||null,typeBibliotheque:mem.typeBibliotheque||null,count:0,configured:mem.configured||false,dimensionsKnown:dimensionsKnown,family:realFam,locked:locked}
   }
   types[entityId].count++;
  }
@@ -699,7 +732,7 @@ function loadCity(data,savedConfigs,savedPositions,savedRoadList,savedAreas,save
   }
  }
 
- if(savedConfigs){for(const k in savedConfigs){if(types[k]){const t=types[k],d=savedConfigs[k];t.name=d.name;t.family=d.family||'';t.w=d.w;t.h=d.h;t.dimensionsKnown=d.dimensionsKnown!==false;t.nextW=d.nextW;t.nextH=d.nextH;t.needsRoad=d.needsRoad;t.temp=d.temp;t.duration=d.duration;t.startDate=d.startDate||'';t.locked=d.locked||false;t.sizes=d.sizes||{};if(d.level!==undefined)t.level=Number(d.level);t.configured=true;for(const b of buildings){if(b.entityId===k){const sz=(d.sizes&&d.sizes[b.level])||null;b.w=sz?sz.w:d.w;b.h=sz?sz.h:d.h;b.dimensionsKnown=d.dimensionsKnown!==false;b.name=d.name;b.family=d.family||'';b.locked=d.locked||false;b.color=colorForBuilding(b)}}}}}
+ if(savedConfigs){for(const k in savedConfigs){if(types[k]){const t=types[k],d=savedConfigs[k];t.name=d.name;t.nameEn=d.nameEn||t.nameEn||null;t.nameFr=d.nameFr||t.nameFr||null;t.family=d.family||'';t.w=d.w;t.h=d.h;t.dimensionsKnown=d.dimensionsKnown!==false;t.nextW=d.nextW;t.nextH=d.nextH;t.needsRoad=d.needsRoad;t.temp=d.temp;t.duration=d.duration;t.startDate=d.startDate||'';t.locked=d.locked||false;t.sizes=d.sizes||{};if(d.level!==undefined)t.level=Number(d.level);t.configured=true;for(const b of buildings){if(b.entityId===k){const sz=(d.sizes&&d.sizes[b.level])||null;b.w=sz?sz.w:d.w;b.h=sz?sz.h:d.h;b.dimensionsKnown=d.dimensionsKnown!==false;b.name=d.name;b.family=d.family||'';b.locked=d.locked||false;b.color=colorForBuilding(b)}}}}}
  applyTypeMemory();
  autoConfigStreets();
  /* un bâtiment ajouté à la main n'est une « rue/chemin » que si sa catégorie le dit (sinon son nom n'était pas affiché et l'assistant le prenait pour une rue) */
@@ -710,6 +743,14 @@ function loadCity(data,savedConfigs,savedPositions,savedRoadList,savedAreas,save
  for(const k in types)types[k].count=0;
  for(const b of buildings){if(types[b.entityId])types[b.entityId].count++}
 
+ // Collecte immédiate des fiches incomplètes qui apparaissent sous forme de case 1×1.
+ for(const k in types){
+  const t=types[k];
+  if(t.count>0&&t.w===1&&t.h===1&&!t.configured&&t.family!=='Rue'&&t.type!=='street'&&!String(k).startsWith('S_')){
+   const dimensionsReelles=t.dimensionsKnown===true;
+   proposerContributionBatiment(k,t.level||1,dimensionsReelles?1:null,dimensionsReelles?1:null,t.family||null,t.needsRoad,t.temp,t.nameEn||nomOrigineBatiment(null,k),t.nameFr||null);
+  }
+ }
  computeGrid();buildList();updateStats();centerView();draw();saveToStorage();
 }
 
@@ -775,13 +816,14 @@ function openPanel(key){
  panel.style.display='block';
  if(!(selectedBuilding&&selectedBuilding.entityId===key)){selectedBuilding=buildings.find(b=>b.entityId===key)||null;}
  const sb=selectedBuilding;
- document.getElementById('panelTitle').textContent=t.name;
+ document.getElementById('panelTitle').textContent=t.nameFr||t.nameEn||t.name;
+ document.getElementById('fNameEn').value=t.nameEn||nomOrigineBatiment(null,key)||'';
  document.getElementById('panelInfo').textContent=`${t.count} élément(s) | ${t.type}`;
  document.getElementById('nbType').textContent='×'+t.count;
  document.getElementById('qui').textContent=sb?'(celui en position '+sb.x+','+sb.y+')':'';
  document.getElementById('lblAll').style.display=t.count>1?'block':'none';
  document.getElementById('fApplyAll').checked=false;
- document.getElementById('fName').value=t.name;
+ document.getElementById('fName').value=t.nameFr||(t.name!==key&&t.name!==t.nameEn?t.name:'');
  // Une fiche reconnue et renseignée par la bibliothèque est verrouillée par défaut.
  // Le joueur peut la déverrouiller explicitement pour corriger ou personnaliser ses données.
  const verrouillee=!!INDEX_BIBLIOTHEQUE_BATIMENTS[key]&&!!t.configured;
@@ -810,7 +852,8 @@ document.getElementById('btnSaveType').onclick=()=>{
  if(!fam){alert('Choisis une catégorie.');return;}
  pushUndo();
  // --- ce qui concerne TOUS les bâtiments du type : nom, catégorie, « relier à l'HdV »
- t.name=document.getElementById('fName').value||t.name;
+ const nomFr=document.getElementById('fName').value.trim();
+ if(nomFr){t.nameFr=nomFr;t.name=nomFr;}
  t.family=fam;
  t.needsRoad=document.getElementById('fRoad').value===''?null:document.getElementById('fRoad').value==='true';
  // --- ce qui est propre à UN bâtiment : niveau, taille, verrouillage, dates
@@ -837,7 +880,7 @@ document.getElementById('btnSaveType').onclick=()=>{
  t.configured=dimensionsKnown&&!!fam&&typeof t.needsRoad==='boolean'&&typeof tp==='boolean';
  computeGrid();buildList();updateStats();draw();saveToStorage();
  // La contribution commune ne contient ni le nom personnel, ni la cité, ni les positions.
- proposerContributionBatiment(selectedType,nl,dimensionsKnown?w:null,dimensionsKnown?h:null,fam,t.needsRoad,tp);
+ proposerContributionBatiment(selectedType,nl,dimensionsKnown?w:null,dimensionsKnown?h:null,fam,t.needsRoad,tp,t.nameEn,t.nameFr||null);
  openPanel(selectedType);
  flash(all?"✅ Enregistré pour les "+same.length+" bâtiments de ce type.":"✅ Enregistré pour ce bâtiment seulement (les autres du même type ne changent pas).");
 };
