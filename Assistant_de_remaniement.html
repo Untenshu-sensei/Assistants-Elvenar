@@ -71,6 +71,15 @@ body{overflow:hidden;touch-action:none;font-family:sans-serif}
 #reportModal button{flex:1;padding:8px;border:0;border-radius:4px;cursor:pointer;color:#fff;background:#2879a8}
 #fUnlockLibrary:checked{background:radial-gradient(circle,#ffd27a 0 42%,transparent 48%);border-color:#ffd27a}
 #panel h3{padding-right:34px}
+#panel{padding:9px;font-size:12px}
+#panel h3{margin-bottom:4px}
+#panel .info{margin-bottom:4px}
+#panel label{margin-top:3px;font-size:11px}
+#panel input,#panel select{padding:4px;margin:2px 0 4px;font-size:12px}
+#panel .row{gap:6px}
+#panel button{padding:6px;margin-top:6px}
+#panel .section{margin-top:5px;padding:5px}
+#panel #libraryLockInfo{font-size:10px!important;margin:2px 0 4px!important;line-height:1.25!important}
 </style>
 <style id="site-navigation-style">
 #site-navigation{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:7px 12px;margin:0 0 10px;background:#202a33;color:#fff;border-bottom:2px solid #c69a50;font:13px/1.3 Arial,sans-serif;position:sticky;top:0;z-index:1000}
@@ -175,8 +184,7 @@ body{overflow:hidden;touch-action:none;font-family:sans-serif}
 <input id="fDuration" type="number" min="0" value="0">
 <label class="chk" id="lblAll" style="display:none;margin-top:8px;color:#f9d98a;cursor:pointer;"><input type="checkbox" id="fApplyAll" style="width:auto;margin-right:6px;"> Appliquer le niveau, la taille, le verrouillage et les dates à <b>tous</b> les bâtiments de ce type</label>
 <button id="btnAddDuplicate" style="background:#2980b9; margin-top:10px;">📋 Dupliquer / Ajouter un exemplaire</button>
-<button id="btnSaveType" title="Enregistrer cette fiche transmet à la bibliothèque commune les caractéristiques renseignées de ce bâtiment uniquement : nom, dimensions, catégorie et propriétés. Aucun pseudo ni emplacement dans votre cité n’est transmis." aria-describedby="contributionInfo" style="background:#27ae60; margin-top:6px;">✅ Enregistrer</button>
-<div id="contributionInfo" role="note" style="font-size:9px;line-height:1.3;color:#9eabc1;margin:4px 2px 7px;">Seules les caractéristiques du bâtiment sont recueillies pour enrichir la bibliothèque commune. Aucun pseudo ni emplacement dans votre cité n’est transmis.</div>
+<button id="btnSaveType" title="Seules les caractéristiques du bâtiment sont recueillies pour enrichir la bibliothèque commune. Aucun pseudo ni emplacement dans votre cité n’est transmis." style="background:#27ae60; margin-top:6px;">✅ Enregistrer</button>
 <button id="btnDeleteBuilding" style="background:#c0392b; margin-top:6px;">🗑️ Supprimer cet élément</button>
 </fieldset>
 </div>
@@ -838,9 +846,9 @@ function appliquerVerrouFiche(debloque){
   el.style.opacity=autorise?'1':'0.72';
   el.style.cursor=autorise?'':'not-allowed';
  });
- document.getElementById('libraryLockInfo').textContent=autorise
-  ?'Fiche déverrouillée : vous pouvez renseigner ou corriger tous les champs. Vos modifications restent personnelles dans votre navigateur.'
-  :'Fiche verrouillée : cochez « Débloquer la fiche » pour pouvoir renseigner ou modifier les champs.';
+ const info=document.getElementById('libraryLockInfo');
+ info.textContent='Fiche verrouillée : cochez « Débloquer la fiche » pour pouvoir renseigner ou modifier les champs.';
+ info.style.display=autorise?'none':'block';
 }
 document.getElementById('fUnlockLibrary').addEventListener('change',e=>{
  appliquerVerrouFiche(e.currentTarget.checked);
