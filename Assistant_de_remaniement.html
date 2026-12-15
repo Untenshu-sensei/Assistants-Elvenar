@@ -573,7 +573,7 @@ function ficheBibliothequePour(entityId, level){
   nextW:w||undefined, nextH:h||undefined, referenceBibliotheque:true,
   needsRoad, temp, duration:0, startDate:'', locked:false, level:niveau,
   sizes:dimensionsKnown?{[String(niveau)]:{w,h}}:{}, dimensionsKnown,
-  configured:!!family&&typeof needsRoad==='boolean'&&typeof temp==='boolean',
+  configured:!!family&&typeof needsRoad==='boolean'&&typeof temp==='boolean'&&dimensionsKnown, dimensionsKnown,
   referenceTrouvee:true, race:f.race||null, typeBibliotheque:f.type||null,
   aUnBonus:typeof f.a_un_bonus==='boolean'?f.a_un_bonus:null,
   dureesBonusSecondes:durees, detailsBonus:f.details_bonus||null
@@ -597,7 +597,7 @@ function siblingMemory(entityId){
      Plusieurs fiches possibles : aucune sélection arbitraire, le rapprochement reste à vérifier. */
   if(candidats.length!==1)return null;
   const v=Object.assign({},mem[candidats[0]]);
-  v.configured=!!v.family&&typeof v.needsRoad==='boolean'&&typeof v.temp==='boolean';
+  v.configured=ficheEstRenseignee(v);
   return v;
  }catch(e){}
  return null;
@@ -746,7 +746,7 @@ function loadCity(data,savedConfigs,savedPositions,savedRoadList,savedAreas,save
   buildings.push(b);
 
   if(!types[entityId]){
-   types[entityId]={key:entityId,referenceBibliotheque:!!INDEX_BIBLIOTHEQUE_BATIMENTS[entityId]||!!mem.referenceBibliotheque,name:nameAffiche,nameEn:nameEn||mem.nameEn||null,nameFr:nameFr,type:type,level:level,w:realW,h:realH,nextW:realW,nextH:realH,needsRoad:mem.needsRoad!==undefined?mem.needsRoad:(isRoad?false:null),temp:mem.temp===undefined?null:mem.temp,duration:mem.duration||0,startDate:'',aUnBonus:mem.aUnBonus??null,dureesBonusSecondes:mem.dureesBonusSecondes||[],detailsBonus:mem.detailsBonus||null,raceBibliotheque:mem.race||null,typeBibliotheque:mem.typeBibliotheque||null,count:0,configured:!!realFam&&typeof (mem.needsRoad!==undefined?mem.needsRoad:(isRoad?false:null))==='boolean'&&typeof (mem.temp===undefined?null:mem.temp)==='boolean',dimensionsKnown:dimensionsKnown,family:realFam,locked:locked}
+   types[entityId]={key:entityId,referenceBibliotheque:!!INDEX_BIBLIOTHEQUE_BATIMENTS[entityId]||!!mem.referenceBibliotheque,name:nameAffiche,nameEn:nameEn||mem.nameEn||null,nameFr:nameFr,type:type,level:level,w:realW,h:realH,nextW:realW,nextH:realH,needsRoad:mem.needsRoad!==undefined?mem.needsRoad:(isRoad?false:null),temp:mem.temp===undefined?null:mem.temp,duration:mem.duration||0,startDate:'',aUnBonus:mem.aUnBonus??null,dureesBonusSecondes:mem.dureesBonusSecondes||[],detailsBonus:mem.detailsBonus||null,raceBibliotheque:mem.race||null,typeBibliotheque:mem.typeBibliotheque||null,count:0,configured:!!realFam&&typeof (mem.needsRoad!==undefined?mem.needsRoad:(isRoad?false:null))==='boolean'&&typeof (mem.temp===undefined?null:mem.temp)==='boolean'&&dimensionsKnown, dimensionsKnown,dimensionsKnown:dimensionsKnown,family:realFam,locked:locked}
   }
   types[entityId].count++;
  }
@@ -874,7 +874,7 @@ document.getElementById('fUnlockLibrary').addEventListener('change',e=>{
 });
 
 let saisieObligatoireEnCours=false;
-function ficheEstRenseignee(t){return !!(t&&t.family&&typeof t.needsRoad==='boolean'&&typeof t.temp==='boolean');}
+function ficheEstRenseignee(t){return !!(t&&t.family&&typeof t.needsRoad==='boolean'&&typeof t.temp==='boolean'&&t.dimensionsKnown===true&&Number(t.w)>0&&Number(t.h)>0);}
 function ficheACompleter(){return Object.keys(types).filter(k=>{const t=types[k];return t.count>0&&!ficheEstRenseignee(t)&&t.family!=='Rue'&&t.family!=='Donjon'&&t.type!=='street'&&!String(k).startsWith('S_')}).sort((a,b)=>String(types[a].name).localeCompare(String(types[b].name)));}
 function demarrerSaisieObligatoire(){
  if(!buildings.length)return;
@@ -940,8 +940,8 @@ document.getElementById('btnSaveType').onclick=()=>{
  const nl=Math.max(1,Math.min(35,parseInt(document.getElementById('fLevel').value)||1));
  const lk=document.getElementById('fLocked').checked;
  const rawW=document.getElementById('fW').value,rawH=document.getElementById('fH').value;
- if((rawW===''||rawH==='')&&(rawW!==''||rawH!=='')){alert('Renseigne les deux dimensions, ou laisse les deux inconnues.');return;}
- const dimensionsKnown=rawW!==''&&rawH!=='';
+ if(rawW===''||rawH===''){alert('La fiche n’est pas complète : indique la largeur et la hauteur du bâtiment. Ces dimensions font partie des informations recherchées.');return;}
+ const dimensionsKnown=true;
  const w=dimensionsKnown?Math.max(1,Math.min(20,parseInt(rawW)||1)):1;
  const h=dimensionsKnown?Math.max(1,Math.min(20,parseInt(rawH)||1)):1;
  const tp=document.getElementById('fTemp').value===''?null:document.getElementById('fTemp').value==='true';
@@ -957,9 +957,8 @@ document.getElementById('btnSaveType').onclick=()=>{
  // la taille d'un niveau est retenue : un nouvel import redonne la bonne taille à chaque niveau
  t.sizes=t.sizes||{};t.dimensionsKnown=dimensionsKnown;if(tailleOk&&dimensionsKnown)t.sizes[nl]={w:w,h:h};
  if(all||same.length<=1){t.w=w;t.h=h;t.locked=lk;t.temp=tp;t.startDate=sd;t.duration=du;t.level=nl}
- // Une fiche est traitée lorsque catégorie, liaison et caractère temporaire sont renseignés.
-  // Les dimensions peuvent rester inconnues : elles sont alors conservées comme inconnues.
-  t.configured=!!fam&&typeof t.needsRoad==='boolean'&&typeof tp==='boolean';
+ // Une fiche n'est complète que si les dimensions et toutes les autres caractéristiques sont renseignées.
+  t.configured=ficheEstRenseignee(t);
  computeGrid();buildList();updateStats();draw();saveToStorage();
  // La contribution commune ne contient ni le nom personnel, ni la cité, ni les positions.
  proposerContributionBatiment(selectedType,nl,dimensionsKnown?w:null,dimensionsKnown?h:null,fam,t.needsRoad,tp,t.nameEn,t.nameFr||null);
