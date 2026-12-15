@@ -463,6 +463,12 @@ function enregistrerFileContributions(file){try{localStorage.setItem(CONTRIBUTIO
 async function transmettreContribution(item,keepalive){
  if(!CONTRIBUTIONS_API_URL)return false;
  try{
+  // Ne rien transmettre à l'ancienne version du Worker : elle ignorerait la clé
+  // de mise à jour et le nom français. La file locale reste en attente.
+  const controle=await fetch(CONTRIBUTIONS_API_URL+'/health',{cache:'no-store'});
+  if(!controle.ok)return false;
+  const version=await controle.json();
+  if(version.version!==2)return false;
   const rep=await fetch(CONTRIBUTIONS_API_URL+'/contributions',{
    method:'POST',headers:{'Content-Type':'application/json'},
    body:JSON.stringify(item),keepalive:!!keepalive
