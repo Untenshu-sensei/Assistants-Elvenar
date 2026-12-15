@@ -390,7 +390,7 @@ function compactSource(d){
 function buildPlanSnapshot(){
  const removed=Object.keys(originalPositions).filter(id=>!buildings.some(b=>String(b.id)===id));
  const configs={};
- for(const k in types){if(types[k].configured){const t=types[k];configs[k]={name:t.name,family:t.family||'',w:t.w,h:t.h,nextW:t.nextW,nextH:t.nextH,needsRoad:t.needsRoad,temp:t.temp,duration:t.duration,startDate:t.startDate,locked:t.locked,level:t.level,sizes:t.sizes||{}}}}
+ for(const k in types){if(types[k].configured||types[k].referenceBibliotheque||types[k].family){const t=types[k];configs[k]={name:t.name,family:t.family||'',w:t.w,h:t.h,nextW:t.nextW,nextH:t.nextH,needsRoad:t.needsRoad,temp:t.temp,duration:t.duration,startDate:t.startDate,locked:t.locked,level:t.level,sizes:t.sizes||{}}}}
  const addedTypes={};
  const addedKeys=new Set(buildings.filter(b=>b.added).map(b=>b.entityId));
  for(const k in types){if((addedKeys.has(k)||types[k].type==='custom')&&!addedTypes[k]){const t=types[k];addedTypes[k]={key:t.key,name:t.name,type:t.type,level:t.level,w:t.w,h:t.h,nextW:t.nextW,nextH:t.nextH,needsRoad:t.needsRoad,temp:t.temp,duration:t.duration,startDate:t.startDate,family:t.family,locked:t.locked,configured:true}}}
@@ -509,7 +509,7 @@ function ficheBibliothequePour(entityId, level){
 
 function writeTypeMemory(){
  try{const mem=readTypeMemory();
-  for(const k in types){const t=types[k];if(t.configured)mem[k]={name:t.name,family:t.family||'',w:t.w,h:t.h,nextW:t.nextW,nextH:t.nextH,needsRoad:t.needsRoad,temp:t.temp,duration:t.duration,startDate:t.startDate,locked:t.locked,level:t.level,sizes:t.sizes||{},referenceBibliotheque:!!t.referenceBibliotheque};}
+  for(const k in types){const t=types[k];if(t.configured||t.referenceBibliotheque||t.family)mem[k]={name:t.name,family:t.family||'',w:t.w,h:t.h,nextW:t.nextW,nextH:t.nextH,needsRoad:t.needsRoad,temp:t.temp,duration:t.duration,startDate:t.startDate,locked:t.locked,level:t.level,sizes:t.sizes||{},referenceBibliotheque:!!t.referenceBibliotheque};}
   localStorage.setItem(TYPES_KEY,JSON.stringify(mem));}catch(e){}
 }
 /* Un bâtiment dont l'identifiant a changé (nouvel âge, niveau…) reprend les réglages d'un « frère » déjà renseigné :
@@ -536,8 +536,8 @@ function autoConfigStreets(){for(const k in types){const t=types[k];if(t.configu
 function applyTypeMemory(){
  const mem=readTypeMemory();
  for(const k in mem){if(!types[k]||types[k].configured)continue;const t=types[k],v=mem[k];
-  t.name=v.name;t.family=v.family||'';t.w=v.w;t.h=v.h;t.nextW=v.nextW;t.nextH=v.nextH;t.needsRoad=v.needsRoad;if('temp' in v)t.temp=v.temp;if('duration' in v)t.duration=v.duration;if('startDate' in v)t.startDate=v.startDate||'';if('locked' in v)t.locked=v.locked||false;if(v.level!==undefined)t.level=Number(v.level);t.sizes=v.sizes||{};t.configured=true;
-  for(const b of buildings){if(b.entityId===k){const sz=(v.sizes&&v.sizes[b.level])||null;b.w=sz?sz.w:v.w;b.h=sz?sz.h:v.h;b.nextW=v.nextW;b.nextH=v.nextH;b.name=v.name;b.family=v.family||'';b.needsRoad=v.needsRoad;if('temp' in v)b.temp=v.temp;if('duration' in v)b.duration=v.duration;if('startDate' in v)b.startDate=v.startDate||'';if('locked' in v)b.locked=v.locked||false;b.color=colorForBuilding(b)}}}
+  t.name=v.name;t.family=v.family||'';t.w=v.w;t.h=v.h;t.nextW=v.nextW;t.nextH=v.nextH;t.needsRoad=v.needsRoad;t.dimensionsKnown=v.dimensionsKnown!==false;if('temp' in v)t.temp=v.temp;if('duration' in v)t.duration=v.duration;if('startDate' in v)t.startDate=v.startDate||'';if('locked' in v)t.locked=v.locked||false;if(v.level!==undefined)t.level=Number(v.level);t.sizes=v.sizes||{};t.configured=t.dimensionsKnown&&!!t.family&&typeof t.needsRoad==='boolean'&&typeof t.temp==='boolean';
+  for(const b of buildings){if(b.entityId===k){const sz=(v.sizes&&v.sizes[b.level])||null;b.w=sz?sz.w:v.w;b.h=sz?sz.h:v.h;b.dimensionsKnown=v.dimensionsKnown!==false;b.nextW=v.nextW;b.nextH=v.nextH;b.name=v.name;b.family=v.family||'';b.needsRoad=v.needsRoad;if('temp' in v)b.temp=v.temp;if('duration' in v)b.duration=v.duration;if('startDate' in v)b.startDate=v.startDate||'';if('locked' in v)b.locked=v.locked||false;b.color=colorForBuilding(b)}}}
 }
 
 let saveWarned=false;
@@ -661,12 +661,12 @@ function loadCity(data,savedConfigs,savedPositions,savedRoadList,savedAreas,save
   const realH=dimensionsKnown?sourceH:1;
   const realFam = mem.family || (isRoad ? 'Rue' : (isOffGrid ? 'Donjon' : ''));
   
-  const b={id:uniqueId,entityId:entityId,referenceBibliotheque:!!INDEX_BIBLIOTHEQUE_BATIMENTS[entityId]||!!mem.referenceBibliotheque,x:x,y:y,w:realW,h:realH,dimensionsKnown:dimensionsKnown,nextW:realW,nextH:realH,name:mem.name||entityId,type:type,level:level,needsRoad:mem.needsRoad!==undefined?mem.needsRoad:!isRoad,temp:mem.temp||false,duration:mem.duration||0,startDate:mem.startDate||'',aUnBonus:mem.aUnBonus??null,dureesBonusSecondes:mem.dureesBonusSecondes||[],detailsBonus:mem.detailsBonus||null,raceBibliotheque:mem.race||null,typeBibliotheque:mem.typeBibliotheque||null,color:'#7f8c8d',isRoad:isRoad,family:realFam,locked:locked};
+  const b={id:uniqueId,entityId:entityId,referenceBibliotheque:!!INDEX_BIBLIOTHEQUE_BATIMENTS[entityId]||!!mem.referenceBibliotheque,x:x,y:y,w:realW,h:realH,dimensionsKnown:dimensionsKnown,nextW:realW,nextH:realH,name:mem.name||entityId,type:type,level:level,needsRoad:mem.needsRoad!==undefined?mem.needsRoad:(isRoad?false:null),temp:mem.temp===undefined?null:mem.temp,duration:mem.duration||0,startDate:mem.startDate||'',aUnBonus:mem.aUnBonus??null,dureesBonusSecondes:mem.dureesBonusSecondes||[],detailsBonus:mem.detailsBonus||null,raceBibliotheque:mem.race||null,typeBibliotheque:mem.typeBibliotheque||null,color:'#7f8c8d',isRoad:isRoad,family:realFam,locked:locked};
   b.color=colorForBuilding(b);
   buildings.push(b);
 
   if(!types[entityId]){
-   types[entityId]={key:entityId,referenceBibliotheque:!!INDEX_BIBLIOTHEQUE_BATIMENTS[entityId]||!!mem.referenceBibliotheque,name:mem.name||entityId,type:type,level:level,w:realW,h:realH,nextW:realW,nextH:realH,needsRoad:mem.needsRoad!==undefined?mem.needsRoad:!isRoad,temp:mem.temp||false,duration:mem.duration||0,startDate:'',aUnBonus:mem.aUnBonus??null,dureesBonusSecondes:mem.dureesBonusSecondes||[],detailsBonus:mem.detailsBonus||null,raceBibliotheque:mem.race||null,typeBibliotheque:mem.typeBibliotheque||null,count:0,configured:mem.configured||false,dimensionsKnown:dimensionsKnown,family:realFam,locked:locked}
+   types[entityId]={key:entityId,referenceBibliotheque:!!INDEX_BIBLIOTHEQUE_BATIMENTS[entityId]||!!mem.referenceBibliotheque,name:mem.name||entityId,type:type,level:level,w:realW,h:realH,nextW:realW,nextH:realH,needsRoad:mem.needsRoad!==undefined?mem.needsRoad:(isRoad?false:null),temp:mem.temp===undefined?null:mem.temp,duration:mem.duration||0,startDate:'',aUnBonus:mem.aUnBonus??null,dureesBonusSecondes:mem.dureesBonusSecondes||[],detailsBonus:mem.detailsBonus||null,raceBibliotheque:mem.race||null,typeBibliotheque:mem.typeBibliotheque||null,count:0,configured:mem.configured||false,dimensionsKnown:dimensionsKnown,family:realFam,locked:locked}
   }
   types[entityId].count++;
  }
@@ -798,7 +798,7 @@ function openPanel(key){
  document.getElementById('fName').value=t.name;
  // Une fiche reconnue et renseignée par la bibliothèque est verrouillée par défaut.
  // Le joueur peut la déverrouiller explicitement pour corriger ou personnaliser ses données.
- const verrouillee=!!INDEX_BIBLIOTHEQUE_BATIMENTS[key];
+ const verrouillee=!!INDEX_BIBLIOTHEQUE_BATIMENTS[key]&&!!t.configured;
  document.getElementById('fUnlockLibrary').checked=!verrouillee;
  document.getElementById('panelFields').disabled=verrouillee;
  appliquerVerrouFiche(!verrouillee);
