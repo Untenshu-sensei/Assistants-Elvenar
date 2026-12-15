@@ -802,8 +802,8 @@ function openPanel(key){
  document.getElementById('fRoad').value=t.needsRoad===true?'true':t.needsRoad===false?'false':'';
  document.getElementById('fLevel').value=sb?sb.level:(t.level||1);
  document.getElementById('fLocked').checked=sb?!!sb.locked:(t.locked||false);
- document.getElementById('fW').value=sb?sb.w:t.w;
- document.getElementById('fH').value=sb?sb.h:t.h;
+ document.getElementById('fW').value=(sb?sb.dimensionsKnown:t.dimensionsKnown)===false?'':(sb?sb.w:t.w);
+ document.getElementById('fH').value=(sb?sb.dimensionsKnown:t.dimensionsKnown)===false?'':(sb?sb.h:t.h);
  document.getElementById('fTemp').value=(sb?sb.temp:t.temp)===true?'true':(sb?sb.temp:t.temp)===false?'false':'';
  document.getElementById('fStartDate').value=(sb?sb.startDate:t.startDate)||'';
  document.getElementById('fDuration').value=(sb?sb.duration:t.duration)||0;
@@ -1330,6 +1330,7 @@ function draw(){
   }
  }
  for(const b of buildings){
+  if(b.dimensionsKnown===false){ctx.save();ctx.fillStyle='#f39c12';ctx.fillRect(b.x+0.32,b.y+0.32,0.36,0.36);ctx.strokeStyle='#7d4b00';ctx.lineWidth=0.07;ctx.strokeRect(b.x+0.32,b.y+0.32,0.36,0.36);ctx.restore();continue;}
   const drawColor=colorForBuilding(b);
   ctx.fillStyle=drawColor;ctx.fillRect(b.x,b.y,b.w,b.h);
   const fam=(types[b.entityId]&&types[b.entityId].family)||b.family;
@@ -1360,7 +1361,7 @@ function draw(){
   if(sx>canvas.width||sy>canvas.height||sx+sw<0||sy+sh<0)continue;
   if(b.locked&&sw>=14){ctx.fillStyle='#fff';ctx.font='11px sans-serif';ctx.fillText('🔒',sx+2,sy+12)}
   if(showFree&&sw>=10&&sh>=10&&noRoadNeeded(b))drawFreeMark(sx,sy,sw,sh);
-  if(!b.isRoad){
+  if(!b.isRoad&&b.dimensionsKnown!==false){
    if(showLabels && sw>=20 && sh>=14){
     drawNameInBox(b,sx,sy,sw,sh);
    }
