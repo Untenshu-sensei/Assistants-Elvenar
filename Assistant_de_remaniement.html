@@ -512,7 +512,7 @@ function envoyerContributionsAvantFermeture(){
 function proposerContributionBatiment(entityId,level,width,height,category,needsRoad,temp,nameEn,nameFr){
  if(!CONTRIBUTIONS_API_URL)return;
  const ref=INDEX_BIBLIOTHEQUE_BATIMENTS[String(entityId)]||{};
- const name_en=(typeof nameEn==='string'&&nameEn.trim())?nameEn.trim():(typeof ref.nom==='string'&&ref.nom.trim()?ref.nom.trim():nomOrigineBatiment(null,entityId));
+ const name_en=String(entityId); // Référence unique du bâtiment, récupérée automatiquement depuis l'identifiant affiché en haut de la fiche.
  const submission_key=cleSoumissionContribution(entityId,level);
  const item={submission_key,entity_id:String(entityId),name_en:name_en||null,name_fr:(typeof nameFr==='string'&&nameFr.trim())?nameFr.trim():null,level:Number(level)||1,width:width===null?null:Number(width),height:height===null?null:Number(height),category:category||null,needs_road:typeof needsRoad==='boolean'?needsRoad:null,temp:typeof temp==='boolean'?temp:null};
  const file=lireFileContributions();
