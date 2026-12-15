@@ -433,8 +433,10 @@ const BIBLIOTHEQUE_PRETE = fetch(new URL('bibliotheque_batiments.json', document
      let f=INDEX_BIBLIOTHEQUE_BATIMENTS[id];
      if(!f){f={id:id,nom:id,largeur:Number(item.width),longueur:Number(item.height),type:null,race:null,liaison_hdv:null};BIBLIOTHEQUE_BATIMENTS.batiments.push(f);INDEX_BIBLIOTHEQUE_BATIMENTS[id]=f;}
      f.tailles_niveaux=f.tailles_niveaux||{};
-     f.tailles_niveaux[String(item.level)]={largeur:Number(item.width),longueur:Number(item.height)};
-     if(Number(item.level)===1||!(Number(f.largeur)>0&&Number(f.longueur)>0)){f.largeur=Number(item.width);f.longueur=Number(item.height);}
+     if(Number(item.width)>0&&Number(item.height)>0){
+      f.tailles_niveaux[String(item.level)]={largeur:Number(item.width),longueur:Number(item.height)};
+      if(Number(item.level)===1||!(Number(f.largeur)>0&&Number(f.longueur)>0)){f.largeur=Number(item.width);f.longueur=Number(item.height);}
+     }
      if(typeof item.category==='string'&&item.category)f.categorie_fr=item.category;
      if(item.needs_road===0||item.needs_road===1)f.needsRoad=!!item.needs_road;
     });
@@ -486,20 +488,22 @@ function ficheBibliothequePour(entityId, level){
  if(!f)return null;
  const niveau=Number(level)||1;
  const taille=(f.tailles_niveaux&&f.tailles_niveaux[String(niveau)])||null;
- const w=Number(taille&&taille.largeur)||Number(f.largeur), h=Number(taille&&taille.longueur)||Number(f.longueur);
- if(!(w>0&&h>0))return null;
- const family=f.categorie_fr||categorieBibliotheque(f.type);
+ const w=Number(taille&&taille.largeur)||Number(f.largeur)||null;
+ const h=Number(taille&&taille.longueur)||Number(f.longueur)||null;
+ const family=f.categorie_fr||categorieBibliotheque(f.type)||'';
  const durees=Array.isArray(f.durees_bonus_secondes)?f.durees_bonus_secondes:[];
+ const needsRoad=typeof f.needsRoad==='boolean'?f.needsRoad:(typeof f.liaison_hdv==='boolean'?f.liaison_hdv:null);
+ const temp=typeof f.temp==='boolean'?f.temp:null;
+ const dimensionsKnown=!!(w>0&&h>0);
  return {
-  name:f.nom_fr||f.nom||id, family, w, h, nextW:w, nextH:h, referenceBibliotheque:true,
-  needsRoad:typeof f.needsRoad==='boolean'?f.needsRoad:(typeof f.liaison_hdv==='boolean'?f.liaison_hdv:undefined),
-  /* La liaison à l'HdV n'est pas renseignée dans cette source : ne pas inventer sa valeur. */
-  temp:false, duration:0, startDate:'', locked:false, level:Number(level)||1,
-  sizes:{[String(Number(level)||1)]:{w,h}}, configured:true, referenceTrouvee:true,
-  race:f.race||null, typeBibliotheque:f.type||null,
+  name:f.nom_fr||f.nom||id, family, w:w||undefined, h:h||undefined,
+  nextW:w||undefined, nextH:h||undefined, referenceBibliotheque:true,
+  needsRoad, temp, duration:0, startDate:'', locked:false, level:niveau,
+  sizes:dimensionsKnown?{[String(niveau)]:{w,h}}:{}, dimensionsKnown,
+  configured:dimensionsKnown&&!!family&&typeof needsRoad==='boolean'&&typeof temp==='boolean',
+  referenceTrouvee:true, race:f.race||null, typeBibliotheque:f.type||null,
   aUnBonus:typeof f.a_un_bonus==='boolean'?f.a_un_bonus:null,
-  dureesBonusSecondes:durees,
-  detailsBonus:f.details_bonus||null
+  dureesBonusSecondes:durees, detailsBonus:f.details_bonus||null
  };
 }
 
