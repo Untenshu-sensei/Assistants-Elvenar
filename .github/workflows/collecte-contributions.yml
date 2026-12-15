@@ -48,7 +48,7 @@ jobs:
           source = json.loads(Path("reception/contributions.json").read_text(encoding="utf-8"))
           columns = [
               "id", "entity_id", "name_en", "name_fr", "level",
-              "stage", "width", "height", "category", "needs_road", "temp", "submitted_at"
+              "width", "height", "category", "needs_road", "temp", "submitted_at"
           ]
           with Path("reception/contributions.csv").open("w", encoding="utf-8-sig", newline="") as f:
               writer = csv.DictWriter(f, fieldnames=columns, delimiter=";", extrasaction="ignore")
