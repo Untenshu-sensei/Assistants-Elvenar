@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: collecte-contributions
@@ -55,12 +56,60 @@ jobs:
               writer.writeheader()
               writer.writerows(source["rows"])
 
+      - name: Vérifier le seuil de contributions
+        id: seuil
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+
+          rows = json.loads(Path("reception/contributions.json").read_text(encoding="utf-8"))["rows"]
+          count = len(rows)
+          state_path = Path("reception/alerte.json")
+          state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {"dernier_seuil_signale": 0}
+          last = int(state.get("dernier_seuil_signale", 0))
+          reached = (count // 50) * 50
+          threshold = reached if reached > last else 0
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"nombre={count}\\n")
+              out.write(f"seuil={threshold}\\n")
+          PY
+
+      - name: Créer une notification GitHub si le seuil est atteint
+        if: steps.seuil.outputs.seuil != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SEUIL: ${{ steps.seuil.outputs.seuil }}
+          NOMBRE: ${{ steps.seuil.outputs.nombre }}
+        run: |
+          set -euo pipefail
+          titre="Bibliothèque Elvenar : seuil de ${SEUIL} fiches atteint"
+          if ! gh issue list --repo "$GITHUB_REPOSITORY" --state all --limit 1000 --json title --jq '.[].title' | grep -Fxq "$titre"; then
+            corps="Le seuil de ${SEUIL} fiches complètes est atteint. La base contient actuellement ${NOMBRE} fiches.\\n\\nTu peux récupérer les données dans le dossier [reception](https://github.com/$GITHUB_REPOSITORY/tree/$GITHUB_REF_NAME/reception), notamment le fichier [contributions.csv](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/reception/contributions.csv)."
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$titre" --body "$corps" --assignee "$GITHUB_REPOSITORY_OWNER"
+          fi
+
+      - name: Mémoriser le dernier seuil signalé
+        if: steps.seuil.outputs.seuil != '0'
+        env:
+          SEUIL: ${{ steps.seuil.outputs.seuil }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          Path("reception/alerte.json").write_text(
+              json.dumps({"dernier_seuil_signale": int(os.environ["SEUIL"])}, ensure_ascii=False, indent=2) + "\\n",
+              encoding="utf-8"
+          )
+          PY
+
       - name: Enregistrer les données dans GitHub
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reception/contributions.json reception/contributions.csv
+          git add reception/contributions.json reception/contributions.csv reception/alerte.json
           if git diff --cached --quiet; then
             echo "Aucune nouvelle donnée : le dépôt est déjà à jour."
           else
