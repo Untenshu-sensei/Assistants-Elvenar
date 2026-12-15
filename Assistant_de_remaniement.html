@@ -573,7 +573,7 @@ function ficheBibliothequePour(entityId, level){
   nextW:w||undefined, nextH:h||undefined, referenceBibliotheque:true,
   needsRoad, temp, duration:0, startDate:'', locked:false, level:niveau,
   sizes:dimensionsKnown?{[String(niveau)]:{w,h}}:{}, dimensionsKnown,
-  configured:dimensionsKnown&&!!family&&typeof needsRoad==='boolean'&&typeof temp==='boolean',
+  configured:!!family&&typeof needsRoad==='boolean'&&typeof temp==='boolean',
   referenceTrouvee:true, race:f.race||null, typeBibliotheque:f.type||null,
   aUnBonus:typeof f.a_un_bonus==='boolean'?f.a_un_bonus:null,
   dureesBonusSecondes:durees, detailsBonus:f.details_bonus||null
@@ -597,7 +597,7 @@ function siblingMemory(entityId){
      Plusieurs fiches possibles : aucune sélection arbitraire, le rapprochement reste à vérifier. */
   if(candidats.length!==1)return null;
   const v=Object.assign({},mem[candidats[0]]);
-  v.configured=true;
+  v.configured=!!v.family&&typeof v.needsRoad==='boolean'&&typeof v.temp==='boolean';
   return v;
  }catch(e){}
  return null;
@@ -609,7 +609,7 @@ function autoConfigStreets(){for(const k in types){const t=types[k];if(t.configu
 function applyTypeMemory(){
  const mem=readTypeMemory();
  for(const k in mem){if(!types[k]||types[k].configured)continue;const t=types[k],v=mem[k];
-  t.name=v.name;t.family=v.family||'';t.w=v.w;t.h=v.h;t.nextW=v.nextW;t.nextH=v.nextH;t.needsRoad=v.needsRoad;t.dimensionsKnown=v.dimensionsKnown!==false;if('temp' in v)t.temp=v.temp;if('duration' in v)t.duration=v.duration;if('startDate' in v)t.startDate=v.startDate||'';if('locked' in v)t.locked=v.locked||false;if(v.level!==undefined)t.level=Number(v.level);t.sizes=v.sizes||{};t.configured=t.dimensionsKnown&&!!t.family&&typeof t.needsRoad==='boolean'&&typeof t.temp==='boolean';
+  t.name=v.name;t.family=v.family||'';t.w=v.w;t.h=v.h;t.nextW=v.nextW;t.nextH=v.nextH;t.needsRoad=v.needsRoad;t.dimensionsKnown=v.dimensionsKnown!==false;if('temp' in v)t.temp=v.temp;if('duration' in v)t.duration=v.duration;if('startDate' in v)t.startDate=v.startDate||'';if('locked' in v)t.locked=v.locked||false;if(v.level!==undefined)t.level=Number(v.level);t.sizes=v.sizes||{};t.configured=ficheEstRenseignee(t);
   for(const b of buildings){if(b.entityId===k){const sz=(v.sizes&&v.sizes[b.level])||null;b.w=sz?sz.w:v.w;b.h=sz?sz.h:v.h;b.dimensionsKnown=v.dimensionsKnown!==false;b.nextW=v.nextW;b.nextH=v.nextH;b.name=v.name;b.family=v.family||'';b.needsRoad=v.needsRoad;if('temp' in v)b.temp=v.temp;if('duration' in v)b.duration=v.duration;if('startDate' in v)b.startDate=v.startDate||'';if('locked' in v)b.locked=v.locked||false;b.color=colorForBuilding(b)}}}
 }
 
@@ -746,7 +746,7 @@ function loadCity(data,savedConfigs,savedPositions,savedRoadList,savedAreas,save
   buildings.push(b);
 
   if(!types[entityId]){
-   types[entityId]={key:entityId,referenceBibliotheque:!!INDEX_BIBLIOTHEQUE_BATIMENTS[entityId]||!!mem.referenceBibliotheque,name:nameAffiche,nameEn:nameEn||mem.nameEn||null,nameFr:nameFr,type:type,level:level,w:realW,h:realH,nextW:realW,nextH:realH,needsRoad:mem.needsRoad!==undefined?mem.needsRoad:(isRoad?false:null),temp:mem.temp===undefined?null:mem.temp,duration:mem.duration||0,startDate:'',aUnBonus:mem.aUnBonus??null,dureesBonusSecondes:mem.dureesBonusSecondes||[],detailsBonus:mem.detailsBonus||null,raceBibliotheque:mem.race||null,typeBibliotheque:mem.typeBibliotheque||null,count:0,configured:mem.configured||false,dimensionsKnown:dimensionsKnown,family:realFam,locked:locked}
+   types[entityId]={key:entityId,referenceBibliotheque:!!INDEX_BIBLIOTHEQUE_BATIMENTS[entityId]||!!mem.referenceBibliotheque,name:nameAffiche,nameEn:nameEn||mem.nameEn||null,nameFr:nameFr,type:type,level:level,w:realW,h:realH,nextW:realW,nextH:realH,needsRoad:mem.needsRoad!==undefined?mem.needsRoad:(isRoad?false:null),temp:mem.temp===undefined?null:mem.temp,duration:mem.duration||0,startDate:'',aUnBonus:mem.aUnBonus??null,dureesBonusSecondes:mem.dureesBonusSecondes||[],detailsBonus:mem.detailsBonus||null,raceBibliotheque:mem.race||null,typeBibliotheque:mem.typeBibliotheque||null,count:0,configured:!!realFam&&typeof (mem.needsRoad!==undefined?mem.needsRoad:(isRoad?false:null))==='boolean'&&typeof (mem.temp===undefined?null:mem.temp)==='boolean',dimensionsKnown:dimensionsKnown,family:realFam,locked:locked}
   }
   types[entityId].count++;
  }
@@ -793,7 +793,7 @@ function loadCity(data,savedConfigs,savedPositions,savedRoadList,savedAreas,save
   }
  }
 
- if(savedConfigs){for(const k in savedConfigs){if(types[k]){const t=types[k],d=savedConfigs[k];t.name=d.name;t.nameEn=d.nameEn||t.nameEn||null;t.nameFr=d.nameFr||t.nameFr||null;t.family=d.family||'';t.w=d.w;t.h=d.h;t.dimensionsKnown=d.dimensionsKnown!==false;t.nextW=d.nextW;t.nextH=d.nextH;t.needsRoad=d.needsRoad;t.temp=d.temp;t.duration=d.duration;t.startDate=d.startDate||'';t.locked=d.locked||false;t.sizes=d.sizes||{};if(d.level!==undefined)t.level=Number(d.level);t.configured=true;for(const b of buildings){if(b.entityId===k){const sz=(d.sizes&&d.sizes[b.level])||null;b.w=sz?sz.w:d.w;b.h=sz?sz.h:d.h;b.dimensionsKnown=d.dimensionsKnown!==false;b.name=d.name;b.family=d.family||'';b.locked=d.locked||false;b.color=colorForBuilding(b)}}}}}
+ if(savedConfigs){for(const k in savedConfigs){if(types[k]){const t=types[k],d=savedConfigs[k];t.name=d.name;t.nameEn=d.nameEn||t.nameEn||null;t.nameFr=d.nameFr||t.nameFr||null;t.family=d.family||'';t.w=d.w;t.h=d.h;t.dimensionsKnown=d.dimensionsKnown!==false;t.nextW=d.nextW;t.nextH=d.nextH;t.needsRoad=d.needsRoad;t.temp=d.temp;t.duration=d.duration;t.startDate=d.startDate||'';t.locked=d.locked||false;t.sizes=d.sizes||{};if(d.level!==undefined)t.level=Number(d.level);t.configured=ficheEstRenseignee(t);for(const b of buildings){if(b.entityId===k){const sz=(d.sizes&&d.sizes[b.level])||null;b.w=sz?sz.w:d.w;b.h=sz?sz.h:d.h;b.dimensionsKnown=d.dimensionsKnown!==false;b.name=d.name;b.family=d.family||'';b.locked=d.locked||false;b.color=colorForBuilding(b)}}}}}
  applyTypeMemory();
  autoConfigStreets();
  /* un bâtiment ajouté à la main n'est une « rue/chemin » que si sa catégorie le dit (sinon son nom n'était pas affiché et l'assistant le prenait pour une rue) */
@@ -874,7 +874,8 @@ document.getElementById('fUnlockLibrary').addEventListener('change',e=>{
 });
 
 let saisieObligatoireEnCours=false;
-function ficheACompleter(){return Object.keys(types).filter(k=>{const t=types[k];return t.count>0&&!t.configured&&t.family!=='Rue'&&t.family!=='Donjon'&&t.type!=='street'&&!String(k).startsWith('S_')}).sort((a,b)=>String(types[a].name).localeCompare(String(types[b].name)));}
+function ficheEstRenseignee(t){return !!(t&&t.family&&typeof t.needsRoad==='boolean'&&typeof t.temp==='boolean');}
+function ficheACompleter(){return Object.keys(types).filter(k=>{const t=types[k];return t.count>0&&!ficheEstRenseignee(t)&&t.family!=='Rue'&&t.family!=='Donjon'&&t.type!=='street'&&!String(k).startsWith('S_')}).sort((a,b)=>String(types[a].name).localeCompare(String(types[b].name)));}
 function demarrerSaisieObligatoire(){
  if(!buildings.length)return;
  const aFaire=ficheACompleter();
