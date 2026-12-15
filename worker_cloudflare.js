@@ -36,6 +36,8 @@ async function ensureSchema(DB) {
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     entity_id TEXT NOT NULL,
     name_en TEXT,
+    name_fr TEXT,
+    submission_key TEXT,
     level INTEGER NOT NULL,
     width INTEGER,
     height INTEGER,
@@ -47,12 +49,13 @@ async function ensureSchema(DB) {
   )`).run();
   const info = await DB.prepare("PRAGMA table_info(contributions_v2)").all();
   const columns = (info.results || []).map(c => c.name);
-  if (!columns.includes("name_en")) {
-    await DB.prepare("ALTER TABLE contributions_v2 ADD COLUMN name_en TEXT").run();
-  }
+  if (!columns.includes("name_en")) await DB.prepare("ALTER TABLE contributions_v2 ADD COLUMN name_en TEXT").run();
+  if (!columns.includes("name_fr")) await DB.prepare("ALTER TABLE contributions_v2 ADD COLUMN name_fr TEXT").run();
+  if (!columns.includes("submission_key")) await DB.prepare("ALTER TABLE contributions_v2 ADD COLUMN submission_key TEXT").run();
+  await DB.prepare("CREATE UNIQUE INDEX IF NOT EXISTS idx_contributions_v2_submission_key ON contributions_v2(submission_key) WHERE submission_key IS NOT NULL").run();
 }
 function csvResponse(rows) {
-  const headers = ["id","entity_id","name_en","level","width","height","category","needs_road","temp","submitted_at"];
+  const headers = ["id","entity_id","name_en","name_fr","level","width","height","category","needs_road","temp","submitted_at"];
   const lines = [headers.join(";")];
   for (const row of rows) {
     lines.push(headers.map(h => csv(row[h])).join(";"));
@@ -96,7 +99,9 @@ export default {
         } catch { return json({ error: "Données invalides." }, 400, origin); }
 
         const entity_id = typeof data.entity_id === "string" ? data.entity_id.trim() : "";
-        const name_en = typeof data.name_en === "string" ? data.name_en.trim() : null;
+        const name_en = typeof data.name_en === "string" && data.name_en.trim() ? data.name_en.trim() : null;
+        const name_fr = typeof data.name_fr === "string" && data.name_fr.trim() ? data.name_fr.trim() : null;
+        const submission_key = typeof data.submission_key === "string" && data.submission_key.trim() ? data.submission_key.trim() : null;
         const level = Number(data.level);
         const width = validDimension(data.width), height = validDimension(data.height);
         const category = typeof data.category === "string" && data.category.trim() ? data.category.trim() : null;
@@ -105,6 +110,8 @@ export default {
 
         if (!entity_id || entity_id.length > 150 ||
             (name_en !== null && name_en.length > 250) ||
+            (name_fr !== null && name_fr.length > 250) ||
+            (submission_key !== null && submission_key.length > 120) ||
             !Number.isInteger(level) || level < 1 || level > 100 ||
             Number.isNaN(width) || Number.isNaN(height) ||
             (category !== null && category.length > 100) ||
@@ -114,9 +121,20 @@ export default {
 
         await env.DB.prepare(
           `INSERT INTO contributions_v2
-           (entity_id, name_en, level, width, height, category, needs_road, temp)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
-        ).bind(entity_id, name_en, level, width, height, category, needs_road, temp).run();
+           (entity_id, name_en, name_fr, submission_key, level, width, height, category, needs_road, temp)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+           ON CONFLICT DO UPDATE SET
+             entity_id = excluded.entity_id,
+             name_en = COALESCE(excluded.name_en, contributions_v2.name_en),
+             name_fr = COALESCE(excluded.name_fr, contributions_v2.name_fr),
+             level = excluded.level,
+             width = COALESCE(excluded.width, contributions_v2.width),
+             height = COALESCE(excluded.height, contributions_v2.height),
+             category = COALESCE(excluded.category, contributions_v2.category),
+             needs_road = COALESCE(excluded.needs_road, contributions_v2.needs_road),
+             temp = COALESCE(excluded.temp, contributions_v2.temp),
+             submitted_at = CURRENT_TIMESTAMP`
+        ).bind(entity_id, name_en, name_fr, submission_key, level, width, height, category, needs_road, temp).run();
 
         return json({ success: true, message: "Fiche reçue et conservée." }, 200, origin);
       }
@@ -124,7 +142,7 @@ export default {
       if (url.pathname === "/admin/contributions" && request.method === "GET") {
         if (!isAdmin(request, env)) return json({ error: "Accès administrateur refusé." }, 401, origin);
         const result = await env.DB.prepare(
-          `SELECT id, entity_id, name_en, level, width, height, category, needs_road, temp, submitted_at
+          `SELECT id, entity_id, name_en, name_fr, level, width, height, category, needs_road, temp, submitted_at
            FROM contributions_v2 ORDER BY id ASC`
         ).all();
         return json({ rows: result.results || [] }, 200, origin);
@@ -133,7 +151,7 @@ export default {
       if (url.pathname === "/admin/export.csv" && request.method === "GET") {
         if (!isAdmin(request, env)) return json({ error: "Accès administrateur refusé." }, 401, origin);
         const result = await env.DB.prepare(
-          `SELECT id, entity_id, name_en, level, width, height, category, needs_road, temp, submitted_at
+          `SELECT id, entity_id, name_en, name_fr, level, width, height, category, needs_road, temp, submitted_at
            FROM contributions_v2 ORDER BY id ASC`
         ).all();
         return csvResponse(result.results || []);
