@@ -413,37 +413,16 @@ function readTypeMemory(){return Object.assign({},EMBEDDED_FICHES,readUserTypeMe
    Les données personnelles déjà enregistrées restent prioritaires sur la référence. */
 let BIBLIOTHEQUE_BATIMENTS = { schema_version:1, batiments:[] };
 let INDEX_BIBLIOTHEQUE_BATIMENTS = Object.create(null);
-/* Service commun : Worker Cloudflare relié à la base D1. */
+/* La bibliothèque officielle est publiée par GitHub Pages. Cloudflare ne sert qu'à recevoir les fiches. */
 const CONTRIBUTIONS_API_URL='https://assistants-elvenar-reception.untenshu.workers.dev';
 const CONTRIBUTION_QUEUE_KEY='elvenar_bibliotheque_contributions_v1';
 const CLE_PSEUDO_CONTRIBUTEUR='assistants.elvenar.pseudo';
 const BIBLIOTHEQUE_PRETE = fetch(new URL('bibliotheque_batiments.json', document.baseURI), {cache:'no-cache'})
  .then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
- .then(async data=>{
+ .then(data=>{
   BIBLIOTHEQUE_BATIMENTS=data;
   INDEX_BIBLIOTHEQUE_BATIMENTS=Object.create(null);
   (Array.isArray(data.batiments)?data.batiments:[]).forEach(f=>{if(f&&f.id)INDEX_BIBLIOTHEQUE_BATIMENTS[String(f.id)]=f});
-  try{
-   const rep=await fetch(CONTRIBUTIONS_API_URL+'/library',{cache:'no-cache'});
-   if(rep.ok){
-    const commun=await rep.json();
-    (Array.isArray(commun.buildings)?commun.buildings:[]).forEach(item=>{
-     if(!item||!item.entity_id)return;
-     const id=String(item.entity_id);
-     let f=INDEX_BIBLIOTHEQUE_BATIMENTS[id];
-     if(!f){f={id:id,nom:id,largeur:Number(item.width),longueur:Number(item.height),type:null,race:null,liaison_hdv:null};BIBLIOTHEQUE_BATIMENTS.batiments.push(f);INDEX_BIBLIOTHEQUE_BATIMENTS[id]=f;}
-     f.tailles_niveaux=f.tailles_niveaux||{};
-     if(Number(item.width)>0&&Number(item.height)>0){
-      f.tailles_niveaux[String(item.level)]={largeur:Number(item.width),longueur:Number(item.height)};
-      if(Number(item.level)===1||!(Number(f.largeur)>0&&Number(f.longueur)>0)){f.largeur=Number(item.width);f.longueur=Number(item.height);}
-     }
-     if(typeof item.category==='string'&&item.category)f.categorie_fr=item.category;
-     if(item.needs_road===0||item.needs_road===1)f.needsRoad=!!item.needs_road;
-      if(item.temp===0||item.temp===1)f.temp=!!item.temp;
-      if(item.temp===0||item.temp===1)f.temp=!!item.temp;
-    });
-   }
-  }catch(err){console.warn('Bibliothèque commune momentanément indisponible :',err);}
   return data;
  })
  .catch(err=>{console.warn('Bibliothèque des bâtiments indisponible :',err);return null});
@@ -471,7 +450,9 @@ async function envoyerContributionsEnAttente(keepalive){
 }
 function proposerContributionBatiment(entityId,level,width,height,category,needsRoad,temp){
  if(!CONTRIBUTIONS_API_URL)return;
- const item={entity_id:String(entityId),level:Number(level),width:width===null?null:Number(width),height:height===null?null:Number(height),category:category||null,needs_road:typeof needsRoad==='boolean'?needsRoad:null,temp:typeof temp==='boolean'?temp:null};
+ const ref=INDEX_BIBLIOTHEQUE_BATIMENTS[String(entityId)]||{};
+ const name_en=typeof ref.nom==='string'&&ref.nom.trim()?ref.nom.trim():null;
+ const item={entity_id:String(entityId),name_en,level:Number(level),width:width===null?null:Number(width),height:height===null?null:Number(height),category:category||null,needs_road:typeof needsRoad==='boolean'?needsRoad:null,temp:typeof temp==='boolean'?temp:null};
  const file=lireFileContributions();
  file.push(item);enregistrerFileContributions(file);
  envoyerContributionsEnAttente(false);
