@@ -3042,15 +3042,15 @@ multiPlus:"+1 NIVEAU — Augmente d'un niveau chacun des bâtiments sélectionn�
 multiClear:"DÉSÉLECTIONNER — Retire tous les bâtiments de la sélection multiple. Aucun bâtiment n'est supprimé.",
 btnClosePanel:"FERMER LA FICHE — Masque le panneau de réglages. Les réglages déjà enregistrés restent conservés.",
 fName:"NOM PERSONNEL — Modifiez librement le nom utilisé dans votre assistant. Cette appellation reste personnelle, enregistrée dans votre navigateur, et ne modifie pas la bibliothèque commune.",
-fFamily:"CATÉGORIE — Fonction du bâtiment. Cette catégorie permet à l'assistant d'appliquer les règles de placement et de liaison adaptées : résidence, militaire, marchandises, rue, portail, chemin d'ensemble, bâtiment autonome, etc.",
-fRoad:"RELIER À L'HÔTEL DE VILLE ? — Oui si le bâtiment doit toucher le réseau de rues relié à l'Hôtel de Ville ; Non s'il peut être placé sans liaison routière.",
-fLevel:"NIVEAU DU BÂTIMENT — Niveau actuel dans le jeu. Si les dimensions de ce niveau sont connues, la largeur et la hauteur peuvent être mises à jour automatiquement. Vérifiez-les avant d'enregistrer.",
+fFamily:"CATÉGORIE — Cette information peut être retrouvée sur ElvenAssist, dans la fiche du bâtiment. Repérez sa fonction (résidence, militaire, marchandises, rue, portail, etc.) et choisissez la catégorie correspondante. En cas de doute, ne devinez pas.",
+fRoad:"RELIER À L'HÔTEL DE VILLE ? — Consultez la fiche du bâtiment sur ElvenAssist : Oui s'il doit être relié au réseau de rues connecté à l'Hôtel de Ville ; Non s'il fonctionne sans rue. Ne confondez pas rue, chemin d'ensemble et rails.",
+fLevel:"NIVEAU DU BÂTIMENT — Indiquez le niveau actuel dans le jeu. ElvenAssist peut aider à retrouver les niveaux et leurs caractéristiques. Vérifiez le niveau avant de saisir les dimensions.",
 fLocked:"VERROUILLER (FIXE) — Empêche l'assistant de déplacer ce bâtiment dans ses propositions de remaniement.",
-fW:"LARGEUR — Nombre de cases occupées de gauche à droite.",
-fH:"HAUTEUR — Nombre de cases occupées de haut en bas.",
-fTemp:"TEMPORAIRE ? — Indique si le bâtiment doit être suivi comme élément temporaire avec une date de départ et une durée.",
-fStartDate:"DATE ET HEURE DE DÉPART — Moment à partir duquel commence le décompte de la durée du bâtiment temporaire.",
-fDuration:"DURÉE DU BONUS (EN HEURES) — Nombre d'heures pendant lesquelles le bonus ou le bâtiment temporaire reste actif à partir de la date de départ. Exemple : 24 = une journée.",
+fW:"LARGEUR — Nombre de cases occupées de gauche à droite. Consultez la fiche du bâtiment sur ElvenAssist ; laissez vide si la dimension n'est pas indiquée ou si vous n'êtes pas certain.",
+fH:"HAUTEUR — Nombre de cases occupées de haut en bas. Consultez la fiche du bâtiment sur ElvenAssist ; laissez vide si la dimension n'est pas indiquée ou si vous n'êtes pas certain.",
+fTemp:"TEMPORAIRE ? — Vérifiez sur ElvenAssist ou dans les informations de l'événement si le bâtiment est limité dans le temps. Un bâtiment obtenu lors d'un événement n'est pas nécessairement temporaire.",
+fStartDate:"DATE ET HEURE DE DÉPART — Pour un bâtiment temporaire, indiquez le début réel de sa période d'activité. Cette date peut figurer dans les informations de l'événement ; ne la déduisez pas au hasard.",
+fDuration:"DURÉE DU BONUS (EN HEURES) — Vérifiez la durée dans le jeu ou sur ElvenAssist si elle y figure. Exemple : 24 = une journée. Ne saisissez pas une durée supposée.",
 fApplyAll:"APPLIQUER À TOUS LES BÂTIMENTS DE CE TYPE — Applique les réglages concernés à tous les exemplaires de ce type, et non au seul bâtiment sélectionné.",
 btnAddDuplicate:"DUPLIQUER / AJOUTER UN EXEMPLAIRE — Ajoute un nouvel exemplaire du bâtiment avec ses caractéristiques de base. Vous pourrez ensuite le déplacer et modifier sa fiche.",
 btnSaveType:"ENREGISTRER LA FICHE — Valide les caractéristiques saisies pour ce type de bâtiment. Ce n'est pas le téléchargement d'une sauvegarde complète.",
@@ -3070,7 +3070,7 @@ btnPasteCancel:"ANNULER — Ferme cette fenêtre sans importer les données coll
 };
 Object.entries(aides).forEach(([id,t])=>{const e=document.getElementById(id);if(e)e.title=t;});
 // Le texte visible du libellé reçoit la même aide que le champ associé.
-Object.entries(aides).forEach(([id,t])=>{const e=document.getElementById(id),l=e&&e.closest('label');if(l)l.title=t;});
+Object.entries(aides).forEach(([id,t])=>{const e=document.getElementById(id);if(!e)return;const l=e.closest('label')||(e.previousElementSibling&&e.previousElementSibling.tagName==='LABEL'?e.previousElementSibling:null);if(l)l.title=t;});
 document.querySelectorAll('#panel input,#panel select,#panel textarea').forEach(e=>{
   const l=e.closest('label');
   if(l&&e.title)l.title=e.title;
