@@ -72,6 +72,22 @@ body{overflow:hidden;touch-action:none;font-family:sans-serif}
 #fUnlockLibrary:checked{background:radial-gradient(circle,#ffd27a 0 42%,transparent 48%);border-color:#ffd27a}
 #panel h3{padding-right:34px}
 #panel{padding:9px;font-size:12px}
+/* Saisie obligatoire : la fiche occupe l'écran et la cité reste inaccessible jusqu'à son traitement. */
+body.saisie-obligatoire #toolbar,body.saisie-obligatoire #list,body.saisie-obligatoire #canvas{visibility:hidden!important;pointer-events:none!important}
+body.saisie-obligatoire #panel{display:block!important;inset:0;width:100vw;height:100vh;height:100dvh;max-height:none;overflow-y:auto;overflow-x:hidden;padding:clamp(16px,3vw,36px);z-index:10000;touch-action:pan-y;overscroll-behavior:contain}
+body.saisie-obligatoire #panel h3{max-width:900px;margin:12px auto 16px!important;font-size:clamp(20px,2.4vw,28px);padding-right:48px}
+body.saisie-obligatoire #panel .info,body.saisie-obligatoire #panel #panelFields{display:block;max-width:900px;margin-left:auto;margin-right:auto}
+body.saisie-obligatoire #panel .info{font-size:15px;margin-bottom:16px}
+body.saisie-obligatoire #panel #panelFields{font-size:16px}
+body.saisie-obligatoire #panel label{font-size:15px;margin-top:12px}
+body.saisie-obligatoire #panel input:not([type=checkbox]),body.saisie-obligatoire #panel select{font-size:16px;padding:11px;margin:5px 0 10px;min-height:42px}
+body.saisie-obligatoire #panel .row{gap:16px}
+body.saisie-obligatoire #panel .section{margin-top:12px;padding:12px}
+body.saisie-obligatoire #panel button{font-size:16px;padding:12px;margin-top:12px;min-height:46px}
+body.saisie-obligatoire #btnClosePanel{display:none!important}
+#ficheGateIntro{display:none}
+body.saisie-obligatoire #ficheGateIntro{display:block;max-width:900px;margin:0 auto 16px;padding:12px 14px;border-left:4px solid #e6b85c;background:#26344c;color:#fff;font-size:15px;line-height:1.5}
+@media(max-width:600px){body.saisie-obligatoire #panel{padding:12px}body.saisie-obligatoire #panel .row{gap:8px}body.saisie-obligatoire #panel h3{margin-top:8px!important;font-size:21px}}
 #panel h3{margin-bottom:4px}
 #panel .info{margin-bottom:4px}
 #panel label{margin-top:3px;font-size:11px}
@@ -140,6 +156,7 @@ body{overflow:hidden;touch-action:none;font-family:sans-serif}
 </span>
 </h3>
 <div class="info" id="panelInfo"></div>
+ <div id="ficheGateIntro">Avant d'accéder à votre cité, renseignez les caractéristiques demandées. Si une dimension vous est inconnue, laissez les deux champs correspondants vides : aucune taille ne sera inventée. Après enregistrement, la fiche suivante s’ouvrira automatiquement.</div>
 <fieldset id="panelFields" disabled style="border:0;padding:0;margin:0;min-width:0;">
 <div style="margin-top:6px;padding:6px 8px;border-left:3px solid #f39c12;background:rgba(243,156,18,.08);font-size:12px;"><b>Tous les bâtiments de ce type</b> (<span id="nbType">1</span>)</div>
 
@@ -795,6 +812,7 @@ function loadCity(data,savedConfigs,savedPositions,savedRoadList,savedAreas,save
   }
  }
  computeGrid();buildList();updateStats();centerView();draw();saveToStorage();
+ demarrerSaisieObligatoire();
 }
 
 function centerView(){
@@ -854,6 +872,21 @@ document.getElementById('fUnlockLibrary').addEventListener('change',e=>{
  appliquerVerrouFiche(e.currentTarget.checked);
 });
 
+let saisieObligatoireEnCours=false;
+function ficheACompleter(){return Object.keys(types).filter(k=>{const t=types[k];return t.count>0&&!t.configured&&t.family!=='Rue'&&t.family!=='Donjon'&&t.type!=='street'&&!String(k).startsWith('S_')}).sort((a,b)=>String(types[a].name).localeCompare(String(types[b].name)));}
+function demarrerSaisieObligatoire(){
+ if(!buildings.length)return;
+ const aFaire=ficheACompleter();
+ if(!aFaire.length){if(saisieObligatoireEnCours){saisieObligatoireEnCours=false;document.body.classList.remove('saisie-obligatoire');panel.style.display='none';flash('Toutes les fiches nécessaires sont traitées. Votre cité est accessible.')}return;}
+ saisieObligatoireEnCours=true;document.body.classList.add('saisie-obligatoire');
+ document.getElementById('btnSaveType').textContent='✅ Enregistrer et continuer';
+ openPanel(aFaire[0]);
+}
+function ouvrirFicheObligatoireSuivante(){
+ const aFaire=ficheACompleter();
+ if(aFaire.length){openPanel(aFaire[0]);buildList();draw();}
+ else{saisieObligatoireEnCours=false;document.body.classList.remove('saisie-obligatoire');panel.style.display='none';document.getElementById('btnSaveType').textContent='✅ Enregistrer';flash('Toutes les fiches nécessaires sont traitées. Votre cité est accessible.');}
+}
 function openPanel(key){
  const t=types[key];if(!t)return;selectedType=key;
  panel.style.display='block';
@@ -893,6 +926,8 @@ document.getElementById('btnSaveType').onclick=()=>{
  const t=types[selectedType];
  const fam=document.getElementById('fFamily').value;
  if(!fam){alert('Choisis une catégorie.');return;}
+ if(document.getElementById('fRoad').value===''){alert('Indique si ce bâtiment doit être relié à l’Hôtel de Ville.');return;}
+ if(document.getElementById('fTemp').value===''){alert('Indique si ce bâtiment est temporaire. Si tu ne le sais pas, vérifie cette caractéristique avant de valider.');return;}
  pushUndo();
  // --- ce qui concerne TOUS les bâtiments du type : nom, catégorie, « relier à l'HdV »
  const nomFr=document.getElementById('fName').value.trim();
@@ -920,11 +955,14 @@ document.getElementById('btnSaveType').onclick=()=>{
  // la taille d'un niveau est retenue : un nouvel import redonne la bonne taille à chaque niveau
  t.sizes=t.sizes||{};t.dimensionsKnown=dimensionsKnown;if(tailleOk&&dimensionsKnown)t.sizes[nl]={w:w,h:h};
  if(all||same.length<=1){t.w=w;t.h=h;t.locked=lk;t.temp=tp;t.startDate=sd;t.duration=du;t.level=nl}
- t.configured=dimensionsKnown&&!!fam&&typeof t.needsRoad==='boolean'&&typeof tp==='boolean';
+ // Une fiche est traitée lorsque catégorie, liaison et caractère temporaire sont renseignés.
+  // Les dimensions peuvent rester inconnues : elles sont alors conservées comme inconnues.
+  t.configured=!!fam&&typeof t.needsRoad==='boolean'&&typeof tp==='boolean';
  computeGrid();buildList();updateStats();draw();saveToStorage();
  // La contribution commune ne contient ni le nom personnel, ni la cité, ni les positions.
  proposerContributionBatiment(selectedType,nl,dimensionsKnown?w:null,dimensionsKnown?h:null,fam,t.needsRoad,tp,t.nameEn,t.nameFr||null);
- openPanel(selectedType);
+ if(saisieObligatoireEnCours){ouvrirFicheObligatoireSuivante();}
+ else openPanel(selectedType);
  flash(all?"✅ Enregistré pour les "+same.length+" bâtiments de ce type.":"✅ Enregistré pour ce bâtiment seulement (les autres du même type ne changent pas).");
 };
 
@@ -1233,7 +1271,7 @@ document.getElementById('btnUndo').onclick=()=>{
 /* ---------- BOUTONS DE LA BARRE ---------- */
 document.getElementById('btnList').onclick=()=>{listBox.style.display=(listBox.style.display==='none')?'block':'none'};
 document.getElementById('btnCloseList').onclick=()=>{listBox.style.display='none'};
-document.getElementById('btnClosePanel').onclick=()=>{panel.style.display='none'};
+document.getElementById('btnClosePanel').onclick=()=>{if(saisieObligatoireEnCours)return;panel.style.display='none'};
 document.getElementById('btnPanel').onclick=()=>{
  if(panel.style.display==='block'){panel.style.display='none';return}
  if(selectedType)openPanel(selectedType);else alert("Clique d'abord sur un bâtiment.");
