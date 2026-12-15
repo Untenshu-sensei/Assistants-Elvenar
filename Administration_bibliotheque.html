@@ -50,7 +50,7 @@ async function load(){
   const rows=d.rows||[];
   message.textContent=rows.length+" fiche(s) conservée(s). Les lignes sont des envois reçus, pas un décompte garanti de joueurs distincts.";
   if(!rows.length){table.innerHTML='<div class="empty">Aucune fiche reçue pour le moment.</div>';return}
-  const cols=[["id","N°"],["entity_id","Identifiant technique"],["name_en","Nom anglais"],["level","Niveau"],["width","Largeur"],["height","Hauteur"],["category","Catégorie"],["needs_road","Liaison Hôtel de ville"],["temp","Temporaire"],["submitted_at","Date de réception"]];
+  const cols=[["id","N°"],["entity_id","Identifiant technique"],["name_en","Nom anglais / origine"],["name_fr","Nom français"],["level","Niveau"],["width","Largeur"],["height","Hauteur"],["category","Catégorie"],["needs_road","Liaison Hôtel de ville"],["temp","Temporaire"],["submitted_at","Date de réception"]];
   table.innerHTML='<div class="table-wrap"><table><thead><tr>'+cols.map(c=>'<th>'+c[1]+'</th>').join("")+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+cols.map(c=>'<td>'+esc(c[0]==="needs_road"||c[0]==="temp"?ouiNon(row[c[0]]):value(row[c[0]]))+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
   exportButton.disabled=false;
  }catch(e){message.textContent=e.message;table.innerHTML="";secret="";password.focus()}
