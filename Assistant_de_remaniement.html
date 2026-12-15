@@ -390,11 +390,11 @@ function compactSource(d){
 function buildPlanSnapshot(){
  const removed=Object.keys(originalPositions).filter(id=>!buildings.some(b=>String(b.id)===id));
  const configs={};
- for(const k in types){if(types[k].configured||types[k].referenceBibliotheque||types[k].family){const t=types[k];configs[k]={name:t.name,family:t.family||'',w:t.w,h:t.h,nextW:t.nextW,nextH:t.nextH,needsRoad:t.needsRoad,temp:t.temp,duration:t.duration,startDate:t.startDate,locked:t.locked,level:t.level,sizes:t.sizes||{}}}}
+ for(const k in types){if(types[k].configured||types[k].referenceBibliotheque||types[k].family){const t=types[k];configs[k]={name:t.name,family:t.family||'',w:t.w,h:t.h,dimensionsKnown:t.dimensionsKnown!==false,nextW:t.nextW,nextH:t.nextH,needsRoad:t.needsRoad,temp:t.temp,duration:t.duration,startDate:t.startDate,locked:t.locked,level:t.level,sizes:t.sizes||{}}}}
  const addedTypes={};
  const addedKeys=new Set(buildings.filter(b=>b.added).map(b=>b.entityId));
  for(const k in types){if((addedKeys.has(k)||types[k].type==='custom')&&!addedTypes[k]){const t=types[k];addedTypes[k]={key:t.key,name:t.name,type:t.type,level:t.level,w:t.w,h:t.h,nextW:t.nextW,nextH:t.nextH,needsRoad:t.needsRoad,temp:t.temp,duration:t.duration,startDate:t.startDate,family:t.family,locked:t.locked,configured:true}}}
- return {_plan:true,_savedAt:new Date().toISOString(),source:compactSource(originalData),configs,removed:removed,positions:buildings.map(b=>({id:b.id,x:b.x,y:b.y,w:b.w,h:b.h,locked:!!b.locked,level:b.level,temp:b.temp,duration:b.duration,startDate:b.startDate})),added:buildings.filter(b=>b.added),addedTypes:addedTypes,unlockedAreas:unlockedAreas,generatedRoads:[...generatedRoads],view:{scale,offsetX,offsetY}};
+ return {_plan:true,_savedAt:new Date().toISOString(),source:compactSource(originalData),configs,removed:removed,positions:buildings.map(b=>({id:b.id,x:b.x,y:b.y,w:b.w,h:b.h,dimensionsKnown:b.dimensionsKnown!==false,locked:!!b.locked,level:b.level,temp:b.temp,duration:b.duration,startDate:b.startDate})),added:buildings.filter(b=>b.added),addedTypes:addedTypes,unlockedAreas:unlockedAreas,generatedRoads:[...generatedRoads],view:{scale,offsetX,offsetY}};
 }
 
 const TYPES_KEY='elvenar_planner_types_v1.3';
@@ -532,8 +532,8 @@ function siblingMemory(entityId){
 }
 /* Toute rue (identifiant « S_… » ou type street) est TOUJOURS 1×1, catégorie Rue : plus jamais de fiche à remplir pour une rue. */
 function autoConfigStreets(){for(const k in types){const t=types[k];if(t.configured||!(t.type==='street'||String(k).startsWith('S_')))continue;if(t.family&&t.family!=='Rue'&&t.family!=='Donjon')continue;
-  t.name='Rue ('+k.replace(/^S_/,'')+')';t.family='Rue';t.w=1;t.h=1;t.nextW=1;t.nextH=1;t.needsRoad=false;t.configured=true;
-  for(const b of buildings){if(b.entityId===k){b.name=t.name;b.w=1;b.h=1;b.family='Rue';b.needsRoad=false;b.color=colorForBuilding(b)}}}}
+  t.name='Rue ('+k.replace(/^S_/,'')+')';t.family='Rue';t.w=1;t.h=1;t.dimensionsKnown=true;t.nextW=1;t.nextH=1;t.needsRoad=false;t.configured=true;
+  for(const b of buildings){if(b.entityId===k){b.name=t.name;b.w=1;b.h=1;b.dimensionsKnown=true;b.family='Rue';b.needsRoad=false;b.color=colorForBuilding(b)}}}}
 function applyTypeMemory(){
  const mem=readTypeMemory();
  for(const k in mem){if(!types[k]||types[k].configured)continue;const t=types[k],v=mem[k];
@@ -717,12 +717,12 @@ function loadCity(data,savedConfigs,savedPositions,savedRoadList,savedAreas,save
   }
  }
 
- if(savedConfigs){for(const k in savedConfigs){if(types[k]){const t=types[k],d=savedConfigs[k];t.name=d.name;t.family=d.family||'';t.w=d.w;t.h=d.h;t.nextW=d.nextW;t.nextH=d.nextH;t.needsRoad=d.needsRoad;t.temp=d.temp;t.duration=d.duration;t.startDate=d.startDate||'';t.locked=d.locked||false;t.sizes=d.sizes||{};if(d.level!==undefined)t.level=Number(d.level);t.configured=true;for(const b of buildings){if(b.entityId===k){const sz=(d.sizes&&d.sizes[b.level])||null;b.w=sz?sz.w:d.w;b.h=sz?sz.h:d.h;b.name=d.name;b.family=d.family||'';b.locked=d.locked||false;b.color=colorForBuilding(b)}}}}}
+ if(savedConfigs){for(const k in savedConfigs){if(types[k]){const t=types[k],d=savedConfigs[k];t.name=d.name;t.family=d.family||'';t.w=d.w;t.h=d.h;t.dimensionsKnown=d.dimensionsKnown!==false;t.nextW=d.nextW;t.nextH=d.nextH;t.needsRoad=d.needsRoad;t.temp=d.temp;t.duration=d.duration;t.startDate=d.startDate||'';t.locked=d.locked||false;t.sizes=d.sizes||{};if(d.level!==undefined)t.level=Number(d.level);t.configured=true;for(const b of buildings){if(b.entityId===k){const sz=(d.sizes&&d.sizes[b.level])||null;b.w=sz?sz.w:d.w;b.h=sz?sz.h:d.h;b.dimensionsKnown=d.dimensionsKnown!==false;b.name=d.name;b.family=d.family||'';b.locked=d.locked||false;b.color=colorForBuilding(b)}}}}}
  applyTypeMemory();
  autoConfigStreets();
  /* un bâtiment ajouté à la main n'est une « rue/chemin » que si sa catégorie le dit (sinon son nom n'était pas affiché et l'assistant le prenait pour une rue) */
  for(const b of buildings)if(b.type==='custom')b.isRoad=(familyOf(b)==='Rue'||familyOf(b)===CHEMIN);
- if(savedPositions){for(const p of savedPositions){const b=buildings.find(b=>b.id===p.id);if(b){b.x=p.x;b.y=p.y;if(p.level!==undefined)b.level=Number(p.level);if(p.w!==undefined&&p.h!==undefined){b.w=Number(p.w)||b.w;b.h=Number(p.h)||b.h}if(p.locked!==undefined)b.locked=!!p.locked;if(p.temp!==undefined)b.temp=!!p.temp;if(p.duration!==undefined)b.duration=Number(p.duration)||0;if(p.startDate!==undefined)b.startDate=p.startDate||'';b.color=colorForBuilding(b);}}}
+ if(savedPositions){for(const p of savedPositions){const b=buildings.find(b=>b.id===p.id);if(b){b.x=p.x;b.y=p.y;if(p.level!==undefined)b.level=Number(p.level);if(p.w!==undefined&&p.h!==undefined){b.w=Number(p.w)||b.w;b.h=Number(p.h)||b.h}if(p.dimensionsKnown!==undefined)b.dimensionsKnown=!!p.dimensionsKnown;if(p.locked!==undefined)b.locked=!!p.locked;if(p.temp!==undefined)b.temp=p.temp===null?null:!!p.temp;if(p.duration!==undefined)b.duration=Number(p.duration)||0;if(p.startDate!==undefined)b.startDate=p.startDate||'';b.color=colorForBuilding(b);}}}
 
  if(Array.isArray(savedRemoved)&&savedRemoved.length){const rm=new Set(savedRemoved.map(String));buildings=buildings.filter(b=>!rm.has(String(b.id)))}
  for(const k in types)types[k].count=0;
