@@ -439,6 +439,7 @@ const BIBLIOTHEQUE_PRETE = fetch(new URL('bibliotheque_batiments.json', document
      }
      if(typeof item.category==='string'&&item.category)f.categorie_fr=item.category;
      if(item.needs_road===0||item.needs_road===1)f.needsRoad=!!item.needs_road;
+      if(item.temp===0||item.temp===1)f.temp=!!item.temp;
     });
    }
   }catch(err){console.warn('Bibliothèque commune momentanément indisponible :',err);}
@@ -651,8 +652,11 @@ function loadCity(data,savedConfigs,savedPositions,savedRoadList,savedAreas,save
   const ficheVoisine = siblingMemory(entityId) || {};
   const ficheLocale = readUserTypeMemory()[entityId] || {};
   // La référence complète les fiches locales anciennes ou partielles ; les réglages réellement saisis localement restent prioritaires.
-  const mem = Object.assign({},ficheReference,ficheIntegree,ficheVoisine,ficheLocale);
-  mem.sizes = Object.assign({},ficheReference.sizes||{},ficheIntegree.sizes||{},ficheVoisine.sizes||{},ficheLocale.sizes||{});
+  const mem = Object.assign({},ficheVoisine,ficheIntegree,ficheLocale);
+  for(const champ of ['name','family','w','h','needsRoad','temp','sizes','configured','dimensionsKnown','referenceBibliotheque','level']){
+   if(ficheReference[champ]!==undefined&&ficheReference[champ]!==null)mem[champ]=ficheReference[champ];
+  }
+  mem.sizes = Object.assign({},ficheLocale.sizes||{},ficheVoisine.sizes||{},ficheIntegree.sizes||{},ficheReference.sizes||{});
   const ms = (mem.sizes && mem.sizes[level]) || null;
   const sourceW=Number(ms&&ms.w)||Number(mem.w)||Number(s.width)||Number(s.w)||0;
   const sourceH=Number(ms&&ms.h)||Number(mem.h)||Number(s.height)||Number(s.h)||0;
@@ -746,7 +750,7 @@ function computeGrid(){
  grid=Array.from({length:gridH},()=>Array(gridW).fill(0));
  const idx=(x,y)=>({ix:x-gridMinX,iy:y-gridMinY});
  for(const cell of unlockedCells){const [x,y]=cell.split(',').map(Number);const {ix,iy}=idx(x,y);if(iy>=0&&ix>=0&&iy<gridH&&ix<gridW)grid[iy][ix]=3;}
- for(const b of buildings){if(b.type==='guardian'||b.isRoad)continue;for(let dy=0;dy<b.h;dy++)for(let dx=0;dx<b.w;dx++){const {ix,iy}=idx(b.x+dx,b.y+dy);if(iy>=0&&ix>=0&&iy<gridH&&ix<gridW)grid[iy][ix]=1;}}
+ for(const b of buildings){if(b.dimensionsKnown===false||b.type==='guardian'||b.isRoad)continue;for(let dy=0;dy<b.h;dy++)for(let dx=0;dx<b.w;dx++){const {ix,iy}=idx(b.x+dx,b.y+dy);if(iy>=0&&ix>=0&&iy<gridH&&ix<gridW)grid[iy][ix]=1;}}
  refreshChemin();
 }
 
@@ -802,7 +806,7 @@ function openPanel(key){
  document.getElementById('fUnlockLibrary').checked=!verrouillee;
  document.getElementById('panelFields').disabled=verrouillee;
  appliquerVerrouFiche(!verrouillee);
- document.getElementById('fFamily').value=(t.family==='Culture')?(t.needsRoad?'Culture (/Résidentiel)':'Culture (/Résidentiel) Autonome'):(t.family||'');
+ document.getElementById('fFamily').value=(t.family==='Culture')?(t.needsRoad===true?'Culture (/Résidentiel)':t.needsRoad===false?'Culture (/Résidentiel) Autonome':''):(t.family||'');
  document.getElementById('fRoad').value=t.needsRoad===true?'true':t.needsRoad===false?'false':'';
  document.getElementById('fLevel').value=sb?sb.level:(t.level||1);
  document.getElementById('fLocked').checked=sb?!!sb.locked:(t.locked||false);
@@ -848,7 +852,7 @@ document.getElementById('btnSaveType').onclick=()=>{
  // la taille d'un niveau est retenue : un nouvel import redonne la bonne taille à chaque niveau
  t.sizes=t.sizes||{};t.dimensionsKnown=dimensionsKnown;if(tailleOk&&dimensionsKnown)t.sizes[nl]={w:w,h:h};
  if(all||same.length<=1){t.w=w;t.h=h;t.locked=lk;t.temp=tp;t.startDate=sd;t.duration=du;t.level=nl}
- t.configured=true;
+ t.configured=dimensionsKnown&&!!fam&&typeof t.needsRoad==='boolean'&&typeof tp==='boolean';
  computeGrid();buildList();updateStats();draw();saveToStorage();
  // La contribution commune ne contient ni le nom personnel, ni la cité, ni les positions.
  proposerContributionBatiment(selectedType,nl,dimensionsKnown?w:null,dimensionsKnown?h:null,fam,t.needsRoad,tp);
@@ -1397,7 +1401,7 @@ function draw(){
 let pan=null,drag=null,painting=null;
 function cellAt(e){return {x:Math.floor((e.clientX-offsetX)/scale),y:Math.floor((e.clientY-offsetY)/scale)}}
 /* Aucun bâtiment (rue, bâtiment, rail, ensemble) ne peut se poser sur un autre : la position n'est acceptée que si toutes ses cases sont libres. */
-function overlapsOthers(b,x,y){for(const o of buildings){if(o===b)continue;if(x<o.x+o.w&&x+b.w>o.x&&y<o.y+o.h&&y+b.h>o.y)return true}return false}
+function overlapsOthers(b,x,y){for(const o of buildings){if(o===b||o.dimensionsKnown===false)continue;if(x<o.x+o.w&&x+b.w>o.x&&y<o.y+o.h&&y+b.h>o.y)return true}return false}
 function buildingAt(gx,gy){for(let i=buildings.length-1;i>=0;i--){const b=buildings[i];if(gx>=b.x&&gx<b.x+b.w&&gy>=b.y&&gy<b.y+b.h)return b}return null}
 function ensureStreetType(){
  if(!types.S_PLAN)types.S_PLAN={key:'S_PLAN',name:'Rue (tracée)',type:'street',level:1,w:1,h:1,nextW:1,nextH:1,needsRoad:false,temp:false,duration:0,startDate:'',count:0,configured:true,family:'Rue',locked:false};
@@ -2642,8 +2646,8 @@ function tailleNiveau(t,b,level){
  return best?{w:best.w,h:best.h,source:'base',estimee:true}:null;
 }
 /* ---------- RÈGLE DU JEU : « un clou chasse l'autre » ---------- */
-function hitsBox(x,y,w,h,ignore){const o=[];for(const q of buildings){if(ignore&&ignore.has(q))continue;if(x<q.x+q.w&&x+w>q.x&&y<q.y+q.h&&y+h>q.y)o.push(q)}return o}
-function isFixedBuilding(q){return !!q.locked||q.type==='guardian'||isImmutable(q)}
+function hitsBox(x,y,w,h,ignore){const o=[];for(const q of buildings){if(q.dimensionsKnown===false||(ignore&&ignore.has(q)))continue;if(x<q.x+q.w&&x+w>q.x&&y<q.y+q.h&&y+h>q.y)o.push(q)}return o}
+function isFixedBuilding(q){return q.dimensionsKnown===false||!!q.locked||q.type==='guardian'||isImmutable(q)}
 function placeInReserve(b){const bd=cityBounds(),sx=bd.maxX+3,me=new Set([b]);
  for(let y=bd.minY;y<bd.minY+150;y++)for(let x=sx;x<sx+90;x++){if(!hitsBox(x,y,b.w,b.h,me).length){b.x=x;b.y=y;return}}}
 function chase(list){for(const q of list)placeInReserve(q)}
