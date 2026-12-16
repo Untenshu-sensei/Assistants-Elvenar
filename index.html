@@ -145,38 +145,6 @@
       line-height: 1.7;
     }
 
-    /* Pseudo libre dans la phrase d'accueil */
-    .pseudo-accueil {
-      display: inline-block;
-      width: 9.5em;
-      max-width: 42vw;
-      padding: 2px 5px;
-      color: #f8e7bd;
-      background: rgba(0, 0, 0, .18);
-      border: 1px dashed var(--or);
-      border-radius: 5px;
-      font: inherit;
-      font-weight: 700;
-      text-align: center;
-      vertical-align: baseline;
-    }
-    .pseudo-accueil::placeholder { color: #f8e7bd; opacity: .9; }
-    /* Une fois renseigné, le pseudo s'intègre au texte sans encadré. */
-    .pseudo-accueil.renseigne {
-      border-color: transparent;
-      background: transparent;
-    }
-    .pseudo-accueil.renseigne:hover {
-      border-color: var(--or);
-      border-style: solid;
-      background: rgba(0, 0, 0, .18);
-    }
-    .pseudo-accueil:focus {
-      outline: 2px solid var(--or);
-      outline-offset: 2px;
-      border-style: solid;
-    }
-
     h2 {
       margin: 0 0 22px;
       color: var(--or);
@@ -216,15 +184,6 @@
       border-radius: 10px; font: inherit;
     }
     select:focus-visible { outline: 3px solid #8db7ff; outline-offset: 2px; }
-
-    .astuce-onglets {
-      margin: -12px 0 18px;
-      color: var(--secondaire);
-      text-align: center;
-      font-family: Arial, sans-serif;
-      font-size: .86rem;
-      line-height: 1.5;
-    }
 
     /* ---------- Liste des assistants (inchangée) ---------- */
     .grille {
@@ -387,12 +346,7 @@
     </header>
 
     <p class="introduction">
-      Bienvenue
-      <input id="pseudo-accueil" class="pseudo-accueil" type="text"
-             placeholder="X" maxlength="40" autocomplete="nickname"
-             aria-label="Nom à afficher dans votre accueil"
-             title="Renseignez le nom sous lequel vous souhaitez être accueilli.">
-      dans <strong>Assistants Elvenar</strong> !
+      Bienvenue dans <strong>Assistants Elvenar</strong> !
       Que vous soyez débutant ou joueur expérimenté, retrouvez ici
       plusieurs assistants conçus pour vous aider à prendre vos décisions,
       anticiper vos besoins et optimiser votre progression.
@@ -415,11 +369,10 @@
     </section>
 
     <h2>Les assistants disponibles</h2>
-    <p class="astuce-onglets">Astuce : faites un clic droit sur le nom d’un assistant, puis choisissez « Ouvrir le lien dans un nouvel onglet » pour le consulter séparément.</p>
 
     <section class="grille" aria-label="Liste des assistants">
 
-      <a class="assistant" href="Assistant_de_remaniement.html">
+      <a class="assistant" href="Remaniement.html">
         <span class="icone">🧩</span>
         <span>
           <strong>Remaniement</strong>
@@ -451,7 +404,7 @@
         </span>
       </a>
 
-      <a class="assistant" href="Stratégie%20%26%20Orientation.html">
+      <a class="assistant" href="Strategie_et_Orientation.html">
         <span class="icone">👑</span>
         <span>
           <strong>Stratégie &amp; Orientation</strong>
@@ -505,35 +458,6 @@
   <script>
   (function () {
     "use strict";
-
-    /* Pseudo d'accueil : mémorisé sur cet appareil et partagé avec les assistants
-       du même site grâce au stockage local du navigateur. */
-    var champPseudo = document.getElementById("pseudo-accueil");
-    var CLE_PSEUDO = "assistants.elvenar.pseudo";
-    function actualiserAspectPseudo() {
-      champPseudo.classList.toggle("renseigne", champPseudo.value.trim() !== "");
-    }
-    try {
-      var pseudoEnregistre = localStorage.getItem(CLE_PSEUDO);
-      if (pseudoEnregistre) champPseudo.value = pseudoEnregistre;
-    } catch (e) {}
-    actualiserAspectPseudo();
-    champPseudo.addEventListener("input", function () {
-      var valeur = champPseudo.value.trim();
-      actualiserAspectPseudo();
-      try {
-        if (valeur) localStorage.setItem(CLE_PSEUDO, valeur);
-        else localStorage.removeItem(CLE_PSEUDO);
-      } catch (e) {}
-    });
-    champPseudo.addEventListener("change", function () {
-      champPseudo.value = champPseudo.value.trim();
-      actualiserAspectPseudo();
-      try {
-        if (champPseudo.value) localStorage.setItem(CLE_PSEUDO, champPseudo.value);
-        else localStorage.removeItem(CLE_PSEUDO);
-      } catch (e) {}
-    });
 
     /* ======================================================================
        ÂGES : thème de chaque âge (chapitre). Pour modifier un thème, il suffit
