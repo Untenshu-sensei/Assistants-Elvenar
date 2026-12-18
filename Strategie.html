@@ -1013,8 +1013,7 @@
         box.className = "action-box";
         box.innerHTML = `<b>🏺 Réserve de votre portail : ambroisie et essence nocturne</b>
             <div id="eqInfoCite" style="font-size:13px;margin:4px 0">${htmlInfoCite()}</div>
-            <div style="font-size:12px;opacity:.85;margin:4px 0">Le portail sert de réserve à ces deux produits, mais sa capacité est limitée et dépend de son niveau : ce qui dépasse est perdu. Lisez les deux stocks dans le portail, dans le jeu, et tapez-les ci-dessous.</div>
-            <div>${champ("ambroisie", "Ambroisie en stock", e.ambroisie || 0, 0)}${champ("essence", "Essence nocturne en stock", e.essence || 0, 0)}</div>
+            <div style="font-size:12px;opacity:.85;margin:4px 0">La capacité de stockage dépend du niveau du portail. Consultez directement dans le jeu les stocks d'ambroisie et d'essence nocturne : aucune saisie n'est nécessaire ici.</div>
             <div style="font-size:12px;opacity:.85;margin:4px 0">Vos fermes peuvent être de niveaux différents : une ligne par groupe de fermes du même niveau. Ajoutez une ferme avec le bouton « + » (le niveau le plus élevé est proposé, car on monte généralement les fermes en même temps), et retirez-la avec la croix. Les quantités ne s'affichent que pour les lignes existantes.</div>
             <div><b>Fermes de jour (Day Farm)</b><div id="eqRowsJour"></div><button class="btn" onclick="eqAddRow('j')">＋ Ajouter une ferme de jour</button></div>
             <div style="margin-top:4px"><b>Fermes de nuit (Night Farm)</b><div id="eqRowsNuit"></div><button class="btn" onclick="eqAddRow('n')">＋ Ajouter une ferme de nuit</button></div>
@@ -1060,41 +1059,19 @@
         e.repJour = lire("eqRowsJour"); e.repNuit = lire("eqRowsNuit");
         majEquilibre(deLUtilisateur);
     }
-    function dureeLisible(jours) {
-        if (!isFinite(jours)) return "jamais";
-        const h = Math.round(jours * 24);
-        if (h < 1) return "moins d'une heure";
-        const j = Math.floor(h / 24), r = h % 24;
-        return (j ? j + " j " : "") + (r ? r + " h" : "").trim();
-    }
-    function majEquilibre(deLUtilisateur) {
+     function majEquilibre(deLUtilisateur) {
         const g = (id) => parseInt(document.getElementById("eq_" + id).value, 10) || 0;
         const e = state.equilibreFermes;
         if (deLUtilisateur) e.manuel = true;
         /* les fermes sont lues depuis les lignes dynamiques (eqSyncRows met déjà e.repJour/e.repNuit à jour) */
         e.nivPortail = Math.min(4, Math.max(1, g("nivPortail")));
-        e.ambroisie = g("ambroisie"); e.essence = g("essence");
         e.bonus = !!document.getElementById("eq_bonus").checked;
         saveState();
         const ic = document.getElementById("eqInfoCite"); if (ic) ic.innerHTML = htmlInfoCite();
         const F = FFC(), bp = e.nivPortail - 1;
         const nJour = [1, 2, 3, 4].reduce((n, l) => n + (e.repJour[l] || 0), 0);
         const nNuit = [1, 2, 3, 4].reduce((n, l) => n + (e.repNuit[l] || 0), 0);
-        const boost = e.bonus ? 1 + F.portail.boost[bp] / 100 : 1;
         const f = (x) => Number(x).toLocaleString("fr-FR");
-        const prodAmb = [1, 2, 3, 4].reduce((n, l) => n + (e.repJour[l] || 0) * F.jour.ambroisie10h[l - 1], 0) * 24 / 10 * boost;
-        const prodEss = [1, 2, 3, 4].reduce((n, l) => n + (e.repNuit[l] || 0) * F.nuit.essence15h[l - 1], 0) * 24 / 15 * boost;
-        const ligne = (nom, stock, cap, prod, fermes) => {
-            if (cap === 0) return `<li><b>${nom} :</b> le portail de niveau ${e.nivPortail} ne stocke pas encore ce produit (la capacité apparaît à un niveau supérieur).</li>`;
-            if (fermes === 0 || prod === 0) return `<li><b>${nom} :</b> capacité ${f(cap)}, aucune production avec vos fermes actuelles.</li>`;
-            const reste = cap - stock;
-            if (stock > cap) return `<li><b>${nom} :</b> vous indiquez ${f(stock)} pour une capacité de ${f(cap)} : vérifiez le niveau du portail saisi.</li>`;
-            if (reste === 0) return `<li><b>${nom} :</b> réserve <b style="color:var(--danger)">PLEINE</b> (${f(cap)}) : votre production de ${f(Math.round(prod))} par jour est perdue tant que vous n'utilisez pas le stock.</li>`;
-            const dur = reste / prod;
-            const alerte = dur < 1 ? "var(--danger)" : (dur < 3 ? "var(--accent)" : "var(--primary)");
-            return `<li><b>${nom} :</b> ${f(stock)} sur ${f(cap)} (${Math.round(stock / cap * 100)} %). Production d'environ ${f(Math.round(prod))} par jour : réserve pleine dans <b style="color:${alerte}">${dureeLisible(dur)}</b>. Ensuite, la production est perdue.</li>`;
-        };
-        const distTxt = (rep) => [1, 2, 3, 4].filter(l => (rep[l] || 0) > 0).map(l => (rep[l]) + " de niv. " + l).join(", ") || "aucune";
         const cases = nJour * F.jour.cases + nNuit * F.nuit.cases + F.portail.cases[bp];
         document.getElementById("eqResultat").innerHTML =
             `<ul style="margin:4px 0 0 18px">
@@ -1348,7 +1325,7 @@
         calcPoseProd: saved.calcPoseProd !== undefined ? saved.calcPoseProd : 0,
         calcPoseRes: saved.calcPoseRes || "",
         calcPoseType: saved.calcPoseType || "aucun",
-        equilibreFermes: saved.equilibreFermes || { nJour: 1, nNuit: 1, nivJour: 1, nivNuit: 1, nivPortail: 1, ambroisie: 0, essence: 0, bonus: false, manuel: false },
+        equilibreFermes: saved.equilibreFermes || { nJour: 1, nNuit: 1, nivJour: 1, nivNuit: 1, nivPortail: 1, bonus: false, manuel: false },
         reserveGen: saved.reserveGen || { p1: { nom: "", cap: 0, stock: 0, prod: 0 }, p2: { nom: "", cap: 0, stock: 0, prod: 0 } },
         nomsPers: Array.isArray(saved.nomsPers) ? saved.nomsPers : [],
 
