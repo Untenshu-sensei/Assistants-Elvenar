@@ -148,12 +148,12 @@ function afficherAlertesPhenix(banner){
     const partage=JSON.parse(localStorage.getItem("elvenar_assistants_partage_v1")||"{}");
     const objets=(partage.stock&&partage.stock.objets)||[];
     const batiments=(partage.ville&&partage.ville.batiments)||[];
-    const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+    const normaliser=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
     const alertes=[];
     objets.forEach(o=>{
       if(!/artefact/i.test(String(o.nom||""))||(Number(o.stock)||0)<=0||!String(o.batimentConcerne||"").trim())return;
-      const cible=norm(o.batimentConcerne);
-      batiments.forEach(b=>{if(cible&&cible===norm(b.nom))alertes.push({objet:o.nom,bati:b.nom,stock:o.stock});});
+      const cible=normaliser(o.batimentConcerne);
+      batiments.forEach(b=>{if(cible&&cible===normaliser(b.nom))alertes.push({objet:o.nom,bati:b.nom,stock:o.stock})});
     });
     const sep=document.createElement("span");sep.textContent=" | ";banner.append(sep);
     if(alertes.length===1){
@@ -162,14 +162,21 @@ function afficherAlertesPhenix(banner){
       txt.textContent="◆ Amélioration possible dans Remaniement : "+a.bati+" ("+a.objet+")";
       banner.append(txt);
     }else if(alertes.length>1){
-      const details=document.createElement("details");details.style.cssText="display:inline-block;margin-left:5px;color:#ffe36e";
-      const summary=document.createElement("summary");summary.style.cssText="display:inline;cursor:pointer;font-weight:bold";
+      const details=document.createElement("details");
+      details.style.cssText="display:inline-block;margin-left:5px;color:#ffe36e";
+      details.open=!!window.__phenixOpen;
+      details.addEventListener("toggle",()=>{window.__phenixOpen=details.open});
+      const summary=document.createElement("summary");
+      summary.style.cssText="display:inline;cursor:pointer;font-weight:bold";
       summary.textContent="◆ "+alertes.length+" améliorations disponibles — Consulter";
-      const liste=document.createElement("span");liste.style.cssText="display:block;text-align:left;margin:5px 0 0 12px;color:#ffe9a6";
+      const liste=document.createElement("span");
+      liste.style.cssText="display:block;text-align:left;margin:5px 0 0 12px;color:#ffe9a6";
       alertes.forEach(a=>{const p=document.createElement("div");p.textContent="Remaniement — "+a.bati+" : "+a.objet+" (stock : "+a.stock+")";liste.append(p)});
       details.append(summary,liste);banner.append(details);
     }else{
-      const calme=document.createElement("span");calme.style.cssText="color:#aab7a4;margin-left:5px";calme.textContent="◆ Aucune amélioration à signaler";banner.append(calme);
+      const calme=document.createElement("span");
+      calme.style.cssText="color:#aab7a4;margin-left:5px";
+      calme.textContent="◆ Aucune amélioration à signaler";banner.append(calme);
     }
   }catch(e){}
 }
