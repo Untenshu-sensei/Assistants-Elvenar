@@ -2579,7 +2579,12 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_streets",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ]
+      }
     },
     "R_Elves_Premium_Residential_1": {
       "nom_fr": "Résidence magique",
@@ -3196,11 +3201,12 @@
       "niveau": 1,
       "type": "street",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
+      "apports_natures": [],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "a_relever_dans_chapitre_correspondant",
+      "colonnes_avantages": {
+        "Fourni": []
+      }
     },
     "S_Elves_Road": {
       "nom_fr": "Route pavée",
@@ -3208,11 +3214,12 @@
       "niveau": 1,
       "type": "street",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
+      "apports_natures": [],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "a_relever_dans_chapitre_correspondant",
+      "colonnes_avantages": {
+        "Fourni": []
+      }
     },
     "S_Elves_Street": {
       "nom_fr": "Route ornée",
@@ -3220,11 +3227,12 @@
       "niveau": 1,
       "type": "street",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
+      "apports_natures": [],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "a_relever_dans_chapitre_correspondant",
+      "colonnes_avantages": {
+        "Fourni": []
+      }
     },
     "S_Elves_Dwarven": {
       "nom_fr": "Route naine",
@@ -3232,11 +3240,12 @@
       "niveau": 1,
       "type": "street",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
+      "apports_natures": [],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "a_relever_dans_chapitre_correspondant",
+      "colonnes_avantages": {
+        "Fourni": []
+      }
     },
     "S_Elves_Fairies": {
       "nom_fr": "Route fleurie",
@@ -3244,11 +3253,12 @@
       "niveau": 1,
       "type": "street",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
+      "apports_natures": [],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "a_relever_dans_chapitre_correspondant",
+      "colonnes_avantages": {
+        "Fourni": []
+      }
     },
     "S_Elves_Orcs": {
       "nom_fr": "Chemin de bois",
@@ -3256,11 +3266,12 @@
       "niveau": 1,
       "type": "street",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
+      "apports_natures": [],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "a_relever_dans_chapitre_correspondant",
+      "colonnes_avantages": {
+        "Fourni": []
+      }
     },
     "S_Elves_Gr4": {
       "nom_fr": "Chemin verdoyant",
@@ -3268,11 +3279,12 @@
       "niveau": 1,
       "type": "street",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
+      "apports_natures": [],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "a_relever_dans_chapitre_correspondant",
+      "colonnes_avantages": {
+        "Fourni": []
+      }
     },
     "S_Elves_Gr5": {
       "nom_fr": "Route des légendes",
@@ -3280,11 +3292,12 @@
       "niveau": 1,
       "type": "street",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
+      "apports_natures": [],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "a_relever_dans_chapitre_correspondant",
+      "colonnes_avantages": {
+        "Fourni": []
+      }
     },
     "S_Elves_Gr6": {
       "nom_fr": null,
@@ -3292,11 +3305,12 @@
       "niveau": 1,
       "type": "street",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
+      "apports_natures": [],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "a_relever_dans_chapitre_correspondant",
+      "colonnes_avantages": {
+        "Fourni": []
+      }
     },
     "S_Elves_Gr7": {
       "nom_fr": null,
@@ -3304,11 +3318,12 @@
       "niveau": 1,
       "type": "street",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
+      "apports_natures": [],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "a_relever_dans_chapitre_correspondant",
+      "colonnes_avantages": {
+        "Fourni": []
+      }
     },
     "S_Elves_Gr8": {
       "nom_fr": null,
@@ -3316,11 +3331,12 @@
       "niveau": 1,
       "type": "street",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
+      "apports_natures": [],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "a_relever_dans_chapitre_correspondant",
+      "colonnes_avantages": {
+        "Fourni": []
+      }
     },
     "S_Elves_Gr9": {
       "nom_fr": null,
@@ -3328,11 +3344,12 @@
       "niveau": 1,
       "type": "street",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
+      "apports_natures": [],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "a_relever_dans_chapitre_correspondant",
+      "colonnes_avantages": {
+        "Fourni": []
+      }
     },
     "M_Elves_Barracks_1": {
       "nom_fr": "Caserne",
@@ -13360,7 +13377,12 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_streets",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ]
+      }
     },
     "R_Humans_Premium_Residential_1": {
       "nom_fr": "Résidence magique",
@@ -13977,11 +13999,12 @@
       "niveau": 1,
       "type": "street",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
+      "apports_natures": [],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "a_relever_dans_chapitre_correspondant",
+      "colonnes_avantages": {
+        "Fourni": []
+      }
     },
     "S_Humans_Road": {
       "nom_fr": "Route pavée",
@@ -13989,11 +14012,12 @@
       "niveau": 1,
       "type": "street",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
+      "apports_natures": [],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "a_relever_dans_chapitre_correspondant",
+      "colonnes_avantages": {
+        "Fourni": []
+      }
     },
     "S_Humans_Street": {
       "nom_fr": "Route de luxe",
@@ -14001,11 +14025,12 @@
       "niveau": 1,
       "type": "street",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
+      "apports_natures": [],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "a_relever_dans_chapitre_correspondant",
+      "colonnes_avantages": {
+        "Fourni": []
+      }
     },
     "S_Humans_Dwarven": {
       "nom_fr": "Route naine",
@@ -14013,11 +14038,12 @@
       "niveau": 1,
       "type": "street",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
+      "apports_natures": [],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "a_relever_dans_chapitre_correspondant",
+      "colonnes_avantages": {
+        "Fourni": []
+      }
     },
     "S_Humans_Fairies": {
       "nom_fr": "Route fleurie",
@@ -14025,11 +14051,12 @@
       "niveau": 1,
       "type": "street",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
+      "apports_natures": [],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "a_relever_dans_chapitre_correspondant",
+      "colonnes_avantages": {
+        "Fourni": []
+      }
     },
     "S_Humans_Orcs": {
       "nom_fr": "Chemin rocailleux",
@@ -14037,11 +14064,12 @@
       "niveau": 1,
       "type": "street",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
+      "apports_natures": [],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "a_relever_dans_chapitre_correspondant",
+      "colonnes_avantages": {
+        "Fourni": []
+      }
     },
     "S_Humans_Gr4": {
       "nom_fr": "Chemin verdoyant",
@@ -14049,11 +14077,12 @@
       "niveau": 1,
       "type": "street",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
+      "apports_natures": [],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "a_relever_dans_chapitre_correspondant",
+      "colonnes_avantages": {
+        "Fourni": []
+      }
     },
     "S_Humans_Gr5": {
       "nom_fr": "Route des légendes",
@@ -14061,11 +14090,12 @@
       "niveau": 1,
       "type": "street",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
+      "apports_natures": [],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "a_relever_dans_chapitre_correspondant",
+      "colonnes_avantages": {
+        "Fourni": []
+      }
     },
     "S_Humans_Gr6": {
       "nom_fr": null,
@@ -14073,11 +14103,12 @@
       "niveau": 1,
       "type": "street",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
+      "apports_natures": [],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "a_relever_dans_chapitre_correspondant",
+      "colonnes_avantages": {
+        "Fourni": []
+      }
     },
     "S_Humans_Gr7": {
       "nom_fr": null,
@@ -14085,11 +14116,12 @@
       "niveau": 1,
       "type": "street",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
+      "apports_natures": [],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "a_relever_dans_chapitre_correspondant",
+      "colonnes_avantages": {
+        "Fourni": []
+      }
     },
     "S_Humans_Gr8": {
       "nom_fr": null,
@@ -14097,11 +14129,12 @@
       "niveau": 1,
       "type": "street",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
+      "apports_natures": [],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "a_relever_dans_chapitre_correspondant",
+      "colonnes_avantages": {
+        "Fourni": []
+      }
     },
     "S_Humans_Gr9": {
       "nom_fr": null,
@@ -14109,11 +14142,12 @@
       "niveau": 1,
       "type": "street",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
+      "apports_natures": [],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "a_relever_dans_chapitre_correspondant",
+      "colonnes_avantages": {
+        "Fourni": []
+      }
     },
     "M_Humans_Barracks_1": {
       "nom_fr": "Caserne",
