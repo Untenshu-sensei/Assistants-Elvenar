@@ -38,7 +38,7 @@ body{overflow:hidden;touch-action:none;font-family:sans-serif}
 #panel .warn{color:#f39c12;font-size:11px;margin-top:4px;display:none}
 #tooltip{position:fixed;display:none;background:rgba(0,0,0,.9);color:#fff;padding:6px 10px;border-radius:4px;font-size:12px;pointer-events:none;z-index:200;max-width:250px}
 #tooltip .tt-name{font-weight:bold;font-size:13px}
-#tooltip .tt-info{color:#aaa;font-size:11px;margin-top:2px}
+#tooltip .tt-info{color:#aaa;font-size:11px;margin-top:2px}#tooltip .tt-details{color:#eee;font-size:11px;margin-top:5px;white-space:pre-line;max-height:45vh;overflow:auto;line-height:1.35}
 #pasteModal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);z-index:100;display:none;justify-content:center;align-items:center}
 #pasteModal .box{background:#16213e;color:#fff;padding:20px;border-radius:8px;width:90%;max-width:650px;max-height:85vh;overflow-y:auto;line-height:1.5}
 #pasteModal h3{margin-bottom:10px;color:#3498db}
@@ -227,7 +227,7 @@ select option{color:#222 !important;background-color:#b8b8b8 !important;}
  <button id="pvClose" style="padding:7px 12px;border:0;border-radius:4px;cursor:pointer;background:#555;color:#fff">✖ Fermer sans modifier</button>
 </div>
 <div id="reportModal"><div class="box"><h3 id="reportTitle">Compte rendu</h3><textarea id="reportText" readonly></textarea><div class="btns"><button id="btnReportCopy" style="background:#218c57">📋 Copier tout le texte</button><button id="btnReportClose" style="background:#555">Fermer</button></div></div></div>
-<div id="tooltip"><div class="tt-name"></div><div class="tt-info"></div></div>
+<div id="tooltip"><div class="tt-name"></div><div class="tt-info"></div><div class="tt-details"></div></div>
 <div id="pasteModal"><div class="box">
 <h3>Coller les données</h3>
 <textarea id="pasteArea"></textarea>
@@ -241,6 +241,64 @@ const listItems=document.getElementById('listItems');
 const panel=document.getElementById('panel');
 const listBox=document.getElementById('list');
 const tooltip=document.getElementById('tooltip');
+// Bibliothèque de référence : chargée une fois, puis conservée localement pour les utilisations suivantes.
+let BIBLIOTHEQUE = new Map();
+const BIBLIOTHEQUE_URLS = ['bibliotheque/correspondances_multilingues.json','bibliotheque/referentiel_classique_fr.json'];
+const BIBLIOTHEQUE_PROMESSE = (async()=>{
+ for(const url of BIBLIOTHEQUE_URLS){
+  try{
+   let data=null;
+   const rep=await fetch(url,{cache:'no-cache'});
+   if(rep.ok){data=await rep.json();try{localStorage.setItem('elvenar_bib_'+url,JSON.stringify(data))}catch(e){}}
+   else{const cache=localStorage.getItem('elvenar_bib_'+url);if(cache)data=JSON.parse(cache)}
+   if(data&&Array.isArray(data.batiments))for(const f of data.batiments)if(f&&f.id)BIBLIOTHEQUE.set(String(f.id),f);
+  }catch(e){try{const cache=localStorage.getItem('elvenar_bib_'+url);if(cache){const data=JSON.parse(cache);for(const f of data.batiments||[])if(f&&f.id)BIBLIOTHEQUE.set(String(f.id),f)}}catch(_e){}}
+ }
+ return BIBLIOTHEQUE;
+})();
+function texteRessource(k){
+ const d={providedCulture:'Culture',provided_population:'Population',population:'Population',supplies:'Approvisionnements',mana:'Mana',monnaie:'Pièces',parchemins:'Parchemins',unit_1:'Unités de combat',unit_2:'Unités de combat',unit_3:'Unités de combat',unit_4:'Unités de combat',unit_5:'Unités de combat',unit_6:'Unités de combat',tg_ma:'Marchandises'};
+ if(d[k])return d[k];
+ if(/^boosted_/.test(k))return 'Marchandises';
+ return k.replace(/_/g,' ');
+}
+function dureeFr(sec){
+ if(!sec)return '';
+ const h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60);
+ return h?(h+' h'+(m?' '+m+' min':'')):(m+' min');
+}
+function detailsSurvol(b){
+ const f=BIBLIOTHEQUE.get(String(b.entityId));if(!f)return '';
+ const lignes=[];
+ const effets=f.effets_pose||[];
+ if(effets.length){
+  const vus=new Set();
+  for(const x of effets){const k=x.produit+'|'+x.valeur;if(!vus.has(k)){vus.add(k);lignes.push(texteRessource(x.produit)+' : '+x.valeur+' (bénéfice)')}}
+ }
+ const prods=f.productions||[];
+ for(const p of prods){
+  if(p.produits){for(const [k,v] of Object.entries(p.produits)){if(Number(v)>0)lignes.push(texteRessource(k)+' : '+v+(p.duree_secondes?' / '+dureeFr(p.duree_secondes):''))}}
+  else if(Number(p.valeur)>0)lignes.push(texteRessource(p.produit||p.code||'Production')+' : '+p.valeur+(p.duree_secondes?' / '+dureeFr(p.duree_secondes):''));
+ }
+ const chap=f.chapitres;
+ if(chap&&typeof chap==='object'){
+  for(const [ch,levels] of Object.entries(chap)){
+   const stageEntries=(levels&&typeof levels==='object'&&!Object.prototype.hasOwnProperty.call(levels,'value'))?Object.entries(levels):[['',levels]];
+   const vals=[];
+   for(const [stage,obj] of stageEntries){
+    if(!obj||typeof obj!=='object')continue;
+    for(const [k,v] of Object.entries(obj)){
+     if(!v||typeof v.value!=='number'||v.value<=0)continue;
+     if(k==='providedCulture'||k==='provided_population'||k==='population')vals.push(texteRessource(k)+' '+v.value);
+     else if(v.production_time)vals.push(texteRessource(k)+' '+v.value+(v.production_time?' / '+dureeFr(v.production_time):''));
+    }
+   }
+   if(vals.length)lignes.push('Âge '+ch+' : '+vals.join(' · '));
+  }
+ }
+ return lignes.length?'\\n'+lignes.join('\\n'):'';
+}
+
 let undoStack=[];
 let buildings=[],types={},grid=[],gridW=0,gridH=0,gridMinX=0,gridMinY=0;
 let unlockedCells=new Set(), unlockedBounds=null, unlockedAreas=[], generatedRoads=new Set();
@@ -505,10 +563,10 @@ function loadFromParsed(data){
  originalData=src;loadCity(src);
 }
 
-document.getElementById('fileInput').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{try{loadFromParsed(parseInput(ev.target.result))}catch(err){alert('Erreur : '+err.message)}};r.readAsText(f);e.target.value=''});
+document.getElementById('fileInput').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=async ev=>{try{await loadFromParsed(parseInput(ev.target.result))}catch(err){alert('Erreur : '+err.message)}};r.readAsText(f);e.target.value=''});
 document.getElementById('btnPaste').onclick=()=>{document.getElementById('pasteModal').style.display='flex';document.getElementById('pasteArea').value=''};
 document.getElementById('btnPasteCancel').onclick=()=>{document.getElementById('pasteModal').style.display='none'};
-document.getElementById('btnPasteOk').onclick=()=>{const t=document.getElementById('pasteArea').value;if(!t.trim()){alert('Vide.');return}try{loadFromParsed(parseInput(t));document.getElementById('pasteModal').style.display='none'}catch(err){alert('Erreur : '+err.message)}};
+document.getElementById('btnPasteOk').onclick=async()=>{const t=document.getElementById('pasteArea').value;if(!t.trim()){alert('Vide.');return}try{await loadFromParsed(parseInput(t));document.getElementById('pasteModal').style.display='none'}catch(err){alert('Erreur : '+err.message)}};
 document.getElementById('btnClearSave').onclick=()=>{if(confirm('Effacer la sauvegarde ?')){localStorage.removeItem(SAVE_KEY);alert('Sauvegarde effacée.')}};
 document.getElementById('btnSave').onclick=()=>{if(!originalData){alert("Rien à enregistrer.");return;}if(window.__preview){alert("Ferme d'abord la fenêtre des remaniements.");return}if(saveToStorage())alert("Enregistré : "+buildings.length+" éléments.")};
 document.getElementById('btnExport').onclick=()=>{if(!originalData){alert("Rien à exporter.");return;}saveToStorage();const blob=new Blob([JSON.stringify(buildPlanSnapshot())],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='cite_sauvegarde.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
@@ -546,11 +604,11 @@ function loadCity(data,savedConfigs,savedPositions,savedRoadList,savedAreas,save
   const realW = Number(ms&&ms.w) || Number(mem.w) || Number(s.width) || Number(s.w) || (guess&&guess.w) || 1;
   const realH = Number(ms&&ms.h) || Number(mem.h) || Number(s.height) || Number(s.h) || (guess&&guess.h) || 1;
   const realFam = mem.family || (isRoad ? 'Rue' : (isOffGrid ? 'Donjon' : '')) || (guess&&guess.family) || '';
-  const known = Boolean(mem.name||mem.family||(guess&&guess.w)||(guess&&guess.family));
+  const known = Boolean(mem.name||(fiche&&fiche.nom_fr)||mem.family||(guess&&guess.w)||(guess&&guess.family));
   const unknown = !isRoad && !isOffGrid && !known;
   
-  const b={id:uniqueId,entityId:entityId,x:x,y:y,w:realW,h:realH,nextW:realW,nextH:realH,name:mem.name||entityId,type:type,level:level,needsRoad:mem.needsRoad!==undefined?mem.needsRoad:(guess&&guess.needsRoad!==undefined?guess.needsRoad:!isRoad),temp:mem.temp||false,duration:mem.duration||0,startDate:mem.startDate||'',color:'#7f8c8d',isRoad:isRoad,family:realFam,locked:locked,unknown:unknown};
-  if(!mem.name&&guess&&guess.name)b.name=guess.name;
+  const b={id:uniqueId,entityId:entityId,x:x,y:y,w:realW,h:realH,nextW:realW,nextH:realH,name:mem.name||(fiche&&fiche.nom_fr)||entityId,type:type,level:level,stage:stage,reference:fiche,needsRoad:mem.needsRoad!==undefined?mem.needsRoad:(guess&&guess.needsRoad!==undefined?guess.needsRoad:!isRoad),temp:mem.temp||false,duration:mem.duration||0,startDate:mem.startDate||'',color:'#7f8c8d',isRoad:isRoad,family:realFam,locked:locked,unknown:unknown};
+  if(!mem.name&&!(fiche&&fiche.nom_fr)&&guess&&guess.name)b.name=guess.name;
   b.color=colorForBuilding(b);
   buildings.push(b);
 
@@ -1271,7 +1329,8 @@ canvas.addEventListener('pointermove',e=>{
  const b=buildingAt(g.x,g.y);
  if(b){
   tooltip.querySelector('.tt-name').textContent=b.name;
-  tooltip.querySelector('.tt-info').textContent='Niv. '+b.level+' | '+b.w+'×'+b.h+(b.locked?' | 🔒':'');
+  tooltip.querySelector('.tt-info').textContent='Niv. '+b.level+' | '+b.w+'×'+b.h+(b.stage!==null&&b.stage!==undefined?' | Étape '+b.stage:'')+(b.locked?' | 🔒':'');
+   tooltip.querySelector('.tt-details').textContent=detailsSurvol(b);
   tooltip.style.display='block';tooltip.style.left=(e.clientX+14)+'px';tooltip.style.top=(e.clientY+14)+'px';
  }else tooltip.style.display='none';
 });
@@ -2688,7 +2747,7 @@ document.getElementById('btnOptimize').onclick=async()=>{
 })();
 
 resize();
-try{const saved=localStorage.getItem(SAVE_KEY);if(saved){loadFromParsed(JSON.parse(saved))}}catch(err){console.error(err)}
+try{await BIBLIOTHEQUE_PROMESSE;const saved=localStorage.getItem(SAVE_KEY);if(saved){await loadFromParsed(JSON.parse(saved))}}catch(err){console.error(err)}
 try{const o=JSON.parse(localStorage.getItem('opt_reserve')||'null');if(o){document.getElementById('optReserve').checked=!!o.on;document.getElementById('optReserveSize').value=o.n||8;document.getElementById('optReserveSize2').textContent=o.n||8}}catch(e){}
 document.getElementById('optReserveSize').addEventListener('input',()=>{document.getElementById('optReserveSize2').textContent=document.getElementById('optReserveSize').value});
 document.getElementById('fFamily').addEventListener('change',()=>{const f=document.getElementById('fFamily').value;if(f===FAM_AUTO)document.getElementById('fRoad').value='false';else if(f===FAM_CULT_RES)document.getElementById('fRoad').value='true'});
