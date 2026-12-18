@@ -386,9 +386,9 @@ function depart(){return [
  O("Boost de 1 h","1 h",60,"benediction","sablier_temps",["temps"],"Réduit un temps d'attente d'1 h (voir l'info-bulle).",false),
  O("Boost de 45 min","45 min",45,"benediction","sablier_temps",["temps"],"Réduit un temps d'attente de 45 minutes (voir l'info-bulle).",false),
  O("Boost de 30 min","30 min",30,"benediction","sablier_temps",["temps"],"Réduit un temps d'attente de 30 minutes (voir l'info-bulle).",false),
- O("Artefact du Nexus solaire","",1,"benediction","artefact_sceau",[],"Artefact d'évolution (description à recopier depuis l'info-bulle du jeu).",false),
- O("Artefact du chariot cuisine à dos de sanglier","",1,"benediction","artefact_sceau",[],"Artefact d'évolution (description à recopier depuis l'info-bulle du jeu).",false),
- O("Artefact du cœur véritable de l'hiver","",1,"benediction","artefact_sceau",[],"Artefact d'évolution (description à recopier depuis l'info-bulle du jeu).",false),
+ O("Artefact du Nexus solaire","",1,"benediction","artefact_sceau",[],"",false),
+ O("Artefact du chariot cuisine à dos de sanglier","",1,"benediction","artefact_sceau",[],"",false),
+ O("Artefact du cœur véritable de l'hiver","",1,"benediction","artefact_sceau",[],"",false),
  O("Pierre des étoiles","2×3",792,"invocation","pierres_etoiles",["culture"],"Bâtiment 2×3 : 792 de culture.",true,{bat:true}),
  O("Armurier nain","2×3 · 5 j",74,"invocation","armurier_nain",["culture","sante","unites"],"Bâtiment 2×3 : 74 de culture, +50 % de santé des troupes pendant 5 jours.",true,{bat:true}),
  O("Armurier nain (niveau 5)","2×3 · 5 j",60,"invocation","armurier_nain",["culture","sante","unites"],"Bâtiment 2×3 niveau 5 : 60 de culture, +50 % de santé des troupes pendant 5 jours.",true,{bat:true}),
@@ -408,6 +408,9 @@ function resume(){try{var partage={schema:1,source:"Stock et Conseils",maj:Date.
 function sauver(){try{localStorage.setItem(CLE,JSON.stringify(etat));resume();return true}catch(e){msg("⚠ Impossible d'enregistrer (mémoire pleine ou bloquée). Utilisez « Exporter ».",true);return false}}
 migrerIcones();
 charger();
+var descriptionsArtefactsNettoyees=false;
+etat.objets.forEach(function(x){if(/artefact/i.test(String(x.nom||""))&&x.desc){x.desc="";descriptionsArtefactsNettoyees=true}});
+if(descriptionsArtefactsNettoyees)sauver();
 iconesPersoBrouillon=(etat.iconesPerso||[]).map(function(x){return {id:x.id,nom:x.nom,img:x.img}});
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
 function trouver(id){for(var i=0;i<etat.objets.length;i++)if(etat.objets[i].id===id)return etat.objets[i];return null}
@@ -771,7 +774,7 @@ sb.addEventListener("change",function(){etat.bas=Math.max(0,Math.floor(Number(sb
 ss.addEventListener("change",function(){etat.suf=Math.max(1,Math.floor(Number(ss.value)||1));sauver();dessinerStock()});
 document.getElementById("exporter").addEventListener("click",function(){var b=new Blob([JSON.stringify(etat,null,1)],{type:"application/json"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="mon_stock_elvenar.json";document.body.appendChild(a);a.click();a.remove()});
 document.getElementById("importer").addEventListener("change",function(e){var f=e.target.files&&e.target.files[0];if(!f)return;var r=new FileReader();
- r.onload=function(){try{var o=JSON.parse(r.result);if(!o||!Array.isArray(o.objets))throw 0;if(!confirm("Importer cette sauvegarde ? Les données actuelles de votre stock seront remplacées."))return;etat=o;if(!Array.isArray(etat.journal))etat.journal=[];if(typeof etat.bas!=="number")etat.bas=2;if(typeof etat.suf!=="number")etat.suf=10;if(!Array.isArray(etat.iconesPerso))etat.iconesPerso=[];migrerIcones();iconesPersoBrouillon=etat.iconesPerso.map(function(x){return {id:x.id,nom:x.nom,img:x.img}});sb.value=etat.bas;ss.value=etat.suf;sauver();selId=null;dessinerStock();msg("✔ Stock rechargé ("+etat.objets.length+" objets).")}catch(x){msg("Ce fichier n'est pas une sauvegarde de stock valide.",true)}};r.readAsText(f);e.target.value=""});
+ r.onload=function(){try{var o=JSON.parse(r.result);if(!o||!Array.isArray(o.objets))throw 0;if(!confirm("Importer cette sauvegarde ? Les données actuelles de votre stock seront remplacées."))return;etat=o;etat.objets.forEach(function(x){if(/artefact/i.test(String(x.nom||"")))x.desc=""});if(!Array.isArray(etat.journal))etat.journal=[];if(typeof etat.bas!=="number")etat.bas=2;if(typeof etat.suf!=="number")etat.suf=10;if(!Array.isArray(etat.iconesPerso))etat.iconesPerso=[];migrerIcones();iconesPersoBrouillon=etat.iconesPerso.map(function(x){return {id:x.id,nom:x.nom,img:x.img}});sb.value=etat.bas;ss.value=etat.suf;sauver();selId=null;dessinerStock();msg("✔ Stock rechargé ("+etat.objets.length+" objets).")}catch(x){msg("Ce fichier n'est pas une sauvegarde de stock valide.",true)}};r.readAsText(f);e.target.value=""});
 document.getElementById("reinit").addEventListener("click",function(){if(!confirm("Remettre le catalogue de départ ? Vos quantités et objets ajoutés seront effacés."))return;etat={objets:depart(),journal:[],bas:2,suf:10,preferences:{strategie:"prudente",objectif:""},iconesPerso:[],iconesVues:(etat.iconesVues||null),iconesRetirees:(etat.iconesRetirees||[])};iconesPersoBrouillon=[];migrerIcones();sb.value=2;ss.value=10;sauver();selId=null;dessinerStock();msg("Catalogue de départ remis.")});
 
 
