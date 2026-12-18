@@ -9,6 +9,7 @@ input,select{font:inherit;padding:6px 8px;border-radius:6px;border:1px solid #00
 .ok{color:#2e7d32;font-weight:700}.no{color:#c62828;font-weight:700}.pill{display:inline-block;padding:1px 8px;border-radius:10px;background:#0002;font-size:12px}
 table{border-collapse:collapse}td,th{border:1px solid #0003;padding:4px 10px;text-align:center}tr.sel{background:#7a4b1e33;font-weight:700}.bar{height:12px;background:#0002;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:#2e7d32}
 .hc{--bg:#000;--c:#111;--t:#fff;--a:#ffd24a;--m:#e0e0e0;--p:#fff}.hc input,.hc select,.hc textarea{border:2px solid #fff}
+select option{color:#1d1d1f !important;background-color:#fff !important;}
 </style><style id="site-navigation-style">
 #site-navigation{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:7px 12px;margin:0 0 10px;background:#202a33;color:#fff;border-bottom:2px solid #c69a50;font:13px/1.3 Arial,sans-serif;position:sticky;top:0;z-index:1000}
 #site-navigation a{color:#f3d28a;text-decoration:none;font-weight:700;white-space:nowrap}
@@ -17,7 +18,7 @@ table{border-collapse:collapse}td,th{border:1px solid #0003;padding:4px 10px;tex
 #toolbar #site-navigation{position:static;margin:0;padding:0;border:0;background:transparent;z-index:auto}
 </style>
 </head><body>
-<nav id="site-navigation" aria-label="Navigation des assistants"><a href="index.html">⌂ Accueil</a><label for="site-navigation-select">Aller à : </label><select id="site-navigation-select" aria-label="Choisir un assistant" onchange="if(this.value)window.location.href=this.value"><option value="">Choisir un assistant…</option><option value="Academie.html">Académie</option><option value="Artisanat.html">Artisanat</option><option value="Assistant_de_remaniement.html">Remaniement</option><option value="Combats.html">Combats</option><option value="Module%20Tactique%20Express.html">Tactique Express</option><option value="Negociation.html">Négociations</option><option value="Stock.html">Stock</option><option value="Strategie.html">Stratégie</option></select></nav><!-- Sauvegarde universelle Assistants Elvenar -->
+<nav id="site-navigation" aria-label="Navigation des assistants"><a href="index.html">⌂ Accueil</a><label for="site-navigation-select">Aller à : </label><select id="site-navigation-select" aria-label="Choisir un assistant" onchange="if(this.value)window.location.href=this.value"><option value="">Choisir un assistant…</option><option value="Academie.html">Académie</option><option value="Artisanat.html">Artisanat</option><option value="Remaniement.html">Remaniement</option><option value="Combats.html">Combats</option><option value="Module%20Tactique%20Express.html">Tactique Express</option><option value="Negociation.html">Négociations</option><option value="Stock.html">Stock</option><option value="Strategie.html">Stratégie</option></select></nav><!-- Sauvegarde universelle Assistants Elvenar -->
 <section id="backup-universel-elvenar" style="margin:22px auto 28px;max-width:980px;padding:14px 16px;border:1px solid #8b7654;border-radius:10px;background:rgba(35,29,22,.92);color:#f4ead8;font:14px/1.5 Arial,sans-serif">
   <h2 style="margin:0 0 6px;font-size:1.15rem">💾 Sauvegarder et retrouver mes données</h2>
   <p style="margin:0 0 10px">Exportez vos données dans un fichier JSON pour les conserver où vous le souhaitez ou les récupérer sur un autre appareil.</p>
@@ -99,12 +100,9 @@ const PR=prof();function toolbar(){const A=window.__A;const sv=()=>{applyAcc(A);
  return el("div",{cls:"card row"},mk("⬅ Tableau de bord",()=>{location.href=DASH}),mk("A−",()=>{A.fs=Math.max(12,A.fs-2);sv()},"Texte plus petit"),mk("A+",()=>{A.fs=Math.min(30,A.fs+2);sv()},"Texte plus grand"),mk("🔊 Lire cette page",speak,"Lire à voix haute (cliquer de nouveau pour arrêter)"),mk("◐ Contraste",()=>{A.hc=!A.hc;sv()},"Contraste élevé"))}
 const DASH="Elvenar_Dashboard_Joueur_v0.9.html";
 window.__A={...ACC0,...(()=>{try{return(PR&&PR.acc)||JSON.parse(localStorage.getItem("elvAcc"))||{}}catch(e){return{}}})()};applyAcc(window.__A);
-let S={lvl:1,race:PR&&PR.race||"elfes",done:{},R:"06:00",st:"",dur:"",stock:"",need:"",sets:"",extra:""};
+let S={lvl:1,race:PR&&PR.race||"elfes",done:{}};
 try{S={...S,...JSON.parse(localStorage.getItem("elvAcad")||"{}")};if(PR&&PR.race)S.race=PR.race}catch(e){}
 const save=()=>{try{localStorage.setItem("elvAcad",JSON.stringify(S))}catch(e){}};
-const mn=t=>{const m=/^(\d{1,2}):(\d{2})$/.exec(t||"");return m?+m[1]*60+ +m[2]:null};
-const hh=x=>{x=((Math.round(x)%1440)+1440)%1440;return String(Math.floor(x/60)).padStart(2,"0")+":"+String(x%60).padStart(2,"0")};
-const num=x=>{const n=parseFloat(String(x).replace(",","."));return isNaN(n)?null:n};
 function render(){const a=$("app");a.replaceChildren(el("h1",{},"Elvenar · Assistant Académie de magie ",));a.append(toolbar());
  a.append(el("div",{cls:"card m"},PR?"Profil « "+PR.profil+" » repris du tableau de bord : chapitre "+PR.chap+", race "+PR.race+", style "+PR.style+(PR.goals&&PR.goals.acad?" · objectif « Optimiser l’Académie » coché.":"."):"Aucun profil trouvé : ouvrez cet assistant depuis le tableau de bord pour reprendre votre profil. Tout fonctionne aussi seul.","  Source des conseils : onglet « Tuto Académie de magie » du classeur."));
  // 1
@@ -122,22 +120,9 @@ function render(){const a=$("app");a.replaceChildren(el("h1",{},"Elvenar · Assi
  const gb=el("div",{});GROUPS.forEach(([t,l])=>{gb.append(el("b",{},t),el("div",{cls:"g"},l.map(n=>{const c=el("input",{type:"checkbox"});c.checked=!!S.done[n];c.onchange=()=>{S.done[n]=c.checked;save();render()};return el("label",{},c," "+n)})))});
  a.append(el("div",{cls:"card"},el("h2",{},"2 · Bâtiments uniques à créer puis garder en inventaire"),el("p",{},"Un bâtiment unique n’existe qu’en 1 exemplaire (en ville ou en inventaire) : tant que vous l’avez, il ne réapparaît plus dans les recettes. Cochez ceux que vous avez déjà créés."),
   el("div",{cls:"bar"},el("i",{style:"width:"+Math.round(dn/all*100)+"%"})),el("p",{},dn+" / "+all+" faits"+(dn===all?" ✔":"")),gb));
- // 3
- const rin=el("input",{type:"time",value:S.R}),sin=el("input",{type:"time",value:S.st}),din=el("input",{inputmode:"decimal",placeholder:"durée en h",value:S.dur,style:"width:90px"});
- const o3=el("div",{}),r3=()=>{const R=mn(S.R),st=mn(S.st),d=num(S.dur);const t=[];
-  if(R!=null)o3.replaceChildren(el("p",{},el("b",{},"Vos 4 refresh de la journée : "),[0,1,2,3].map(k=>hh(R+360*k)).join(" · ")),
-   st!=null&&d!=null?(()=>{const df=((st-R)%360+360)%360,nx=df===0?st:st+(360-df),end=st+d*60;return end<=nx?el("p",{cls:"ok"},"✔ Cette recette finira à "+hh(end)+", avant le refresh de "+hh(nx)+"."):el("p",{cls:"no"},"⚠ Elle serait encore en cours au refresh de "+hh(nx)+" (fin à "+hh(end)+") : vous n’auriez que 4 recettes au lieu de 5. Utilisez un boost de temps ou lancez-la plus tôt.")})():el("p",{cls:"m"},"Indiquez l’heure de lancement et la durée d’une recette pour savoir si elle finit avant le refresh."))};
- rin.onchange=()=>{S.R=rin.value;save();r3()};sin.onchange=()=>{S.st=sin.value;save();r3()};din.oninput=()=>{S.dur=din.value;save();r3()};
- a.append(el("div",{cls:"card"},el("h2",{},"3 · Planning des recettes (refresh toutes les 6 h)"),el("div",{cls:"row"},"Heure d’un de vos refresh :",rin,"Je lance une recette à :",sin,"durée :",din),o3,el("p",{cls:"m"},"Pour décaler vos plages : refresh à 50 diamants ou une gorgée de clarté.")));r3();
- // 4
- const f=(k,ph,w)=>{const i=el("input",{inputmode:"decimal",placeholder:ph,value:S[k],style:"width:"+(w||100)+"px"});i.oninput=()=>{S[k]=i.value;save();c4()};return i};
- const o4=el("div",{}),c4=()=>{const st=num(S.stock)||0,nd=num(S.need),rate=(num(S.sets)||0)+(num(S.extra)||0);
-  o4.replaceChildren(el("p",{},"Production de catalyseurs : ",el("b",{},String(rate).replace(".",",")+" par jour")," ("+(num(S.sets)||0)+" set(s) de bibliothèque × 1 + autres)."),
-   nd==null?el("p",{cls:"m"},"Indiquez les catalyseurs qu’il faut pour ouvrir le coffre mystique (valeur lue dans le jeu)."):st>=nd?el("p",{cls:"ok"},"✔ Vous avez déjà assez de catalyseurs."):rate>0?el("p",{},"Il vous en manque "+(nd-st)+" : environ ",el("b",{},Math.ceil((nd-st)/rate)+" jour(s)"),"."):el("p",{cls:"no"},"Sans production de catalyseurs, le coffre ne s’ouvrira pas : posez des sets de bibliothèque (5 à 6 conseillés)."))};
- a.append(el("div",{cls:"card"},el("h2",{},"4 · Catalyseurs et coffre mystique"),el("div",{cls:"row"},"Catalyseurs en stock :",f("stock","0"),"nécessaires au coffre :",f("need","à lire dans le jeu",130),"sets de bibliothèque posés :",f("sets","0",70),"autres par jour :",f("extra","0",70)),o4));c4();
- a.append(el("div",{cls:"card"},el("h2",{},"5 · Bâtiments liés à l’Académie"),el("div",{cls:"g"},LINK.map(([n,t])=>el("div",{},el("b",{},n),el("div",{cls:"m"},t))))));
+ a.append(el("div",{cls:"card"},el("h2",{},"3 · Bâtiments liés à l’Académie"),el("div",{cls:"g"},LINK.map(([n,t])=>el("div",{},el("b",{},n),el("div",{cls:"m"},t))))));
  window.__open=window.__open||{};
- [...a.querySelectorAll(":scope > .card")].forEach((c,i)=>{const h=c.querySelector(":scope > h2");if(!h||i<3)return;const d=document.createElement("details"),s=document.createElement("summary"),k=h.textContent;d.className="card";s.textContent=k;s.style.cssText="font-weight:700;cursor:pointer";h.remove();while(c.firstChild)d.append(c.firstChild);d.prepend(s);d.open=!!window.__open[k];d.ontoggle=()=>{window.__open[k]=d.open};c.replaceWith(d)});
+ [...a.querySelectorAll(":scope > .card")].forEach((c,i)=>{const h=c.querySelector(":scope > h2");if(!h||i<2)return;const d=document.createElement("details"),s=document.createElement("summary"),k=h.textContent;d.className="card";s.textContent=k;s.style.cssText="font-weight:700;cursor:pointer";h.remove();while(c.firstChild)d.append(c.firstChild);d.prepend(s);d.open=!!window.__open[k];d.ontoggle=()=>{window.__open[k]=d.open};c.replaceWith(d)});
 }
 render();
 </script>
