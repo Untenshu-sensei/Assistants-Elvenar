@@ -1727,28 +1727,48 @@
 
     /* ---------- Place nécessaire pour le bâtiment principal du chapitre suivant ---------- */
     const BATIMENTS_PRINCIPAUX_N1 = {
-        6: { nom: "Portail des Fées", largeur: 2, hauteur: 2 },
-        7: { nom: "Portail des Orcs", largeur: 3, hauteur: 4 }
+        5: { nom: "Portail des Nains", cases: 4 },
+        6: { nom: "Portail des Fées", cases: 4 },
+        7: { nom: "Portail des Orcs", cases: 12 },
+        8: { nom: "Clairière de la forêt", cases: 8 },
+        9: { nom: "Campus", cases: 49 },
+        10: { nom: "Bosquet printanier", cases: 6 },
+        11: { nom: "Portail des éléments", cases: 40 },
+        12: { nom: "Temple des Dunes", cases: 24 },
+        13: { nom: "Île centrale", cases: 56 },
+        14: { nom: "Salle du conseil", cases: 64 }
+    };
+
+    const BATIMENTS_ENSEMBLES = {
+        6: ["Portail des nains", "Mine de granit", "Fonderie de cuivre"],
+        7: ["Portail des fées", "Ferme diurne", "Ferme nocturne"],
+        8: ["Portail orc", "Ferme des champignons", "Point de ralliement des orcs"],
+        9: ["Clairière de la forêt", "Fabrication forestière", "Raffinerie de marbre", "Raffinerie d'acier", "Raffinerie de planches"],
+        10: ["Campus", "Faculté des arcanes", "Faculté d'alchimie", "Faculté de nécromancie"],
+        11: ["Bosquet printanier", "Ferme des Halfelins"],
+        12: ["Portail des éléments", "Manifestation d'air", "Manifestation de feu", "Manifestation de terre", "Manifestation d'eau"],
+        13: ["Temple des Dunes", "Monuments du portail", "Orfèvrerie", "Fabricant de pièges"],
+        14: ["Île centrale", "D001-o Moteur", "D002-l Jardin", "D003-r Assemblage", "D004-w Zoo"]
     };
 
     function empriseEnsembleActuel(d) {
-        if (d.chapitre === 6) {
-            const mines = [1, 2, 3, 4].reduce((n, l) => n + (Number(d["qte" + l]) || 0), 0);
-            const fonderies = [1, 2, 3, 4].reduce((n, l) => n + (Number(d["cuivre" + l]) || 0), 0);
-            const portail = [4, 9, 16, 25][Math.min(4, Math.max(1, Number(d.portailNiv) || 1)) - 1];
-            return mines * 6 + fonderies * 6 + portail;
+        if (d.chapitre <= 5) return 0;
+        const partage = lirePartage();
+        const batiments = partage.ville && partage.ville.batiments;
+        const noms = BATIMENTS_ENSEMBLES[d.chapitre];
+        if (!Array.isArray(batiments) || !noms) return null;
+        const attendus = new Set(noms.map(normN));
+        const correspondants = batiments.filter(b => attendus.has(normN(b.nom || b.id)));
+        const nomPrincipal = normN(noms[0]);
+        if (!correspondants.some(b => normN(b.nom || b.id) === nomPrincipal)) return null;
+
+        let total = 0;
+        for (const b of correspondants) {
+            const largeur = Number(b.largeur), hauteur = Number(b.hauteur), quantite = Number(b.nb);
+            if (!(largeur > 0 && hauteur > 0 && quantite > 0)) return null;
+            total += largeur * hauteur * quantite;
         }
-        if (d.chapitre === 7) {
-            const e = d.equilibreFermes || {};
-            const total = rep => [1, 2, 3, 4].reduce((n, l) => n + (Number(rep && rep[l]) || 0), 0);
-            const nJour = total(e.repJour);
-            const nNuit = total(e.repNuit);
-            const niveauPortail = Math.min(4, Math.max(1, Number(e.nivPortail) || 1));
-            const casesPortail = [4, 9, 16, 25][niveauPortail - 1];
-            if (nJour + nNuit === 0) return null;
-            return nJour * 20 + nNuit * 14 + casesPortail;
-        }
-        return null;
+        return total;
     }
 
     function createTransitionContent() {
@@ -1766,7 +1786,7 @@
             container.innerHTML = `
                 <div class="action-box">
                     <b>📐 Place pour le bâtiment principal du prochain chapitre</b><br>
-                    Les dimensions du bâtiment principal au niveau 1 pour le passage suivant ne sont pas encore renseignées dans cet assistant.
+                    Ce passage ne dispose pas encore de données fiables pour ce calcul.
                 </div>`;
             return container;
         }
@@ -1775,19 +1795,19 @@
             container.innerHTML = `
                 <div class="action-box">
                     <b>📐 Place pour le bâtiment principal du prochain chapitre</b><br>
-                    ${actuel === null ? "Les bâtiments de l'ensemble actuel ne sont pas encore renseignés ici." : ""}
+                    ${actuel === null ? "Les bâtiments de l'ensemble actuel ne sont pas tous identifiables dans la cité connectée." : ""}
                     ${casesLibres === null ? "Les cases libres de la cité ne sont pas disponibles : ouvrez Remaniement pour actualiser la cité connectée." : ""}
                 </div>`;
             return container;
         }
 
-        const necessaires = suivant.largeur * suivant.hauteur;
+        const necessaires = suivant.cases;
         const disponiblesApresEnsemble = actuel + casesLibres;
         const feuVert = casesLibres >= necessaires;
         const feuOrange = !feuVert && disponiblesApresEnsemble >= necessaires;
         const f = n => Number(n).toLocaleString("fr-FR");
         const diagnostic = feuVert
-            ? "<b style='color:#7bc59d'>🟢 CHANGEMENT POSSIBLE</b><br>Les cases déjà libres suffisent : seule la suppression de l'ancien bâtiment principal est nécessaire."
+            ? "<b style='color:#7bc59d'>🟢 CHANGEMENT POSSIBLE</b><br>Les cases déjà libres suffisent : seule la suppression de l'ancien ensemble est nécessaire."
             : feuOrange
                 ? "<b style='color:#e5b15d'>🟠 CHANGEMENT RISQUÉ</b><br>Les cases libres ne suffisent pas. Il faudra modifier l'organisation de la cité pour libérer la place nécessaire."
                 : "<b style='color:var(--danger)'>🔴 CHANGEMENT DÉCONSEILLÉ</b><br>Même en libérant l'emprise de l'ensemble actuel, il manque " + f(necessaires - disponiblesApresEnsemble) + " cases.";
