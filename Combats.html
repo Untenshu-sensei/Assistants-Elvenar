@@ -30,7 +30,7 @@ button.s{background:#0002;color:var(--t)}
 .V{font-size:1.12em;text-align:center;padding:14px;border-radius:10px;color:#fff;font-weight:700}
 .vF{background:#2e7d32}.vS{background:#f9a825;color:#111}.vR{background:#c62828}.vN{background:#5c5248}
 .hc{--bg:#000;--c:#111;--t:#fff;--a:#ffd24a;--m:#e0e0e0;--p:#fff}
-.sugg{background:var(--p);color:#1d1d1f;border-left:4px solid var(--a);border-radius:8px;padding:8px 10px;margin:10px 0;font-size:.92em}
+.card.suivi{padding:8px 10px;margin:7px 0}\n.suivi p{margin:4px 0}\n.suivi .row{gap:4px}\n.sugg{background:var(--p);color:#1d1d1f;border-left:4px solid var(--a);border-radius:8px;padding:8px 10px;margin:10px 0;font-size:.92em}
 .wrap{overflow-x:auto}
 .tbl{width:100%;border-collapse:collapse;font-size:.9em;margin-top:6px}
 .tbl th,.tbl td{padding:5px 6px;border-bottom:1px solid #0001;text-align:left;vertical-align:top}
@@ -638,7 +638,7 @@ function render(){
   document.getElementById("dl").replaceChildren.apply(document.getElementById("dl"),
     KNOWN.map(function(x){ return el("option",{value:x[0]}); }));
 
-  /* ---------- 1 · Mes unités ---------- */
+  /* ---------- 2 · Mes unités ---------- */
   var rs=el("select",{});
   [["elfes","Elfes"],["humains","Humains"]].forEach(function(x){ rs.append(el("option",{value:x[0]},x[1])); });
   rs.value=S.race;
@@ -658,15 +658,13 @@ function render(){
     grille.append(el("label",{},inp,el("span",{cls:"nm"},el("span",{},o[0]),el("small",{cls:"m"},CLS[o[1]]))));
   });
 
-  var c1=el("div",{cls:"card"},el("h2",{},"1 · Mes unités : combien j’en ai"),el("div",{cls:"row"},"Ma race :",rs),grille);
+  var c1=el("div",{cls:"card"},el("h2",{},"2 · Mes unités : combien j’en ai"),el("div",{cls:"row"},"Ma race :",rs),grille);
   c1.append(el("p",{cls:"m"},"Tapez l’effectif affiché dans le jeu (les unités II, III ou élite comptent avec leur unité de base). Laissez vide celles que vous n’avez pas."));
   var total=0;
   mine().forEach(function(o){ total+=parseInt(S.have[o[0]],10)||0; });
   if(!total) c1.append(el("p",{cls:"m"},"Aucun effectif saisi : l’assistant travaille alors avec toutes les unités de votre race."));
-  app.append(c1);
-
-  /* ---------- 2 · Les ennemis ---------- */
-  var c2=el("div",{cls:"card"},el("h2",{},"2 · Les ennemis, vague par vague"),
+  /* ---------- 1 · Les ennemis ---------- */
+  var c2=el("div",{cls:"card"},el("h2",{},"1 · Les ennemis, vague par vague"),
     el("p",{cls:"m"},"Choisissez ou tapez le nom vu dans le jeu : « Sombre Abbé », « Rocambule inflexible », « Grenouille fainéante »… sont reconnus. Indiquez toutes les vagues : la proposition tient compte de l’enchaînement."));
 
   S.waves.forEach(function(w,wi){
@@ -732,6 +730,7 @@ function render(){
   ligneV.append(rz);
   c2.append(ligneV);
   app.append(c2);
+  app.append(c1);
 
   /* ---------- 3 · Mon armée ---------- */
   var c3=el("div",{cls:"card"},el("h2",{},"3 · Mon armée : la même pour toutes les vagues"),
@@ -912,7 +911,7 @@ function carteTransfert(){
 }
 
 function carteSuivi(){
-  var st=el("div",{cls:"card"},el("h2",{},"5 · Suivi de mes résultats (facultatif)"));
+  var st=el("div",{cls:"card suivi"},el("h2",{},"5 · Bilan de mes combats"));
   if(!S.suivi){
     var oui=el("button",{},"Oui, garder mes résultats");
     var non=el("button",{cls:"s"},"Non, ne rien enregistrer");
@@ -944,14 +943,16 @@ function carteSuivi(){
     los.onclick=rec("Défaite");
     st.append(el("div",{cls:"row"},win,los));
   }
-  var t=["F","S","R"].map(function(k){
-    var L=S.res.filter(function(x){ return x.v===k; });
-    var n=L.filter(function(x){ return x.r==="Victoire"; }).length;
-    return L.length ? {F:"FAVORABLE",S:"SERRÉ",R:"TRÈS RISQUÉ"}[k]+" : "+n+" victoire(s) sur "+L.length : null;
-  }).filter(Boolean);
-  st.append(el("p",{cls:"m"}, S.res.length
-    ? "Vos résultats : "+t.join(" · ")+". Plus vous en enregistrez, plus les choix d’unités se calent sur vos propres combats."
-    : "Aucun résultat enregistré pour l’instant. Le résultat se note à la fin du combat."));
+  var total=S.res.length;
+  var vic=S.res.filter(function(x){return x.r==="Victoire";}).length;
+  var def=S.res.filter(function(x){return x.r==="Défaite";}).length;
+  var nb={F:0,S:0,R:0};
+  S.res.forEach(function(x){if(nb[x.v]!==undefined) nb[x.v]++;});
+  st.append(el("p",{cls:"m"},
+    "Combats enregistrés : "+total+" · Victoires : "+vic+" · Défaites : "+def));
+  st.append(el("p",{cls:"m"},
+    "Verdicts : Favorable : "+nb.F+" · Serré : "+nb.S+" · Très risqué : "+nb.R));
+  if(!total) st.append(el("p",{cls:"m"},"Le résultat se note à la fin de chaque combat."));
   var off=el("button",{cls:"s"},"Arrêter le suivi");
   off.onclick=function(){ S.suivi="non"; save(); render(); };
   var clr=el("button",{cls:"s"},"Effacer mes résultats");
@@ -971,8 +972,8 @@ function res(){
   if(v && !v.vide) dernierV={v:v.v,a:v.a};
   var nbRen=0;
   S.waves.forEach(function(wv,wi){ if(lignes(wi).length) nbRen++; });
-  var titreV="4 · Vague "+(w+1)+" sur "+S.waves.length+(nbRen<S.waves.length?" ("+nbRen+" renseignée"+(nbRen>1?"s":"")+")":"");
-  var c4=el("div",{cls:"card"},el("h2",{},S.fini?"4 · Combat terminé":titreV));
+  var titreV="4 · Résultat prévisionnel — vague "+(w+1)+" sur "+S.waves.length+(nbRen<S.waves.length?" ("+nbRen+" renseignée"+(nbRen>1?"s":"")+")":"");
+  var c4=el("div",{cls:"card"},el("h2",{},S.fini?"4 · Résultat prévisionnel — combat terminé":titreV));
 
   if(S.fini){
     c4.append(el("p",{},"Le combat est terminé. Indiquez l’état final de chaque escouade : les escouades perdues seront retirées de vos effectifs (partie 1)."));
