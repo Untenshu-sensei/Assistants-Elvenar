@@ -33,7 +33,7 @@
   "statistiques": {
     "entrees": 706,
     "termes": 1257,
-    "termes_ambigus": 7,
+    "termes_ambigus": 6,
     "entrees_idavis": 688,
     "entrees_elvenar_tools": 18,
     "lignes_dimensions_elvenar_tools": 171,
@@ -1058,7 +1058,6 @@
     "genie": {
       "terme": "Genie",
       "entrees": [
-        "idavis:A_Evt_Djinn",
         "idavis:A_Evt_Djinn"
       ]
     },
