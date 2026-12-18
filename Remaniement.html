@@ -115,6 +115,7 @@ select option{color:#222 !important;background-color:#b8b8b8 !important;}
 <button id="btnClosePanel">✕</button>
 <h3 id="panelTitle">Bâtiment</h3>
 <div class="info" id="panelInfo"></div>
+<div id="panelLibraryInfo" style="margin:8px 0;padding:8px;background:rgba(52,152,219,.10);border-left:3px solid #3498db;border-radius:3px;font-size:11px;line-height:1.4;white-space:pre-line;max-height:30vh;overflow-y:auto;"><b>Données de la bibliothèque</b>\nChargement…</div>
 <div style="margin-top:6px;padding:6px 8px;border-left:3px solid #f39c12;background:rgba(243,156,18,.08);font-size:12px;"><b>Tous les bâtiments de ce type</b> (<span id="nbType">1</span>)</div>
 <label>Nom affiché</label>
 <input id="fName" placeholder="Ex: Résidence">
@@ -764,6 +765,8 @@ function openPanel(key){
  const sb=selectedBuilding;
  document.getElementById('panelTitle').textContent=t.name;
  document.getElementById('panelInfo').textContent=`${t.count} élément(s) | ${t.type}`;
+ const libInfo=document.getElementById('panelLibraryInfo');
+ if(libInfo){const fiche=sb&&BIBLIOTHEQUE.get(String(sb.entityId));const details=sb?detailsSurvol(sb):'';libInfo.textContent='Données de la bibliothèque'+(fiche?' · fiche reconnue':' · fiche non reconnue')+'\\n'+(details.trim()||'Aucune donnée détaillée de production ou d’avantage disponible pour cette fiche.');}
  document.getElementById('nbType').textContent='×'+t.count;
  document.getElementById('qui').textContent=sb?'(celui en position '+sb.x+','+sb.y+')':'';
  document.getElementById('lblAll').style.display=t.count>1?'block':'none';
