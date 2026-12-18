@@ -95,7 +95,7 @@ body{overflow:hidden;touch-action:none;font-family:sans-serif}
 <label class="chk"><input type="checkbox" id="chkLabels" checked> Noms</label>
 <label class="chk" title="Sélection multiple : un clic ajoute ou retire un bâtiment de la sélection (sur ordinateur : Ctrl ou Maj + clic)"><input type="checkbox" id="chkMulti"> ☑ Multi</label>
 <label class="chk" title="Petit triangle blanc dans le coin d'un bâtiment qui n'a pas besoin d'être relié à une rue : il peut être placé n'importe où."><input type="checkbox" id="chkFree" checked> ◥ Sans rue</label>
-<span class="stat" id="stats"></span>
+<span id="phenixBanner" style="flex-basis:100%;background:#0f3460;border:1px solid #3498db;padding:6px 10px;color:#d9f5d9;font:12px Arial,sans-serif;text-align:center"></span>
 </div>
 <div id="list">
 <button id="btnCloseList" style="position:absolute;top:6px;right:8px;background:#333;color:#fff;border:none;border-radius:3px;padding:2px 6px;cursor:pointer;font-size:11px;">✕</button>
@@ -2794,96 +2794,40 @@ detailObserver.observe(document.getElementById('toolbar'),{childList:true});
 </script>
 
 
-<script>
-/* ---------- ALERTE ARTEFACTS (communiqué par « Stock et conseils ») ----------
-   Lit la clé commune elvenar_assistants_partage_v1 (rubrique stock, publiée par
-   Stock et Conseils). Pour chaque bâtiment posé, si un artefact du stock lui
-   correspond (nom ou case « Cible » de sa fiche), affiche une alerte invitant
-   à améliorer le bâtiment. */
-(function(){
-"use strict";
-var CLE='elvenar_assistants_partage_v1';
-var ID='alerteArtefacts';
 
-function norm(s){
- return " "+String(s||"").toLowerCase().normalize("NFD")
-  .replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim()+" ";
-}
-/* Les artefacts sont identifiés par leur nom; leur bâtiment est renseigné dans Stock. */
-function estArtefact(o){
- return /artefact/i.test(String(o.nom||""));
-}
-/* Aucun rapprochement approximatif : seul le bâtiment explicitement choisi déclenche l'alerte. */
-function correspond(bat,a){
- var nb=norm(bat.nom).trim(), na=norm(a.batimentConcerne||"").trim();
- return !!nb && !!na && nb===na;
-}
-function alertes(){
- var ex={};try{ex=JSON.parse(localStorage.getItem(CLE)||"{}")||{}}catch(e){ex={}}
- var objets=(ex.stock&&ex.stock.objets)||[];
- var artefacts=objets.filter(function(o){return estArtefact(o)&&(o.stock|0)>0;});
- if(!artefacts.length) return [];
- var batiments=(ex.ville&&ex.ville.batiments)||[];
- var trouve=[];
- batiments.forEach(function(b){
-  artefacts.forEach(function(a){
-   if(correspond(b,a)) trouve.push({bat:b,art:a});
+<script>
+function afficherAlertesPhenix(banner){
+ try{
+  const partage=JSON.parse(localStorage.getItem("elvenar_assistants_partage_v1")||"{}");
+  const objets=(partage.stock&&partage.stock.objets)||[],batiments=(partage.ville&&partage.ville.batiments)||[];
+  const normaliser=x=>String(x||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+  const alertes=[];
+  objets.forEach(o=>{
+   if(!/artefact/i.test(String(o.nom||""))||Number(o.stock||0)<=0||!String(o.batimentConcerne||"").trim())return;
+   const cible=normaliser(o.batimentConcerne);
+   batiments.forEach(b=>{if(cible&&cible===normaliser(b.nom))alertes.push({objet:o.nom,bati:b.nom,stock:o.stock})});
   });
- });
- return trouve;
+  const sep=document.createElement("span");sep.textContent=" | ";banner.append(sep);
+  if(alertes.length===1){
+   const a=alertes[0],v=document.createElement("strong");v.style.color="#ffe36e";v.textContent="◆ Amélioration possible dans Remaniement : "+a.bati+" ("+a.objet+")";banner.append(v);
+  }else if(alertes.length>1){
+   const d=document.createElement("details");d.style.cssText="display:inline-block;margin-left:5px;color:#ffe36e";
+   const sm=document.createElement("summary");sm.style.cssText="display:inline;cursor:pointer;font-weight:bold";sm.textContent="◆ "+alertes.length+" améliorations disponibles — Consulter";
+   const list=document.createElement("span");list.style.cssText="display:block;text-align:left;margin:5px 0 0 12px;color:#ffe9a6";
+   alertes.forEach(a=>{const p=document.createElement("div");p.textContent="Remaniement — "+a.bati+" : "+a.objet+" (stock : "+a.stock+")";list.append(p)});
+   d.append(sm,list);banner.append(d);
+  }else{const v=document.createElement("span");v.style.cssText="color:#aab7a4;margin-left:5px";v.textContent="◆ Aucune amélioration à signaler";banner.append(v)}
+ }catch(e){}
 }
-function afficher(){
- var ancien=document.getElementById(ID);
- if(ancien) ancien.remove();
- var liste=alertes();
- if(!liste.length) return;
- var d=document.createElement('div');
- d.id=ID;
- d.style.cssText='position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:70;'+
-  'max-width:min(92vw,680px);color:#fff;background:linear-gradient(160deg,#5b4a17,#7a5b1e);'+
-  'border:1px solid #e8c474;border-radius:12px;padding:8px 34px 8px 12px;'+
-  'font:13px/1.45 Arial,sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.5)';
- var titre=document.createElement('div');
- titre.style.fontWeight='700';titre.style.marginBottom='4px';
- titre.textContent='🧩 Artefact(s) de votre stock : amélioration possible';
- d.appendChild(titre);
- liste.forEach(function(m){
-  var p=document.createElement('div');
-  var art=m.art;
-  var txt='« '+(art.nom||'Artefact')+' »';
-  txt+=' — bâtiment concerné : '+(art.batimentConcerne||m.bat.nom);
-  txt+=' — stock : '+(art.stock|0);
-  txt+=' → bâtiment posé dans votre cité';
-  if(m.bat.niveau){
-    txt+=' (niveau '+m.bat.niveau;
-    if((m.bat.nb|0)>1) txt+=', '+(m.bat.nb|0)+' exemplaires';
-    txt+=')';
-  }
-  txt+=' : pensez à l’améliorer.';
-  p.textContent=txt;
-  p.style.margin='2px 0';
-  d.appendChild(p);
- });
- var x=document.createElement('button');
- x.type='button';x.textContent='×';
- x.setAttribute('aria-label','Fermer l’alerte');
- x.style.cssText='position:absolute;top:4px;right:8px;background:none;border:0;color:#fff;'+
-  'font-size:16px;cursor:pointer;padding:2px 6px';
- x.onclick=function(){d.remove()};
- d.appendChild(x);
- document.body.appendChild(d);
+function actualiserBannierePhenix(){
+ const b=document.getElementById("phenixBanner");if(!b)return;
+ b.textContent="📡 Cité connectée : données de la ville et du stock partagées";
+ afficherAlertesPhenix(b);
 }
-/* déclencheurs : ouverture, retour sur l'onglet, modification depuis un autre
-   onglet (Stock et Conseils), et réaction à chaque enregistrement local */
-afficher();
-window.addEventListener('storage',function(ev){ if(ev.key===CLE) afficher(); });
-document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible') afficher(); });
-var badge=document.getElementById('saveBadge');
-if(badge){
- new MutationObserver(afficher).observe(badge,{childList:true,characterData:true,subtree:true});
-}
-window.addEventListener('elvenar:stock-update',afficher);
-})();
+
+window.addEventListener("DOMContentLoaded",actualiserBannierePhenix);
+window.addEventListener("storage",e=>{if(e.key==="elvenar_assistants_partage_v1")actualiserBannierePhenix()});
+window.addEventListener("elvenar:stock-update",actualiserBannierePhenix);
 </script>
 </body>
 </html>
