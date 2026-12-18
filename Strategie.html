@@ -1104,8 +1104,7 @@
         const distTxt = (rep) => [1, 2, 3, 4].filter(l => (rep[l] || 0) > 0).map(l => (rep[l]) + " de niv. " + l).join(", ") || "aucune";
         const cases = nJour * F.jour.cases + nNuit * F.nuit.cases + F.portail.cases[bp];
         document.getElementById("eqResultat").innerHTML =
-            `<ul style="margin:4px 0 0 18px">${ligne("Ambroisie", e.ambroisie, F.portail.capAmbroisie[bp], prodAmb, nJour)}${ligne("Essence nocturne", e.essence, F.portail.capEssence[bp], prodEss, nNuit)}
-              <li><b>Vos fermes :</b> jour — ${distTxt(e.repJour)} ; nuit — ${distTxt(e.repNuit)}.</li>
+            `<ul style="margin:4px 0 0 18px">
               <li><b>Place occupée :</b> ${f(cases)} cases (${nJour} × ${F.jour.cases} + ${nNuit} × ${F.nuit.cases} + portail ${F.portail.cases[bp]}), sans compter les allées fleuries.</li>
               <li style="font-size:12px;opacity:.8">Productions de base (valeurs du jeu relevées par la communauté, niveaux 1 à 4). Les capacités du portail aussi.</li></ul>`;
     }
