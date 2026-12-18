@@ -174,24 +174,6 @@
             letter-spacing: 0.5px;
         }
 
-        .tech-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 8px;
-            margin-top: 10px;
-        }
-        .tech-item {
-            background: var(--input-bg);
-            border: 1px solid var(--border-col);
-            padding: 8px 10px;
-            border-radius: 4px;
-            font-size: 12px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            cursor: pointer;
-        }
-
         .merveilles-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -283,23 +265,6 @@
             box-shadow: 0 4px 8px rgba(0,0,0,0.5);
         }
 
-        .modal-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.85);
-            display: flex; justify-content: center; align-items: center;
-            z-index: 2000; display: none;
-        }
-        .modal-overlay.visible { display: flex; }
-        .modal-content {
-            background: var(--card-bg);
-            border: 2px solid var(--accent);
-            border-radius: 10px;
-            padding: 24px;
-            max-width: 600px;
-            width: 90%;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.8);
-        }
-
         #syncBanner {
             background: #0f3460;
             border: 1px solid #3498db;
@@ -326,37 +291,6 @@
 <main id="app">
     <div id="syncBanner"></div>
 </main>
-
-<!-- MODALE D'AUDIT DE TRANSITION -->
-<div id="modalAudit" class="modal-overlay">
-    <div class="modal-content">
-        <h2 style="color:var(--accent); margin-top:0;">🛡️ Audit du Coach : Test de Saut vers l'Ère Suivante</h2>
-        <p style="font-size:13px; color:var(--text-main); line-height:1.5;">
-            Vous vous apprêtez à valider la <b>Recherche Finale du Chapitre 6 (Nains)</b>. L'assistant va procéder à la vérification de vos acquis pour s'assurer que vous ne serez pas bloqué(e) au démarrage des Fées.
-        </p>
-
-        <div style="background:var(--input-bg); padding:12px; border-radius:6px; margin:15px 0; font-size:13px; display:flex; flex-direction:column; gap:10px;">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-                <label><b>🔮 Stock de Granit actuel :</b></label>
-                <input type="number" id="auditGranit" value="22000" style="width:100px; text-align:center;">
-                <span style="font-size:11px; color:var(--muted);">(Max N4 : 27 000)</span>
-            </div>
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-                <label><b>🔥 Stock de Cuivre actuel :</b></label>
-                <input type="number" id="auditCuivre" value="1000" style="width:100px; text-align:center;">
-                <span style="font-size:11px; color:var(--muted);">(Max N4 : 1 120)</span>
-            </div>
-        </div>
-
-        <div id="resultatAudit" class="action-box" style="margin-bottom:15px; display:none;"></div>
-
-        <div style="display:flex; justify-content:space-between; gap:10px;">
-            <button class="secondary" onclick="fermerModalAudit()">✖ Annuler / Revenir en arrière</button>
-            <button id="btnLancerAudit" onclick="calculerAuditTransition()">🔍 Analyser l'Aptitude de Saut</button>
-            <button id="btnForcerValidation" class="danger-btn" style="display:none;" onclick="forcerValidationTransition()">⚠️ Valider quand même (Impétueux)</button>
-        </div>
-    </div>
-</div>
 
 <script>
     const DEFAULT_MERVEILLES = [
@@ -786,31 +720,6 @@
         }
     };
 
-    const RECHERCHES_PAR_CHAPITRE = {
-        6: [
-            { id: "nains_portail", nom: "1. Portail des Nains" },
-            { id: "nains_granit", nom: "2. Mines de Granit" },
-            { id: "nains_cuivre", nom: "3. Fonderies de Cuivre" },
-            { id: "nains_merveilles", nom: "4. Merveilles des Nains" },
-            { id: "fin", nom: "⭐ Recherche Finale (Bouclage Nains)" }
-        ],
-        7: [
-            { id: "fees_portail", nom: "1. Portail des Fées" },
-            { id: "fees_ferme_jour", nom: "2. Ferme de jour" },
-            { id: "fees_ferme_nuit", nom: "3. Ferme de nuit" },
-            { id: "fees_merveilles", nom: "4. Merveilles des Fées" },
-            { id: "fin", nom: "⭐ Recherche Finale (Bouclage Fées)" }
-        ],
-        8: [
-            { id: "orcs_portail", nom: "1. Portail des Orcs" },
-            { id: "orcs_champignons", nom: "2. Fermes de champignons" },
-            { id: "orcs_ralliement", nom: "3. Point de ralliement des Orcs" },
-            { id: "orcs_merveilles", nom: "4. Merveilles des Orcs et Gobelins" },
-            { id: "fin", nom: "⭐ Recherche Finale (Bouclage Orcs et Gobelins)" }
-        ]
-    };
-
-
     /* =====================================================================================
        CONSEILS PAR CHAPITRE — chaque conseil indique sa SOURCE et sa date de vérification.
        Rien n'est inventé : un chapitre sans données affiche « pas encore documenté ».
@@ -1180,17 +1089,14 @@
         const nStock = st && Array.isArray(st.objets) ? st.objets.filter(o => (o.stock || 0) > 0).length : 0;
         if (nStock > 0) { points++; lignes.push({ ok: true, txt: `Stock reçu de Stock et conseils : ${nStock} objet(s) renseigné(s).` }); }
         else lignes.push({ ok: false, txt: "Stock non renseigné : ouvrez Stock et conseils (utile pour savoir si « Téléporter bâtiment » est possible)." });
-        const nTech = Object.values(d.techsObtenues || {}).filter(Boolean).length;
-        if (nTech > 0) { points++; lignes.push({ ok: true, txt: `${nTech} recherche(s) cochée(s) dans « Suivi des Recherches ».` }); }
-        else lignes.push({ ok: false, txt: "Aucune recherche cochée : faites-le dans « Suivi des Recherches »." });
-        const det = chapitreDetecte();
+const det = chapitreDetecte();
         const container = document.createElement("div");
-        let html = `<div style="margin-bottom:8px"><b>Précision des conseils : ${points} / 4</b> <span style="display:inline-block;vertical-align:middle;width:120px;height:8px;background:var(--input-bg);border-radius:4px;overflow:hidden"><span style="display:block;height:8px;width:${points * 25}%;background:var(--primary)"></span></span></div>`;
+        let html = `<div style="margin-bottom:8px"><b>Précision des conseils : ${points} / 3</b> <span style="display:inline-block;vertical-align:middle;width:120px;height:8px;background:var(--input-bg);border-radius:4px;overflow:hidden"><span style="display:block;height:8px;width:${points / 3 * 100}%;background:var(--primary)"></span></span></div>`;
         html += `<ul style="margin:0 0 8px 18px">` + lignes.map(l => `<li>${l.ok ? "✔" : "✖"} ${escHtml(l.txt)}</li>`).join("") + `</ul>`;
         if (det && det !== d.chapitre) html += `<div class="action-box" style="margin:6px 0">D'après votre cité, vous seriez au <b>chapitre ${det}</b> (vous avez choisi le chapitre ${d.chapitre}). <button class="btn" onclick="changerChapitreDetecte(${det})">Passer au chapitre ${det}</button></div>`;
-        html += `<div style="font-size:13px">💡 <b>Plus vous renseignez, plus les conseils sont judicieux</b> : ils s'appuient sur votre cité, votre stock et vos recherches, pas sur un joueur type.</div>`;
+        html += `<div style="font-size:13px">💡 <b>Plus vous renseignez, plus les conseils sont judicieux</b> : ils s'appuient sur votre cité et votre stock, pas sur un joueur type.</div>`;
         const derniere = parseInt(localStorage.getItem("elvenar_rappel_renseigner") || "0", 10);
-        if (points < 4 && Date.now() - derniere > 3 * 24 * 3600 * 1000) {
+        if (points < 3 && Date.now() - derniere > 3 * 24 * 3600 * 1000) {
             html += `<div class="action-box" style="margin-top:8px">🔔 <b>Rappel :</b> il vous reste des informations à renseigner (liste ci-dessus) pour obtenir des conseils plus précis. <button class="btn" onclick="localStorage.setItem('elvenar_rappel_renseigner', String(Date.now())); render();">J'ai compris</button></div>`;
         }
         container.innerHTML = html;
@@ -1298,9 +1204,7 @@
         cuivre3: saved.cuivre3 !== undefined ? saved.cuivre3 : 0,
         cuivre4: saved.cuivre4 !== undefined ? saved.cuivre4 : 0,
         espaceLarg: saved.espaceLarg || 13,
-        espaceHaut: saved.espaceHaut || 14,
-        techsObtenues: saved.techsObtenues || {},
-        possession: saved.possession || { abysse: true, aiguilles: true, monastere: true, phare: true },
+        espaceHaut: saved.espaceHaut || 14,        possession: saved.possession || { abysse: true, aiguilles: true, monastere: true, phare: true },
         niveauxMerveilles: saved.niveauxMerveilles || { abysse: 1, aiguilles: 1, monastere: 1, phare: 1 },
         customMerveilles: customMerveilles,
         
@@ -1433,7 +1337,7 @@
             createCardWrapper(
                 "completude",
                 "🔎 Ce que l'assistant sait de vous",
-                "Les conseils s'appuient sur ce que vous avez renseigné dans les assistants : cité (Remaniement), stock (Stock et conseils) et recherches.",
+                "Les conseils s'appuient sur ce que vous avez renseigné dans les assistants : cité (Remaniement) et stock (Stock et conseils).",
                 createCompletudeContent
             ),
             createCardWrapper(
@@ -1449,13 +1353,7 @@
                 "Additionne les cases libérées par l’ensemble actuel et les cases libres de la cité, puis les compare à l’emprise du bâtiment principal suivant au niveau 1.",
                 createTransitionContent
             ),
-            createCardWrapper(
-                "tech", 
-                "🧪 Suivi des Recherches", 
-                "Coche les technologies validées de l'ère en cours et déclenche l'audit officiel avant le saut vers le chapitre suivant.",
-                createTechContent
-            ),
-            createCardWrapper(
+createCardWrapper(
                 "merveilles", 
                 "🏛️ Suivi de vos Merveilles Actives, Niveaux & Conseils", 
                 "Répertorie tes Merveilles antiques, consulte les conseils d'utilité du coach, et ajoute ou configure des Merveilles oubliées ou personnalisées.",
@@ -1821,53 +1719,6 @@
         return container;
     }
 
-    function createTechContent() {
-        const d = getActiveData();
-        const container = document.createElement("div");
-        const grid = document.createElement("div");
-        grid.className = "tech-grid";
-
-        const techs = RECHERCHES_PAR_CHAPITRE[d.chapitre] || [
-            { id: "base", nom: "Technologies Générales du chapitre " + d.chapitre },
-            { id: "fin", nom: "⭐ Recherche finale du chapitre " + d.chapitre }
-        ];
-
-        techs.forEach(t => {
-            const fullId = `chap_${d.chapitre}_${t.id}`;
-            const isChecked = !!d.techsObtenues[fullId];
-            const label = document.createElement("label");
-            label.className = "tech-item";
-            if(isChecked) label.style.opacity = "0.5";
-
-            const chk = document.createElement("input");
-            chk.type = "checkbox"; 
-            chk.checked = isChecked;
-            
-            chk.onchange = (e) => { 
-                if (t.id === "fin" && e.target.checked && d.chapitre === 6) {
-                    e.target.checked = false; 
-                    ouvrirModalAudit();
-                } else {
-                    d.techsObtenues[fullId] = e.target.checked; 
-                    saveState(); 
-                    render(); 
-                }
-            };
-
-            label.append(chk, document.createTextNode(t.nom));
-            grid.append(label);
-        });
-
-        container.append(grid);
-        if (d.chapitre !== 6) {
-            const note = document.createElement("div");
-            note.style.cssText = "font-size:12px;opacity:.8;margin-top:8px";
-            note.textContent = "Liste indicative : l'ordre exact dépend de votre arbre de recherche. L'audit de fin de chapitre (calculs détaillés) n'existe pour l'instant que pour le chapitre 6 ; pour ce chapitre, voyez « Conseils du coach » et « Que faire de votre portail ? ».";
-            container.append(note);
-        }
-        return container;
-    }
-
     function createMerveillesContent() {
         const d = getActiveData();
         merveillesRef = [...DEFAULT_MERVEILLES, ...(d.customMerveilles || [])];
@@ -2114,89 +1965,6 @@
             saveState();
             render();
         }
-    }
-
-    function ouvrirModalAudit() {
-        const modal = document.getElementById("modalAudit");
-        const resDiv = document.getElementById("resultatAudit");
-        const btnForcer = document.getElementById("btnForcerValidation");
-        if(resDiv) resDiv.style.display = "none";
-        if(btnForcer) btnForcer.style.display = "none";
-        if(modal) modal.classList.add("visible");
-    }
-
-    function fermerModalAudit() {
-        const modal = document.getElementById("modalAudit");
-        if(modal) modal.classList.remove("visible");
-        render();
-    }
-
-    function calculerAuditTransition() {
-        const d = getActiveData();
-        const resDiv = document.getElementById("resultatAudit");
-        const btnForcer = document.getElementById("btnForcerValidation");
-        
-        const granitSaisi = parseInt(document.getElementById("auditGranit").value) || 0;
-        const cuivreSaisi = parseInt(document.getElementById("auditCuivre").value) || 0;
-        const surfaceActuelle = d.espaceLarg * d.espaceHaut;
-
-        let erreures = [];
-        let conseils = [];
-
-        if (d.portailNiv < 4) {
-            erreures.push(`❌ <b>Portail Nain sous-dimensionné (Niveau ${d.portailNiv}/4) :</b> Il est impératif de le monter au Niveau 4.`);
-        } else {
-            conseils.push("✔ Portail Nain au Niveau 4 (Capacité maximale débloquée).");
-        }
-
-        if (granitSaisi < 20000) {
-            erreures.push(`⚠️ <b>Stock de Granit un peu juste (${granitSaisi} / 27 000) :</b> Risque de pénurie au démarrage des Fées.`);
-        } else {
-            conseils.push(`✔ Stock de Granit suffisant (${granitSaisi}).`);
-        }
-
-        if (cuivreSaisi < 900) {
-            erreures.push(`⚠️ <b>Stock de Cuivre faible (${cuivreSaisi} / 1 120) :</b> Coffre trop juste pour financer l'ère suivante.`);
-        } else {
-            conseils.push(`✔ Stock de Cuivre confortable (${cuivreSaisi}).`);
-        }
-
-        if (surfaceActuelle < 250) {
-            erreures.push(`❌ <b>Surface géométrique insuffisante (${surfaceActuelle} / 250 cases) :</b> Espace trop réduit pour les Fermes de Fées.`);
-        } else {
-            conseils.push(`✔ Espace au sol suffisant (${surfaceActuelle} cases).`);
-        }
-
-        resDiv.style.display = "block";
-
-        if (erreures.length === 0) {
-            resDiv.className = "action-box transition-box";
-            resDiv.innerHTML = `
-                <b style="color:#7bc59d; font-size:14px;">🟢 FEU VERT TOTAL DU COACH !</b><br>
-                Toutes les conditions sont réunies pour sauter vers le Chapitre 7 sereinement.<br><br>
-                ${conseils.map(c => '• ' + c).join('<br>')}<br><br>
-                <b>Validation en cours...</b>
-            `;
-            btnForcer.style.display = "none";
-            setTimeout(() => { forcerValidationTransition(); }, 1500);
-        } else {
-            resDiv.className = "action-box alerte-box";
-            resDiv.innerHTML = `
-                <b style="color:var(--danger); font-size:14px;">🔴 ATTENTION : SAUT RISQUÉ</b><br>
-                L'assistant décèle des points de blocage :<br><br>
-                ${erreures.map(e => '• ' + e).join('<br>')}<br><br>
-                ${conseils.map(c => '• ' + c).join('<br>')}
-            `;
-            btnForcer.style.display = "inline-block";
-        }
-    }
-
-    function forcerValidationTransition() {
-        const d = getActiveData();
-        d.techsObtenues["fin"] = true;
-        saveState();
-        fermerModalAudit();
-        render();
     }
 
     function syncInputs() {
