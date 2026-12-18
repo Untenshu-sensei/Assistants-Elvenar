@@ -2592,7 +2592,17 @@
       "apports_natures": [
         "Population"
       ],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {
+        "Production": [
+          "Pièces"
+        ],
+        "Fourni": [
+          "Population"
+        ],
+        "Points de classement": []
+      },
+      "releve": "verifie_elvenar_tools_basic_buildings"
     },
     "R_Elves_Premium_Residential_2": {
       "nom_fr": "Résidence magique",
@@ -2605,7 +2615,17 @@
       "apports_natures": [
         "Population"
       ],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {
+        "Production": [
+          "Pièces"
+        ],
+        "Fourni": [
+          "Population"
+        ],
+        "Points de classement": []
+      },
+      "releve": "verifie_elvenar_tools_basic_buildings"
     },
     "R_Elves_Premium_Residential_3": {
       "nom_fr": "Résidence magique",
@@ -2618,7 +2638,17 @@
       "apports_natures": [
         "Population"
       ],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {
+        "Production": [
+          "Pièces"
+        ],
+        "Fourni": [
+          "Population"
+        ],
+        "Points de classement": []
+      },
+      "releve": "verifie_elvenar_tools_basic_buildings"
     },
     "R_Elves_Premium_Residential_4": {
       "nom_fr": "Résidence magique",
@@ -2631,7 +2661,17 @@
       "apports_natures": [
         "Population"
       ],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {
+        "Production": [
+          "Pièces"
+        ],
+        "Fourni": [
+          "Population"
+        ],
+        "Points de classement": []
+      },
+      "releve": "verifie_elvenar_tools_basic_buildings"
     },
     "R_Elves_Premium_Residential_5": {
       "nom_fr": "Résidence magique",
@@ -2644,7 +2684,17 @@
       "apports_natures": [
         "Population"
       ],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {
+        "Production": [
+          "Pièces"
+        ],
+        "Fourni": [
+          "Population"
+        ],
+        "Points de classement": []
+      },
+      "releve": "verifie_elvenar_tools_basic_buildings"
     },
     "R_Elves_Premium_Residential_6": {
       "nom_fr": "Résidence magique",
@@ -2657,7 +2707,17 @@
       "apports_natures": [
         "Population"
       ],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {
+        "Production": [
+          "Pièces"
+        ],
+        "Fourni": [
+          "Population"
+        ],
+        "Points de classement": []
+      },
+      "releve": "verifie_elvenar_tools_basic_buildings"
     },
     "R_Elves_Premium_Residential_7": {
       "nom_fr": "Résidence magique",
@@ -2670,7 +2730,17 @@
       "apports_natures": [
         "Population"
       ],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {
+        "Production": [
+          "Pièces"
+        ],
+        "Fourni": [
+          "Population"
+        ],
+        "Points de classement": []
+      },
+      "releve": "verifie_elvenar_tools_basic_buildings"
     },
     "R_Elves_Premium_Residential_8": {
       "nom_fr": "Résidence magique",
@@ -2683,7 +2753,17 @@
       "apports_natures": [
         "Population"
       ],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {
+        "Production": [
+          "Pièces"
+        ],
+        "Fourni": [
+          "Population"
+        ],
+        "Points de classement": []
+      },
+      "releve": "verifie_elvenar_tools_basic_buildings"
     },
     "R_Elves_Premium_Residential_9": {
       "nom_fr": "Résidence magique",
@@ -2696,7 +2776,17 @@
       "apports_natures": [
         "Population"
       ],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {
+        "Production": [
+          "Pièces"
+        ],
+        "Fourni": [
+          "Population"
+        ],
+        "Points de classement": []
+      },
+      "releve": "verifie_elvenar_tools_basic_buildings"
     },
     "R_Elves_Premium_Residential_10": {
       "nom_fr": "Résidence magique",
@@ -2709,7 +2799,17 @@
       "apports_natures": [
         "Population"
       ],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {
+        "Production": [
+          "Pièces"
+        ],
+        "Fourni": [
+          "Population"
+        ],
+        "Points de classement": []
+      },
+      "releve": "verifie_elvenar_tools_basic_buildings"
     },
     "R_Elves_Premium_Residential_11": {
       "nom_fr": "Résidence magique",
@@ -2722,7 +2822,17 @@
       "apports_natures": [
         "Population"
       ],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {
+        "Production": [
+          "Pièces"
+        ],
+        "Fourni": [
+          "Population"
+        ],
+        "Points de classement": []
+      },
+      "releve": "verifie_elvenar_tools_basic_buildings"
     },
     "R_Elves_Premium_Residential_12": {
       "nom_fr": "Résidence magique",
@@ -2735,7 +2845,17 @@
       "apports_natures": [
         "Population"
       ],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {
+        "Production": [
+          "Pièces"
+        ],
+        "Fourni": [
+          "Population"
+        ],
+        "Points de classement": []
+      },
+      "releve": "verifie_elvenar_tools_basic_buildings"
     },
     "R_Elves_Premium_Residential_13": {
       "nom_fr": "Résidence magique",
@@ -2748,7 +2868,17 @@
       "apports_natures": [
         "Population"
       ],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {
+        "Production": [
+          "Pièces"
+        ],
+        "Fourni": [
+          "Population"
+        ],
+        "Points de classement": []
+      },
+      "releve": "verifie_elvenar_tools_basic_buildings"
     },
     "R_Elves_Premium_Residential_14": {
       "nom_fr": "Résidence magique",
@@ -2761,7 +2891,17 @@
       "apports_natures": [
         "Population"
       ],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {
+        "Production": [
+          "Pièces"
+        ],
+        "Fourni": [
+          "Population"
+        ],
+        "Points de classement": []
+      },
+      "releve": "verifie_elvenar_tools_basic_buildings"
     },
     "P_Elves_Premium_Workshop_1": {
       "nom_fr": "Atelier magique",
@@ -13011,7 +13151,17 @@
       "apports_natures": [
         "Population"
       ],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {
+        "Production": [
+          "Pièces"
+        ],
+        "Fourni": [
+          "Population"
+        ],
+        "Points de classement": []
+      },
+      "releve": "verifie_elvenar_tools_basic_buildings"
     },
     "R_Humans_Premium_Residential_2": {
       "nom_fr": "Résidence magique",
@@ -13024,7 +13174,17 @@
       "apports_natures": [
         "Population"
       ],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {
+        "Production": [
+          "Pièces"
+        ],
+        "Fourni": [
+          "Population"
+        ],
+        "Points de classement": []
+      },
+      "releve": "verifie_elvenar_tools_basic_buildings"
     },
     "R_Humans_Premium_Residential_3": {
       "nom_fr": "Résidence magique",
@@ -13037,7 +13197,17 @@
       "apports_natures": [
         "Population"
       ],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {
+        "Production": [
+          "Pièces"
+        ],
+        "Fourni": [
+          "Population"
+        ],
+        "Points de classement": []
+      },
+      "releve": "verifie_elvenar_tools_basic_buildings"
     },
     "R_Humans_Premium_Residential_4": {
       "nom_fr": "Résidence magique",
@@ -13050,7 +13220,17 @@
       "apports_natures": [
         "Population"
       ],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {
+        "Production": [
+          "Pièces"
+        ],
+        "Fourni": [
+          "Population"
+        ],
+        "Points de classement": []
+      },
+      "releve": "verifie_elvenar_tools_basic_buildings"
     },
     "R_Humans_Premium_Residential_5": {
       "nom_fr": "Résidence magique",
@@ -13063,7 +13243,17 @@
       "apports_natures": [
         "Population"
       ],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {
+        "Production": [
+          "Pièces"
+        ],
+        "Fourni": [
+          "Population"
+        ],
+        "Points de classement": []
+      },
+      "releve": "verifie_elvenar_tools_basic_buildings"
     },
     "R_Humans_Premium_Residential_6": {
       "nom_fr": "Résidence magique",
@@ -13076,7 +13266,17 @@
       "apports_natures": [
         "Population"
       ],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {
+        "Production": [
+          "Pièces"
+        ],
+        "Fourni": [
+          "Population"
+        ],
+        "Points de classement": []
+      },
+      "releve": "verifie_elvenar_tools_basic_buildings"
     },
     "R_Humans_Premium_Residential_7": {
       "nom_fr": "Résidence magique",
@@ -13089,7 +13289,17 @@
       "apports_natures": [
         "Population"
       ],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {
+        "Production": [
+          "Pièces"
+        ],
+        "Fourni": [
+          "Population"
+        ],
+        "Points de classement": []
+      },
+      "releve": "verifie_elvenar_tools_basic_buildings"
     },
     "R_Humans_Premium_Residential_8": {
       "nom_fr": "Résidence magique",
@@ -13102,7 +13312,17 @@
       "apports_natures": [
         "Population"
       ],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {
+        "Production": [
+          "Pièces"
+        ],
+        "Fourni": [
+          "Population"
+        ],
+        "Points de classement": []
+      },
+      "releve": "verifie_elvenar_tools_basic_buildings"
     },
     "R_Humans_Premium_Residential_9": {
       "nom_fr": "Résidence magique",
@@ -13115,7 +13335,17 @@
       "apports_natures": [
         "Population"
       ],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {
+        "Production": [
+          "Pièces"
+        ],
+        "Fourni": [
+          "Population"
+        ],
+        "Points de classement": []
+      },
+      "releve": "verifie_elvenar_tools_basic_buildings"
     },
     "R_Humans_Premium_Residential_10": {
       "nom_fr": "Résidence magique",
@@ -13128,7 +13358,17 @@
       "apports_natures": [
         "Population"
       ],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {
+        "Production": [
+          "Pièces"
+        ],
+        "Fourni": [
+          "Population"
+        ],
+        "Points de classement": []
+      },
+      "releve": "verifie_elvenar_tools_basic_buildings"
     },
     "R_Humans_Premium_Residential_11": {
       "nom_fr": "Résidence magique",
@@ -13141,7 +13381,17 @@
       "apports_natures": [
         "Population"
       ],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {
+        "Production": [
+          "Pièces"
+        ],
+        "Fourni": [
+          "Population"
+        ],
+        "Points de classement": []
+      },
+      "releve": "verifie_elvenar_tools_basic_buildings"
     },
     "R_Humans_Premium_Residential_12": {
       "nom_fr": "Résidence magique",
@@ -13154,7 +13404,17 @@
       "apports_natures": [
         "Population"
       ],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {
+        "Production": [
+          "Pièces"
+        ],
+        "Fourni": [
+          "Population"
+        ],
+        "Points de classement": []
+      },
+      "releve": "verifie_elvenar_tools_basic_buildings"
     },
     "R_Humans_Premium_Residential_13": {
       "nom_fr": "Résidence magique",
@@ -13167,7 +13427,17 @@
       "apports_natures": [
         "Population"
       ],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {
+        "Production": [
+          "Pièces"
+        ],
+        "Fourni": [
+          "Population"
+        ],
+        "Points de classement": []
+      },
+      "releve": "verifie_elvenar_tools_basic_buildings"
     },
     "R_Humans_Premium_Residential_14": {
       "nom_fr": "Résidence magique",
@@ -13180,7 +13450,17 @@
       "apports_natures": [
         "Population"
       ],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {
+        "Production": [
+          "Pièces"
+        ],
+        "Fourni": [
+          "Population"
+        ],
+        "Points de classement": []
+      },
+      "releve": "verifie_elvenar_tools_basic_buildings"
     },
     "P_Humans_Premium_Workshop_1": {
       "nom_fr": "Atelier magique",
