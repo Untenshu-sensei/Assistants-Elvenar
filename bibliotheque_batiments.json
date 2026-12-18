@@ -124,7 +124,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Lien intemporel",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_1.json",
         "nombre_chapitres": 26
@@ -1213,7 +1213,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Famille d’ours",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_1.json",
         "nombre_chapitres": 26
@@ -1232,7 +1232,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Bain paisible",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_1.json",
         "nombre_chapitres": 26
@@ -1769,7 +1769,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Visage tourbillonnant",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_1.json",
         "nombre_chapitres": 26
@@ -29443,7 +29443,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Fonderie de gemmes de givre",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_1.json",
         "nombre_chapitres": 26
@@ -29462,7 +29462,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Chariot-cuisine sanglier",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_1.json",
         "nombre_chapitres": 26
@@ -29481,7 +29481,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Concours culinaire elvarien",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_1.json",
         "nombre_chapitres": 26
@@ -37271,7 +37271,7 @@
           ]
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Galion aux bulles rythmées",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_1.json",
         "nombre_chapitres": 26
@@ -45465,7 +45465,7 @@
           ]
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Bassins cérémoniels",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_1.json",
         "nombre_chapitres": 26
@@ -45580,7 +45580,7 @@
           "format": "trigger_chance"
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Salle des portes égarées",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_1.json",
         "nombre_chapitres": 26
@@ -45638,7 +45638,7 @@
           "format": "default"
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Festin sans fin",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_1.json",
         "nombre_chapitres": 26
@@ -45696,7 +45696,7 @@
           "format": "default"
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Lieu de convergence",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_1.json",
         "nombre_chapitres": 26
@@ -45834,7 +45834,7 @@
           ]
         }
       },
-      "nom_fr": null,
+      "nom_fr": "L’art du don",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_1.json",
         "nombre_chapitres": 26
@@ -45975,7 +45975,7 @@
           "format": "default"
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Grand centre de distribution",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_1.json",
         "nombre_chapitres": 26
@@ -53689,7 +53689,7 @@
           ]
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Cœur véritable de l’hiver",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_1.json",
         "nombre_chapitres": 26
@@ -53800,7 +53800,7 @@
           "description": "Chance to earn 1 additional Rune Shard from won Tournament encounters."
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Phénix cosmique",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_1.json",
         "nombre_chapitres": 26
@@ -53846,7 +53846,7 @@
           "description": "Increases the amount of Tournament Points you receive after solving a Tournament Encounter."
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Phénix azur",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_1.json",
         "nombre_chapitres": 26
@@ -53939,7 +53939,7 @@
           "frogId": "frog_gludo"
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Glido, tisseur de rêves",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_2.json",
         "nombre_chapitres": 26
@@ -53985,7 +53985,7 @@
           "description": "Shortens cooldowns for all Guardians currently resting."
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Veloria, l’aile étoilée peinte",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_2.json",
         "nombre_chapitres": 26
@@ -54031,7 +54031,7 @@
           "description": "Increases the Training Speed of Units in all facilities"
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Shellux, l’escargot-dragon",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_2.json",
         "nombre_chapitres": 26
@@ -54069,7 +54069,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Cascade intarissable",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_2.json",
         "nombre_chapitres": 26
@@ -54088,7 +54088,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Fête au clair de lune",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_2.json",
         "nombre_chapitres": 26
@@ -56581,7 +56581,7 @@
           "description": "Doubles Spirit Orbs reward from Spire boss encounters"
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Corne-de-fer naine",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_2.json",
         "nombre_chapitres": 26
@@ -56637,7 +56637,7 @@
           }
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Jetée des bulles rebondissantes",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_2.json",
         "nombre_chapitres": 26
@@ -56693,7 +56693,7 @@
           }
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Rotonde du tri des clés",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_2.json",
         "nombre_chapitres": 26
@@ -56749,7 +56749,7 @@
           }
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Halte du portail égaré",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_2.json",
         "nombre_chapitres": 26
@@ -57240,7 +57240,7 @@
           "description": "Increases the Divine Seeds production of your city."
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Récolteuse turbo",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_2.json",
         "nombre_chapitres": 26
@@ -57473,7 +57473,7 @@
           }
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Wagon-signal du yéti",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_2.json",
         "nombre_chapitres": 26
@@ -57529,7 +57529,7 @@
           }
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Jetée de la petite feuille",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_2.json",
         "nombre_chapitres": 26
@@ -57585,7 +57585,7 @@
           }
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Cour de saut des pierres-loutres",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_2.json",
         "nombre_chapitres": 26
@@ -57641,7 +57641,7 @@
           }
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Porte-bannières de la piste d’encre",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_2.json",
         "nombre_chapitres": 26
@@ -57757,7 +57757,7 @@
           "format": "default"
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Atelier du tisseur de glyphes",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_2.json",
         "nombre_chapitres": 26
@@ -58009,7 +58009,7 @@
           }
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Bibliothèque mobile",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_2.json",
         "nombre_chapitres": 26
@@ -63777,7 +63777,7 @@
           }
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Cloche du champion",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -63796,7 +63796,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Arène de précision",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -63852,7 +63852,7 @@
           }
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Pont récalcitrant",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -63908,7 +63908,7 @@
           }
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Atelier de dynamitage",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -63927,7 +63927,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Gambit étincelant",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -63946,7 +63946,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Sentier des visages de pierre",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -64002,7 +64002,7 @@
           }
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Marché du bateau-taupe",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -64021,7 +64021,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Kiosque à boissons pétillantes",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -64040,7 +64040,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Porte du festival culinaire",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -64059,7 +64059,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Concours de dégustation",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -64078,7 +64078,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Festival des camions-restaurants",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -64892,7 +64892,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "École de plongée des mares",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -64911,7 +64911,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Labyrinthe de l’ermite",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -64930,7 +64930,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Balayeur octopode",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -64949,7 +64949,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Rebond du poisson-globe",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -65063,7 +65063,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Banquet des bons garçons",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -65082,7 +65082,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Cuisine fracassante",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -65101,7 +65101,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Soda grenouille",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -65120,7 +65120,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "En-cas brûlants",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -65139,7 +65139,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Soirée de balai-ballon",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -65196,7 +65196,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Un rêve d’épines",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -65272,7 +65272,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Navire fantôme",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -65329,7 +65329,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Appel du destin",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -65974,7 +65974,7 @@
           ]
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Rêverie artistique",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -66009,7 +66009,7 @@
           ]
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Allée fleurie",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -66044,7 +66044,7 @@
           ]
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Refuge du bois-racine",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -66084,7 +66084,7 @@
           ]
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Source céleste",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -67029,7 +67029,7 @@
           ]
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Décor de la chute azurée",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -67064,7 +67064,7 @@
           ]
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Sérénade des eaux bleues",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -67099,7 +67099,7 @@
           ]
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Niche à harpe",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -67134,7 +67134,7 @@
           ]
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Scène prima",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -67169,7 +67169,7 @@
           ]
         }
       },
-      "nom_fr": null,
+      "nom_fr": "La lumière florissante",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -67204,7 +67204,7 @@
           ]
         }
       },
-      "nom_fr": null,
+      "nom_fr": "L’arche couronnée",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -67239,7 +67239,7 @@
           ]
         }
       },
-      "nom_fr": null,
+      "nom_fr": "L’ombre paisible",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -67274,7 +67274,7 @@
           ]
         }
       },
-      "nom_fr": null,
+      "nom_fr": "La racine endormie",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -67549,7 +67549,7 @@
           ]
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Escalier d’assemblage",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -67584,7 +67584,7 @@
           ]
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Souche de lancement",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -67624,7 +67624,7 @@
           ]
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Plateforme de percussion",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -67664,7 +67664,7 @@
           ]
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Clairière des harpes",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -67699,7 +67699,7 @@
           ]
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Dais de flûtes",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -67739,7 +67739,7 @@
           ]
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Canal du delta",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -67774,7 +67774,7 @@
           ]
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Treillis des souvenirs",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -67819,7 +67819,7 @@
           ]
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Rêverie de Menhirok",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -67859,7 +67859,7 @@
           ]
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Mécanisme du courant",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -67894,7 +67894,7 @@
           ]
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Les chutes menaçantes",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -67929,7 +67929,7 @@
           ]
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Une fugue glacée",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -67969,7 +67969,7 @@
           ]
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Monologue de Barbe-de-givre",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -68009,7 +68009,7 @@
           ]
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Banquet des fêtards",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -68044,7 +68044,7 @@
           ]
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Le coin glacial",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_3.json",
         "nombre_chapitres": 26
@@ -68373,7 +68373,7 @@
           }
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Socle de l’idole sculptée",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_4.json",
         "nombre_chapitres": 26
@@ -68429,7 +68429,7 @@
           }
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Rotonde des cordages",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_4.json",
         "nombre_chapitres": 26
@@ -68448,7 +68448,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Fleuriste dérivant",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_4.json",
         "nombre_chapitres": 26
@@ -68467,7 +68467,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Le faux radeau",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_4.json",
         "nombre_chapitres": 26
@@ -68486,7 +68486,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Le faucheur branlant",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_4.json",
         "nombre_chapitres": 26
@@ -68562,7 +68562,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Rythmes polaires",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_4.json",
         "nombre_chapitres": 26
@@ -68581,7 +68581,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "La chorale discordante",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_4.json",
         "nombre_chapitres": 26
@@ -68600,7 +68600,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Rampe des cadeaux fugueurs",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_4.json",
         "nombre_chapitres": 26
@@ -68656,7 +68656,7 @@
           }
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Soupe populaire de feu et de glace",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_4.json",
         "nombre_chapitres": 26
@@ -68675,7 +68675,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Spa glaciaire",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_4.json",
         "nombre_chapitres": 26
@@ -68731,7 +68731,7 @@
           }
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Sources des tirs célestes",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_4.json",
         "nombre_chapitres": 26
@@ -69856,7 +69856,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Chambre des oracles",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_4.json",
         "nombre_chapitres": 26
@@ -69912,7 +69912,7 @@
           }
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Plateforme de l’observateur des étoiles",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_4.json",
         "nombre_chapitres": 26
@@ -69971,7 +69971,7 @@
           "description": "Increases the damage dealt by your Units."
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Petite braise",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_4.json",
         "nombre_chapitres": 26
@@ -69990,7 +69990,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Sanctuaire des plumes",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_4.json",
         "nombre_chapitres": 26
@@ -70009,7 +70009,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Tente de peinture",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_4.json",
         "nombre_chapitres": 26
@@ -70028,7 +70028,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Fouilleur de reliques",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_4.json",
         "nombre_chapitres": 26
@@ -70047,7 +70047,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Tissage automnal",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_4.json",
         "nombre_chapitres": 26
@@ -70066,7 +70066,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Théâtre des souvenirs de récolte",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_4.json",
         "nombre_chapitres": 26
@@ -70085,7 +70085,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Nid à sieste",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_4.json",
         "nombre_chapitres": 26
@@ -70104,7 +70104,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Pavillon du nectar",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_4.json",
         "nombre_chapitres": 26
@@ -70180,7 +70180,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Alcôve des douces siestes",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_4.json",
         "nombre_chapitres": 26
@@ -70199,7 +70199,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Pilier des rêveurs",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_4.json",
         "nombre_chapitres": 26
@@ -70218,7 +70218,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Bassin d’encre de poussière d’étoiles",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_4.json",
         "nombre_chapitres": 26
@@ -70274,7 +70274,7 @@
           }
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Gardien du temps cosmique",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_4.json",
         "nombre_chapitres": 26
@@ -70293,7 +70293,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Chutes des fées",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_4.json",
         "nombre_chapitres": 26
@@ -70312,7 +70312,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Repos du fantôme",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_4.json",
         "nombre_chapitres": 26
@@ -70406,7 +70406,7 @@
           }
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Aqueduc en cascade",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_4.json",
         "nombre_chapitres": 26
@@ -70425,7 +70425,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Bassin de lotus des Hautes-Foulées",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_4.json",
         "nombre_chapitres": 26
@@ -70444,7 +70444,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Étang de cristal",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_4.json",
         "nombre_chapitres": 26
@@ -70463,7 +70463,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Quartier du chantier de fouilles",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_4.json",
         "nombre_chapitres": 26
@@ -70482,7 +70482,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Scriptorium itinérant",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_4.json",
         "nombre_chapitres": 26
@@ -70577,7 +70577,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Rivaux éternels",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_4.json",
         "nombre_chapitres": 26
@@ -70596,7 +70596,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Service funéraire des importuns",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_4.json",
         "nombre_chapitres": 26
@@ -74322,7 +74322,7 @@
       "a_un_bonus": false,
       "durees_bonus_secondes": [],
       "details_bonus": null,
-      "nom_fr": null,
+      "nom_fr": "Forêt rouge",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_4.json",
         "nombre_chapitres": 26
@@ -74356,7 +74356,7 @@
           "description": "Gives a chance to double the daily exclusive reward collected from an event."
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Lutrion, gardien de l’éclat",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_4.json",
         "nombre_chapitres": 1
@@ -74390,7 +74390,7 @@
           "description": "Increases Spirit Essence gained from won Magical Barrier encounters in the Spire."
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Ursalith, l’ascendant",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_4.json",
         "nombre_chapitres": 1
@@ -74424,7 +74424,7 @@
           "description": "Reduces Fellowship Adventure quest requirements."
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Zeraphis, des Hautes-Foulées",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_4.json",
         "nombre_chapitres": 1
@@ -74458,7 +74458,7 @@
           "description": "Gives additional event currency per finished sequential or episodic event quest while the effect is active."
         }
       },
-      "nom_fr": null,
+      "nom_fr": "Naturion l’éveillé",
       "donnees_niveaux": {
         "fichier": "bibliotheque/donnees_niveaux_idavis_4.json",
         "nombre_chapitres": 1
@@ -131093,11 +131093,12 @@
     "effets_temporaires": 89,
     "effets_alimentation": 21,
     "recompenses_ponderees": 9,
-    "fiches_avec_nom_fr": 1643,
-    "fiches_sans_nom_fr": 141,
+    "fiches_avec_nom_fr": 1764,
+    "fiches_sans_nom_fr": 20,
     "fiches_evenementielles": 688,
     "fiches_classiques": 1096,
-    "fiches_classiques_ajoutees": 1096
+    "fiches_classiques_ajoutees": 1096,
+    "noms_francais_ajoutes_par_traduction": 121
   },
   "donnees_niveaux": {
     "source": "iDavis-Elvenar/iDavis-Elvenar.github.io — buildings.json",
