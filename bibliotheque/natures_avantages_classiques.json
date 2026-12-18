@@ -3734,7 +3734,9 @@
       "race": "elves",
       "niveau": 1,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -3746,7 +3748,9 @@
       "race": "elves",
       "niveau": 2,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -3758,7 +3762,9 @@
       "race": "elves",
       "niveau": 3,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -3770,7 +3776,9 @@
       "race": "elves",
       "niveau": 4,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -3782,7 +3790,9 @@
       "race": "elves",
       "niveau": 5,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -3794,7 +3804,9 @@
       "race": "elves",
       "niveau": 6,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -3806,7 +3818,9 @@
       "race": "elves",
       "niveau": 7,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -3818,7 +3832,9 @@
       "race": "elves",
       "niveau": 8,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -3830,7 +3846,9 @@
       "race": "elves",
       "niveau": 9,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -3842,7 +3860,9 @@
       "race": "elves",
       "niveau": 10,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -3854,7 +3874,9 @@
       "race": "elves",
       "niveau": 11,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -3866,7 +3888,9 @@
       "race": "elves",
       "niveau": 12,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -3878,7 +3902,9 @@
       "race": "elves",
       "niveau": 13,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -3890,7 +3916,9 @@
       "race": "elves",
       "niveau": 14,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -3902,7 +3930,9 @@
       "race": "elves",
       "niveau": 15,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -3914,7 +3944,9 @@
       "race": "elves",
       "niveau": 16,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -3926,7 +3958,9 @@
       "race": "elves",
       "niveau": 17,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -3938,7 +3972,9 @@
       "race": "elves",
       "niveau": 18,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -3950,7 +3986,9 @@
       "race": "elves",
       "niveau": 19,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -3962,7 +4000,9 @@
       "race": "elves",
       "niveau": 20,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -3974,7 +4014,9 @@
       "race": "elves",
       "niveau": 21,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -3986,7 +4028,9 @@
       "race": "elves",
       "niveau": 22,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -3998,7 +4042,9 @@
       "race": "elves",
       "niveau": 23,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -4010,7 +4056,9 @@
       "race": "elves",
       "niveau": 24,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -4022,7 +4070,9 @@
       "race": "elves",
       "niveau": 25,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -4034,7 +4084,9 @@
       "race": "elves",
       "niveau": 26,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -4046,7 +4098,9 @@
       "race": "elves",
       "niveau": 27,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -11033,7 +11087,9 @@
       "race": "humans",
       "niveau": 1,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -11045,7 +11101,9 @@
       "race": "humans",
       "niveau": 2,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -11057,7 +11115,9 @@
       "race": "humans",
       "niveau": 3,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -11069,7 +11129,9 @@
       "race": "humans",
       "niveau": 4,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -11081,7 +11143,9 @@
       "race": "humans",
       "niveau": 5,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -11093,7 +11157,9 @@
       "race": "humans",
       "niveau": 6,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -11105,7 +11171,9 @@
       "race": "humans",
       "niveau": 7,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -11117,7 +11185,9 @@
       "race": "humans",
       "niveau": 8,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -11129,7 +11199,9 @@
       "race": "humans",
       "niveau": 9,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -11141,7 +11213,9 @@
       "race": "humans",
       "niveau": 10,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -11153,7 +11227,9 @@
       "race": "humans",
       "niveau": 11,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -11165,7 +11241,9 @@
       "race": "humans",
       "niveau": 12,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -11177,7 +11255,9 @@
       "race": "humans",
       "niveau": 13,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -11189,7 +11269,9 @@
       "race": "humans",
       "niveau": 14,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -11201,7 +11283,9 @@
       "race": "humans",
       "niveau": 15,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -11213,7 +11297,9 @@
       "race": "humans",
       "niveau": 16,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -11225,7 +11311,9 @@
       "race": "humans",
       "niveau": 17,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -11237,7 +11325,9 @@
       "race": "humans",
       "niveau": 18,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -11249,7 +11339,9 @@
       "race": "humans",
       "niveau": 19,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -11261,7 +11353,9 @@
       "race": "humans",
       "niveau": 20,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -11273,7 +11367,9 @@
       "race": "humans",
       "niveau": 21,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -11285,7 +11381,9 @@
       "race": "humans",
       "niveau": 22,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -11297,7 +11395,9 @@
       "race": "humans",
       "niveau": 23,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -11309,7 +11409,9 @@
       "race": "humans",
       "niveau": 24,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -11321,7 +11423,9 @@
       "race": "humans",
       "niveau": 25,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -11333,7 +11437,9 @@
       "race": "humans",
       "niveau": 26,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
@@ -11345,7 +11451,9 @@
       "race": "humans",
       "niveau": 27,
       "type": "goods",
-      "productions_natures": [],
+      "productions_natures": [
+        "Bois"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Points de classement"
