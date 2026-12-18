@@ -1822,7 +1822,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Elves_Workshop_2": {
       "nom_fr": "Atelier",
@@ -1836,7 +1845,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Elves_Workshop_3": {
       "nom_fr": "Atelier",
@@ -1850,7 +1868,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Elves_Workshop_4": {
       "nom_fr": "Atelier",
@@ -1864,7 +1891,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Elves_Workshop_5": {
       "nom_fr": "Atelier",
@@ -1878,7 +1914,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Elves_Workshop_6": {
       "nom_fr": "Atelier",
@@ -1892,7 +1937,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Elves_Workshop_7": {
       "nom_fr": "Atelier",
@@ -1906,7 +1960,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Elves_Workshop_8": {
       "nom_fr": "Atelier",
@@ -1920,7 +1983,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Elves_Workshop_9": {
       "nom_fr": "Atelier",
@@ -1934,7 +2006,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Elves_Workshop_10": {
       "nom_fr": "Atelier",
@@ -1948,7 +2029,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Elves_Workshop_11": {
       "nom_fr": "Atelier",
@@ -1962,7 +2052,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Elves_Workshop_12": {
       "nom_fr": "Atelier",
@@ -1976,7 +2075,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Elves_Workshop_13": {
       "nom_fr": "Atelier",
@@ -1990,7 +2098,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Elves_Workshop_14": {
       "nom_fr": "Atelier",
@@ -2004,7 +2121,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Elves_Workshop_15": {
       "nom_fr": "Atelier",
@@ -2018,7 +2144,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Elves_Workshop_16": {
       "nom_fr": "Atelier",
@@ -2032,7 +2167,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Elves_Workshop_17": {
       "nom_fr": "Atelier",
@@ -2046,7 +2190,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Elves_Workshop_18": {
       "nom_fr": "Atelier",
@@ -2060,7 +2213,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Elves_Workshop_19": {
       "nom_fr": "Atelier",
@@ -2074,7 +2236,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Elves_Workshop_20": {
       "nom_fr": "Atelier",
@@ -2088,7 +2259,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Elves_Workshop_21": {
       "nom_fr": "Atelier",
@@ -2102,7 +2282,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Elves_Workshop_22": {
       "nom_fr": "Atelier",
@@ -2116,7 +2305,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Elves_Workshop_23": {
       "nom_fr": "Atelier",
@@ -2130,7 +2328,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Elves_Workshop_24": {
       "nom_fr": "Atelier",
@@ -2144,7 +2351,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Elves_Workshop_25": {
       "nom_fr": "Atelier",
@@ -2158,7 +2374,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Elves_Workshop_26": {
       "nom_fr": "Atelier",
@@ -2172,7 +2397,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Elves_Workshop_27": {
       "nom_fr": "Atelier",
@@ -2186,7 +2420,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Elves_Workshop_28": {
       "nom_fr": "Atelier",
@@ -2200,7 +2443,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Elves_Workshop_29": {
       "nom_fr": "Atelier",
@@ -2214,7 +2466,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Elves_Workshop_30": {
       "nom_fr": "Atelier",
@@ -2228,7 +2489,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Elves_Workshop_31": {
       "nom_fr": "Atelier",
@@ -2242,7 +2512,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Elves_Workshop_32": {
       "nom_fr": "Atelier",
@@ -2256,7 +2535,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Elves_Workshop_33": {
       "nom_fr": "Atelier",
@@ -2270,7 +2558,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "S_Elves_Trail": {
       "nom_fr": "Sentier",
@@ -11944,7 +12241,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Humans_Workshop_2": {
       "nom_fr": "Atelier",
@@ -11958,7 +12264,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Humans_Workshop_3": {
       "nom_fr": "Atelier",
@@ -11972,7 +12287,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Humans_Workshop_4": {
       "nom_fr": "Atelier",
@@ -11986,7 +12310,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Humans_Workshop_5": {
       "nom_fr": "Atelier",
@@ -12000,7 +12333,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Humans_Workshop_6": {
       "nom_fr": "Atelier",
@@ -12014,7 +12356,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Humans_Workshop_7": {
       "nom_fr": "Atelier",
@@ -12028,7 +12379,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Humans_Workshop_8": {
       "nom_fr": "Atelier",
@@ -12042,7 +12402,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Humans_Workshop_9": {
       "nom_fr": "Atelier",
@@ -12056,7 +12425,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Humans_Workshop_10": {
       "nom_fr": "Atelier",
@@ -12070,7 +12448,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Humans_Workshop_11": {
       "nom_fr": "Atelier",
@@ -12084,7 +12471,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Humans_Workshop_12": {
       "nom_fr": "Atelier",
@@ -12098,7 +12494,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Humans_Workshop_13": {
       "nom_fr": "Atelier",
@@ -12112,7 +12517,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Humans_Workshop_14": {
       "nom_fr": "Atelier",
@@ -12126,7 +12540,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Humans_Workshop_15": {
       "nom_fr": "Atelier",
@@ -12140,7 +12563,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Humans_Workshop_16": {
       "nom_fr": "Atelier",
@@ -12154,7 +12586,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Humans_Workshop_17": {
       "nom_fr": "Atelier",
@@ -12168,7 +12609,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Humans_Workshop_18": {
       "nom_fr": "Atelier",
@@ -12182,7 +12632,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Humans_Workshop_19": {
       "nom_fr": "Atelier",
@@ -12196,7 +12655,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Humans_Workshop_20": {
       "nom_fr": "Atelier",
@@ -12210,7 +12678,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Humans_Workshop_21": {
       "nom_fr": "Atelier",
@@ -12224,7 +12701,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Humans_Workshop_22": {
       "nom_fr": "Atelier",
@@ -12238,7 +12724,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Humans_Workshop_23": {
       "nom_fr": "Atelier",
@@ -12252,7 +12747,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Humans_Workshop_24": {
       "nom_fr": "Atelier",
@@ -12266,7 +12770,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Humans_Workshop_25": {
       "nom_fr": "Atelier",
@@ -12280,7 +12793,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Humans_Workshop_26": {
       "nom_fr": "Atelier",
@@ -12294,7 +12816,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Humans_Workshop_27": {
       "nom_fr": "Atelier",
@@ -12308,7 +12839,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Humans_Workshop_28": {
       "nom_fr": "Atelier",
@@ -12322,7 +12862,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Humans_Workshop_29": {
       "nom_fr": "Atelier",
@@ -12336,7 +12885,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Humans_Workshop_30": {
       "nom_fr": "Atelier",
@@ -12350,7 +12908,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Humans_Workshop_31": {
       "nom_fr": "Atelier",
@@ -12364,7 +12931,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Humans_Workshop_32": {
       "nom_fr": "Atelier",
@@ -12378,7 +12954,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "P_Humans_Workshop_33": {
       "nom_fr": "Atelier",
@@ -12392,7 +12977,16 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_basic_buildings",
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ],
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "S_Humans_Trail": {
       "nom_fr": "Sentier",
