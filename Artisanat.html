@@ -84,7 +84,7 @@
 
         /* Couleurs des statuts pour le suivi visuel */
         .slot-card.status-ok { background: #112918; border-color: #2e6b3e; }
-        .slot-card.status-catalyseur { background: #332711; border-color: #a67c2e; }
+        .slot-card.status-manque { background: #332711; border-color: #a67c2e; }
         .slot-card.status-encours { background: #122036; border-color: #3498db; }
         .slot-card.status-piege { background: #3b0d0d; border-color: #8b0000; }
         .slot-card.status-faite { background: #1a1a1a; border-color: #444; opacity: 0.6; }
@@ -136,30 +136,6 @@
             gap: 8px;
         }
 
-        .cost-row {
-            display: flex;
-            flex-direction: column;
-            gap: 3px;
-            background: rgba(0,0,0,0.2);
-            padding: 6px;
-            border-radius: 4px;
-            border: 1px solid rgba(255,255,255,0.05);
-        }
-
-        .cost-row-inputs {
-            display: flex;
-            gap: 4px;
-        }
-
-        .costs-section {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            margin-top: 4px;
-            padding-top: 6px;
-            border-top: 1px dashed rgba(255, 255, 255, 0.15);
-        }
-
         .directive-box {
             background: rgba(0,0,0,0.4);
             border-left: 3px solid var(--accent);
@@ -203,7 +179,8 @@
             display: none;
         }
         #globalAnalysisResult.visible { display: block; }
-    </style>
+    select option{color:#1d1d1f !important;background-color:#fff !important;}
+</style>
 <style id="site-navigation-style">
 #site-navigation{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:7px 12px;margin:0 0 10px;background:#202a33;color:#fff;border-bottom:2px solid #c69a50;font:13px/1.3 Arial,sans-serif;position:sticky;top:0;z-index:1000}
 #site-navigation a{color:#f3d28a;text-decoration:none;font-weight:700;white-space:nowrap}
@@ -213,25 +190,13 @@
 </style>
 </head>
 <body>
-<nav id="site-navigation" aria-label="Navigation des assistants"><a href="index.html">⌂ Accueil</a><label for="site-navigation-select">Aller à : </label><select id="site-navigation-select" aria-label="Choisir un assistant" onchange="if(this.value)window.location.href=this.value"><option value="">Choisir un assistant…</option><option value="Academie.html">Académie</option><option value="Artisanat.html">Artisanat</option><option value="Assistant_de_remaniement.html">Remaniement</option><option value="Combats.html">Combats</option><option value="Module%20Tactique%20Express.html">Tactique Express</option><option value="Negociation.html">Négociations</option><option value="Stock.html">Stock</option><option value="Strategie.html">Stratégie</option></select></nav>
+<nav id="site-navigation" aria-label="Navigation des assistants"><a href="index.html">⌂ Accueil</a><label for="site-navigation-select">Aller à : </label><select id="site-navigation-select" aria-label="Choisir un assistant" onchange="if(this.value)window.location.href=this.value"><option value="">Choisir un assistant…</option><option value="Academie.html">Académie</option><option value="Artisanat.html">Artisanat</option><option value="Remaniement.html">Remaniement</option><option value="Combats.html">Combats</option><option value="Module%20Tactique%20Express.html">Tactique Express</option><option value="Negociation.html">Négociations</option><option value="Stock.html">Stock</option><option value="Strategie.html">Stratégie</option></select></nav>
 
 <main id="app">
     <div id="syncBanner"></div>
 </main>
 
 <datalist id="listeRecettesApprises"></datalist>
-<datalist id="listeRessourcesCourantes">
-    <option value="Fragments de sort"></option>
-    <option value="Catalyseur de combinaison"></option>
-    <option value="Reliques"></option>
-    <option value="Sorts de manufacture"></option>
-    <option value="Bénédictions de temps"></option>
-    <option value="Durée : 2h"></option>
-    <option value="Durée : 3h"></option>
-    <option value="Durée : 5h"></option>
-    <option value="Durée : 8h"></option>
-</datalist>
-
 <script>
     const RECETTES_DE_BASE = [
         "Restauration Royale (RR)",
@@ -250,23 +215,38 @@
     let memoireRecettes = JSON.parse(localStorage.getItem("elvenar_recettes_custom")) || RECETTES_DE_BASE;
 
     let state = {
-        catalyseursStock: saved.catalyseursStock !== undefined ? saved.catalyseursStock : 12,
-        fragmentsStock: saved.fragmentsStock !== undefined ? saved.fragmentsStock : 2400,
         eventActif: saved.eventActif !== undefined ? saved.eventActif : false,
         globalAnalysisHtml: saved.globalAnalysisHtml || "",
         slots: saved.slots || [
-            { nom: "", qte: 1, statut: "ok", faite: false, c1_type: "Fragments de sort", c1_qte: "", c2_type: "Catalyseur de combinaison", c2_qte: "", c3_type: "Durée : 5h", c3_qte: "", analyseTexte: "" },
-            { nom: "", qte: 1, statut: "ok", faite: false, c1_type: "Fragments de sort", c1_qte: "", c2_type: "Catalyseur de combinaison", c2_qte: "", c3_type: "Durée : 5h", c3_qte: "", analyseTexte: "" },
-            { nom: "", qte: 1, statut: "ok", faite: false, c1_type: "Fragments de sort", c1_qte: "", c2_type: "Catalyseur de combinaison", c2_qte: "", c3_type: "Durée : 5h", c3_qte: "", analyseTexte: "" },
-            { nom: "", qte: 1, statut: "ok", faite: false, c1_type: "Fragments de sort", c1_qte: "", c2_type: "Catalyseur de combinaison", c2_qte: "", c3_type: "Durée : 5h", c3_qte: "", analyseTexte: "" },
-            { nom: "", qte: 1, statut: "ok", faite: false, c1_type: "Fragments de sort", c1_qte: "", c2_type: "Catalyseur de combinaison", c2_qte: "", c3_type: "Durée : 5h", c3_qte: "", analyseTexte: "" },
-            { nom: "", qte: 1, statut: "ok", faite: false, c1_type: "Fragments de sort", c1_qte: "", c2_type: "Catalyseur de combinaison", c2_qte: "", c3_type: "Durée : 5h", c3_qte: "", analyseTexte: "" }
+            { nom: "", qte: 1, statut: "ok", faite: false, analyseTexte: "" },
+            { nom: "", qte: 1, statut: "ok", faite: false, analyseTexte: "" },
+            { nom: "", qte: 1, statut: "ok", faite: false, analyseTexte: "" },
+            { nom: "", qte: 1, statut: "ok", faite: false, analyseTexte: "" },
+            { nom: "", qte: 1, statut: "ok", faite: false, analyseTexte: "" },
+            { nom: "", qte: 1, statut: "ok", faite: false, analyseTexte: "" }
         ]
     };
 
     function saveState() {
         localStorage.setItem("elvenar_artisanat_slots_v8", JSON.stringify(state));
         localStorage.setItem("elvenar_recettes_custom", JSON.stringify(memoireRecettes));
+    }
+
+    // Migration : conserver les recettes et leurs statuts, sans les anciennes saisies de coûts.
+    const champsCoutsAnciens = ["c1_type","c1_qte","c2_type","c2_qte","c3_type","c3_qte"];
+    const ancienneSaisieCouts = state.slots.some(slot => champsCoutsAnciens.some(k => Object.prototype.hasOwnProperty.call(slot, k)));
+    state.slots = state.slots.map(slot => {
+        const propre = { ...slot };
+        champsCoutsAnciens.forEach(k => delete propre[k]);
+        if (propre.statut === "catalyseur") propre.statut = "manque";
+        if (ancienneSaisieCouts) propre.analyseTexte = "";
+        return propre;
+    });
+    delete state.catalyseursStock;
+    delete state.fragmentsStock;
+    if (ancienneSaisieCouts) {
+        state.globalAnalysisHtml = "";
+        saveState();
     }
 
     function rafraichirDatalist() {
@@ -302,25 +282,7 @@
     }
 
     function updateSlotStatut(idx, val) {
-        let slot = state.slots[idx];
-        slot.statut = val;
-
-        if (val === 'encours') {
-            let nbCat = 0;
-            if (slot.c2_type.toLowerCase().includes("catalyseur")) {
-                nbCat = parseInt(slot.c2_qte) || 0;
-            } else if (slot.c1_type.toLowerCase().includes("catalyseur")) {
-                nbCat = parseInt(slot.c1_qte) || 0;
-            }
-
-            if (nbCat > 0) {
-                if (confirm(`Production lancée ! Voulez-vous déduire automatiquement ${nbCat} catalyseur(s) de votre stock ?`)) {
-                    state.catalyseursStock = Math.max(0, state.catalyseursStock - nbCat);
-                    document.getElementById("inpCat").value = state.catalyseursStock;
-                }
-            }
-        }
-
+        state.slots[idx].statut = val;
         saveState();
         render();
     }
@@ -349,7 +311,6 @@
 
             enregistrerNouvelleRecette(slot.nom);
 
-            let resumeCouts = `Coûts : [${slot.c1_qte || 0} ${slot.c1_type}] | [${slot.c2_qte || 0} ${slot.c2_type}] | [${slot.c3_type}: ${slot.c3_qte || 'STD'}]`;
             let score = 0;
             let typeOffre = "standard";
             let conseilTexte = "";
@@ -357,19 +318,19 @@
             if (slot.statut === "piege" || nom.includes("piège") || nom.includes("périmé") || nom.includes("poudre")) {
                 score = 1;
                 typeOffre = "piege";
-                conseilTexte = `🔴 <b>PIÈGE / À ÉVITER :</b> '${slot.nom}' coûte trop cher pour ce que ça rapporte.<br><small>${resumeCouts}</small>`;
+                conseilTexte = `🔴 <b>PIÈGE / À ÉVITER :</b> '${slot.nom}' n’est pas une priorité pour le moment.`;
             } else if (nom.includes("restauration royale") || nom.includes("rr") || nom.includes("nourriture") || nom.includes("déchaînement") || nom.includes("armurier") || nom.includes("multiplicateur")) {
                 score = 3;
                 typeOffre = "prioritaire";
-                conseilTexte = `🟢 <b>PRIORITÉ ABSOLUE :</b> '${slot.nom}' (x${slot.qte}) est extrêmement précieuse (Combat / Évolutifs). À fabriquer en priorité !<br><small>${resumeCouts}</small>`;
+                conseilTexte = `🟢 <b>PRIORITÉ ABSOLUE :</b> '${slot.nom}' (x${slot.qte}) est extrêmement précieuse (Combat / Évolutifs). À fabriquer en priorité !`;
             } else if (nom.includes("bibliothèque") || nom.includes("inspiration") || nom.includes("connaissance") || nom.includes("militaire")) {
                 score = 2;
                 typeOffre = "utile";
-                conseilTexte = `🟡 <b>TRÈS UTILE :</b> '${slot.nom}' offre un très bon soutien. À faire selon vos stocks.<br><small>${resumeCouts}</small>`;
+                conseilTexte = `🟡 <b>TRÈS UTILE :</b> '${slot.nom}' offre un très bon soutien. À faire selon vos besoins.`;
             } else {
                 score = 1.5;
                 typeOffre = "standard";
-                conseilTexte = `🔵 <b>STANDARD :</b> '${slot.nom}' est correcte sans être vitale.<br><small>${resumeCouts}</small>`;
+                conseilTexte = `🔵 <b>STANDARD :</b> '${slot.nom}' est correcte sans être prioritaire.`;
             }
 
             slot.analyseTexte = conseilTexte;
@@ -426,7 +387,7 @@
         header.innerHTML = `
             <div>
                 <h1>Artisanat & Gardiens</h1>
-                <div class="subtitle">Suivi des stocks, statuts colorés & Analyse Coach</div>
+                <div class="subtitle">Suivi des recettes, statuts colorés & conseils</div>
             </div>
             <div style="display:flex; gap:10px; align-items:center;"><button class="secondary" onclick="location.href='Elvenar_Dashboard_Joueur.html'">⬅ Tableau de bord</button>
                 <label style="font-size:12px; color:var(--accent);"><b>🎉 Événement en cours ?</b></label>
@@ -449,25 +410,6 @@
         return card;
     }
 
-    function createStockCard() {
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = `
-            <h2>📦 Stocks & Ressources Académie</h2>
-            <div class="stats-bar">
-                <div class="stat-badge">
-                    <label><b>🔮 Catalyseurs :</b></label>
-                    <input type="number" id="inpCat" value="${state.catalyseursStock}" min="0" style="width: 60px; text-align: center;" onchange="updateStocks()">
-                </div>
-                <div class="stat-badge">
-                    <label><b>✨ Fragments :</b></label>
-                    <input type="number" id="inpFrag" value="${state.fragmentsStock}" min="0" style="width: 80px; text-align: center;" onchange="updateStocks()">
-                </div>
-            </div>
-        `;
-        return card;
-    }
-
     function createSlotsCard() {
         const card = document.createElement("div");
         card.className = "card";
@@ -484,7 +426,7 @@
         state.slots.forEach((slot, idx) => {
             let statusClass = "status-ok";
             if (slot.faite) statusClass = "status-faite";
-            else if (slot.statut === "catalyseur") statusClass = "status-catalyseur";
+            else if (slot.statut === "manque") statusClass = "status-manque";
             else if (slot.statut === "encours") statusClass = "status-encours";
             else if (slot.statut === "piege") statusClass = "status-piege";
 
@@ -501,7 +443,7 @@
                         </label>
                         <select style="font-size:11px; padding:2px 4px; width:auto;" onchange="updateSlotStatut(${idx}, this.value)" ${slot.faite ? 'disabled' : ''}>
                             <option value="ok" ${slot.statut === 'ok' ? 'selected' : ''}>🟢 Faisable</option>
-                            <option value="catalyseur" ${slot.statut === 'catalyseur' ? 'selected' : ''}>🟡 Manque stock</option>
+                            <option value="manque" ${slot.statut === 'manque' ? 'selected' : ''}>🟡 Ressources manquantes</option>
                             <option value="encours" ${slot.statut === 'encours' ? 'selected' : ''}>🔵 En cours</option>
                             <option value="piege" ${slot.statut === 'piege' ? 'selected' : ''}>🔴 Piège / Interdit</option>
                         </select>
@@ -512,35 +454,6 @@
                 <div style="display: flex; gap: 6px;">
                     <input type="text" list="listeRecettesApprises" placeholder="Nom de la recette..." value="${slot.nom}" style="flex: 3;" oninput="updateSlotField(${idx}, 'nom', this.value)" ${slot.faite ? 'disabled' : ''}>
                     <input type="number" placeholder="Qté" value="${slot.qte}" min="1" style="flex: 1; text-align: center;" oninput="updateSlotField(${idx}, 'qte', this.value)" ${slot.faite ? 'disabled' : ''}>
-                </div>
-
-                <div class="costs-section">
-                    <!-- Coût 1 -->
-                    <div class="cost-row">
-                        <span style="font-size:10px; color:var(--muted);">Coût 1 :</span>
-                        <div class="cost-row-inputs">
-                            <input type="number" placeholder="Qté" value="${slot.c1_qte}" style="width:70px; text-align:center;" oninput="updateSlotField(${idx}, 'c1_qte', this.value)" ${slot.faite ? 'disabled' : ''}>
-                            <input type="text" list="listeRessourcesCourantes" placeholder="Objet / Ressource..." value="${slot.c1_type}" oninput="updateSlotField(${idx}, 'c1_type', this.value)" ${slot.faite ? 'disabled' : ''}>
-                        </div>
-                    </div>
-
-                    <!-- Coût 2 -->
-                    <div class="cost-row">
-                        <span style="font-size:10px; color:var(--muted);">Coût 2 :</span>
-                        <div class="cost-row-inputs">
-                            <input type="number" placeholder="Qté" value="${slot.c2_qte}" style="width:70px; text-align:center;" oninput="updateSlotField(${idx}, 'c2_qte', this.value)" ${slot.faite ? 'disabled' : ''}>
-                            <input type="text" list="listeRessourcesCourantes" placeholder="Objet / Ressource..." value="${slot.c2_type}" oninput="updateSlotField(${idx}, 'c2_type', this.value)" ${slot.faite ? 'disabled' : ''}>
-                        </div>
-                    </div>
-
-                    <!-- Coût 3 / Durée -->
-                    <div class="cost-row">
-                        <span style="font-size:10px; color:var(--muted);">Coût 3 / Durée :</span>
-                        <div class="cost-row-inputs">
-                            <input type="number" placeholder="Qté / h" value="${slot.c3_qte}" style="width:70px; text-align:center;" oninput="updateSlotField(${idx}, 'c3_qte', this.value)" ${slot.faite ? 'disabled' : ''}>
-                            <input type="text" list="listeRessourcesCourantes" placeholder="Durée ou Objet..." value="${slot.c3_type}" oninput="updateSlotField(${idx}, 'c3_type', this.value)" ${slot.faite ? 'disabled' : ''}>
-                        </div>
-                    </div>
                 </div>
 
                 <div class="directive-box ${slot.analyseTexte ? 'visible' : ''}">
@@ -569,12 +482,6 @@
         return card;
     }
 
-    function updateStocks() {
-        state.catalyseursStock = parseInt(document.getElementById("inpCat").value) || 0;
-        state.fragmentsStock = parseInt(document.getElementById("inpFrag").value) || 0;
-        saveState();
-    }
-
     function updateSlotField(idx, field, val) {
         state.slots[idx][field] = val;
         saveState();
@@ -583,11 +490,7 @@
     function viderSlots() {
         if(confirm("Voulez-vous effacer les 6 emplacements actuels ?")) {
             state.slots = state.slots.map(() => ({
-                nom: "", qte: 1, statut: "ok", faite: false,
-                c1_type: "Fragments de sort", c1_qte: "",
-                c2_type: "Catalyseur de combinaison", c2_qte: "",
-                c3_type: "Durée : 5h", c3_qte: "",
-                analyseTexte: ""
+                nom: "", qte: 1, statut: "ok", faite: false, analyseTexte: ""
             }));
             state.globalAnalysisHtml = "";
             saveState();
