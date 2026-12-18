@@ -413,7 +413,9 @@ function afficherAlertesPhenix(banner){
 }
 function actualiserBannierePhenix(){
  const b=document.getElementById("phenixBanner");if(!b)return;
- b.textContent="📡 Cité connectée : données de la ville et du stock partagées";
+ let ville={};try{ville=JSON.parse(localStorage.getItem("elvenar_shared_dashboard")||"{}")}catch(e){}
+ const n=v=>Number(v||0).toLocaleString("fr-FR");
+ b.textContent="📡 Cité connectée : "+n(ville.unlockedSpaces)+" cases débloquées au total | "+n(ville.freeSpaces)+" espaces libres";
  afficherAlertesPhenix(b);
 }
 
