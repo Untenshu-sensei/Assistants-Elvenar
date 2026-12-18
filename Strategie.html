@@ -1782,18 +1782,22 @@
         }
 
         const necessaires = suivant.largeur * suivant.hauteur;
-        const disponibles = actuel + casesLibres;
-        const reste = disponibles - necessaires;
-        const assez = reste >= 0;
+        const disponiblesApresEnsemble = actuel + casesLibres;
+        const feuVert = casesLibres >= necessaires;
+        const feuOrange = !feuVert && disponiblesApresEnsemble >= necessaires;
         const f = n => Number(n).toLocaleString("fr-FR");
+        const diagnostic = feuVert
+            ? '<b style="color:#7bc59d">🟢 CHANGEMENT POSSIBLE</b><br>Les cases déjà libres suffisent : seule la suppression de l'ancien bâtiment principal est nécessaire.'
+            : feuOrange
+                ? '<b style="color:#e5b15d">🟠 CHANGEMENT RISQUÉ</b><br>Les cases libres ne suffisent pas. Il faudra modifier l'organisation de la cité pour libérer la place nécessaire.'
+                : '<b style="color:var(--danger)">🔴 CHANGEMENT DÉCONSEILLÉ</b><br>Même en libérant l'emprise de l'ensemble actuel, il manque ' + f(necessaires - disponiblesApresEnsemble) + ' cases.';
         container.innerHTML = `
-            <div class="action-box ${assez ? "transition-box" : "alerte-box"}">
-                <b>📐 Place pour le bâtiment principal du prochain chapitre</b><br>
-                ${f(actuel)} cases libérées par l'ensemble actuel + ${f(casesLibres)} cases libres dans la cité = <b>${f(disponibles)} cases disponibles</b>.<br>
-                ${suivant.nom} au niveau 1 : ${suivant.largeur} × ${suivant.hauteur} = <b>${f(necessaires)} cases nécessaires</b>.<br><br>
-                ${assez
-                    ? '<b style="color:#7bc59d">🟢 Place suffisante : le bâtiment principal peut être posé.</b><br>Il restera ' + f(reste) + ' cases.'
-                    : '<b style="color:var(--danger)">🔴 Place insuffisante : il manque ' + f(Math.abs(reste)) + ' cases.</b>'}
+            <div class="action-box ${feuVert ? "transition-box" : (feuOrange ? "" : "alerte-box")}">
+                <b>📐 Place pour le bâtiment principal du prochain chapitre</b><br><br>
+                Ensemble actuel : <b>${f(actuel)} cases</b><br>
+                Cases libres dans la cité : <b>${f(casesLibres)} cases</b><br>
+                Prochain bâtiment principal (${suivant.nom}, niveau 1) : <b>${f(necessaires)} cases</b><br><br>
+                ${diagnostic}
             </div>`;
         return container;
     }
