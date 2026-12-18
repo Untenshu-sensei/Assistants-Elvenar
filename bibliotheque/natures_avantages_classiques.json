@@ -19,7 +19,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Elves_Townhall_2": {
       "nom_fr": "Hôtel de ville",
@@ -34,7 +45,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Elves_Townhall_3": {
       "nom_fr": "Hôtel de ville",
@@ -49,7 +71,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Elves_Townhall_4": {
       "nom_fr": "Hôtel de ville",
@@ -64,7 +97,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Elves_Townhall_5": {
       "nom_fr": "Hôtel de ville",
@@ -79,7 +123,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Elves_Townhall_6": {
       "nom_fr": "Hôtel de ville",
@@ -94,7 +149,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Elves_Townhall_7": {
       "nom_fr": "Hôtel de ville",
@@ -109,7 +175,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Elves_Townhall_8": {
       "nom_fr": "Hôtel de ville",
@@ -124,7 +201,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Elves_Townhall_9": {
       "nom_fr": "Hôtel de ville",
@@ -139,7 +227,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Elves_Townhall_10": {
       "nom_fr": "Hôtel de ville",
@@ -154,7 +253,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Elves_Townhall_11": {
       "nom_fr": "Hôtel de ville",
@@ -169,7 +279,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Elves_Townhall_12": {
       "nom_fr": "Hôtel de ville",
@@ -184,7 +305,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Elves_Townhall_13": {
       "nom_fr": "Hôtel de ville",
@@ -199,7 +331,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Elves_Townhall_14": {
       "nom_fr": "Hôtel de ville",
@@ -214,7 +357,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Elves_Townhall_15": {
       "nom_fr": "Hôtel de ville",
@@ -229,7 +383,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Elves_Townhall_16": {
       "nom_fr": "Hôtel de ville",
@@ -244,7 +409,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Elves_Townhall_17": {
       "nom_fr": "Hôtel de ville",
@@ -259,7 +435,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Elves_Townhall_18": {
       "nom_fr": "Hôtel de ville",
@@ -274,7 +461,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Elves_Townhall_19": {
       "nom_fr": "Hôtel de ville",
@@ -289,7 +487,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Elves_Townhall_20": {
       "nom_fr": "Hôtel de ville",
@@ -304,7 +513,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Elves_Townhall_21": {
       "nom_fr": "Hôtel de ville",
@@ -319,7 +539,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Elves_Townhall_22": {
       "nom_fr": "Hôtel de ville",
@@ -334,7 +565,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Elves_Townhall_23": {
       "nom_fr": "Hôtel de ville",
@@ -349,7 +591,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Elves_Townhall_24": {
       "nom_fr": "Hôtel de ville",
@@ -364,7 +617,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Elves_Townhall_25": {
       "nom_fr": "Hôtel de ville",
@@ -379,7 +643,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Elves_Townhall_26": {
       "nom_fr": "Hôtel de ville",
@@ -394,7 +669,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Elves_Townhall_27": {
       "nom_fr": "Hôtel de ville",
@@ -409,7 +695,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Elves_Townhall_28": {
       "nom_fr": "Hôtel de ville",
@@ -424,7 +721,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Elves_Townhall_29": {
       "nom_fr": "Hôtel de ville",
@@ -439,7 +747,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Elves_Townhall_30": {
       "nom_fr": "Hôtel de ville",
@@ -454,7 +773,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Elves_Townhall_31": {
       "nom_fr": "Hôtel de ville",
@@ -469,7 +799,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Elves_Townhall_32": {
       "nom_fr": "Hôtel de ville",
@@ -484,7 +825,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Elves_Townhall_33": {
       "nom_fr": "Hôtel de ville",
@@ -499,7 +851,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "Z_Elves_WorkerHut_1": {
       "nom_fr": "Cabane des bâtisseurs",
@@ -9415,7 +9778,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Humans_Townhall_2": {
       "nom_fr": "Hôtel de ville",
@@ -9430,7 +9804,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Humans_Townhall_3": {
       "nom_fr": "Hôtel de ville",
@@ -9445,7 +9830,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Humans_Townhall_4": {
       "nom_fr": "Hôtel de ville",
@@ -9460,7 +9856,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Humans_Townhall_5": {
       "nom_fr": "Hôtel de ville",
@@ -9475,7 +9882,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Humans_Townhall_6": {
       "nom_fr": "Hôtel de ville",
@@ -9490,7 +9908,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Humans_Townhall_7": {
       "nom_fr": "Hôtel de ville",
@@ -9505,7 +9934,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Humans_Townhall_8": {
       "nom_fr": "Hôtel de ville",
@@ -9520,7 +9960,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Humans_Townhall_9": {
       "nom_fr": "Hôtel de ville",
@@ -9535,7 +9986,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Humans_Townhall_10": {
       "nom_fr": "Hôtel de ville",
@@ -9550,7 +10012,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Humans_Townhall_11": {
       "nom_fr": "Hôtel de ville",
@@ -9565,7 +10038,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Humans_Townhall_12": {
       "nom_fr": "Hôtel de ville",
@@ -9580,7 +10064,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Humans_Townhall_13": {
       "nom_fr": "Hôtel de ville",
@@ -9595,7 +10090,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Humans_Townhall_14": {
       "nom_fr": "Hôtel de ville",
@@ -9610,7 +10116,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Humans_Townhall_15": {
       "nom_fr": "Hôtel de ville",
@@ -9625,7 +10142,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Humans_Townhall_16": {
       "nom_fr": "Hôtel de ville",
@@ -9640,7 +10168,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Humans_Townhall_17": {
       "nom_fr": "Hôtel de ville",
@@ -9655,7 +10194,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Humans_Townhall_18": {
       "nom_fr": "Hôtel de ville",
@@ -9670,7 +10220,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Humans_Townhall_19": {
       "nom_fr": "Hôtel de ville",
@@ -9685,7 +10246,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Humans_Townhall_20": {
       "nom_fr": "Hôtel de ville",
@@ -9700,7 +10272,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Humans_Townhall_21": {
       "nom_fr": "Hôtel de ville",
@@ -9715,7 +10298,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Humans_Townhall_22": {
       "nom_fr": "Hôtel de ville",
@@ -9730,7 +10324,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Humans_Townhall_23": {
       "nom_fr": "Hôtel de ville",
@@ -9745,7 +10350,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Humans_Townhall_24": {
       "nom_fr": "Hôtel de ville",
@@ -9760,7 +10376,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Humans_Townhall_25": {
       "nom_fr": "Hôtel de ville",
@@ -9775,7 +10402,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Humans_Townhall_26": {
       "nom_fr": "Hôtel de ville",
@@ -9790,7 +10428,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Humans_Townhall_27": {
       "nom_fr": "Hôtel de ville",
@@ -9805,7 +10454,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Humans_Townhall_28": {
       "nom_fr": "Hôtel de ville",
@@ -9820,7 +10480,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Humans_Townhall_29": {
       "nom_fr": "Hôtel de ville",
@@ -9835,7 +10506,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Humans_Townhall_30": {
       "nom_fr": "Hôtel de ville",
@@ -9850,7 +10532,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Humans_Townhall_31": {
       "nom_fr": "Hôtel de ville",
@@ -9865,7 +10558,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Humans_Townhall_32": {
       "nom_fr": "Hôtel de ville",
@@ -9880,7 +10584,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "H_Humans_Townhall_33": {
       "nom_fr": "Hôtel de ville",
@@ -9895,7 +10610,18 @@
       "avantages_natures": [
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_main_hall",
+      "colonnes_avantages": {
+        "Capacité : pièces": [
+          "Pièces"
+        ],
+        "Capacité : approvisionnements": [
+          "Approvisionnements"
+        ],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "Z_Humans_WorkerHut_1": {
       "nom_fr": "Cabane des bâtisseurs",
