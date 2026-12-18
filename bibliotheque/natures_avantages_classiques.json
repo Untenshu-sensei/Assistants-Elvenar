@@ -4159,154 +4159,266 @@
       "race": "elves",
       "niveau": 20,
       "type": "armory",
-      "productions_natures": [],
+      "productions_natures": [
+        "Approvisionnements"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Équipement militaire"
-      ]
+      ],
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ]
+      },
+      "releve": "production_issue_catalogue_volker2014_a_confirmer_elvenar_tools"
     },
     "O_Elves_Armory_21": {
       "nom_fr": "Armurerie",
       "race": "elves",
       "niveau": 21,
       "type": "armory",
-      "productions_natures": [],
+      "productions_natures": [
+        "Approvisionnements"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Équipement militaire"
-      ]
+      ],
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ]
+      },
+      "releve": "production_issue_catalogue_volker2014_a_confirmer_elvenar_tools"
     },
     "O_Elves_Armory_22": {
       "nom_fr": "Armurerie",
       "race": "elves",
       "niveau": 22,
       "type": "armory",
-      "productions_natures": [],
+      "productions_natures": [
+        "Approvisionnements"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Équipement militaire"
-      ]
+      ],
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ]
+      },
+      "releve": "production_issue_catalogue_volker2014_a_confirmer_elvenar_tools"
     },
     "O_Elves_Armory_23": {
       "nom_fr": "Armurerie",
       "race": "elves",
       "niveau": 23,
       "type": "armory",
-      "productions_natures": [],
+      "productions_natures": [
+        "Approvisionnements"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Équipement militaire"
-      ]
+      ],
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ]
+      },
+      "releve": "production_issue_catalogue_volker2014_a_confirmer_elvenar_tools"
     },
     "O_Elves_Armory_24": {
       "nom_fr": "Armurerie",
       "race": "elves",
       "niveau": 24,
       "type": "armory",
-      "productions_natures": [],
+      "productions_natures": [
+        "Approvisionnements"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Équipement militaire"
-      ]
+      ],
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ]
+      },
+      "releve": "production_issue_catalogue_volker2014_a_confirmer_elvenar_tools"
     },
     "O_Elves_Armory_25": {
       "nom_fr": "Armurerie",
       "race": "elves",
       "niveau": 25,
       "type": "armory",
-      "productions_natures": [],
+      "productions_natures": [
+        "Approvisionnements"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Équipement militaire"
-      ]
+      ],
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ]
+      },
+      "releve": "production_issue_catalogue_volker2014_a_confirmer_elvenar_tools"
     },
     "O_Elves_Armory_26": {
       "nom_fr": "Armurerie",
       "race": "elves",
       "niveau": 26,
       "type": "armory",
-      "productions_natures": [],
+      "productions_natures": [
+        "Approvisionnements"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Équipement militaire"
-      ]
+      ],
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ]
+      },
+      "releve": "production_issue_catalogue_volker2014_a_confirmer_elvenar_tools"
     },
     "O_Elves_Armory_27": {
       "nom_fr": "Armurerie",
       "race": "elves",
       "niveau": 27,
       "type": "armory",
-      "productions_natures": [],
+      "productions_natures": [
+        "Approvisionnements"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Équipement militaire"
-      ]
+      ],
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ]
+      },
+      "releve": "production_issue_catalogue_volker2014_a_confirmer_elvenar_tools"
     },
     "O_Elves_Armory_28": {
       "nom_fr": "Armurerie",
       "race": "elves",
       "niveau": 28,
       "type": "armory",
-      "productions_natures": [],
+      "productions_natures": [
+        "Approvisionnements"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Équipement militaire"
-      ]
+      ],
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ]
+      },
+      "releve": "production_issue_catalogue_volker2014_a_confirmer_elvenar_tools"
     },
     "O_Elves_Armory_29": {
       "nom_fr": "Armurerie",
       "race": "elves",
       "niveau": 29,
       "type": "armory",
-      "productions_natures": [],
+      "productions_natures": [
+        "Approvisionnements"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Équipement militaire"
-      ]
+      ],
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ]
+      },
+      "releve": "production_issue_catalogue_volker2014_a_confirmer_elvenar_tools"
     },
     "O_Elves_Armory_30": {
       "nom_fr": "Armurerie",
       "race": "elves",
       "niveau": 30,
       "type": "armory",
-      "productions_natures": [],
+      "productions_natures": [
+        "Approvisionnements"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Équipement militaire"
-      ]
+      ],
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ]
+      },
+      "releve": "production_issue_catalogue_volker2014_a_confirmer_elvenar_tools"
     },
     "O_Elves_Armory_31": {
       "nom_fr": "Armurerie",
       "race": "elves",
       "niveau": 31,
       "type": "armory",
-      "productions_natures": [],
+      "productions_natures": [
+        "Approvisionnements"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Équipement militaire"
-      ]
+      ],
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ]
+      },
+      "releve": "production_issue_catalogue_volker2014_a_confirmer_elvenar_tools"
     },
     "O_Elves_Armory_32": {
       "nom_fr": "Armurerie",
       "race": "elves",
       "niveau": 32,
       "type": "armory",
-      "productions_natures": [],
+      "productions_natures": [
+        "Approvisionnements"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Équipement militaire"
-      ]
+      ],
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ]
+      },
+      "releve": "production_issue_catalogue_volker2014_a_confirmer_elvenar_tools"
     },
     "O_Elves_Armory_33": {
       "nom_fr": "Armurerie",
       "race": "elves",
       "niveau": 33,
       "type": "armory",
-      "productions_natures": [],
+      "productions_natures": [
+        "Approvisionnements"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Équipement militaire"
-      ]
+      ],
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ]
+      },
+      "releve": "production_issue_catalogue_volker2014_a_confirmer_elvenar_tools"
     },
     "G_Elves_FactoryStone_1": {
       "nom_fr": "Manufacture de marbre",
@@ -14957,154 +15069,266 @@
       "race": "humans",
       "niveau": 20,
       "type": "armory",
-      "productions_natures": [],
+      "productions_natures": [
+        "Approvisionnements"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Équipement militaire"
-      ]
+      ],
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ]
+      },
+      "releve": "production_issue_catalogue_volker2014_a_confirmer_elvenar_tools"
     },
     "O_Humans_Armory_21": {
       "nom_fr": "Armurerie",
       "race": "humans",
       "niveau": 21,
       "type": "armory",
-      "productions_natures": [],
+      "productions_natures": [
+        "Approvisionnements"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Équipement militaire"
-      ]
+      ],
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ]
+      },
+      "releve": "production_issue_catalogue_volker2014_a_confirmer_elvenar_tools"
     },
     "O_Humans_Armory_22": {
       "nom_fr": "Armurerie",
       "race": "humans",
       "niveau": 22,
       "type": "armory",
-      "productions_natures": [],
+      "productions_natures": [
+        "Approvisionnements"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Équipement militaire"
-      ]
+      ],
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ]
+      },
+      "releve": "production_issue_catalogue_volker2014_a_confirmer_elvenar_tools"
     },
     "O_Humans_Armory_23": {
       "nom_fr": "Armurerie",
       "race": "humans",
       "niveau": 23,
       "type": "armory",
-      "productions_natures": [],
+      "productions_natures": [
+        "Approvisionnements"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Équipement militaire"
-      ]
+      ],
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ]
+      },
+      "releve": "production_issue_catalogue_volker2014_a_confirmer_elvenar_tools"
     },
     "O_Humans_Armory_24": {
       "nom_fr": "Armurerie",
       "race": "humans",
       "niveau": 24,
       "type": "armory",
-      "productions_natures": [],
+      "productions_natures": [
+        "Approvisionnements"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Équipement militaire"
-      ]
+      ],
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ]
+      },
+      "releve": "production_issue_catalogue_volker2014_a_confirmer_elvenar_tools"
     },
     "O_Humans_Armory_25": {
       "nom_fr": "Armurerie",
       "race": "humans",
       "niveau": 25,
       "type": "armory",
-      "productions_natures": [],
+      "productions_natures": [
+        "Approvisionnements"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Équipement militaire"
-      ]
+      ],
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ]
+      },
+      "releve": "production_issue_catalogue_volker2014_a_confirmer_elvenar_tools"
     },
     "O_Humans_Armory_26": {
       "nom_fr": "Armurerie",
       "race": "humans",
       "niveau": 26,
       "type": "armory",
-      "productions_natures": [],
+      "productions_natures": [
+        "Approvisionnements"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Équipement militaire"
-      ]
+      ],
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ]
+      },
+      "releve": "production_issue_catalogue_volker2014_a_confirmer_elvenar_tools"
     },
     "O_Humans_Armory_27": {
       "nom_fr": "Armurerie",
       "race": "humans",
       "niveau": 27,
       "type": "armory",
-      "productions_natures": [],
+      "productions_natures": [
+        "Approvisionnements"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Équipement militaire"
-      ]
+      ],
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ]
+      },
+      "releve": "production_issue_catalogue_volker2014_a_confirmer_elvenar_tools"
     },
     "O_Humans_Armory_28": {
       "nom_fr": "Armurerie",
       "race": "humans",
       "niveau": 28,
       "type": "armory",
-      "productions_natures": [],
+      "productions_natures": [
+        "Approvisionnements"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Équipement militaire"
-      ]
+      ],
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ]
+      },
+      "releve": "production_issue_catalogue_volker2014_a_confirmer_elvenar_tools"
     },
     "O_Humans_Armory_29": {
       "nom_fr": "Armurerie",
       "race": "humans",
       "niveau": 29,
       "type": "armory",
-      "productions_natures": [],
+      "productions_natures": [
+        "Approvisionnements"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Équipement militaire"
-      ]
+      ],
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ]
+      },
+      "releve": "production_issue_catalogue_volker2014_a_confirmer_elvenar_tools"
     },
     "O_Humans_Armory_30": {
       "nom_fr": "Armurerie",
       "race": "humans",
       "niveau": 30,
       "type": "armory",
-      "productions_natures": [],
+      "productions_natures": [
+        "Approvisionnements"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Équipement militaire"
-      ]
+      ],
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ]
+      },
+      "releve": "production_issue_catalogue_volker2014_a_confirmer_elvenar_tools"
     },
     "O_Humans_Armory_31": {
       "nom_fr": "Armurerie",
       "race": "humans",
       "niveau": 31,
       "type": "armory",
-      "productions_natures": [],
+      "productions_natures": [
+        "Approvisionnements"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Équipement militaire"
-      ]
+      ],
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ]
+      },
+      "releve": "production_issue_catalogue_volker2014_a_confirmer_elvenar_tools"
     },
     "O_Humans_Armory_32": {
       "nom_fr": "Armurerie",
       "race": "humans",
       "niveau": 32,
       "type": "armory",
-      "productions_natures": [],
+      "productions_natures": [
+        "Approvisionnements"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Équipement militaire"
-      ]
+      ],
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ]
+      },
+      "releve": "production_issue_catalogue_volker2014_a_confirmer_elvenar_tools"
     },
     "O_Humans_Armory_33": {
       "nom_fr": "Armurerie",
       "race": "humans",
       "niveau": 33,
       "type": "armory",
-      "productions_natures": [],
+      "productions_natures": [
+        "Approvisionnements"
+      ],
       "apports_natures": [],
       "avantages_natures": [
         "Équipement militaire"
-      ]
+      ],
+      "colonnes_avantages": {
+        "Production": [
+          "Approvisionnements"
+        ]
+      },
+      "releve": "production_issue_catalogue_volker2014_a_confirmer_elvenar_tools"
     },
     "G_Humans_FactoryStone_1": {
       "nom_fr": "Manufacture de marbre",
@@ -21611,6 +21835,11 @@
       "fiches": 50,
       "nature_fourni": "Culture",
       "production": "à vérifier individuellement dans la colonne Production"
+    },
+    "armureries": {
+      "fiches_total": 66,
+      "productions_identifiees_depuis_catalogue": 28,
+      "sans_production_dans_catalogue": 38
     }
   },
   "structure_colonnes_avantages": {
