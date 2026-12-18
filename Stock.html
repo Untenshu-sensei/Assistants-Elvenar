@@ -150,7 +150,7 @@ select option{color:#222 !important;background-color:#b8b8b8 !important;}
   <div class="tuiles" id="tuiles" style="margin-top:12px"></div>
   <div class="pagination" id="pagination"></div>
  </div>
- <div class="cadre detail" id="detail" aria-live="polite"><p class="aide">Touchez un objet pour voir sa description, changer sa quantité, l'utiliser ou le désenchanter.</p></div>
+ <div class="cadre detail" id="detail" aria-live="polite"><h2>🔎 Informations sur l’objet</h2><p class="aide">Touchez un objet pour voir ses informations, changer sa quantité, l’utiliser ou le désenchanter.</p></div>
 
  <div class="cadre">
   <h2>➕ Ajouter un objet</h2>
@@ -598,7 +598,7 @@ function blocFiche(o){
   av.appendChild(el("p","aide","Cet avis découle uniquement de votre fiche : il aide à réfléchir, il ne remplace pas votre décision."))}
  majAvis();return box}
 function dessinerDetail(){
- var d=document.getElementById("detail");d.textContent="";var o=selId?trouver(selId):null;
+ var d=document.getElementById("detail");var panneau=d.querySelector(":scope > h2 .replier");if(selId&&panneau&&panneau.getAttribute("aria-expanded")==="false")panneau.click();d.textContent="";var o=selId?trouver(selId):null;
  if(!o){d.appendChild(el("p","aide","Touchez un objet pour voir ses informations, changer sa quantité, l'utiliser ou le désenchanter."));return}
  d.appendChild(el("div","cat",CATS[o.cat].replace(/s$/,"")+(o.bat?" · bâtiment à poser":"")));
  d.appendChild(el("h3",null,o.nom+(o.vr?" · "+o.vr:"")));
@@ -791,7 +791,6 @@ window.__stock={etat:function(){return etat},conseiller:conseiller,utiliser:util
  function slug(t){return t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
  var liste=[];
  Array.prototype.slice.call(document.querySelectorAll("main .cadre")).forEach(function(c){
-  if(c.id==="detail")return;
   var h=null;for(var i=0;i<c.children.length;i++){if(c.children[i].tagName==="H2"){h=c.children[i];break}}
   if(!h){if(c.querySelector("#ongCats")){h=document.createElement("h2");h.textContent="📦 Mon stock";c.insertBefore(h,c.firstChild)}else return}
   var corps=document.createElement("div");corps.className="corps";
