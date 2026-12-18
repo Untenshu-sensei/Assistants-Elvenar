@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "titre": "Dictionnaire des bâtiments Elvenar",
-  "principe": "Un terme peut désigner plusieurs bâtiments. Chaque entrée conserve ses références de source et ses identifiants. Les correspondances entre sources ne sont jamais déduites du seul nom.",
+  "principe": "Le nom est un libellé de recherche et d'affichage, jamais une clé d'identification. La référence technique du jeu identifie le bâtiment. Plusieurs bâtiments peuvent porter le même nom.",
   "normalisation": "Clé de recherche insensible à la casse, aux accents et à la ponctuation. Le terme affiché conserve l'orthographe d'origine.",
   "sources": {
     "iDavis": {
@@ -19,15 +19,16 @@
       "role": "Dimensions par niveau relevées indépendamment."
     },
     "elvenassist": {
-      "role": "Référence pour les données du jeu en direct : identifiant, niveau réel, race, type, dimensions, exigences et productions. À intégrer à partir d'un export du catalogue capturé dans le navigateur."
+      "role": "Catalogue de référence prioritaire pour résoudre cityentity_id et obtenir id, base_name, level, race, type, dimensions, exigences et productions transmis par le jeu. Les catalogues buildings et buildingsFeature sont conservés séparément dans le stockage local de l'extension ; ils ne sont pas inclus dans l'export de cité."
     }
   },
   "regles_de_resolution": [
-    "Chercher par terme (nom anglais ou français).",
-    "Afficher toutes les entrées portant ce terme, sans en éliminer aucune.",
-    "Distinguer les entrées par identifiant technique, race, type, catégorie et niveau.",
-    "Une correspondance entre sources est validée par identifiant exact ou références concordantes.",
-    "Un nom identique seul ne valide jamais une fusion.",
+    "Le terme (nom français ou nom du jeu) sert uniquement à rechercher dans le dictionnaire.",
+    "La référence technique cityentity_id est le premier critère d'identification d'un bâtiment importé.",
+    "Le catalogue du jeu fournit la référence id, le regroupement base_name et le niveau réel level.",
+    "Race et type permettent de contrôler et départager les informations, mais ne remplacent jamais la référence.",
+    "Afficher toutes les entrées partageant un nom lorsqu'on effectue une recherche par nom.",
+    "Une correspondance entre sources est validée par identifiant technique exact ou références concordantes ; un nom identique seul ne valide jamais une fusion.",
     "Une donnée inconnue reste absente ou nulle ; aucune caractéristique n'est inventée."
   ],
   "statistiques": {
@@ -26617,5 +26618,33 @@
       ],
       "statut_correspondance": "source_independante_non_raccordee"
     }
-  ]
+  ],
+  "identification_cite": {
+    "ordre_priorite": [
+      "Lire cityentity_id dans chaque bâtiment importé de la cité.",
+      "Chercher cette référence exacte dans le catalogue du jeu ElvenAssist (champs id et base_name).",
+      "Si la référence porte un suffixe de niveau, utiliser base_name comme référence du bâtiment et level comme variante de niveau ; ne pas déduire l'identité à partir du nom.",
+      "Vérifier race, type et niveau comme renseignements complémentaires, sans les substituer à la référence.",
+      "Afficher le nom fourni par le catalogue correspondant à la référence.",
+      "Si la référence est absente du catalogue, conserver le bâtiment comme non résolu ; ne jamais lui attribuer une fiche sur la seule ressemblance du nom."
+    ],
+    "champs_reference_cite": {
+      "cityentity_id": "Identifiant technique exact transporté par l'export de la cité.",
+      "id": "Identifiant d'une entrée du catalogue du jeu ; peut identifier une variante de niveau.",
+      "base_name": "Identifiant de base regroupant les variantes d'un même bâtiment.",
+      "level": "Niveau réel de la variante dans le catalogue.",
+      "race": "Peuple auquel appartient l'entrée.",
+      "type": "Type technique du bâtiment."
+    },
+    "cle_de_correspondance": "cityentity_id + référence catalogue (id/base_name) + level. Le nom n'est jamais utilisé comme clé de fusion.",
+    "comportement_inconnu": "Si aucune référence exacte n'est trouvée, marquer la fiche comme non reconnue et ne pas inventer de dimensions. Le format 1×1 ne doit jamais être présenté comme une dimension confirmée."
+  },
+  "schema_entree": {
+    "entree_id": "Identifiant interne stable de l'entrée du dictionnaire, sans signification pour l'identification dans le jeu.",
+    "identifiant_technique": "Identifiant technique de la source lorsqu'il est connu ; ne pas le remplacer par le nom.",
+    "noms": "Libellés de recherche et d'affichage (français et/ou langue source).",
+    "references": "Références exactes vers les sources ayant fourni les renseignements.",
+    "caracteristiques": "Renseignements descriptifs, jamais des clés principales de rapprochement.",
+    "donnees": "Données de niveaux, productions, exigences, dimensions et autres renseignements selon les sources."
+  }
 }
