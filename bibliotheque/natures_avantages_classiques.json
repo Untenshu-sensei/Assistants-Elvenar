@@ -9647,7 +9647,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Elves_PurpleTrees_1": {
       "nom_fr": "Arbres aux fleurs pourpres",
@@ -9659,7 +9665,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Elves_Premium_Shrine_1": {
       "nom_fr": "Sanctuaire d’Enar",
@@ -9671,7 +9683,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Elves_Boat_1": {
       "nom_fr": "Bateau volant",
@@ -9683,7 +9701,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Elves_Premium_Anchor_1": {
       "nom_fr": "Point d’ancrage",
@@ -9695,7 +9719,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Elves_Tree_1": {
       "nom_fr": "Bosquet des murmures",
@@ -9707,7 +9737,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Elves_Premium_Flower_1": {
       "nom_fr": "Cage fleurie",
@@ -9719,7 +9755,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Elves_Premium_Youth_1": {
       "nom_fr": "Fontaine des îles flottantes",
@@ -9731,7 +9773,15 @@
         "Culture",
         "Population"
       ],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture",
+          "Population"
+        ],
+        "Production": []
+      },
+      "releve": "a_verifier_cellules_individuelles"
     },
     "A_Elves_Runes_1": {
       "nom_fr": "Runes anciennes",
@@ -9743,7 +9793,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Elves_OrangeTrees_1": {
       "nom_fr": "Arbres aux baies orange",
@@ -9755,7 +9811,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Elves_Premium_Phoenix_1": {
       "nom_fr": "Gardien de la forêt",
@@ -9767,7 +9829,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Elves_Statue_1": {
       "nom_fr": "Statue du sage sacré",
@@ -9779,7 +9847,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Elves_Gift_1": {
       "nom_fr": "Don de la fée de la nature",
@@ -9791,7 +9865,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Elves_Premium_Seasnake_1": {
       "nom_fr": "Serpent de mer vallorien",
@@ -9803,7 +9883,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Elves_Cyclone_1": {
       "nom_fr": "Cyclone mystérieux",
@@ -9815,7 +9901,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Elves_Premium_Stairway_1": {
       "nom_fr": "Escalier du vent",
@@ -9827,7 +9919,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Elves_Stone_1": {
       "nom_fr": "Pierre d’art majestueuse",
@@ -9839,7 +9937,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Elves_Crop_1": {
       "nom_fr": "Graine de joie",
@@ -9851,7 +9955,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Elves_Premium_Mothertree_1": {
       "nom_fr": "Arbre-mère",
@@ -9863,7 +9973,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Elves_Temple_1": {
       "nom_fr": "Temple des âges",
@@ -9875,7 +9991,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Elves_Premium_Unicorn_1": {
       "nom_fr": "Licorne d’Enar",
@@ -9887,7 +10009,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Elves_Premium_Fertility_1": {
       "nom_fr": "Déesse de la fertilité",
@@ -9899,7 +10027,15 @@
         "Culture",
         "Population"
       ],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture",
+          "Population"
+        ],
+        "Production": []
+      },
+      "releve": "a_verifier_cellules_individuelles"
     },
     "A_Elves_Altar_1": {
       "nom_fr": "Autel des ancêtres",
@@ -9911,7 +10047,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Elves_NaturesBlessing_1": {
       "nom_fr": "Bénédiction de la nature",
@@ -9923,7 +10065,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Elves_Premium_Tower_1": {
       "nom_fr": "Tour de la flamme dorée",
@@ -9935,7 +10083,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Elves_Garden_1": {
       "nom_fr": "Jardin de l’harmonie",
@@ -9947,7 +10101,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Elves_Premium_Boardwalk_1": {
       "nom_fr": "Promenade harmonieuse",
@@ -9959,7 +10119,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "B_Elves_AW1_1": {
       "nom_fr": "Monastère des arts martiaux",
@@ -20262,7 +20428,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Humans_BlueFlowers_1": {
       "nom_fr": "Fleurs bleues",
@@ -20274,7 +20446,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Humans_Premium_Prison_1": {
       "nom_fr": "Prison des damnés",
@@ -20286,7 +20464,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Humans_Codex_1": {
       "nom_fr": "Codex sacré",
@@ -20298,7 +20482,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Humans_Premium_Chasm_1": {
       "nom_fr": "Faille magique",
@@ -20310,7 +20500,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Humans_Butcher_1": {
       "nom_fr": "Charcutier gourmet",
@@ -20322,7 +20518,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Humans_Premium_BBQ_1": {
       "nom_fr": "Espace barbecue",
@@ -20334,7 +20536,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Humans_Premium_Fertility_1": {
       "nom_fr": "Sanctuaire consacré",
@@ -20346,7 +20554,15 @@
         "Culture",
         "Population"
       ],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture",
+          "Population"
+        ],
+        "Production": []
+      },
+      "releve": "a_verifier_cellules_individuelles"
     },
     "A_Humans_GoldenGuards_1": {
       "nom_fr": "Garde dorée",
@@ -20358,7 +20574,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Humans_RedFlowers_1": {
       "nom_fr": "Fleurs rouges",
@@ -20370,7 +20592,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Humans_Premium_Cathedral_1": {
       "nom_fr": "Citadelle flottante",
@@ -20382,7 +20610,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Humans_MonsterFountain_1": {
       "nom_fr": "Fontaine monstrueuse",
@@ -20394,7 +20628,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Humans_Premium_Forecourt_1": {
       "nom_fr": "Petit parvis",
@@ -20406,7 +20646,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Humans_Lord_1": {
       "nom_fr": "Seigneur des légendes",
@@ -20418,7 +20664,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Humans_Flowerpot_1": {
       "nom_fr": "Jardinière décorative",
@@ -20430,7 +20682,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Humans_Premium_MageTower_1": {
       "nom_fr": "Tour du mage",
@@ -20442,7 +20700,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Humans_Memorial_1": {
       "nom_fr": "Monument de la guerre fratricide",
@@ -20454,7 +20718,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Humans_Flowerbed_1": {
       "nom_fr": "Grand parterre de fleurs",
@@ -20466,7 +20736,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Humans_Premium_Astrolab_1": {
       "nom_fr": "Astrolabe",
@@ -20478,7 +20754,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Humans_BattleMonument_1": {
       "nom_fr": "Monument de bataille",
@@ -20490,7 +20772,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Humans_Premium_Square_1": {
       "nom_fr": "Place des monuments",
@@ -20502,7 +20790,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Humans_Premium_Youth_1": {
       "nom_fr": "Fontaine de jouvence",
@@ -20514,7 +20808,15 @@
         "Culture",
         "Population"
       ],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture",
+          "Population"
+        ],
+        "Production": []
+      },
+      "releve": "a_verifier_cellules_individuelles"
     },
     "A_Humans_CentralPlace_1": {
       "nom_fr": "Place centrale",
@@ -20526,7 +20828,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Humans_Premium_Guard_1": {
       "nom_fr": "Garde royale",
@@ -20538,7 +20846,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Humans_Dragon_1": {
       "nom_fr": "Repaire du dragon",
@@ -20550,7 +20864,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Humans_SmallGarden_1": {
       "nom_fr": "Petit jardin",
@@ -20562,7 +20882,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "A_Humans_Premium_Arena_1": {
       "nom_fr": "Arène de combat",
@@ -20574,7 +20900,13 @@
         "Culture"
       ],
       "avantages_natures": [],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_culture",
+      "colonnes_avantages": {
+        "Fourni": [
+          "Culture"
+        ],
+        "Production": []
+      }
     },
     "B_Humans_AW1_1": {
       "nom_fr": "Sanctuaire",
