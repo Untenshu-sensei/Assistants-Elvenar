@@ -1787,10 +1787,10 @@
         const feuOrange = !feuVert && disponiblesApresEnsemble >= necessaires;
         const f = n => Number(n).toLocaleString("fr-FR");
         const diagnostic = feuVert
-            ? '<b style="color:#7bc59d">🟢 CHANGEMENT POSSIBLE</b><br>Les cases déjà libres suffisent : seule la suppression de l'ancien bâtiment principal est nécessaire.'
+            ? "<b style='color:#7bc59d'>🟢 CHANGEMENT POSSIBLE</b><br>Les cases déjà libres suffisent : seule la suppression de l'ancien bâtiment principal est nécessaire."
             : feuOrange
-                ? '<b style="color:#e5b15d">🟠 CHANGEMENT RISQUÉ</b><br>Les cases libres ne suffisent pas. Il faudra modifier l'organisation de la cité pour libérer la place nécessaire.'
-                : '<b style="color:var(--danger)">🔴 CHANGEMENT DÉCONSEILLÉ</b><br>Même en libérant l'emprise de l'ensemble actuel, il manque ' + f(necessaires - disponiblesApresEnsemble) + ' cases.';
+                ? "<b style='color:#e5b15d'>🟠 CHANGEMENT RISQUÉ</b><br>Les cases libres ne suffisent pas. Il faudra modifier l'organisation de la cité pour libérer la place nécessaire."
+                : "<b style='color:var(--danger)'>🔴 CHANGEMENT DÉCONSEILLÉ</b><br>Même en libérant l'emprise de l'ensemble actuel, il manque " + f(necessaires - disponiblesApresEnsemble) + " cases.";
         container.innerHTML = `
             <div class="action-box ${feuVert ? "transition-box" : (feuOrange ? "" : "alerte-box")}">
                 <b>📐 Place pour le bâtiment principal du prochain chapitre</b><br><br>
