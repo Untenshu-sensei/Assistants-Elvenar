@@ -152,11 +152,12 @@ th,td{border:1px solid var(--ligne);padding:.35rem .5rem;text-align:left}
 
  <div class="cadre">
   <h2>➕ Ajouter un objet</h2>
-  <p class="aide">Recopiez le nom et la description <strong>telle qu'elle apparaît dans le jeu</strong> (info-bulle de l'objet). L'outil choisit automatiquement une icône générique fantasmagorique selon le type d'effet (modifiable ensuite si besoin).</p>
+  <p class="aide">Indiquez le nom de l'objet. Pour un artefact, inutile de recopier sa description : vous pourrez simplement préciser le bâtiment concerné, maintenant ou plus tard. L'outil choisit automatiquement une icône générique fantasmagorique selon le type d'effet (modifiable ensuite si besoin).</p>
   <div class="ligne"><input type="text" id="nNom" placeholder="Nom (ex. Artefact du Phénix, Pluie de pièces…)" aria-label="Nom" style="flex:1 1 13rem">
    <input type="text" id="nVar" placeholder="Valeur (ex. 15 %, 1 h, 2×3)" aria-label="Valeur ou niveau" style="width:9.5rem">
    <select id="nCat" aria-label="Catégorie"></select></div>
-  <textarea id="nDesc" placeholder="Description du jeu…" aria-label="Description" style="margin-top:.6rem"></textarea>
+  <div id="nDescZone"><textarea id="nDesc" placeholder="Description du jeu…" aria-label="Description" style="margin-top:.6rem"></textarea></div>
+  <div id="nBatimentZone" hidden style="margin-top:.6rem"><label for="nBatiment"><strong>Bâtiment concerné</strong> (facultatif)</label><input type="text" id="nBatiment" placeholder="Nom du bâtiment — vous pourrez le renseigner plus tard" aria-label="Bâtiment concerné" style="width:100%;margin-top:.25rem"><p class="aide" style="margin:.25rem 0 0">Si vous ne connaissez pas encore son nom, laissez ce champ vide. Vous pourrez le compléter en modifiant l'artefact.</p></div>
   <p class="aide" style="margin:.6rem 0 0">Illustration générique fantasmagorique (ou votre propre image) :</p><div id="nPick"></div>
   <div class="ligne" style="margin-top:.6rem"><label>Quantité <input type="number" id="nQte" min="0" value="0" style="width:6rem"></label>
    <button class="btn or" id="ajouter" type="button">Ajouter à mon stock</button></div>
@@ -403,13 +404,15 @@ var etat={objets:depart(),journal:[],bas:2,suf:10,preferences:{strategie:"pruden
 var iconesPersoBrouillon=[];
 function charger(){try{var s=localStorage.getItem(CLE);if(s){var o=JSON.parse(s);if(o&&Array.isArray(o.objets)){etat=o;if(!Array.isArray(etat.journal))etat.journal=[];if(typeof etat.bas!=="number")etat.bas=2;if(typeof etat.suf!=="number")etat.suf=10;if(!etat.preferences)etat.preferences={strategie:"prudente",objectif:""};if(!Array.isArray(etat.iconesPerso))etat.iconesPerso=[];migrerIcones();etat.objets.forEach(function(x){if(!x.decision)x.decision="a_verifier"})}}}catch(e){}}
 function msg(t,e){var m=document.getElementById("msg");m.textContent=t;m.style.color=e?"var(--non)":"var(--ok)"}
-function resume(){try{var partage={schema:1,source:"Stock et Conseils",maj:Date.now(),bas:etat.bas,suffisant:etat.suf,preferences:etat.preferences||{},objets:etat.objets.map(function(o){return {id:o.id,nom:o.nom,valeur:o.vr,cat:o.cat,stock:o.stock,bat:!!o.bat,decision:o.decision||"a_verifier",noteJoueur:o.noteJoueur||"",suffisant:o.stock>=etat.suf,bas:o.stock<etat.bas}})};localStorage.setItem(RESUME,JSON.stringify(partage));var ex={};try{ex=JSON.parse(localStorage.getItem(PARTAGE)||"{}")||{}}catch(e){ex={}}ex.schema=1;ex.maj=partage.maj;ex.stock=partage;localStorage.setItem(PARTAGE,JSON.stringify(ex));   /* on garde les rubriques des autres assistants (ville, etc.) */try{window.dispatchEvent(new CustomEvent("elvenar:stock-update",{detail:partage}))}catch(e){}}catch(e){}}
+function resume(){try{var partage={schema:1,source:"Stock et Conseils",maj:Date.now(),bas:etat.bas,suffisant:etat.suf,preferences:etat.preferences||{},objets:etat.objets.map(function(o){return {id:o.id,nom:o.nom,valeur:o.vr,cat:o.cat,stock:o.stock,bat:!!o.bat,batimentConcerne:o.batimentConcerne||"",decision:o.decision||"a_verifier",noteJoueur:o.noteJoueur||"",suffisant:o.stock>=etat.suf,bas:o.stock<etat.bas}})};localStorage.setItem(RESUME,JSON.stringify(partage));var ex={};try{ex=JSON.parse(localStorage.getItem(PARTAGE)||"{}")||{}}catch(e){ex={}}ex.schema=1;ex.maj=partage.maj;ex.stock=partage;localStorage.setItem(PARTAGE,JSON.stringify(ex));   /* on garde les rubriques des autres assistants (ville, etc.) */try{window.dispatchEvent(new CustomEvent("elvenar:stock-update",{detail:partage}))}catch(e){}}catch(e){}}
 function sauver(){try{localStorage.setItem(CLE,JSON.stringify(etat));resume();return true}catch(e){msg("⚠ Impossible d'enregistrer (mémoire pleine ou bloquée). Utilisez « Exporter ».",true);return false}}
 migrerIcones();
 charger();
 iconesPersoBrouillon=(etat.iconesPerso||[]).map(function(x){return {id:x.id,nom:x.nom,img:x.img}});
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
 function trouver(id){for(var i=0;i<etat.objets.length;i++)if(etat.objets[i].id===id)return etat.objets[i];return null}
+function estArtefactStock(o){return /artefact/i.test(String(o&&o.nom||""))||!!String(o&&o.batimentConcerne||"").trim()}
+
 function iconeNode(o){if(o.img){var i=document.createElement("img");i.className="ill";i.src=o.img;i.alt="";return i}return svgIcone(o.ic)}
 function reduireImage(file,fin){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){var cv=document.createElement("canvas");cv.width=cv.height=96;var c=cv.getContext("2d"),m=Math.min(im.naturalWidth,im.naturalHeight),sx=(im.naturalWidth-m)/2,sy=(im.naturalHeight-m)/2;c.drawImage(im,sx,sy,m,m,0,0,96,96);var d=cv.toDataURL("image/webp",0.82);if(d.indexOf("image/webp")<0)d=cv.toDataURL("image/jpeg",0.85);URL.revokeObjectURL(u);fin(d)};im.onerror=function(){URL.revokeObjectURL(u);msg("Ce fichier n'est pas une image lisible.",true);fin(null)};im.src=u}
 /* sélecteur d'illustration : dessins génériques fantasmagoriques + image personnelle */
@@ -591,11 +594,16 @@ function blocFiche(o){
  majAvis();return box}
 function dessinerDetail(){
  var d=document.getElementById("detail");d.textContent="";var o=selId?trouver(selId):null;
- if(!o){d.appendChild(el("p","aide","Touchez un objet pour voir sa description, changer sa quantité, l'utiliser ou le désenchanter."));return}
+ if(!o){d.appendChild(el("p","aide","Touchez un objet pour voir ses informations, changer sa quantité, l'utiliser ou le désenchanter."));return}
  d.appendChild(el("div","cat",CATS[o.cat].replace(/s$/,"")+(o.bat?" · bâtiment à poser":"")));
  d.appendChild(el("h3",null,o.nom+(o.vr?" · "+o.vr:"")));
  var l=el("div");l.appendChild(el("span","etiq "+(o.verif?"v":"a"),o.verif?"confirmé":"à vérifier"));o.tags.forEach(function(t){l.appendChild(el("span","etiq",libelle(t)))});d.appendChild(l);
- d.appendChild(el("p",null,o.desc));
+ if(estArtefactStock(o)){
+  var lb=el("label",null,"Bâtiment concerné (facultatif) : ");lb.style.display="block";lb.style.marginTop=".6rem";
+  var ib=el("input");ib.type="text";ib.value=o.batimentConcerne||"";ib.placeholder="Nom du bâtiment — modifiable plus tard";ib.style.width="min(28rem,100%)";
+  ib.addEventListener("change",function(){o.batimentConcerne=ib.value.trim();sauver();msg("✔ Bâtiment concerné enregistré.")});
+  lb.appendChild(ib);d.appendChild(lb);
+ }else d.appendChild(el("p",null,o.desc));
  var cp=el("div","compteur");var m=el("button",null,"−");m.type="button";m.setAttribute("aria-label","Retirer un");var ch=el("input");ch.type="number";ch.min="0";ch.value=o.stock;ch.setAttribute("aria-label","Quantité de "+o.nom);var pl=el("button",null,"+");pl.type="button";pl.setAttribute("aria-label","Ajouter un");
  function poser(v){o.stock=Math.max(0,Math.floor(Number(v)||0));sauver();dessinerStock()}
  m.addEventListener("click",function(){poser(o.stock-1)});pl.addEventListener("click",function(){poser(o.stock+1)});ch.addEventListener("change",function(){poser(ch.value)});
@@ -615,16 +623,25 @@ function dessinerDetail(){
  var sup=el("button","btn petit","Supprimer");sup.type="button";sup.addEventListener("click",function(){if(confirm("Supprimer « "+o.nom+" » de la liste ?")){etat.objets=etat.objets.filter(function(x){return x.id!==o.id});selId=null;sauver();dessinerStock()}});act.appendChild(sup);
  d.appendChild(act);
 }
-function modifier(o){var n=prompt("Nom :",o.nom);if(n===null)return;var d=prompt("Description (telle qu'elle apparaît dans le jeu) :",o.desc);if(d===null)return;
- o.nom=n.trim()||o.nom;o.desc=d.trim()||o.desc;var a=etiqueter(o.desc+" "+o.nom);if(a.length)o.tags=a;o.verif=true;sauver();dessinerStock();msg("✔ Objet modifié (marqué « confirmé »).")}
+function modifier(o){var n=prompt("Nom :",o.nom);if(n===null)return;n=n.trim()||o.nom;
+ if(/artefact/i.test(n)||estArtefactStock(o)){
+  var b=prompt("Bâtiment concerné (facultatif ; vous pourrez le renseigner plus tard) :",o.batimentConcerne||"");if(b===null)return;
+  o.nom=n;o.batimentConcerne=b.trim();o.desc="";o.verif=true;
+ }else{
+  var d=prompt("Description (telle qu'elle apparaît dans le jeu) :",o.desc);if(d===null)return;
+  o.nom=n;o.desc=d.trim()||o.desc;var a=etiqueter(o.desc+" "+o.nom);if(a.length)o.tags=a;o.verif=true;
+ }
+ sauver();dessinerStock();msg("✔ Objet modifié (marqué « confirmé »).")}
+function majFormulaireArtefact(){var a=/artefact/i.test(document.getElementById("nNom").value);document.getElementById("nDescZone").hidden=a;document.getElementById("nBatimentZone").hidden=!a}
+document.getElementById("nNom").addEventListener("input",majFormulaireArtefact);
 document.getElementById("ajouter").addEventListener("click",function(){
- var nom=document.getElementById("nNom").value.trim(),desc=document.getElementById("nDesc").value.trim(),vr=document.getElementById("nVar").value.trim();
+ var nom=document.getElementById("nNom").value.trim(),desc=document.getElementById("nDesc").value.trim(),batimentConcerne=document.getElementById("nBatiment").value.trim(),vr=document.getElementById("nVar").value.trim(),artefact=/artefact/i.test(nom);
  function msgA(t,err){msg(t,err);var m=document.getElementById("msgAjout");if(m){m.textContent=t;m.style.color=err?"var(--non)":"var(--ok)"}}
- if(!nom||!desc){msgA("Indiquez le nom ET la description de l'objet (recopiez-la depuis le jeu), puis cliquez de nouveau.",true);document.getElementById(!nom?"nNom":"nDesc").focus();return}
- var tags=etiqueter(desc+" "+nom),nb=parseFloat(vr.replace(",","."))||1,cat=nCat.value;
+ if(!nom||(!artefact&&!desc)){msgA(artefact?"Indiquez le nom de l'artefact, puis cliquez de nouveau.":"Indiquez le nom ET la description de l'objet (recopiez-la depuis le jeu), puis cliquez de nouveau.",true);document.getElementById(!nom?"nNom":"nDesc").focus();return}
+ var tags=etiqueter((artefact?"":desc)+" "+nom),nb=parseFloat(vr.replace(",","."))||1,cat=nCat.value;
  var ic=nIll.ic||iconeGenerique(nom+" "+vr,cat,tags);
- etat.objets.push({id:"p-"+Date.now(),nom:nom,vr:vr,val:nb,cat:cat,ic:ic,tags:tags,desc:desc,verif:true,img:nIll.img||"",stock:Math.max(0,Math.floor(Number(document.getElementById("nQte").value)||0)),retour:"",src:"perso"});
- ["nNom","nVar","nDesc"].forEach(function(i){document.getElementById(i).value=""});nIll={ic:"",img:""};
+ etat.objets.push({id:"p-"+Date.now(),nom:nom,vr:vr,val:nb,cat:cat,ic:ic,tags:tags,desc:artefact?"":desc,batimentConcerne:artefact?batimentConcerne:"",verif:true,img:nIll.img||"",stock:Math.max(0,Math.floor(Number(document.getElementById("nQte").value)||0)),retour:"",src:"perso"});
+ ["nNom","nVar","nDesc","nBatiment"].forEach(function(i){document.getElementById(i).value=""});majFormulaireArtefact();nIll={ic:"",img:""};
 picker(document.getElementById("nPick"),nIll,function(v){nIll=v});document.getElementById("nQte").value="0";
  if(sauver()){msg("✔ « "+nom+" » ajouté avec l'icône générique « "+ic+" ».");
   var ma=document.getElementById("msgAjout");if(ma){ma.textContent="✔ « "+nom+" » ajouté dans l'onglet "+CATS[cat]+", tout en haut de la page. ";ma.style.color="var(--ok)";
