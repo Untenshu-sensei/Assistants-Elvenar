@@ -243,7 +243,7 @@ const listBox=document.getElementById('list');
 const tooltip=document.getElementById('tooltip');
 // Bibliothèque de référence : chargée une fois, puis conservée localement pour les utilisations suivantes.
 let BIBLIOTHEQUE = new Map();
-const BIBLIOTHEQUE_URLS = ['bibliotheque/correspondances_multilingues.json','bibliotheque/referentiel_classique_fr.json'];
+const BIBLIOTHEQUE_URLS = ['bibliotheque_batiments.json','bibliotheque/correspondances_multilingues.json','bibliotheque/referentiel_classique_fr.json'];
 const BIBLIOTHEQUE_PROMESSE = (async()=>{
  for(const url of BIBLIOTHEQUE_URLS){
   try{
@@ -271,6 +271,7 @@ function detailsSurvol(b){
  const f=BIBLIOTHEQUE.get(String(b.entityId));if(!f)return '';
  const lignes=[];
  const effets=f.effets_pose||[];
+ if(f.details_bonus){const v=typeof f.details_bonus==='string'?f.details_bonus:JSON.stringify(f.details_bonus);if(v&&v!=='{}'&&v!=='[]')lignes.push('Bénéfice : '+v)}
  if(effets.length){
   const vus=new Set();
   for(const x of effets){const k=x.produit+'|'+x.valeur;if(!vus.has(k)){vus.add(k);lignes.push(texteRessource(x.produit)+' : '+x.valeur+' (bénéfice)')}}
