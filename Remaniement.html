@@ -557,11 +557,12 @@ function saveToStorage(){
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveToStorage()});
 window.addEventListener('pagehide',()=>{saveToStorage()});
 
-function loadFromParsed(data){
- if(data&&data._plan){const src=data.source||{};originalData=src;loadCity(src,data.configs,data.positions,data.generatedRoads,data.unlockedAreas,data.added,data.addedTypes,data.removed);return;}
- const src=(data&&data.source&&data.source.city_map)?data.source:data;
- originalData=src;loadCity(src);
-}
+async function loadFromParsed(data){
+  await BIBLIOTHEQUE_PROMESSE;
+  if(data&&data._plan){const src=data.source||{};originalData=src;loadCity(src,data.configs,data.positions,data.generatedRoads,data.unlockedAreas,data.added,data.addedTypes,data.removed);return;}
+  const src=(data&&data.source&&data.source.city_map)?data.source:data;
+  originalData=src;loadCity(src);
+ }
 
 document.getElementById('fileInput').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=async ev=>{try{await loadFromParsed(parseInput(ev.target.result))}catch(err){alert('Erreur : '+err.message)}};r.readAsText(f);e.target.value=''});
 document.getElementById('btnPaste').onclick=()=>{document.getElementById('pasteModal').style.display='flex';document.getElementById('pasteArea').value=''};
@@ -585,8 +586,10 @@ function loadCity(data,savedConfigs,savedPositions,savedRoadList,savedAreas,save
   const entityId = String(rawId!==undefined&&rawId!==null?rawId:'inconnu');
   const x = Number(s.x!==undefined?s.x:(s.position&&s.position.x))||0;
   const y = Number(s.y!==undefined?s.y:(s.position&&s.position.y))||0;
-  const type = s.type || (entityId.startsWith('S_')?'street':'unknown');
-  const level = Number(s.level||s.current_level||s.stage||s.upgrade_level||s.lvl||1)||1;
+  const fiche=BIBLIOTHEQUE.get(entityId)||null;
+   const type = s.type || (fiche&&fiche.type) || (entityId.startsWith('S_')?'street':'unknown');
+   const level = Number(s.level||s.current_level||s.upgrade_level||s.lvl||fiche&&fiche.niveau||1)||1;
+   const stage = s.stage!==undefined&&s.stage!==null?Number(s.stage):null;
 
   const isRoad=type==='street'||entityId.startsWith('S_');
   const nameLower = entityId.toLowerCase();
@@ -599,10 +602,11 @@ function loadCity(data,savedConfigs,savedPositions,savedRoadList,savedAreas,save
   usedIds.add(String(uniqueId));
 
   const mem = readTypeMemory()[entityId] || siblingMemory(entityId) || {};
+   if(fiche&&fiche.nom_fr&&!mem.name)mem.name=fiche.nom_fr;
   const guess = guessFiche(entityId,type,level);
   const ms = (mem.sizes && mem.sizes[level]) || null;
-  const realW = Number(ms&&ms.w) || Number(mem.w) || Number(s.width) || Number(s.w) || (guess&&guess.w) || 1;
-  const realH = Number(ms&&ms.h) || Number(mem.h) || Number(s.height) || Number(s.h) || (guess&&guess.h) || 1;
+  const realW = Number(ms&&ms.w) || Number(mem.w) || Number(s.width) || Number(s.w) || Number(fiche&&fiche.dimensions&&fiche.dimensions.largeur) || (guess&&guess.w) || 1;
+  const realH = Number(ms&&ms.h) || Number(mem.h) || Number(s.height) || Number(s.h) || Number(fiche&&fiche.dimensions&&fiche.dimensions.longueur) || (guess&&guess.h) || 1;
   const realFam = mem.family || (isRoad ? 'Rue' : (isOffGrid ? 'Donjon' : '')) || (guess&&guess.family) || '';
   const known = Boolean(mem.name||(fiche&&fiche.nom_fr)||mem.family||(guess&&guess.w)||(guess&&guess.family));
   const unknown = !isRoad && !isOffGrid && !known;
@@ -613,7 +617,7 @@ function loadCity(data,savedConfigs,savedPositions,savedRoadList,savedAreas,save
   buildings.push(b);
 
   if(!types[entityId]){
-   types[entityId]={key:entityId,name:mem.name||entityId,type:type,level:level,w:realW,h:realH,nextW:realW,nextH:realH,needsRoad:mem.needsRoad!==undefined?mem.needsRoad:(guess&&guess.needsRoad!==undefined?guess.needsRoad:!isRoad),temp:mem.temp||false,duration:mem.duration||0,startDate:'',count:0,configured:mem.configured||false,family:realFam,locked:locked,unknown:unknown}
+   types[entityId]={key:entityId,name:mem.name||(fiche&&fiche.nom_fr)||entityId,type:type,level:level,w:realW,h:realH,nextW:realW,nextH:realH,needsRoad:mem.needsRoad!==undefined?mem.needsRoad:(guess&&guess.needsRoad!==undefined?guess.needsRoad:!isRoad),temp:mem.temp||false,duration:mem.duration||0,startDate:'',count:0,configured:mem.configured||false,family:realFam,locked:locked,unknown:unknown}
   }
   types[entityId].count++;
  }
