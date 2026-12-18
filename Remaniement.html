@@ -329,7 +329,7 @@ function detailsSurvol(b){
      else if(v.production_time)vals.push(texteRessource(k)+' '+fmt(v.value)+' / '+dureeFr(v.production_time)+stageLabel);
     }
    }
-   if(vals.length)ajouter('Âge '+ch+' : '+vals.join(' · '));
+   if(vals.length)ajouter('Chapitre '+ch+' : '+vals.join(' · '));
   }
  }
  return lignes.length?'\n'+lignes.join('\n'):'';
