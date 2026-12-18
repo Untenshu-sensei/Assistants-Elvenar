@@ -244,7 +244,7 @@ const listBox=document.getElementById('list');
 const tooltip=document.getElementById('tooltip');
 // Bibliothèque de référence : chargée une fois, puis conservée localement pour les utilisations suivantes.
 let BIBLIOTHEQUE = new Map();
-const BIBLIOTHEQUE_URLS = ['bibliotheque_batiments.json','bibliotheque/donnees_niveaux_idavis_1.json','bibliotheque/donnees_niveaux_idavis_2.json','bibliotheque/donnees_niveaux_idavis_3.json','bibliotheque/donnees_niveaux_idavis_4.json','bibliotheque/catalogue_batiments_classiques.json'];
+const BIBLIOTHEQUE_URLS = ['bibliotheque_batiments.json','bibliotheque/donnees_niveaux_idavis_1.json','bibliotheque/donnees_niveaux_idavis_2.json','bibliotheque/donnees_niveaux_idavis_3.json','bibliotheque/donnees_niveaux_idavis_4.json','bibliotheque/catalogue_batiments_classiques.json','bibliotheque/natures_avantages_classiques.json'];
 const BIBLIOTHEQUE_PROMESSE = (async()=>{
  for(const url of BIBLIOTHEQUE_URLS){
   try{
@@ -256,6 +256,10 @@ const BIBLIOTHEQUE_PROMESSE = (async()=>{
     const id=String(f.id),old=BIBLIOTHEQUE.get(id)||{};
     const dimensions=f.dimensions||(f.largeur&&f.longueur?{largeur:f.largeur,longueur:f.longueur}:null)||old.dimensions||null;
     BIBLIOTHEQUE.set(id,Object.assign({},old,f,{nom_fr:f.nom_fr||old.nom_fr||null,dimensions:dimensions,details_bonus:f.details_bonus||old.details_bonus||null,effets_pose:f.effets_pose&&f.effets_pose.length?f.effets_pose:(old.effets_pose||[]),productions:f.productions&&f.productions.length?f.productions:(old.productions||[]),chapitres:f.chapitres&&Object.keys(f.chapitres).length?f.chapitres:(old.chapitres||{})}));
+   }
+   if(data&&data.fiches&&typeof data.fiches==='object')for(const [id,f] of Object.entries(data.fiches)){
+    const old=BIBLIOTHEQUE.get(String(id))||{};
+    BIBLIOTHEQUE.set(String(id),Object.assign({},old,{productions_natures:f.productions_natures||[],apports_natures:f.apports_natures||[],avantages_natures:f.avantages_natures||[],origine_natures_avantages:data.source||null}));
    }
   }catch(e){try{const cache=localStorage.getItem('elvenar_bib_'+url);if(cache){const data=JSON.parse(cache);for(const f of data.batiments||[])if(f&&f.id){
     const id=String(f.id),old=BIBLIOTHEQUE.get(id)||{};
@@ -341,6 +345,12 @@ function detailsSurvol(b){
   ajouter('bonus','Bonus lié à l’alimentation : '+lib);
  }
  if(bonus.recompenses_aleatoires)ajouter('bonus','Récompenses aléatoires');
+ if(Array.isArray(f.productions_natures)||Array.isArray(f.apports_natures)||Array.isArray(f.avantages_natures)){
+  groupes.productions.length=0;groupes.apports.length=0;groupes.bonus.length=0;
+  for(const x of (f.productions_natures||[]))ajouter('productions',x);
+  for(const x of (f.apports_natures||[]))ajouter('apports',x);
+  for(const x of (f.avantages_natures||[]))ajouter('bonus',x);
+ }
  const lignes=[];
  if(groupes.productions.length)lignes.push('Productions : '+groupes.productions.join(', '));
  if(groupes.apports.length)lignes.push('Apports : '+groupes.apports.join(', '));
