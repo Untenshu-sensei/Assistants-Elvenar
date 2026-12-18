@@ -403,7 +403,7 @@ function afficherAlertesPhenix(banner){
   if(alertes.length===1){
    const a=alertes[0],v=document.createElement("strong");v.style.color="#ffe36e";v.textContent="◆ Amélioration possible dans Remaniement : "+a.bati+" ("+a.objet+")";banner.append(v);
   }else if(alertes.length>1){
-   const d=document.createElement("details");d.style.cssText="display:inline-block;margin-left:5px;color:#ffe36e";
+   const d=document.createElement("details");d.style.cssText="display:inline-block;margin-left:5px;color:#ffe36e";d.open=!!window.__phenixOpen;d.addEventListener("toggle",()=>{window.__phenixOpen=d.open});
    const sm=document.createElement("summary");sm.style.cssText="display:inline;cursor:pointer;font-weight:bold";sm.textContent="◆ "+alertes.length+" améliorations disponibles — Consulter";
    const list=document.createElement("span");list.style.cssText="display:block;text-align:left;margin:5px 0 0 12px;color:#ffe9a6";
    alertes.forEach(a=>{const p=document.createElement("div");p.textContent="Remaniement — "+a.bati+" : "+a.objet+" (stock : "+a.stock+")";list.append(p)});
