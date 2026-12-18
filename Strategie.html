@@ -1445,8 +1445,8 @@
             createAnticipationCard(),
             createCardWrapper(
                 "transition", 
-                "📐 Analyse Géométrique & Anticipation", 
-                "Vérifie si les dimensions de ton plateau de jeu sont suffisantes pour accueillir les structures massives de la prochaine ère.",
+                "📐 Place pour le bâtiment principal suivant", 
+                "Additionne les cases libérées par l’ensemble actuel et les cases libres de la cité, puis les compare à l’emprise du bâtiment principal suivant au niveau 1.",
                 createTransitionContent
             ),
             createCardWrapper(
@@ -1725,31 +1725,76 @@
         return card;
     }
 
+    /* ---------- Place nécessaire pour le bâtiment principal du chapitre suivant ---------- */
+    const BATIMENTS_PRINCIPAUX_N1 = {
+        6: { nom: "Portail des Fées", largeur: 2, hauteur: 2 },
+        7: { nom: "Portail des Orcs", largeur: 3, hauteur: 4 }
+    };
+
+    function empriseEnsembleActuel(d) {
+        if (d.chapitre === 6) {
+            const mines = [1, 2, 3, 4].reduce((n, l) => n + (Number(d["qte" + l]) || 0), 0);
+            const fonderies = [1, 2, 3, 4].reduce((n, l) => n + (Number(d["cuivre" + l]) || 0), 0);
+            const portail = [4, 9, 16, 25][Math.min(4, Math.max(1, Number(d.portailNiv) || 1)) - 1];
+            return mines * 6 + fonderies * 6 + portail;
+        }
+        if (d.chapitre === 7) {
+            const e = d.equilibreFermes || {};
+            const total = rep => [1, 2, 3, 4].reduce((n, l) => n + (Number(rep && rep[l]) || 0), 0);
+            const nJour = total(e.repJour);
+            const nNuit = total(e.repNuit);
+            const niveauPortail = Math.min(4, Math.max(1, Number(e.nivPortail) || 1));
+            const casesPortail = [4, 9, 16, 25][niveauPortail - 1];
+            if (nJour + nNuit === 0) return null;
+            return nJour * 20 + nNuit * 14 + casesPortail;
+        }
+        return null;
+    }
+
     function createTransitionContent() {
         const d = getActiveData();
-        const infoTrans = TRANSITIONS_CHAPITRES[d.chapitre] || { nomSuivant: "Chapitre " + (d.chapitre + 1), surfaceMin: null };
-        const surfaceActuelle = d.espaceLarg * d.espaceHaut;
-        const estTropPetit = (infoTrans.surfaceMin !== null && infoTrans.surfaceMin !== undefined) && surfaceActuelle < infoTrans.surfaceMin;
-
         const container = document.createElement("div");
-        container.innerHTML = `
-            <div class="action-box ${estTropPetit ? 'alerte-box' : 'transition-box'}">
-                <b>📍 CONFIGURATION DE TON ESPACE ACTUEL :</b><br>
-                • <b>Dimensions saisies :</b> <input type="number" id="inpLarg" value="${d.espaceLarg}" min="1" oninput="syncEspace()"> Largeur × <input type="number" id="inpHaut" value="${d.espaceHaut}" min="1" oninput="syncEspace()"> Hauteur = <b>${surfaceActuelle} cases</b>.<br>
-                • <b>Exigence Campement Cible :</b> ${(infoTrans.surfaceMin !== null && infoTrans.surfaceMin !== undefined) ? 'Minimum <b>' + infoTrans.surfaceMin + ' cases</b>.' : '<b>Surface minimale non documentée pour ce chapitre</b> (aucun chiffre inventé).'}<br>
-                • <b>Diagnostic de Forme :</b> ${estTropPetit ? "❌ <span style='color:var(--danger);'>ALERTE GÉOMÉTRIQUE : Espace insuffisant pour la transition.</span>" : "✔ <span style='color:var(--primary);'>La surface géométrique brute est tout à fait compatible.</span>"}
-            </div>
-        `;
-                /* reprise automatique du plus grand bloc libre mesuré par l'assistant de remaniement */
-        const libre = (lirePartage().ville || {}).espaceLibre;
-        if (libre && libre.rectW > 0 && libre.rectH > 0) {
-            const bl = document.createElement("button");
-            bl.className = "btn";
-            bl.style.cssText = "margin-top:10px";
-            bl.textContent = `📡 Utiliser le plus grand bloc libre de ma cité (${libre.rectW}×${libre.rectH})`;
-            bl.onclick = () => { d.espaceLarg = libre.rectW; d.espaceHaut = libre.rectH; saveState(); render(); };
-            container.append(bl);
+        const actuel = empriseEnsembleActuel(d);
+        const suivant = BATIMENTS_PRINCIPAUX_N1[d.chapitre];
+        let casesLibres = null;
+        try {
+            const tableau = JSON.parse(localStorage.getItem("elvenar_shared_dashboard") || "{}");
+            if (Number.isFinite(Number(tableau.freeSpaces))) casesLibres = Number(tableau.freeSpaces);
+        } catch (e) {}
+
+        if (!suivant) {
+            container.innerHTML = `
+                <div class="action-box">
+                    <b>📐 Place pour le bâtiment principal du prochain chapitre</b><br>
+                    Les dimensions du bâtiment principal au niveau 1 pour le passage suivant ne sont pas encore renseignées dans cet assistant.
+                </div>`;
+            return container;
         }
+
+        if (actuel === null || casesLibres === null) {
+            container.innerHTML = `
+                <div class="action-box">
+                    <b>📐 Place pour le bâtiment principal du prochain chapitre</b><br>
+                    ${actuel === null ? "Les bâtiments de l'ensemble actuel ne sont pas encore renseignés ici." : ""}
+                    ${casesLibres === null ? "Les cases libres de la cité ne sont pas disponibles : ouvrez Remaniement pour actualiser la cité connectée." : ""}
+                </div>`;
+            return container;
+        }
+
+        const necessaires = suivant.largeur * suivant.hauteur;
+        const disponibles = actuel + casesLibres;
+        const reste = disponibles - necessaires;
+        const assez = reste >= 0;
+        const f = n => Number(n).toLocaleString("fr-FR");
+        container.innerHTML = `
+            <div class="action-box ${assez ? "transition-box" : "alerte-box"}">
+                <b>📐 Place pour le bâtiment principal du prochain chapitre</b><br>
+                ${f(actuel)} cases libérées par l'ensemble actuel + ${f(casesLibres)} cases libres dans la cité = <b>${f(disponibles)} cases disponibles</b>.<br>
+                ${suivant.nom} au niveau 1 : ${suivant.largeur} × ${suivant.hauteur} = <b>${f(necessaires)} cases nécessaires</b>.<br><br>
+                ${assez
+                    ? '<b style="color:#7bc59d">🟢 Place suffisante : le bâtiment principal peut être posé.</b><br>Il restera ' + f(reste) + ' cases.'
+                    : '<b style="color:var(--danger)">🔴 Place insuffisante : il manque ' + f(Math.abs(reste)) + ' cases.</b>'}
+            </div>`;
         return container;
     }
 
