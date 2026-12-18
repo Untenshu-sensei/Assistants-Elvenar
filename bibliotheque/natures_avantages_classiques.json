@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "titre": "Natures des productions, apports et avantages — bâtiments classiques",
-  "description": "Natures relevées à partir des colonnes Benefits / Production / Provided / Training Speed / Unlocked Slots / Ranking Points d’Elvenar Tools. Les fiches non marquées releve restent à vérifier individuellement. Aucun chiffre ni durée n’est conservé.",
+  "description": "Référentiel des natures d'avantages des bâtiments classiques. Les natures ne sont considérées comme vérifiées que lorsqu'elles sont relevées dans les cellules propres au bâtiment et au niveau ; les rubriques non relevées restent explicitement à compléter.",
   "source": "Elvenar Tools — rubriques Benefits / Provided / Production, croisées avec le catalogue classique iDavis/Volker2014.",
-  "regle": "La rubrique et ses sous-colonnes sont conservées telles qu'elles apparaissent dans Elvenar Tools. Les natures réelles (ex. population, culture, ressource ou unité) doivent être relevées dans chaque ligne du tableau ; ne pas remplacer « Fourni » ou « Production » par une nature supposée. Les quantités et durées sont exclues.",
+  "regle": "Conserver le titre de chaque colonne d'avantages et les natures réellement visibles dans ses cellules pour chaque bâtiment et niveau. Exclure les quantités, durées, coûts et cellules vides (« - »). Ne jamais déduire une nature à partir du seul type de bâtiment.",
   "nombre_fiches": 1096,
   "fiches": {
     "H_Elves_Townhall_1": {
@@ -2123,10 +2123,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Elves_Barracks_2": {
       "nom_fr": "Caserne",
@@ -2136,10 +2141,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Elves_Barracks_3": {
       "nom_fr": "Caserne",
@@ -2149,10 +2159,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Elves_Barracks_4": {
       "nom_fr": "Caserne",
@@ -2162,10 +2177,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Elves_Barracks_5": {
       "nom_fr": "Caserne",
@@ -2175,10 +2195,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Elves_Barracks_6": {
       "nom_fr": "Caserne",
@@ -2188,10 +2213,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Elves_Barracks_7": {
       "nom_fr": "Caserne",
@@ -2201,10 +2231,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Elves_Barracks_8": {
       "nom_fr": "Caserne",
@@ -2214,10 +2249,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Elves_Barracks_9": {
       "nom_fr": "Caserne",
@@ -2227,10 +2267,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Elves_Barracks_10": {
       "nom_fr": "Caserne",
@@ -2240,10 +2285,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Elves_Barracks_11": {
       "nom_fr": "Caserne",
@@ -2253,10 +2303,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Elves_Barracks_12": {
       "nom_fr": "Caserne",
@@ -2266,10 +2321,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Elves_Barracks_13": {
       "nom_fr": "Caserne",
@@ -2279,10 +2339,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Elves_Barracks_14": {
       "nom_fr": "Caserne",
@@ -2292,10 +2357,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Elves_Barracks_15": {
       "nom_fr": "Caserne",
@@ -2305,10 +2375,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Elves_Barracks_16": {
       "nom_fr": "Caserne",
@@ -2318,10 +2393,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Elves_Barracks_17": {
       "nom_fr": "Caserne",
@@ -2331,10 +2411,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Elves_Barracks_18": {
       "nom_fr": "Caserne",
@@ -2344,10 +2429,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Elves_Barracks_19": {
       "nom_fr": "Caserne",
@@ -2357,10 +2447,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Elves_Barracks_20": {
       "nom_fr": "Caserne",
@@ -2370,10 +2465,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Elves_Barracks_21": {
       "nom_fr": "Caserne",
@@ -2383,10 +2483,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Elves_Barracks_22": {
       "nom_fr": "Caserne",
@@ -2396,10 +2501,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Elves_Barracks_23": {
       "nom_fr": "Caserne",
@@ -2409,10 +2519,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Elves_Barracks_24": {
       "nom_fr": "Caserne",
@@ -2422,10 +2537,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Elves_Barracks_25": {
       "nom_fr": "Caserne",
@@ -2435,10 +2555,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Elves_Barracks_26": {
       "nom_fr": "Caserne",
@@ -2448,10 +2573,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Elves_Barracks_27": {
       "nom_fr": "Caserne",
@@ -2461,10 +2591,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Elves_Barracks_28": {
       "nom_fr": "Caserne",
@@ -2474,10 +2609,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Elves_Barracks_29": {
       "nom_fr": "Caserne",
@@ -2487,10 +2627,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Elves_Barracks_30": {
       "nom_fr": "Caserne",
@@ -2500,10 +2645,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Elves_Barracks_31": {
       "nom_fr": "Caserne",
@@ -2513,10 +2663,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Elves_Barracks_32": {
       "nom_fr": "Caserne",
@@ -2526,10 +2681,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Elves_Barracks_33": {
       "nom_fr": "Caserne",
@@ -2539,10 +2699,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "O_Elves_Armory_1": {
       "nom_fr": "Armurerie",
@@ -6640,7 +6805,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_2": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6649,7 +6816,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_3": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6658,7 +6827,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_4": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6667,7 +6838,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_5": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6676,7 +6849,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_6": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6685,7 +6860,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_7": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6694,7 +6871,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_8": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6703,7 +6882,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_9": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6712,7 +6893,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_10": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6721,7 +6904,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_11": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6730,7 +6915,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_12": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6739,7 +6926,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_13": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6748,7 +6937,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_14": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6757,7 +6948,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_15": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6766,7 +6959,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_16": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6775,7 +6970,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_17": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6784,7 +6981,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_18": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6793,7 +6992,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_19": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6802,7 +7003,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_20": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6811,7 +7014,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_21": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6820,7 +7025,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_22": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6829,7 +7036,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_23": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6838,7 +7047,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_24": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6847,7 +7058,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_25": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6856,7 +7069,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_26": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6865,7 +7080,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_27": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6874,7 +7091,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_28": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6883,7 +7102,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_29": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6892,7 +7113,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_30": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6901,7 +7124,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_1": {
       "nom_fr": "Phare de cristal",
@@ -6910,7 +7135,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_2": {
       "nom_fr": "Phare de cristal",
@@ -6919,7 +7146,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_3": {
       "nom_fr": "Phare de cristal",
@@ -6928,7 +7157,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_4": {
       "nom_fr": "Phare de cristal",
@@ -6937,7 +7168,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_5": {
       "nom_fr": "Phare de cristal",
@@ -6946,7 +7179,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_6": {
       "nom_fr": "Phare de cristal",
@@ -6955,7 +7190,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_7": {
       "nom_fr": "Phare de cristal",
@@ -6964,7 +7201,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_8": {
       "nom_fr": "Phare de cristal",
@@ -6973,7 +7212,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_9": {
       "nom_fr": "Phare de cristal",
@@ -6982,7 +7223,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_10": {
       "nom_fr": "Phare de cristal",
@@ -6991,7 +7234,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_11": {
       "nom_fr": "Phare de cristal",
@@ -7000,7 +7245,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_12": {
       "nom_fr": "Phare de cristal",
@@ -7009,7 +7256,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_13": {
       "nom_fr": "Phare de cristal",
@@ -7018,7 +7267,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_14": {
       "nom_fr": "Phare de cristal",
@@ -7027,7 +7278,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_15": {
       "nom_fr": "Phare de cristal",
@@ -7036,7 +7289,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_16": {
       "nom_fr": "Phare de cristal",
@@ -7045,7 +7300,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_17": {
       "nom_fr": "Phare de cristal",
@@ -7054,7 +7311,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_18": {
       "nom_fr": "Phare de cristal",
@@ -7063,7 +7322,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_19": {
       "nom_fr": "Phare de cristal",
@@ -7072,7 +7333,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_20": {
       "nom_fr": "Phare de cristal",
@@ -7081,7 +7344,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_21": {
       "nom_fr": "Phare de cristal",
@@ -7090,7 +7355,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_22": {
       "nom_fr": "Phare de cristal",
@@ -7099,7 +7366,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_23": {
       "nom_fr": "Phare de cristal",
@@ -7108,7 +7377,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_24": {
       "nom_fr": "Phare de cristal",
@@ -7117,7 +7388,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_25": {
       "nom_fr": "Phare de cristal",
@@ -7126,7 +7399,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_26": {
       "nom_fr": "Phare de cristal",
@@ -7135,7 +7410,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_27": {
       "nom_fr": "Phare de cristal",
@@ -7144,7 +7421,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_28": {
       "nom_fr": "Phare de cristal",
@@ -7153,7 +7432,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_29": {
       "nom_fr": "Phare de cristal",
@@ -7162,7 +7443,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_30": {
       "nom_fr": "Phare de cristal",
@@ -7171,7 +7454,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "H_Humans_Townhall_1": {
       "nom_fr": "Hôtel de ville",
@@ -9290,10 +9575,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Humans_Barracks_2": {
       "nom_fr": "Caserne",
@@ -9303,10 +9593,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Humans_Barracks_3": {
       "nom_fr": "Caserne",
@@ -9316,10 +9611,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Humans_Barracks_4": {
       "nom_fr": "Caserne",
@@ -9329,10 +9629,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Humans_Barracks_5": {
       "nom_fr": "Caserne",
@@ -9342,10 +9647,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Humans_Barracks_6": {
       "nom_fr": "Caserne",
@@ -9355,10 +9665,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Humans_Barracks_7": {
       "nom_fr": "Caserne",
@@ -9368,10 +9683,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Humans_Barracks_8": {
       "nom_fr": "Caserne",
@@ -9381,10 +9701,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Humans_Barracks_9": {
       "nom_fr": "Caserne",
@@ -9394,10 +9719,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Humans_Barracks_10": {
       "nom_fr": "Caserne",
@@ -9407,10 +9737,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Humans_Barracks_11": {
       "nom_fr": "Caserne",
@@ -9420,10 +9755,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Humans_Barracks_12": {
       "nom_fr": "Caserne",
@@ -9433,10 +9773,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Humans_Barracks_13": {
       "nom_fr": "Caserne",
@@ -9446,10 +9791,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Humans_Barracks_14": {
       "nom_fr": "Caserne",
@@ -9459,10 +9809,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Humans_Barracks_15": {
       "nom_fr": "Caserne",
@@ -9472,10 +9827,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Humans_Barracks_16": {
       "nom_fr": "Caserne",
@@ -9485,10 +9845,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Humans_Barracks_17": {
       "nom_fr": "Caserne",
@@ -9498,10 +9863,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Humans_Barracks_18": {
       "nom_fr": "Caserne",
@@ -9511,10 +9881,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Humans_Barracks_19": {
       "nom_fr": "Caserne",
@@ -9524,10 +9899,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Humans_Barracks_20": {
       "nom_fr": "Caserne",
@@ -9537,10 +9917,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Humans_Barracks_21": {
       "nom_fr": "Caserne",
@@ -9550,10 +9935,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Humans_Barracks_22": {
       "nom_fr": "Caserne",
@@ -9563,10 +9953,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Humans_Barracks_23": {
       "nom_fr": "Caserne",
@@ -9576,10 +9971,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Humans_Barracks_24": {
       "nom_fr": "Caserne",
@@ -9589,10 +9989,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Humans_Barracks_25": {
       "nom_fr": "Caserne",
@@ -9602,10 +10007,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Humans_Barracks_26": {
       "nom_fr": "Caserne",
@@ -9615,10 +10025,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Humans_Barracks_27": {
       "nom_fr": "Caserne",
@@ -9628,10 +10043,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Humans_Barracks_28": {
       "nom_fr": "Caserne",
@@ -9641,10 +10061,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Humans_Barracks_29": {
       "nom_fr": "Caserne",
@@ -9654,10 +10079,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Humans_Barracks_30": {
       "nom_fr": "Caserne",
@@ -9667,10 +10097,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Humans_Barracks_31": {
       "nom_fr": "Caserne",
@@ -9680,10 +10115,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Humans_Barracks_32": {
       "nom_fr": "Caserne",
@@ -9693,10 +10133,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "M_Humans_Barracks_33": {
       "nom_fr": "Caserne",
@@ -9706,10 +10151,15 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Emplacements débloqués",
         "Points de classement"
       ],
-      "releve": "colonnes_avantages_elvenar_tools"
+      "releve": "verifie_elvenar_tools_barracks",
+      "colonnes_avantages": {
+        "Fourni": [],
+        "Points de classement": [
+          "Points de classement"
+        ]
+      }
     },
     "O_Humans_Armory_1": {
       "nom_fr": "Armurerie",
@@ -13807,7 +14257,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_2": {
       "nom_fr": "Sanctuaire",
@@ -13816,7 +14268,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_3": {
       "nom_fr": "Sanctuaire",
@@ -13825,7 +14279,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_4": {
       "nom_fr": "Sanctuaire",
@@ -13834,7 +14290,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_5": {
       "nom_fr": "Sanctuaire",
@@ -13843,7 +14301,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_6": {
       "nom_fr": "Sanctuaire",
@@ -13852,7 +14312,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_7": {
       "nom_fr": "Sanctuaire",
@@ -13861,7 +14323,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_8": {
       "nom_fr": "Sanctuaire",
@@ -13870,7 +14334,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_9": {
       "nom_fr": "Sanctuaire",
@@ -13879,7 +14345,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_10": {
       "nom_fr": "Sanctuaire",
@@ -13888,7 +14356,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_11": {
       "nom_fr": "Sanctuaire",
@@ -13897,7 +14367,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_12": {
       "nom_fr": "Sanctuaire",
@@ -13906,7 +14378,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_13": {
       "nom_fr": "Sanctuaire",
@@ -13915,7 +14389,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_14": {
       "nom_fr": "Sanctuaire",
@@ -13924,7 +14400,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_15": {
       "nom_fr": "Sanctuaire",
@@ -13933,7 +14411,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_16": {
       "nom_fr": "Sanctuaire",
@@ -13942,7 +14422,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_17": {
       "nom_fr": "Sanctuaire",
@@ -13951,7 +14433,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_18": {
       "nom_fr": "Sanctuaire",
@@ -13960,7 +14444,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_19": {
       "nom_fr": "Sanctuaire",
@@ -13969,7 +14455,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_20": {
       "nom_fr": "Sanctuaire",
@@ -13978,7 +14466,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_21": {
       "nom_fr": "Sanctuaire",
@@ -13987,7 +14477,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_22": {
       "nom_fr": "Sanctuaire",
@@ -13996,7 +14488,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_23": {
       "nom_fr": "Sanctuaire",
@@ -14005,7 +14499,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_24": {
       "nom_fr": "Sanctuaire",
@@ -14014,7 +14510,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_25": {
       "nom_fr": "Sanctuaire",
@@ -14023,7 +14521,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_26": {
       "nom_fr": "Sanctuaire",
@@ -14032,7 +14532,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_27": {
       "nom_fr": "Sanctuaire",
@@ -14041,7 +14543,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_28": {
       "nom_fr": "Sanctuaire",
@@ -14050,7 +14554,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_29": {
       "nom_fr": "Sanctuaire",
@@ -14059,7 +14565,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_30": {
       "nom_fr": "Sanctuaire",
@@ -14068,7 +14576,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_1": {
       "nom_fr": "Grand clocher",
@@ -14077,7 +14587,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_2": {
       "nom_fr": "Grand clocher",
@@ -14086,7 +14598,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_3": {
       "nom_fr": "Grand clocher",
@@ -14095,7 +14609,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_4": {
       "nom_fr": "Grand clocher",
@@ -14104,7 +14620,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_5": {
       "nom_fr": "Grand clocher",
@@ -14113,7 +14631,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_6": {
       "nom_fr": "Grand clocher",
@@ -14122,7 +14642,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_7": {
       "nom_fr": "Grand clocher",
@@ -14131,7 +14653,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_8": {
       "nom_fr": "Grand clocher",
@@ -14140,7 +14664,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_9": {
       "nom_fr": "Grand clocher",
@@ -14149,7 +14675,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_10": {
       "nom_fr": "Grand clocher",
@@ -14158,7 +14686,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_11": {
       "nom_fr": "Grand clocher",
@@ -14167,7 +14697,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_12": {
       "nom_fr": "Grand clocher",
@@ -14176,7 +14708,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_13": {
       "nom_fr": "Grand clocher",
@@ -14185,7 +14719,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_14": {
       "nom_fr": "Grand clocher",
@@ -14194,7 +14730,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_15": {
       "nom_fr": "Grand clocher",
@@ -14203,7 +14741,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_16": {
       "nom_fr": "Grand clocher",
@@ -14212,7 +14752,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_17": {
       "nom_fr": "Grand clocher",
@@ -14221,7 +14763,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_18": {
       "nom_fr": "Grand clocher",
@@ -14230,7 +14774,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_19": {
       "nom_fr": "Grand clocher",
@@ -14239,7 +14785,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_20": {
       "nom_fr": "Grand clocher",
@@ -14248,7 +14796,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_21": {
       "nom_fr": "Grand clocher",
@@ -14257,7 +14807,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_22": {
       "nom_fr": "Grand clocher",
@@ -14266,7 +14818,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_23": {
       "nom_fr": "Grand clocher",
@@ -14275,7 +14829,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_24": {
       "nom_fr": "Grand clocher",
@@ -14284,7 +14840,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_25": {
       "nom_fr": "Grand clocher",
@@ -14293,7 +14851,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_26": {
       "nom_fr": "Grand clocher",
@@ -14302,7 +14862,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_27": {
       "nom_fr": "Grand clocher",
@@ -14311,7 +14873,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_28": {
       "nom_fr": "Grand clocher",
@@ -14320,7 +14884,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_29": {
       "nom_fr": "Grand clocher",
@@ -14329,7 +14895,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_30": {
       "nom_fr": "Grand clocher",
@@ -14338,17 +14906,15 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": []
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     }
   },
   "statistiques_releve": {
-    "main_building": 66,
-    "residential": 66,
-    "production": 66,
-    "goods": 486,
-    "street": 26,
-    "culture": 50,
-    "military": 66
+    "casernes_verifiees": 66,
+    "merveilles_a_relever": 120,
+    "autres_fiches_a_controler": 910
   },
   "structure_colonnes_avantages": {
     "salle_principale": [
