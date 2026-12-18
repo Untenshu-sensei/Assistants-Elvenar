@@ -1126,9 +1126,9 @@ function drawNameInBox(b,sx,sy,sw,sh){
  lines.forEach((ln,i)=>ctx.fillText(ln,sx+pad,sy+pad+(fs+1)*(i+1)-1));
  const used=lines.length*(fs+1)+pad;
  let niveauMontre=false;
- if(b.level&&fs>=8&&sh-used>=fs+2){ctx.font=Math.max(6,fs-1)+'px sans-serif';ctx.fillStyle='rgba(0,0,0,0.6)';ctx.fillText('Niv. '+b.level,sx+pad,sy+sh-3);niveauMontre=true}
+ if(b.level&&sh>=8){ctx.font='bold 7px sans-serif';ctx.textAlign='right';ctx.textBaseline='bottom';ctx.lineWidth=2;ctx.strokeStyle='rgba(255,255,255,0.9)';ctx.strokeText('N'+b.level,sx+sw-2,sy+sh-2);ctx.fillStyle='rgba(0,0,0,0.9)';ctx.fillText('N'+b.level,sx+sw-2,sy+sh-2);niveauMontre=true}
  /* pas assez de place pour « Niv. N » : le niveau reste toujours visible sous forme de petit numéro dans le coin */
- if(b.level&&!niveauMontre){ctx.font='bold 9px sans-serif';ctx.textAlign='right';ctx.fillStyle='rgba(0,0,0,0.75)';ctx.fillText(String(b.level),sx+sw-2,sy+sh-2)}
+ if(b.level&&!niveauMontre&&sw>=5&&sh>=5){ctx.font='bold 7px sans-serif';ctx.textAlign='right';ctx.textBaseline='bottom';ctx.lineWidth=2;ctx.strokeStyle='rgba(255,255,255,0.9)';ctx.strokeText('N'+b.level,sx+sw-2,sy+sh-2);ctx.fillStyle='rgba(0,0,0,0.9)';ctx.fillText('N'+b.level,sx+sw-2,sy+sh-2)}
  ctx.restore();
 }
 function draw(){
@@ -1175,7 +1175,7 @@ function draw(){
   if(b.locked&&sw>=14){ctx.fillStyle='#fff';ctx.font='11px sans-serif';ctx.fillText('🔒',sx+2,sy+12)}
   if(showFree&&sw>=10&&sh>=10&&noRoadNeeded(b))drawFreeMark(sx,sy,sw,sh);
   if(!b.isRoad){
-   if(showLabels && sw>=20 && sh>=14){
+   if(showLabels && sw>=8 && sh>=8){
     drawNameInBox(b,sx,sy,sw,sh);
    }
    else if(sw>=12 && sh>=10){
