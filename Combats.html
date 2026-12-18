@@ -31,6 +31,8 @@ button.s{background:#0002;color:var(--t)}
 .vF{background:#2e7d32}.vS{background:#f9a825;color:#111}.vR{background:#c62828}.vN{background:#5c5248}
 .hc{--bg:#000;--c:#111;--t:#fff;--a:#ffd24a;--m:#e0e0e0;--p:#fff}
 .card.suivi{padding:8px 10px;margin:7px 0}\n.suivi p{margin:4px 0}\n.suivi .row{gap:4px}\n.sugg{background:var(--p);color:#1d1d1f;border-left:4px solid var(--a);border-radius:8px;padding:8px 10px;margin:10px 0;font-size:.92em}
+.suivi h2{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.suivi .taux{font-size:.85em;white-space:nowrap}
 .wrap{overflow-x:auto}
 .tbl{width:100%;border-collapse:collapse;font-size:.9em;margin-top:6px}
 .tbl th,.tbl td{padding:5px 6px;border-bottom:1px solid #0001;text-align:left;vertical-align:top}
@@ -911,7 +913,8 @@ function carteTransfert(){
 }
 
 function carteSuivi(){
-  var st=el("div",{cls:"card suivi"},el("h2",{},"5 · Bilan de mes combats"));
+  var titre=el("h2",{title:"Pourcentage calculé à partir de vos combats enregistrés et de vos victoires."},"5 · Bilan de mes combats");
+  var st=el("div",{cls:"card suivi"},titre);
   if(!S.suivi){
     var oui=el("button",{},"Oui, garder mes résultats");
     var non=el("button",{cls:"s"},"Non, ne rien enregistrer");
@@ -946,6 +949,7 @@ function carteSuivi(){
   var total=S.res.length;
   var vic=S.res.filter(function(x){return x.r==="Victoire";}).length;
   var def=S.res.filter(function(x){return x.r==="Défaite";}).length;
+  if(total) titre.append(el("span",{cls:"taux"},((vic/total)*100).toFixed(1).replace(".",",")+" % de victoires"));
   var nb={F:0,S:0,R:0};
   S.res.forEach(function(x){if(nb[x.v]!==undefined) nb[x.v]++;});
   st.append(el("p",{cls:"m"},
