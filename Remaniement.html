@@ -2809,23 +2809,14 @@ function norm(s){
  return " "+String(s||"").toLowerCase().normalize("NFD")
   .replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim()+" ";
 }
-/* un objet du stock est « artefact » si son nom le dit ou si sa fiche a une Cible */
+/* Les artefacts sont identifiés par leur nom; leur bâtiment est renseigné dans Stock. */
 function estArtefact(o){
- return /artefact/i.test(String(o.nom||"")) || !!String(o.cible||"").trim();
+ return /artefact/i.test(String(o.nom||""));
 }
-/* correspondance bâtiment ↔ artefact : l'un contient l'autre (4 lettres min) */
+/* Aucun rapprochement approximatif : seul le bâtiment explicitement choisi déclenche l'alerte. */
 function correspond(bat,a){
- var nb=norm(bat.nom).trim(), na=norm((a.nom||"")+" "+(a.cible||"")+" "+(a.desc||"")).trim();
- if(nb.length<4) return false;
- if(na.indexOf(nb)>=0) return true;
- if(nb.indexOf(norm(a.nom||"").trim())>=0 && norm(a.nom||"").trim().length>=4) return true;
- /* tous les mots significatifs du bâtiment présents dans l'artefact (au moins 2 mots) */
- var mots=nb.split(" ").filter(function(m){return m.length>=3;});
- if(mots.length>=2){
-  var tout=mots.every(function(m){return na.indexOf(m)>=0;});
-  if(tout) return true;
- }
- return false;
+ var nb=norm(bat.nom).trim(), na=norm(a.batimentConcerne||"").trim();
+ return !!nb && !!na && nb===na;
 }
 function alertes(){
  var ex={};try{ex=JSON.parse(localStorage.getItem(CLE)||"{}")||{}}catch(e){ex={}}
@@ -2860,9 +2851,9 @@ function afficher(){
   var p=document.createElement('div');
   var art=m.art;
   var txt='« '+(art.nom||'Artefact')+' »';
-  if(art.cible) txt+=' (cible : '+art.cible+')';
+  txt+=' — bâtiment concerné : '+(art.batimentConcerne||m.bat.nom);
   txt+=' — stock : '+(art.stock|0);
-  txt+=' → correspond au bâtiment posé « '+m.bat.nom+' »';
+  txt+=' → bâtiment posé dans votre cité';
   if(m.bat.niveau){
     txt+=' (niveau '+m.bat.niveau;
     if((m.bat.nb|0)>1) txt+=', '+(m.bat.nb|0)+' exemplaires';
