@@ -612,7 +612,7 @@ function dessinerDetail(){
   if(o.stock>=etat.suf)d.appendChild(el("div","conseil","✔ Stock suffisant ("+o.stock+") : inutile d'en produire ou d'en gagner davantage."));
   else if(o.stock<etat.bas)d.appendChild(el("div","conseil","⚠ Stock bas ("+o.stock+") : pensez à en produire si l'Artisanat le permet."));
  }
- d.appendChild(blocFiche(o));
+ if(!estArtefactStock(o))d.appendChild(blocFiche(o));
  var rl=el("label",null,"Désenchanter rapporte : ");rl.style.display="block";rl.style.marginTop=".6rem";
  var ri=el("input");ri.type="text";ri.value=o.retour||"";ri.placeholder="à noter d'après le jeu (ex. 3 fragments…)";ri.style.width="min(24rem,100%)";ri.addEventListener("change",function(){o.retour=ri.value.trim();sauver();msg("✔ Noté.")});rl.appendChild(ri);d.appendChild(rl);
  var act=el("div","ligne");act.style.marginTop=".6rem";
