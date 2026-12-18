@@ -1439,39 +1439,6 @@
         }
     }
 
-    const COFFRE_BATIMENTS = [
-["Jardin lumineux",5,3,12,["culture","population"],[[18600,18600],[15700,15700],[12900,12900],[10600,10600],[9000,9000],[7800,7800],[6500,6500],[5400,5400],[4400,4400]]],
-["Char floral",3,3,12,["culture"],[[32000],[27000],[22000],[18200],[15400],[13300],[11100],[9200],[7600]]],
-["Char elfe",3,5,12,["culture","population"],[[21000,16000],[17900,13400],[14800,11100],[12200,9100],[10300,7700],[8900,6700],[7400,5500],[6200,4600],[5100,3800]]],
-["Sirène dans un coquillage",3,3,12,["culture","population"],[[15900,7900],[13000,6700],[11000,5500],[9000,4500],[7600,3800],[6600,3300],[5500,2700],[4600,2300],[3800,1890]]],
-["Plus petite pièce",1,1,12,["culture"],[[3700],[3100],[2600],[2100],[1800],[1550],[1290],[1080],[890]]],
-["Caverne aux noix florissante",2,3,12,["culture","(2e valeur, titre manquant)"],[[6600,12700],[5500,10200],[4600,8100],[3800,6500],[3200,5300],[2700,5200],[2300,5000],[1900,4400],[1570,3300]]],
-["Ballon du dragon",3,3,24,["culture"],[[33000],[27000],[23000],[18600],[15700],[13600],[11300],[9400],[7800]]],
-["Observatoire",2,2,24,["culture"],[[14200],[12000],[6900],[5900],[4900],[4100],[3400],[2800],[2300]]],
-["Matriarche dragon",3,4,24,["culture","population"],[[17900,13400],[15000,11300],[12400,9300],[10200,7600],[8600,6500],[7400,5600],[6200,4700],[5200,3900],[4300,3200]]],
-["Falaise des palourdes",2,4,24,["culture","(2e valeur, titre manquant)"],[[8500,2700],[7100,2400],[5900,2100],[4800,1770],[4100,1690],[3500,1640],[2900,1590],[2400,1520],[2000,1360]]]
-];
-function createCoffreContent(){
- const box=document.createElement("div"),row=document.createElement("div");
- row.style.cssText="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:10px";
- const pl=document.createElement("select"),rr=document.createElement("select");
- for(let i=1;i<=9;i++){const o=document.createElement("option");o.value=String(i-1);o.textContent="Palier "+i+(i===1?" (le plus haut)":"");pl.append(o)}
- [["0","Culture"],["1","Population"]].forEach(x=>{const o=document.createElement("option");o.value=x[0];o.textContent=x[1];rr.append(o)});
- const zone=document.createElement("div");zone.style.overflowX="auto";
- const note=document.createElement("p");note.className="subtitle";
- note.textContent="Valeurs du classeur, ramenées à 24 h (les bâtiments en « /12h » comptent ×2). Palier 1 = ligne du haut du tableau. Pour le gain de place, regardez la dernière colonne : production par case occupée. Caverne aux noix et Falaise des palourdes ont une 2e valeur sans titre dans le classeur : elles ne sont classées qu’en culture.";
- function dessiner(){
-  const p=Number(pl.value),k=Number(rr.value);
-  const rows=COFFRE_BATIMENTS.filter(b=>b[4][k]&&!b[4][k].startsWith("(")).map(b=>{const v=b[5][p][k]*24/b[3],c=b[1]*b[2];return{n:b[0],s:b[1]+"×"+b[2],v,pc:v/c}}).sort((a,b)=>b.pc-a.pc);
-  const table=document.createElement("table");table.style.cssText="width:100%;border-collapse:collapse";
-  const head=document.createElement("tr");["#","Bâtiment","Taille","Par 24 h","Par case et par 24 h"].forEach(x=>{const th=document.createElement("th");th.textContent=x;head.append(th)});table.append(head);
-  rows.forEach((r,i)=>{const tr=document.createElement("tr");[String(i+1),r.n,r.s,Math.round(r.v).toLocaleString("fr-FR"),Math.round(r.pc).toLocaleString("fr-FR")].forEach((v,j)=>{const td=document.createElement("td");td.textContent=v;if(j===4)td.style.fontWeight="700";tr.append(td)});table.append(tr)});
-  zone.replaceChildren(table);
- }
- row.append(document.createTextNode("Palier : "),pl,document.createTextNode("Ressource : "),rr);pl.onchange=dessiner;rr.onchange=dessiner;
- box.append(row,zone,note);dessiner();return box;
-}
-
     function render() {
         synchroniserVille();
         const app = document.getElementById("app");
@@ -1510,12 +1477,6 @@ function createCoffreContent(){
                 "🧪 Suivi des Recherches", 
                 "Coche les technologies validées de l'ère en cours et déclenche l'audit officiel avant le saut vers le chapitre suivant.",
                 createTechContent
-            ),
-            createCardWrapper(
-                "coffre",
-                "🎁 Récompenses du coffre mystique",
-                "Compare les récompenses selon le palier et la ressource, avec leur production par case occupée.",
-                createCoffreContent
             ),
             createCardWrapper(
                 "merveilles", 
