@@ -243,7 +243,7 @@ const listBox=document.getElementById('list');
 const tooltip=document.getElementById('tooltip');
 // Bibliothèque de référence : chargée une fois, puis conservée localement pour les utilisations suivantes.
 let BIBLIOTHEQUE = new Map();
-const BIBLIOTHEQUE_URLS = ['bibliotheque_batiments.json','bibliotheque/correspondances_multilingues.json','bibliotheque/referentiel_classique_fr.json'];
+const BIBLIOTHEQUE_URLS = ['bibliotheque_batiments.json','bibliotheque/donnees_niveaux_idavis_1.json','bibliotheque/donnees_niveaux_idavis_2.json','bibliotheque/donnees_niveaux_idavis_3.json','bibliotheque/donnees_niveaux_idavis_4.json','bibliotheque/catalogue_batiments_classiques.json'];
 const BIBLIOTHEQUE_PROMESSE = (async()=>{
  for(const url of BIBLIOTHEQUE_URLS){
   try{
@@ -278,31 +278,57 @@ function dureeFr(sec){
 function detailsSurvol(b){
  const f=BIBLIOTHEQUE.get(String(b.entityId));if(!f)return '';
  const lignes=[];
+ const ajouter=(s)=>{if(s&&!lignes.includes(s))lignes.push(s)};
+ const fmt=(n)=>Number.isInteger(n)?String(n):String(Number(n.toFixed(2)));
  const effets=f.effets_pose||[];
- if(f.details_bonus){const v=typeof f.details_bonus==='string'?f.details_bonus:JSON.stringify(f.details_bonus);if(v&&v!=='{}'&&v!=='[]')lignes.push('Bénéfice : '+v)}
- if(effets.length){
-  const vus=new Set();
-  for(const x of effets){const k=x.produit+'|'+x.valeur;if(!vus.has(k)){vus.add(k);lignes.push(texteRessource(x.produit)+' : '+x.valeur+' (bénéfice)')}}
+ for(const x of effets){if(Number(x.valeur)>0)ajouter(texteRessource(x.produit)+' : '+fmt(x.valeur)+' (avantage)')}
+ const bonus=f.details_bonus||{};
+ if(bonus.ensemble&&Array.isArray(bonus.ensemble.bonuses)){
+  const items=bonus.ensemble.bonuses.map(x=>{
+   const cible=x.type==='self'?'bâtiment':texteRessource(x.type);
+   const val=x.factor!==undefined?'×'+fmt(x.factor):(x.value!==undefined?fmt(x.value):'');
+   return (x.adjacencyCount||1)+' voisin(s) : '+cible+' '+val;
+  });
+  ajouter('Bonus d’ensemble : '+items.join(' ; '));
  }
+ if(bonus.temporaire){
+  const t=bonus.temporaire,stage=Number(b.stage)||1;
+  const valeur=t.values&&t.values[String(stage)];
+  const duree=t.duration?dureeFr(t.duration):'';
+  ajouter('Effet temporaire'+(duree?' ('+duree+')':'')+(valeur!==undefined?' : '+fmt(valeur):''));
+ }
+ if(bonus.alimentation){
+  const a=bonus.alimentation,stage=Number(b.stage)||1,val=a.valuesStages&&a.valuesStages[String(stage)];
+  const duree=a.duration?dureeFr(a.duration):'';
+  const lib=a.iconId==='barrack_small_boosted'?'production des unités':a.iconId==='tournaments'?'temps de recharge du tournoi':a.iconId==='goods_all_small'?'marchandises': 'effet spécial';
+  ajouter('Bonus lié à l’alimentation : '+lib+(val!==undefined?' '+(Math.abs(val)<1?fmt(val*100)+' %':fmt(val)):'')+(duree?' pendant '+duree:''));
+ }
+ if(bonus.recompenses_aleatoires)ajouter('Bonus : récompenses aléatoires');
  const prods=f.productions||[];
  for(const p of prods){
-  if(p.produits){for(const [k,v] of Object.entries(p.produits)){if(Number(v)>0)lignes.push(texteRessource(k)+' : '+v+(p.duree_secondes?' / '+dureeFr(p.duree_secondes):''))}}
-  else if(Number(p.valeur)>0)lignes.push(texteRessource(p.produit||p.code||'Production')+' : '+p.valeur+(p.duree_secondes?' / '+dureeFr(p.duree_secondes):''));
+  if(p.produits){
+   for(const [k,v] of Object.entries(p.produits)){if(Number(v)>0)ajouter('Production : '+texteRessource(k)+' '+fmt(Number(v))+(p.duree_secondes?' / '+dureeFr(p.duree_secondes):''))}
+  }else if(Number(p.valeur)>0){
+   ajouter('Production : '+texteRessource(p.produit||p.code||'Production')+' '+fmt(Number(p.valeur))+(p.duree_secondes?' / '+dureeFr(p.duree_secondes):''));
+  }
  }
  const chap=f.chapitres;
  if(chap&&typeof chap==='object'){
   for(const [ch,levels] of Object.entries(chap)){
-   const stageEntries=(levels&&typeof levels==='object'&&!Object.prototype.hasOwnProperty.call(levels,'value'))?Object.entries(levels):[['',levels]];
+   if(!levels||typeof levels!=='object')continue;
+   const nested=Object.keys(levels).length>0&&Object.keys(levels).every(k=>/^\d+$/.test(k));
+   const stages=nested?Object.entries(levels):[['',levels]];
    const vals=[];
-   for(const [stage,obj] of stageEntries){
+   for(const [stage,obj] of stages){
     if(!obj||typeof obj!=='object')continue;
     for(const [k,v] of Object.entries(obj)){
-     if(!v||typeof v.value!=='number'||v.value<=0)continue;
-     if(k==='providedCulture'||k==='provided_population'||k==='population')vals.push(texteRessource(k)+' '+v.value);
-     else if(v.production_time)vals.push(texteRessource(k)+' '+v.value+(v.production_time?' / '+dureeFr(v.production_time):''));
+     if(!v||typeof v!=='object'||typeof v.value!=='number'||v.value<=0)continue;
+     const stageLabel=stage!==''?' (étape '+(Number(stage)+1)+')':'';
+     if(k==='providedCulture'||k==='provided_population'||k==='population')vals.push(texteRessource(k)+' '+fmt(v.value)+stageLabel);
+     else if(v.production_time)vals.push(texteRessource(k)+' '+fmt(v.value)+' / '+dureeFr(v.production_time)+stageLabel);
     }
    }
-   if(vals.length)lignes.push('Âge '+ch+' : '+vals.join(' · '));
+   if(vals.length)ajouter('Âge '+ch+' : '+vals.join(' · '));
   }
  }
  return lignes.length?'\n'+lignes.join('\n'):'';
