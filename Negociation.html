@@ -1268,7 +1268,7 @@ function afficherAlertesPhenix(banner){
     const partage=JSON.parse(localStorage.getItem("elvenar_assistants_partage_v1")||"{}");
     const objets=(partage.stock&&partage.stock.objets)||[];
     const batiments=(partage.ville&&partage.ville.batiments)||[];
-    const norm=s=>String(s||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+    const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
     const alertes=[];
     objets.forEach(o=>{
       if(!/artefact/i.test(String(o.nom||""))||(Number(o.stock)||0)<=0||!String(o.batimentConcerne||"").trim())return;
