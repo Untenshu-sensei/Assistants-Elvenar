@@ -306,32 +306,35 @@ function detailsSurvol(b){
  }
  if(bonus.recompenses_aleatoires)ajouter('Bonus : récompenses aléatoires');
  const prods=f.productions||[];
+ const nomsProductions=[];
  for(const p of prods){
   if(p.produits){
-   for(const [k,v] of Object.entries(p.produits)){if(Number(v)>0)ajouter('Production : '+texteRessource(k)+' '+fmt(Number(v))+(p.duree_secondes?' / '+dureeFr(p.duree_secondes):''))}
+   for(const [k,v] of Object.entries(p.produits)){if(Number(v)>0&&!nomsProductions.includes(texteRessource(k)))nomsProductions.push(texteRessource(k))}
   }else if(Number(p.valeur)>0){
-   ajouter('Production : '+texteRessource(p.produit||p.code||'Production')+' '+fmt(Number(p.valeur))+(p.duree_secondes?' / '+dureeFr(p.duree_secondes):''));
+   const nom=texteRessource(p.produit||p.code||'Production');
+   if(!nomsProductions.includes(nom))nomsProductions.push(nom);
   }
  }
  const chap=f.chapitres;
  if(chap&&typeof chap==='object'){
-  for(const [ch,levels] of Object.entries(chap)){
+  for(const levels of Object.values(chap)){
    if(!levels||typeof levels!=='object')continue;
-   const nested=Object.keys(levels).length>0&&Object.keys(levels).every(k=>/^\d+$/.test(k));
-   const stages=nested?Object.entries(levels):[['',levels]];
-   const vals=[];
-   for(const [stage,obj] of stages){
+   const nested=Object.keys(levels).length>0&&Object.keys(levels).every(k=>/^\\d+$/.test(k));
+   const stages=nested?Object.values(levels):[levels];
+   for(const obj of stages){
     if(!obj||typeof obj!=='object')continue;
     for(const [k,v] of Object.entries(obj)){
      if(!v||typeof v!=='object'||typeof v.value!=='number'||v.value<=0)continue;
-     const stageLabel=stage!==''?' (étape '+(Number(stage)+1)+')':'';
-     if(k==='providedCulture'||k==='provided_population'||k==='population')vals.push(texteRessource(k)+' '+fmt(v.value)+stageLabel);
-     else if(v.production_time)vals.push(texteRessource(k)+' '+fmt(v.value)+' / '+dureeFr(v.production_time)+stageLabel);
+     if(k==='providedCulture'||k==='provided_population'||k==='population')continue;
+     if(v.production_time){
+      const nom=texteRessource(k);
+      if(!nomsProductions.includes(nom))nomsProductions.push(nom);
+     }
     }
    }
-   if(vals.length)ajouter('Chapitre '+ch+' : '+vals.join(' · '));
   }
  }
+ if(nomsProductions.length)ajouter('Productions : '+nomsProductions.join(', '));
  return lignes.length?'\n'+lignes.join('\n'):'';
 }
 
