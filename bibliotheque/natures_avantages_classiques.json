@@ -3,7 +3,7 @@
   "titre": "Natures des productions, apports et avantages — bâtiments classiques",
   "description": "Natures relevées à partir des colonnes Benefits / Production / Provided / Training Speed / Unlocked Slots / Ranking Points d’Elvenar Tools. Les fiches non marquées releve restent à vérifier individuellement. Aucun chiffre ni durée n’est conservé.",
   "source": "Elvenar Tools — rubriques Benefits / Provided / Production, croisées avec le catalogue classique iDavis/Volker2014.",
-  "regle": "Chaque fiche marquée releve correspond à une catégorie d’avantage relevée dans la rubrique concernée. Les merveilles et bâtiments spéciaux restent à relever individuellement ; aucune nature générique ne doit être interprétée comme un effet confirmé.",
+  "regle": "La rubrique et ses sous-colonnes sont conservées telles qu'elles apparaissent dans Elvenar Tools. Les natures réelles (ex. population, culture, ressource ou unité) doivent être relevées dans chaque ligne du tableau ; ne pas remplacer « Fourni » ou « Production » par une nature supposée. Les quantités et durées sont exclues.",
   "nombre_fiches": 1096,
   "fiches": {
     "H_Elves_Townhall_1": {
@@ -2123,9 +2123,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -2138,9 +2136,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -2153,9 +2149,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -2168,9 +2162,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -2183,9 +2175,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -2198,9 +2188,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -2213,9 +2201,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -2228,9 +2214,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -2243,9 +2227,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -2258,9 +2240,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -2273,9 +2253,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -2288,9 +2266,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -2303,9 +2279,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -2318,9 +2292,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -2333,9 +2305,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -2348,9 +2318,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -2363,9 +2331,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -2378,9 +2344,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -2393,9 +2357,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -2408,9 +2370,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -2423,9 +2383,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -2438,9 +2396,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -2453,9 +2409,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -2468,9 +2422,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -2483,9 +2435,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -2498,9 +2448,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -2513,9 +2461,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -2528,9 +2474,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -2543,9 +2487,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -2558,9 +2500,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -2573,9 +2513,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -2588,9 +2526,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -2603,9 +2539,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -6706,9 +6640,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW1_2": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6717,9 +6649,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW1_3": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6728,9 +6658,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW1_4": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6739,9 +6667,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW1_5": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6750,9 +6676,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW1_6": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6761,9 +6685,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW1_7": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6772,9 +6694,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW1_8": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6783,9 +6703,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW1_9": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6794,9 +6712,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW1_10": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6805,9 +6721,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW1_11": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6816,9 +6730,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW1_12": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6827,9 +6739,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW1_13": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6838,9 +6748,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW1_14": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6849,9 +6757,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW1_15": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6860,9 +6766,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW1_16": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6871,9 +6775,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW1_17": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6882,9 +6784,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW1_18": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6893,9 +6793,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW1_19": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6904,9 +6802,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW1_20": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6915,9 +6811,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW1_21": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6926,9 +6820,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW1_22": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6937,9 +6829,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW1_23": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6948,9 +6838,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW1_24": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6959,9 +6847,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW1_25": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6970,9 +6856,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW1_26": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6981,9 +6865,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW1_27": {
       "nom_fr": "Monastère des arts martiaux",
@@ -6992,9 +6874,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW1_28": {
       "nom_fr": "Monastère des arts martiaux",
@@ -7003,9 +6883,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW1_29": {
       "nom_fr": "Monastère des arts martiaux",
@@ -7014,9 +6892,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW1_30": {
       "nom_fr": "Monastère des arts martiaux",
@@ -7025,9 +6901,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW2_1": {
       "nom_fr": "Phare de cristal",
@@ -7036,9 +6910,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW2_2": {
       "nom_fr": "Phare de cristal",
@@ -7047,9 +6919,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW2_3": {
       "nom_fr": "Phare de cristal",
@@ -7058,9 +6928,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW2_4": {
       "nom_fr": "Phare de cristal",
@@ -7069,9 +6937,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW2_5": {
       "nom_fr": "Phare de cristal",
@@ -7080,9 +6946,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW2_6": {
       "nom_fr": "Phare de cristal",
@@ -7091,9 +6955,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW2_7": {
       "nom_fr": "Phare de cristal",
@@ -7102,9 +6964,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW2_8": {
       "nom_fr": "Phare de cristal",
@@ -7113,9 +6973,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW2_9": {
       "nom_fr": "Phare de cristal",
@@ -7124,9 +6982,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW2_10": {
       "nom_fr": "Phare de cristal",
@@ -7135,9 +6991,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW2_11": {
       "nom_fr": "Phare de cristal",
@@ -7146,9 +7000,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW2_12": {
       "nom_fr": "Phare de cristal",
@@ -7157,9 +7009,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW2_13": {
       "nom_fr": "Phare de cristal",
@@ -7168,9 +7018,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW2_14": {
       "nom_fr": "Phare de cristal",
@@ -7179,9 +7027,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW2_15": {
       "nom_fr": "Phare de cristal",
@@ -7190,9 +7036,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW2_16": {
       "nom_fr": "Phare de cristal",
@@ -7201,9 +7045,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW2_17": {
       "nom_fr": "Phare de cristal",
@@ -7212,9 +7054,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW2_18": {
       "nom_fr": "Phare de cristal",
@@ -7223,9 +7063,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW2_19": {
       "nom_fr": "Phare de cristal",
@@ -7234,9 +7072,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW2_20": {
       "nom_fr": "Phare de cristal",
@@ -7245,9 +7081,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW2_21": {
       "nom_fr": "Phare de cristal",
@@ -7256,9 +7090,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW2_22": {
       "nom_fr": "Phare de cristal",
@@ -7267,9 +7099,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW2_23": {
       "nom_fr": "Phare de cristal",
@@ -7278,9 +7108,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW2_24": {
       "nom_fr": "Phare de cristal",
@@ -7289,9 +7117,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW2_25": {
       "nom_fr": "Phare de cristal",
@@ -7300,9 +7126,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW2_26": {
       "nom_fr": "Phare de cristal",
@@ -7311,9 +7135,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW2_27": {
       "nom_fr": "Phare de cristal",
@@ -7322,9 +7144,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW2_28": {
       "nom_fr": "Phare de cristal",
@@ -7333,9 +7153,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW2_29": {
       "nom_fr": "Phare de cristal",
@@ -7344,9 +7162,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Elves_AW2_30": {
       "nom_fr": "Phare de cristal",
@@ -7355,9 +7171,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "H_Humans_Townhall_1": {
       "nom_fr": "Hôtel de ville",
@@ -9476,9 +9290,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -9491,9 +9303,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -9506,9 +9316,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -9521,9 +9329,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -9536,9 +9342,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -9551,9 +9355,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -9566,9 +9368,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -9581,9 +9381,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -9596,9 +9394,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -9611,9 +9407,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -9626,9 +9420,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -9641,9 +9433,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -9656,9 +9446,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -9671,9 +9459,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -9686,9 +9472,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -9701,9 +9485,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -9716,9 +9498,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -9731,9 +9511,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -9746,9 +9524,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -9761,9 +9537,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -9776,9 +9550,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -9791,9 +9563,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -9806,9 +9576,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -9821,9 +9589,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -9836,9 +9602,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -9851,9 +9615,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -9866,9 +9628,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -9881,9 +9641,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -9896,9 +9654,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -9911,9 +9667,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -9926,9 +9680,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -9941,9 +9693,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -9956,9 +9706,7 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
-        "Formation d’unités",
-        "Vitesse d’entraînement",
-        "Emplacements d’entraînement",
+        "Emplacements débloqués",
         "Points de classement"
       ],
       "releve": "colonnes_avantages_elvenar_tools"
@@ -14059,9 +13807,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW1_2": {
       "nom_fr": "Sanctuaire",
@@ -14070,9 +13816,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW1_3": {
       "nom_fr": "Sanctuaire",
@@ -14081,9 +13825,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW1_4": {
       "nom_fr": "Sanctuaire",
@@ -14092,9 +13834,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW1_5": {
       "nom_fr": "Sanctuaire",
@@ -14103,9 +13843,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW1_6": {
       "nom_fr": "Sanctuaire",
@@ -14114,9 +13852,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW1_7": {
       "nom_fr": "Sanctuaire",
@@ -14125,9 +13861,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW1_8": {
       "nom_fr": "Sanctuaire",
@@ -14136,9 +13870,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW1_9": {
       "nom_fr": "Sanctuaire",
@@ -14147,9 +13879,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW1_10": {
       "nom_fr": "Sanctuaire",
@@ -14158,9 +13888,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW1_11": {
       "nom_fr": "Sanctuaire",
@@ -14169,9 +13897,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW1_12": {
       "nom_fr": "Sanctuaire",
@@ -14180,9 +13906,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW1_13": {
       "nom_fr": "Sanctuaire",
@@ -14191,9 +13915,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW1_14": {
       "nom_fr": "Sanctuaire",
@@ -14202,9 +13924,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW1_15": {
       "nom_fr": "Sanctuaire",
@@ -14213,9 +13933,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW1_16": {
       "nom_fr": "Sanctuaire",
@@ -14224,9 +13942,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW1_17": {
       "nom_fr": "Sanctuaire",
@@ -14235,9 +13951,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW1_18": {
       "nom_fr": "Sanctuaire",
@@ -14246,9 +13960,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW1_19": {
       "nom_fr": "Sanctuaire",
@@ -14257,9 +13969,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW1_20": {
       "nom_fr": "Sanctuaire",
@@ -14268,9 +13978,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW1_21": {
       "nom_fr": "Sanctuaire",
@@ -14279,9 +13987,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW1_22": {
       "nom_fr": "Sanctuaire",
@@ -14290,9 +13996,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW1_23": {
       "nom_fr": "Sanctuaire",
@@ -14301,9 +14005,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW1_24": {
       "nom_fr": "Sanctuaire",
@@ -14312,9 +14014,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW1_25": {
       "nom_fr": "Sanctuaire",
@@ -14323,9 +14023,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW1_26": {
       "nom_fr": "Sanctuaire",
@@ -14334,9 +14032,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW1_27": {
       "nom_fr": "Sanctuaire",
@@ -14345,9 +14041,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW1_28": {
       "nom_fr": "Sanctuaire",
@@ -14356,9 +14050,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW1_29": {
       "nom_fr": "Sanctuaire",
@@ -14367,9 +14059,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW1_30": {
       "nom_fr": "Sanctuaire",
@@ -14378,9 +14068,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW2_1": {
       "nom_fr": "Grand clocher",
@@ -14389,9 +14077,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW2_2": {
       "nom_fr": "Grand clocher",
@@ -14400,9 +14086,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW2_3": {
       "nom_fr": "Grand clocher",
@@ -14411,9 +14095,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW2_4": {
       "nom_fr": "Grand clocher",
@@ -14422,9 +14104,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW2_5": {
       "nom_fr": "Grand clocher",
@@ -14433,9 +14113,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW2_6": {
       "nom_fr": "Grand clocher",
@@ -14444,9 +14122,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW2_7": {
       "nom_fr": "Grand clocher",
@@ -14455,9 +14131,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW2_8": {
       "nom_fr": "Grand clocher",
@@ -14466,9 +14140,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW2_9": {
       "nom_fr": "Grand clocher",
@@ -14477,9 +14149,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW2_10": {
       "nom_fr": "Grand clocher",
@@ -14488,9 +14158,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW2_11": {
       "nom_fr": "Grand clocher",
@@ -14499,9 +14167,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW2_12": {
       "nom_fr": "Grand clocher",
@@ -14510,9 +14176,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW2_13": {
       "nom_fr": "Grand clocher",
@@ -14521,9 +14185,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW2_14": {
       "nom_fr": "Grand clocher",
@@ -14532,9 +14194,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW2_15": {
       "nom_fr": "Grand clocher",
@@ -14543,9 +14203,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW2_16": {
       "nom_fr": "Grand clocher",
@@ -14554,9 +14212,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW2_17": {
       "nom_fr": "Grand clocher",
@@ -14565,9 +14221,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW2_18": {
       "nom_fr": "Grand clocher",
@@ -14576,9 +14230,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW2_19": {
       "nom_fr": "Grand clocher",
@@ -14587,9 +14239,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW2_20": {
       "nom_fr": "Grand clocher",
@@ -14598,9 +14248,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW2_21": {
       "nom_fr": "Grand clocher",
@@ -14609,9 +14257,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW2_22": {
       "nom_fr": "Grand clocher",
@@ -14620,9 +14266,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW2_23": {
       "nom_fr": "Grand clocher",
@@ -14631,9 +14275,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW2_24": {
       "nom_fr": "Grand clocher",
@@ -14642,9 +14284,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW2_25": {
       "nom_fr": "Grand clocher",
@@ -14653,9 +14293,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW2_26": {
       "nom_fr": "Grand clocher",
@@ -14664,9 +14302,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW2_27": {
       "nom_fr": "Grand clocher",
@@ -14675,9 +14311,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW2_28": {
       "nom_fr": "Grand clocher",
@@ -14686,9 +14320,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW2_29": {
       "nom_fr": "Grand clocher",
@@ -14697,9 +14329,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     },
     "B_Humans_AW2_30": {
       "nom_fr": "Grand clocher",
@@ -14708,9 +14338,7 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Bonus permanent propre à la merveille"
-      ]
+      "avantages_natures": []
     }
   },
   "statistiques_releve": {
@@ -14721,5 +14349,38 @@
     "street": 26,
     "culture": 50,
     "military": 66
+  },
+  "structure_colonnes_avantages": {
+    "salle_principale": [
+      "Capacité : pièces",
+      "Capacité : approvisionnements",
+      "Points de classement"
+    ],
+    "batiments_de_base": [
+      "Fourni",
+      "Points de classement"
+    ],
+    "manufactures": [
+      "Production",
+      "Points de classement"
+    ],
+    "rues": [
+      "Fourni"
+    ],
+    "militaire": [
+      "Emplacements débloqués",
+      "Points de classement"
+    ],
+    "culture": [
+      "Fourni"
+    ],
+    "merveilles_antiques": [
+      "Production de points de connaissance",
+      "Points de classement"
+    ],
+    "colonies": [
+      "Production",
+      "Fourni"
+    ]
   }
 }
