@@ -344,7 +344,7 @@ function chargerBanqueImages(){
    var n=0;
    b.images.forEach(function(x){
     var nom=String(x&&x.nom||"").trim(),img=x&&(x.img||x.data);
-    if(!nom||typeof img!=="string"||!/^data:image\\/(png|jpeg|jpg|webp|gif);base64,/i.test(img))return;
+    if(!nom||typeof img!=="string"||!/^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(img))return;
     var identifiant=String(x.id==null?"":x.id).trim();
     var id="banque_"+(identifiant?slug(identifiant):slug(nom));
     if(ICONES_PROPOSEES.some(function(y){return y.id===id}))return;
