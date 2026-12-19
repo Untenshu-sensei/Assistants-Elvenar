@@ -506,7 +506,7 @@ function picker(cont,courant,choisir){
    var dossier={format:"propositions-images-assistants-elvenar-v1",date:new Date().toISOString(),images:selection.map(function(x){return {nom:x.nom,image:x.img}})};
    cp.disabled=true;cp.textContent="Envoi en cours…";
    fetch("https://script.google.com/macros/s/AKfycbzP3rjMPKvczWs4HhI-61cJk2vMlDZB0uQCFSj-L2WpBMGPQ_n6Atfmk9Bnd9zoWsQakA/exec",{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify(dossier)})
-    .then(function(){msg("Demande envoyée. Vérifiez la réception du courriel avant de considérer le partage terminé.");cp.disabled=false;cp.textContent="📨 Partager"})
+    .then(function(){selection.forEach(function(x){x.partage=false});etat.iconesPerso=copiePerso();sauver();msg("Demande envoyée. Vérifiez la réception du courriel avant de considérer le partage terminé.");redessiner()})
     .catch(function(){msg("L’envoi n’a pas pu être lancé. Réessayez.",true);cp.disabled=false;cp.textContent="📨 Partager"});
   });var ligneAjout=document.getElementById("ajouter");if(ligneAjout&&ligneAjout.parentNode)ligneAjout.parentNode.insertBefore(cp,ligneAjout)}
  zone.appendChild(el("span","aide","Ajouts et suppressions enregistrés tout de suite."));
