@@ -55,7 +55,20 @@ select option{color:#222 !important;background-color:#b8b8b8 !important;color-sc
 #site-navigation{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:7px 12px;margin:0 0 10px;background:#202a33;color:#fff;border-bottom:2px solid #c69a50;font:13px/1.3 Arial,sans-serif;position:sticky;top:0;z-index:1000}
 #site-navigation a{color:#f3d28a;text-decoration:none;font-weight:700;white-space:nowrap}
 #site-navigation select{max-width:100%;font:inherit;padding:5px 8px;border-radius:5px;border:1px solid #b9a16c;background:#fff;color:#222}
-#site-navigation a:focus,#site-navigation select:focus{outline:2px solid #f3d28a;outline-offset:2px}\n#site-navigation-menu{position:relative;font:inherit;color:#222}\n#site-navigation-menu summary{cursor:pointer;list-style:none;padding:5px 28px 5px 9px;border:1px solid #b9a16c;border-radius:5px;background:#b8b8b8;color:#222;white-space:nowrap}\n#site-navigation-menu summary::-webkit-details-marker{display:none}\n#site-navigation-menu summary:after{content:"▾";position:absolute;right:9px}\n#site-navigation-menu[open] summary{border-radius:5px 5px 0 0}\n#site-navigation-menu .site-navigation-options{position:absolute;top:100%;left:0;min-width:100%;max-height:70vh;overflow-y:auto;background:#b8b8b8;border:1px solid #888;border-radius:0 5px 5px 5px;box-shadow:0 4px 10px #0005;z-index:1100}\n#site-navigation-menu .site-navigation-options a{display:block;padding:7px 10px;color:#222 !important;background:#b8b8b8;text-decoration:none;white-space:nowrap}\n#site-navigation-menu .site-navigation-options a:hover,#site-navigation-menu .site-navigation-options a:focus{color:#fff !important;background:#666 !important;outline:none}\n#site-navigation-menu .site-navigation-options a:focus-visible{outline:2px solid #f3d28a;outline-offset:-2px}\n
+#site-navigation a:focus,#site-navigation select:focus{outline:2px solid #f3d28a;outline-offset:2px}
+#site-navigation-menu{position:relative;font:inherit;color:#222}
+#site-navigation-menu summary{cursor:pointer;list-style:none;padding:5px 28px 5px 9px;border:1px solid #b9a16c;border-radius:5px;background:#b8b8b8;color:#222;white-space:nowrap}
+#site-navigation-menu summary::-webkit-details-marker{display:none}
+#site-navigation-menu:not([open]) .site-navigation-options{display:none !important}
+#site-navigation-menu[open] .site-navigation-options{display:flex !important;flex-direction:column;gap:4px;padding:5px}
+#site-navigation-menu .site-navigation-options a{display:block;margin:0;padding:7px 12px;border-radius:3px}
+#site-navigation-menu summary:after{content:"▾";position:absolute;right:9px}
+#site-navigation-menu[open] summary{border-radius:5px 5px 0 0}
+#site-navigation-menu .site-navigation-options{position:absolute;top:100%;left:0;min-width:100%;max-height:70vh;overflow-y:auto;background:#b8b8b8;border:1px solid #888;border-radius:0 5px 5px 5px;box-shadow:0 4px 10px #0005;z-index:1100}
+#site-navigation-menu .site-navigation-options a{display:block;padding:7px 10px;color:#222 !important;background:#b8b8b8;text-decoration:none;white-space:nowrap}
+#site-navigation-menu .site-navigation-options a:hover,#site-navigation-menu .site-navigation-options a:focus{color:#fff !important;background:#666 !important;outline:none}
+#site-navigation-menu .site-navigation-options a:focus-visible{outline:2px solid #f3d28a;outline-offset:-2px}
+
 #toolbar #site-navigation{position:static;margin:0;padding:0;border:0;background:transparent;z-index:auto}
 </style>
 </head>
@@ -369,7 +382,9 @@ inp.addEventListener("change",function(){
       if(!pack||pack.format!=="Assistants Elvenar - sauvegarde"||pack.version!==1||pack.assistant!==APP||!pack.donnees||typeof pack.donnees!=="object")throw new Error("Ce fichier n'est pas une sauvegarde compatible de "+LABEL+".");
       var presentes=Object.keys(pack.donnees).filter(function(k){return KEYS.indexOf(k)!==-1;});
       if(!presentes.length)throw new Error("Aucune donnée reconnue dans cette sauvegarde.");
-      if(!confirm("Importer "+presentes.length+" élément(s) de sauvegarde dans "+LABEL+" ?\n\nLes données locales correspondantes seront remplacées. Les autres données de vos assistants seront conservées."))return;
+      if(!confirm("Importer "+presentes.length+" élément(s) de sauvegarde dans "+LABEL+" ?
+
+Les données locales correspondantes seront remplacées. Les autres données de vos assistants seront conservées."))return;
       presentes.forEach(function(k){
         if(MERGE.indexOf(k)!==-1){
           var ancien={};try{ancien=JSON.parse(localStorage.getItem(k)||"{}")||{};}catch(e){}
