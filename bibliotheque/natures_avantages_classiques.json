@@ -10833,25 +10833,10 @@
       "niveau": 1,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_2": {
       "nom_fr": "Monastère des arts martiaux",
@@ -10859,25 +10844,10 @@
       "niveau": 2,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_3": {
       "nom_fr": "Monastère des arts martiaux",
@@ -10885,25 +10855,10 @@
       "niveau": 3,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_4": {
       "nom_fr": "Monastère des arts martiaux",
@@ -10911,25 +10866,10 @@
       "niveau": 4,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_5": {
       "nom_fr": "Monastère des arts martiaux",
@@ -10937,25 +10877,10 @@
       "niveau": 5,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_6": {
       "nom_fr": "Monastère des arts martiaux",
@@ -10963,25 +10888,10 @@
       "niveau": 6,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_7": {
       "nom_fr": "Monastère des arts martiaux",
@@ -10989,25 +10899,10 @@
       "niveau": 7,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_8": {
       "nom_fr": "Monastère des arts martiaux",
@@ -11015,25 +10910,10 @@
       "niveau": 8,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_9": {
       "nom_fr": "Monastère des arts martiaux",
@@ -11041,25 +10921,10 @@
       "niveau": 9,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_10": {
       "nom_fr": "Monastère des arts martiaux",
@@ -11067,25 +10932,10 @@
       "niveau": 10,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_11": {
       "nom_fr": "Monastère des arts martiaux",
@@ -11093,25 +10943,10 @@
       "niveau": 11,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_12": {
       "nom_fr": "Monastère des arts martiaux",
@@ -11119,25 +10954,10 @@
       "niveau": 12,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_13": {
       "nom_fr": "Monastère des arts martiaux",
@@ -11145,25 +10965,10 @@
       "niveau": 13,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_14": {
       "nom_fr": "Monastère des arts martiaux",
@@ -11171,25 +10976,10 @@
       "niveau": 14,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_15": {
       "nom_fr": "Monastère des arts martiaux",
@@ -11197,25 +10987,10 @@
       "niveau": 15,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_16": {
       "nom_fr": "Monastère des arts martiaux",
@@ -11223,25 +10998,10 @@
       "niveau": 16,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_17": {
       "nom_fr": "Monastère des arts martiaux",
@@ -11249,25 +11009,10 @@
       "niveau": 17,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_18": {
       "nom_fr": "Monastère des arts martiaux",
@@ -11275,25 +11020,10 @@
       "niveau": 18,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_19": {
       "nom_fr": "Monastère des arts martiaux",
@@ -11301,25 +11031,10 @@
       "niveau": 19,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_20": {
       "nom_fr": "Monastère des arts martiaux",
@@ -11327,25 +11042,10 @@
       "niveau": 20,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_21": {
       "nom_fr": "Monastère des arts martiaux",
@@ -11353,25 +11053,10 @@
       "niveau": 21,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_22": {
       "nom_fr": "Monastère des arts martiaux",
@@ -11379,25 +11064,10 @@
       "niveau": 22,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_23": {
       "nom_fr": "Monastère des arts martiaux",
@@ -11405,25 +11075,10 @@
       "niveau": 23,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_24": {
       "nom_fr": "Monastère des arts martiaux",
@@ -11431,25 +11086,10 @@
       "niveau": 24,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_25": {
       "nom_fr": "Monastère des arts martiaux",
@@ -11457,25 +11097,10 @@
       "niveau": 25,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_26": {
       "nom_fr": "Monastère des arts martiaux",
@@ -11483,25 +11108,10 @@
       "niveau": 26,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_27": {
       "nom_fr": "Monastère des arts martiaux",
@@ -11509,25 +11119,10 @@
       "niveau": 27,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_28": {
       "nom_fr": "Monastère des arts martiaux",
@@ -11535,25 +11130,10 @@
       "niveau": 28,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_29": {
       "nom_fr": "Monastère des arts martiaux",
@@ -11561,25 +11141,10 @@
       "niveau": 29,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW1_30": {
       "nom_fr": "Monastère des arts martiaux",
@@ -11587,25 +11152,10 @@
       "niveau": 30,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_1": {
       "nom_fr": "Phare de cristal",
@@ -11614,23 +11164,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_2": {
       "nom_fr": "Phare de cristal",
@@ -11639,23 +11175,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_3": {
       "nom_fr": "Phare de cristal",
@@ -11664,23 +11186,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_4": {
       "nom_fr": "Phare de cristal",
@@ -11689,23 +11197,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_5": {
       "nom_fr": "Phare de cristal",
@@ -11714,23 +11208,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_6": {
       "nom_fr": "Phare de cristal",
@@ -11739,23 +11219,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_7": {
       "nom_fr": "Phare de cristal",
@@ -11764,23 +11230,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_8": {
       "nom_fr": "Phare de cristal",
@@ -11789,23 +11241,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_9": {
       "nom_fr": "Phare de cristal",
@@ -11814,23 +11252,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_10": {
       "nom_fr": "Phare de cristal",
@@ -11839,23 +11263,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_11": {
       "nom_fr": "Phare de cristal",
@@ -11864,23 +11274,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_12": {
       "nom_fr": "Phare de cristal",
@@ -11889,23 +11285,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_13": {
       "nom_fr": "Phare de cristal",
@@ -11914,23 +11296,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_14": {
       "nom_fr": "Phare de cristal",
@@ -11939,23 +11307,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_15": {
       "nom_fr": "Phare de cristal",
@@ -11964,23 +11318,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_16": {
       "nom_fr": "Phare de cristal",
@@ -11989,23 +11329,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_17": {
       "nom_fr": "Phare de cristal",
@@ -12014,23 +11340,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_18": {
       "nom_fr": "Phare de cristal",
@@ -12039,23 +11351,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_19": {
       "nom_fr": "Phare de cristal",
@@ -12064,23 +11362,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_20": {
       "nom_fr": "Phare de cristal",
@@ -12089,23 +11373,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_21": {
       "nom_fr": "Phare de cristal",
@@ -12114,23 +11384,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_22": {
       "nom_fr": "Phare de cristal",
@@ -12139,23 +11395,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_23": {
       "nom_fr": "Phare de cristal",
@@ -12164,23 +11406,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_24": {
       "nom_fr": "Phare de cristal",
@@ -12189,23 +11417,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_25": {
       "nom_fr": "Phare de cristal",
@@ -12214,23 +11428,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_26": {
       "nom_fr": "Phare de cristal",
@@ -12239,23 +11439,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_27": {
       "nom_fr": "Phare de cristal",
@@ -12264,23 +11450,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_28": {
       "nom_fr": "Phare de cristal",
@@ -12289,23 +11461,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_29": {
       "nom_fr": "Phare de cristal",
@@ -12314,23 +11472,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Elves_AW2_30": {
       "nom_fr": "Phare de cristal",
@@ -12339,23 +11483,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "H_Humans_Townhall_1": {
       "nom_fr": "Hôtel de ville",
@@ -23184,25 +22314,10 @@
       "niveau": 1,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_2": {
       "nom_fr": "Sanctuaire",
@@ -23210,25 +22325,10 @@
       "niveau": 2,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_3": {
       "nom_fr": "Sanctuaire",
@@ -23236,25 +22336,10 @@
       "niveau": 3,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_4": {
       "nom_fr": "Sanctuaire",
@@ -23262,25 +22347,10 @@
       "niveau": 4,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_5": {
       "nom_fr": "Sanctuaire",
@@ -23288,25 +22358,10 @@
       "niveau": 5,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_6": {
       "nom_fr": "Sanctuaire",
@@ -23314,25 +22369,10 @@
       "niveau": 6,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_7": {
       "nom_fr": "Sanctuaire",
@@ -23340,25 +22380,10 @@
       "niveau": 7,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_8": {
       "nom_fr": "Sanctuaire",
@@ -23366,25 +22391,10 @@
       "niveau": 8,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_9": {
       "nom_fr": "Sanctuaire",
@@ -23392,25 +22402,10 @@
       "niveau": 9,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_10": {
       "nom_fr": "Sanctuaire",
@@ -23418,25 +22413,10 @@
       "niveau": 10,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_11": {
       "nom_fr": "Sanctuaire",
@@ -23444,25 +22424,10 @@
       "niveau": 11,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_12": {
       "nom_fr": "Sanctuaire",
@@ -23470,25 +22435,10 @@
       "niveau": 12,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_13": {
       "nom_fr": "Sanctuaire",
@@ -23496,25 +22446,10 @@
       "niveau": 13,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_14": {
       "nom_fr": "Sanctuaire",
@@ -23522,25 +22457,10 @@
       "niveau": 14,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_15": {
       "nom_fr": "Sanctuaire",
@@ -23548,25 +22468,10 @@
       "niveau": 15,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_16": {
       "nom_fr": "Sanctuaire",
@@ -23574,25 +22479,10 @@
       "niveau": 16,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_17": {
       "nom_fr": "Sanctuaire",
@@ -23600,25 +22490,10 @@
       "niveau": 17,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_18": {
       "nom_fr": "Sanctuaire",
@@ -23626,25 +22501,10 @@
       "niveau": 18,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_19": {
       "nom_fr": "Sanctuaire",
@@ -23652,25 +22512,10 @@
       "niveau": 19,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_20": {
       "nom_fr": "Sanctuaire",
@@ -23678,25 +22523,10 @@
       "niveau": 20,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_21": {
       "nom_fr": "Sanctuaire",
@@ -23704,25 +22534,10 @@
       "niveau": 21,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_22": {
       "nom_fr": "Sanctuaire",
@@ -23730,25 +22545,10 @@
       "niveau": 22,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_23": {
       "nom_fr": "Sanctuaire",
@@ -23756,25 +22556,10 @@
       "niveau": 23,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_24": {
       "nom_fr": "Sanctuaire",
@@ -23782,25 +22567,10 @@
       "niveau": 24,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_25": {
       "nom_fr": "Sanctuaire",
@@ -23808,25 +22578,10 @@
       "niveau": 25,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_26": {
       "nom_fr": "Sanctuaire",
@@ -23834,25 +22589,10 @@
       "niveau": 26,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_27": {
       "nom_fr": "Sanctuaire",
@@ -23860,25 +22600,10 @@
       "niveau": 27,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_28": {
       "nom_fr": "Sanctuaire",
@@ -23886,25 +22611,10 @@
       "niveau": 28,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_29": {
       "nom_fr": "Sanctuaire",
@@ -23912,25 +22622,10 @@
       "niveau": 29,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW1_30": {
       "nom_fr": "Sanctuaire",
@@ -23938,25 +22633,10 @@
       "niveau": 30,
       "type": "ancient_wonder",
       "productions_natures": [],
-      "apports_natures": [
-        "Culture"
-      ],
-      "avantages_natures": [
-        "Santé des unités",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Santé des unités": [
-          "Santé des unités"
-        ],
-        "Culture": [
-          "Culture"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "apports_natures": [],
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_1": {
       "nom_fr": "Grand clocher",
@@ -23965,23 +22645,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_2": {
       "nom_fr": "Grand clocher",
@@ -23990,23 +22656,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_3": {
       "nom_fr": "Grand clocher",
@@ -24015,23 +22667,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_4": {
       "nom_fr": "Grand clocher",
@@ -24040,23 +22678,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_5": {
       "nom_fr": "Grand clocher",
@@ -24065,23 +22689,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_6": {
       "nom_fr": "Grand clocher",
@@ -24090,23 +22700,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_7": {
       "nom_fr": "Grand clocher",
@@ -24115,23 +22711,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_8": {
       "nom_fr": "Grand clocher",
@@ -24140,23 +22722,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_9": {
       "nom_fr": "Grand clocher",
@@ -24165,23 +22733,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_10": {
       "nom_fr": "Grand clocher",
@@ -24190,23 +22744,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_11": {
       "nom_fr": "Grand clocher",
@@ -24215,23 +22755,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_12": {
       "nom_fr": "Grand clocher",
@@ -24240,23 +22766,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_13": {
       "nom_fr": "Grand clocher",
@@ -24265,23 +22777,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_14": {
       "nom_fr": "Grand clocher",
@@ -24290,23 +22788,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_15": {
       "nom_fr": "Grand clocher",
@@ -24315,23 +22799,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_16": {
       "nom_fr": "Grand clocher",
@@ -24340,23 +22810,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_17": {
       "nom_fr": "Grand clocher",
@@ -24365,23 +22821,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_18": {
       "nom_fr": "Grand clocher",
@@ -24390,23 +22832,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_19": {
       "nom_fr": "Grand clocher",
@@ -24415,23 +22843,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_20": {
       "nom_fr": "Grand clocher",
@@ -24440,23 +22854,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_21": {
       "nom_fr": "Grand clocher",
@@ -24465,23 +22865,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_22": {
       "nom_fr": "Grand clocher",
@@ -24490,23 +22876,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_23": {
       "nom_fr": "Grand clocher",
@@ -24515,23 +22887,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_24": {
       "nom_fr": "Grand clocher",
@@ -24540,23 +22898,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_25": {
       "nom_fr": "Grand clocher",
@@ -24565,23 +22909,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_26": {
       "nom_fr": "Grand clocher",
@@ -24590,23 +22920,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_27": {
       "nom_fr": "Grand clocher",
@@ -24615,23 +22931,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_28": {
       "nom_fr": "Grand clocher",
@@ -24640,23 +22942,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_29": {
       "nom_fr": "Grand clocher",
@@ -24665,23 +22953,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     },
     "B_Humans_AW2_30": {
       "nom_fr": "Grand clocher",
@@ -24690,23 +22964,9 @@
       "type": "ancient_wonder",
       "productions_natures": [],
       "apports_natures": [],
-      "avantages_natures": [
-        "Marchandises standard avec bonus de relique",
-        "Durée de l'aide de voisinage",
-        "Points de classement"
-      ],
-      "colonnes_avantages": {
-        "Récompense coffre d'aide de voisinage": [
-          "Marchandises standard avec bonus de relique"
-        ],
-        "Durée de l'aide de voisinage": [
-          "Durée de l'aide de voisinage"
-        ],
-        "Points de classement": [
-          "Points de classement"
-        ]
-      },
-      "releve": "verifie_elvenar_tools_merveille_chapitre_4"
+      "avantages_natures": [],
+      "colonnes_avantages": {},
+      "releve": "a_relever_effets_propres"
     }
   },
   "statistiques_releve": {
