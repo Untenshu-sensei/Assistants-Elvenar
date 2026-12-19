@@ -40,6 +40,14 @@ textarea{width:100%;min-height:76px}
 .onglets button{min-height:42px;padding:.3rem 1rem;border-radius:10px 10px 0 0;border:1px solid var(--ligne);border-bottom:0;background:var(--panneau);color:var(--sec);cursor:pointer}
 .onglets button[aria-selected=true]{background:#2b3c66;color:#fff;font-weight:700;box-shadow:0 2px 0 var(--or) inset}
 .tuiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+/* Les invocations sont présentées en liste textuelle, sans dépendre d’une illustration. */
+.tuiles.liste-invocations{display:flex;flex-direction:column;gap:6px}
+.invocation-ligne{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:10px 14px;border:1px solid var(--ligne);border-radius:9px;background:var(--panneau);color:var(--texte);text-align:left;cursor:pointer}
+.invocation-ligne.sel{border-color:var(--or);box-shadow:0 0 0 2px rgba(232,196,116,.35)}
+.invocation-ligne .inv-nom{font-weight:700;flex:1;min-width:0}
+.invocation-ligne .inv-info{display:block;color:var(--sec);font-size:.9rem;font-weight:400;overflow-wrap:anywhere}
+.invocation-ligne .inv-qte{white-space:nowrap;font-weight:700;color:var(--or)}
+.invocation-ligne .inv-var{color:var(--sec);white-space:nowrap;font-size:.9rem}
 .tuile{position:relative;aspect-ratio:1;border-radius:12px;border:2px solid var(--ligne);background:linear-gradient(160deg,#2a3f63,#1b2940);cursor:pointer;color:var(--texte);padding:0;display:block;text-align:left}
 .tuile.cat-sortilege{background:linear-gradient(160deg,#3b2d7a,#1a153d)}
 .tuile.cat-benediction{background:linear-gradient(160deg,#245953,#122b29)}
@@ -545,11 +553,22 @@ function tri(a,b){var m=document.getElementById("tri").value;
 function dessinerStock(){
  var q=sa(document.getElementById("rech").value),mv=document.getElementById("masquerVides").checked;
  var liste=etat.objets.filter(function(o){if(o.cat!==catCourante)return false;if(mv&&o.stock<=0)return false;if(q&&sa(o.nom+" "+o.desc+" "+o.vr).indexOf(q)<0)return false;return true}).sort(tri);
- var pages=Math.max(1,Math.ceil(liste.length/PAR_PAGE));if(page>pages)page=pages;
- var box=document.getElementById("tuiles");box.textContent="";
- liste.slice((page-1)*PAR_PAGE,page*PAR_PAGE).forEach(function(o){
-  var b=el("button","tuile cat-"+o.cat+(o.stock<=0?" vide":"")+(o.id===selId?" sel":""));b.type="button";
+ var estListeInvocations=catCourante==="invocation";
+ var pages=estListeInvocations?1:Math.max(1,Math.ceil(liste.length/PAR_PAGE));if(page>pages)page=pages;
+ var box=document.getElementById("tuiles");box.textContent="";box.classList.toggle("liste-invocations",estListeInvocations);
+ liste.slice((page-1)*PAR_PAGE,estListeInvocations?liste.length:page*PAR_PAGE).forEach(function(o){
+  var b=el("button",estListeInvocations?"invocation-ligne":"tuile cat-"+o.cat+(o.stock<=0?" vide":"")+(o.id===selId?" sel":""));b.type="button";
   b.setAttribute("aria-label",o.nom+(o.vr?" "+o.vr:"")+", quantité "+o.stock);b.setAttribute("aria-pressed",o.id===selId?"true":"false");
+  if(estListeInvocations){
+   var nomInv=el("span","inv-nom",o.nom);
+   if(o.desc)nomInv.appendChild(el("span","inv-info",o.desc));
+   b.appendChild(nomInv);
+   if(o.vr)b.appendChild(el("span","inv-var",o.vr));
+   b.appendChild(el("span","inv-qte","Stock : "+o.stock));
+   b.title=o.nom+(o.vr?" · "+o.vr:"")+" — quantité "+o.stock;
+   b.addEventListener("click",function(){selId=o.id;dessinerStock();dessinerDetail()});
+   box.appendChild(b);return;
+  }
   b.appendChild(iconeNode(o));
   var etatsDecision={conserver:{sym:"🛡",lib:"À conserver",info:"Vous avez choisi de conserver cet objet. L’assistant tiendra compte de cette préférence dans ses prochains conseils."},a_verifier:{sym:"⚖",lib:"Utilité à vérifier",info:"Vous hésitez sur son utilité. Vérifiez sa fonction, sa rareté et vos besoins avant de décider."},desenchanter:{sym:"✧",lib:"Désenchantement envisageable",info:"Vous envisagez de désenchanter cet objet. Vérifiez d’abord qu’il ne sera pas utile plus tard et que le surplus est réel."},vendre:{sym:"¤",lib:"Vente à envisager",info:"Vous envisagez de vendre cet objet. Vérifiez qu’une vente est possible et comparez son intérêt avec la conservation ou le désenchantement."}};
   var dec=o.decision||"a_verifier",meta=etatsDecision[dec]||etatsDecision.a_verifier,mark=el("button","choix-joueur",meta.sym);mark.type="button";mark.dataset.etat=dec;mark.title=meta.lib+" — "+meta.info+(o.noteJoueur?" Note : "+o.noteJoueur:"");mark.setAttribute("aria-label","Choix personnel : "+meta.lib+". Cliquer pour changer.");mark.addEventListener("click",function(ev){ev.stopPropagation();var ordre=["conserver","a_verifier","desenchanter","vendre"],ix=ordre.indexOf(o.decision||"a_verifier");o.decision=ordre[(ix+1)%ordre.length];sauver();dessinerStock();dessinerDetail()});b.appendChild(mark);
@@ -562,7 +581,7 @@ function dessinerStock(){
   var cell=el("div","cellule"),carre=el("div","carre");carre.appendChild(b);cell.appendChild(carre);cell.appendChild(el("span","legende",o.nom));
   box.appendChild(cell)});
  if(!liste.length)box.appendChild(el("p","aide","Aucun objet à afficher ici."));
- var p=document.getElementById("pagination");p.textContent="";
+ var p=document.getElementById("pagination");p.textContent="";p.hidden=estListeInvocations;
  function pb(txt,lab,cible){var b=el("button",null,txt);b.type="button";b.setAttribute("aria-label",lab);b.disabled=(cible<1||cible>pages||cible===page);b.addEventListener("click",function(){page=cible;dessinerStock()});p.appendChild(b)}
  pb("⏮","Première page",1);pb("◀","Page précédente",page-1);p.appendChild(el("span",null," Page "+page+" / "+pages+" "));pb("▶","Page suivante",page+1);pb("⏭","Dernière page",pages);
  dessinerDetail();
@@ -675,7 +694,7 @@ document.getElementById("ajouter").addEventListener("click",function(){
  if(!nom||(!artefact&&!desc)){msgA(artefact?"Indiquez le nom de l'artefact, puis cliquez de nouveau.":"Indiquez le nom ET la description de l'objet (recopiez-la depuis le jeu), puis cliquez de nouveau.",true);document.getElementById(!nom?"nNom":"nDesc").focus();return}
  if(artefact&&!batimentConcerne){msgA("Indiquez obligatoirement le bâtiment concerné par cet artefact. Reprenez le nom indiqué dans le jeu.",true);document.getElementById("nBatiment").focus();return}
  var tags=etiqueter((artefact?"":desc)+" "+nom),nb=parseFloat(vr.replace(",","."))||1,cat=nCat.value;
- var ic=nIll.ic||(cat==="invocation"?"":iconeGenerique(nom+" "+vr,cat,tags));
+ var ic=nIll.ic||"";
  etat.objets.push({id:"p-"+Date.now(),nom:nom,vr:vr,val:nb,cat:cat,ic:ic,tags:tags,desc:artefact?"":desc,batimentConcerne:artefact?batimentConcerne:"",verif:true,img:nIll.img||"",stock:Math.max(0,Math.floor(Number(document.getElementById("nQte").value)||0)),retour:"",src:"perso"});
  ["nNom","nVar","nDesc","nBatiment"].forEach(function(i){document.getElementById(i).value=""});majFormulaireArtefact();nIll={ic:"",img:""};
 picker(document.getElementById("nPick"),nIll,function(v){nIll=v});document.getElementById("nQte").value="0";
