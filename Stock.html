@@ -39,7 +39,12 @@ textarea{width:100%;min-height:76px}
 .onglets{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.6rem}
 .onglets button{min-height:42px;padding:.3rem 1rem;border-radius:10px 10px 0 0;border:1px solid var(--ligne);border-bottom:0;background:var(--panneau);color:var(--sec);cursor:pointer}
 .onglets button[aria-selected=true]{background:#2b3c66;color:#fff;font-weight:700;box-shadow:0 2px 0 var(--or) inset}
-.tuiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.tuiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:12px}
+.tuiles.liste-invocations{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:12px}
+.tuile.sans-illustration{background:linear-gradient(180deg,#f8ebc9 0%,#ead6a7 52%,#d7bd83 100%);border:2px solid #9a7541;color:#49351e;box-shadow:inset 0 0 0 3px rgba(255,250,224,.55),inset 0 0 18px rgba(117,78,32,.18)}
+.tuile.sans-illustration:before{content:"";position:absolute;inset:9px 8px;border:1px solid rgba(112,78,37,.58);border-radius:4px 9px 4px 9px;pointer-events:none}
+.tuile .nom-parchemin{position:absolute;inset:17% 13%;display:flex;align-items:center;justify-content:center;text-align:center;padding:5px;font:700 clamp(12px,1.35vw,16px)/1.2 Georgia,serif;color:#49351e;overflow-wrap:anywhere;overflow:hidden;text-shadow:0 1px rgba(255,255,255,.55)}
+.tuile.sans-illustration .qte{color:#49351e;text-shadow:none}
 /* Les invocations sont présentées en liste textuelle, sans dépendre d’une illustration. */
 .tuiles.liste-invocations{display:flex;flex-direction:column;gap:6px}
 .invocation-ligne{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:10px 14px;border:1px solid var(--ligne);border-radius:9px;background:var(--panneau);color:var(--texte);text-align:left;cursor:pointer}
@@ -153,7 +158,6 @@ select option{color:#222 !important;background-color:#b8b8b8 !important;}
    <input type="search" id="rech" placeholder="Rechercher… (ex. Portail d'abondance, Artefact, Tome…)" aria-label="Rechercher un objet" style="flex:1 1 14rem">
    <label>Trier par <select id="tri" aria-label="Trier par"><option value="type">Type</option><option value="qte">Quantité</option><option value="nom">Nom</option><option value="puiss">Puissance</option></select></label>
    <label class="puces" style="margin:0"><input type="checkbox" id="masquerVides"> Masquer ceux que je n'ai pas</label>
-<label class="puces" style="margin:0"><input type="checkbox" id="afficherNoms"> Noms sous les icônes</label>
   </div>
   <div class="tuiles" id="tuiles" style="margin-top:12px"></div>
   <div class="pagination" id="pagination"></div>
@@ -445,7 +449,7 @@ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==und
 function trouver(id){for(var i=0;i<etat.objets.length;i++)if(etat.objets[i].id===id)return etat.objets[i];return null}
 function estArtefactStock(o){return /artefact/i.test(String(o&&o.nom||""))||!!String(o&&o.batimentConcerne||"").trim()}
 
-function iconeNode(o){if(o.img){var i=document.createElement("img");i.className="ill";i.src=o.img;i.alt="";return i}if(o.ic)return svgIcone(o.ic);var vide=el("span","aide","");vide.setAttribute("aria-label","Aucune illustration");return vide}
+function iconeNode(o){if(o.img){var i=document.createElement("img");i.className="ill";i.src=o.img;i.alt="";return i}if(o.ic)return svgIcone(o.ic);return null}
 function reduireImage(file,fin){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){var cv=document.createElement("canvas");cv.width=cv.height=384;var c=cv.getContext("2d"),m=Math.min(im.naturalWidth,im.naturalHeight),sx=(im.naturalWidth-m)/2,sy=(im.naturalHeight-m)/2;c.drawImage(im,sx,sy,m,m,0,0,384,384);var d=cv.toDataURL("image/jpeg",0.85);URL.revokeObjectURL(u);fin(d)};im.onerror=function(){URL.revokeObjectURL(u);msg("Ce fichier n'est pas une image lisible.",true);fin(null)};im.src=u}
 /* sélecteur d'illustration : dessins génériques fantasmagoriques + image personnelle */
 var pickerPanneauOuvert=false;
@@ -540,11 +544,11 @@ var ong=document.getElementById("ongCats");
 Object.keys(CATS).forEach(function(k){var b=el("button",null,CATS[k]);b.type="button";b.dataset.c=k;b.setAttribute("role","tab");b.setAttribute("aria-selected",k===catCourante?"true":"false");
  b.addEventListener("click",function(){catCourante=k;page=1;selId=null;ong.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-selected",x.dataset.c===k?"true":"false")});dessinerStock()});ong.appendChild(b)});
 var nCat=document.getElementById("nCat"),nIll={ic:"",img:""};Object.keys(CATS).forEach(function(k){var o=el("option",null,CATS[k].replace(/s$/,""));o.value=k;nCat.appendChild(o)});
-["rech","tri","masquerVides"].forEach(function(id){document.getElementById(id).addEventListener("input",function(){page=1;dessinerStock()})});
+if(typeof etat.preferences.masquerVides==="boolean")document.getElementById("masquerVides").checked=etat.preferences.masquerVides;
+["rech","tri","masquerVides"].forEach(function(id){document.getElementById(id).addEventListener("input",function(){page=1;if(id==="masquerVides"){etat.preferences.masquerVides=this.checked;sauver()}dessinerStock()})});
 document.getElementById("evalGo").addEventListener("click",evaluerRapide);
-document.getElementById("inclureCourants").addEventListener("change",function(){dessinerSurplus()});
-document.getElementById("afficherNoms").checked=!!(etat.preferences&&etat.preferences.noms===true);
-document.getElementById("afficherNoms").addEventListener("change",function(){if(!etat.preferences)etat.preferences={strategie:"prudente",objectif:""};etat.preferences.noms=document.getElementById("afficherNoms").checked;sauver();dessinerStock()});
+if(typeof etat.preferences.inclureCourants==="boolean")document.getElementById("inclureCourants").checked=etat.preferences.inclureCourants;
+document.getElementById("inclureCourants").addEventListener("change",function(){etat.preferences.inclureCourants=this.checked;sauver();dessinerSurplus()});
 function tri(a,b){var m=document.getElementById("tri").value;
  if(m==="qte")return b.stock-a.stock||(a.nom>b.nom?1:-1);
  if(m==="nom")return (a.nom>b.nom?1:a.nom<b.nom?-1:b.val-a.val);
@@ -553,23 +557,12 @@ function tri(a,b){var m=document.getElementById("tri").value;
 function dessinerStock(){
  var q=sa(document.getElementById("rech").value),mv=document.getElementById("masquerVides").checked;
  var liste=etat.objets.filter(function(o){if(o.cat!==catCourante)return false;if(mv&&o.stock<=0)return false;if(q&&sa(o.nom+" "+o.desc+" "+o.vr).indexOf(q)<0)return false;return true}).sort(tri);
- var estListeInvocations=catCourante==="invocation";
- var pages=estListeInvocations?1:Math.max(1,Math.ceil(liste.length/PAR_PAGE));if(page>pages)page=pages;
- var box=document.getElementById("tuiles");box.textContent="";box.classList.toggle("liste-invocations",estListeInvocations);
- liste.slice((page-1)*PAR_PAGE,estListeInvocations?liste.length:page*PAR_PAGE).forEach(function(o){
-  var b=el("button",estListeInvocations?"invocation-ligne"+(o.id===selId?" sel":"")+(o.stock<=0?" vide":""):"tuile cat-"+o.cat+(o.stock<=0?" vide":"")+(o.id===selId?" sel":""));b.type="button";
+ var pages=Math.max(1,Math.ceil(liste.length/PAR_PAGE));if(page>pages)page=pages;
+ var box=document.getElementById("tuiles");box.textContent="";box.classList.remove("liste-invocations");
+ liste.slice((page-1)*PAR_PAGE,page*PAR_PAGE).forEach(function(o){
+  var b=el("button","tuile cat-"+o.cat+(o.stock<=0?" vide":"")+(o.id===selId?" sel":"")+(o.img||o.ic?"":" sans-illustration"));b.type="button";
   b.setAttribute("aria-label",o.nom+(o.vr?" "+o.vr:"")+", quantité "+o.stock);b.setAttribute("aria-pressed",o.id===selId?"true":"false");
-  if(estListeInvocations){
-   var nomInv=el("span","inv-nom",o.nom);
-   if(o.desc)nomInv.appendChild(el("span","inv-info",o.desc));
-   b.appendChild(nomInv);
-   if(o.vr)b.appendChild(el("span","inv-var",o.vr));
-   b.appendChild(el("span","inv-qte","Stock : "+o.stock));
-   b.title=o.nom+(o.vr?" · "+o.vr:"")+" — quantité "+o.stock;
-   b.addEventListener("click",function(){selId=o.id;dessinerStock();dessinerDetail()});
-   box.appendChild(b);return;
-  }
-  b.appendChild(iconeNode(o));
+  var illustration=iconeNode(o);if(illustration)b.appendChild(illustration);else b.appendChild(el("span","nom-parchemin",o.nom));
   var etatsDecision={conserver:{sym:"🛡",lib:"À conserver",info:"Vous avez choisi de conserver cet objet. L’assistant tiendra compte de cette préférence dans ses prochains conseils."},a_verifier:{sym:"⚖",lib:"Utilité à vérifier",info:"Vous hésitez sur son utilité. Vérifiez sa fonction, sa rareté et vos besoins avant de décider."},desenchanter:{sym:"✧",lib:"Désenchantement envisageable",info:"Vous envisagez de désenchanter cet objet. Vérifiez d’abord qu’il ne sera pas utile plus tard et que le surplus est réel."},vendre:{sym:"¤",lib:"Vente à envisager",info:"Vous envisagez de vendre cet objet. Vérifiez qu’une vente est possible et comparez son intérêt avec la conservation ou le désenchantement."}};
   var dec=o.decision||"a_verifier",meta=etatsDecision[dec]||etatsDecision.a_verifier,mark=el("button","choix-joueur",meta.sym);mark.type="button";mark.dataset.etat=dec;mark.title=meta.lib+" — "+meta.info+(o.noteJoueur?" Note : "+o.noteJoueur:"");mark.setAttribute("aria-label","Choix personnel : "+meta.lib+". Cliquer pour changer.");mark.addEventListener("click",function(ev){ev.stopPropagation();var ordre=["conserver","a_verifier","desenchanter","vendre"],ix=ordre.indexOf(o.decision||"a_verifier");o.decision=ordre[(ix+1)%ordre.length];sauver();dessinerStock();dessinerDetail()});b.appendChild(mark);
   if(o.vr)b.appendChild(el("span","badge",o.vr.length>8?o.vr.split(" ")[0]:o.vr));
@@ -577,11 +570,10 @@ function dessinerStock(){
   if(!o.bat&&o.stock>0){if(o.stock>=etat.suf)b.appendChild(el("span","alerte suf","assez"));else if(o.stock<etat.bas)b.appendChild(el("span","alerte bas","bas"))}
   b.title=o.nom+(o.vr?" · "+o.vr:"")+" — "+CATS[o.cat].replace(/s$/,"")+", quantité "+o.stock;
   b.addEventListener("click",function(){selId=o.id;dessinerStock();dessinerDetail()});
-  if(!(etat.preferences&&etat.preferences.noms===true)){box.appendChild(b);return}   /* sans les noms : disposition d'origine, inchangée */
   var cell=el("div","cellule"),carre=el("div","carre");carre.appendChild(b);cell.appendChild(carre);cell.appendChild(el("span","legende",o.nom));
   box.appendChild(cell)});
  if(!liste.length)box.appendChild(el("p","aide","Aucun objet à afficher ici."));
- var p=document.getElementById("pagination");p.textContent="";p.hidden=estListeInvocations;
+ var p=document.getElementById("pagination");p.textContent="";p.hidden=false;
  function pb(txt,lab,cible){var b=el("button",null,txt);b.type="button";b.setAttribute("aria-label",lab);b.disabled=(cible<1||cible>pages||cible===page);b.addEventListener("click",function(){page=cible;dessinerStock()});p.appendChild(b)}
  pb("⏮","Première page",1);pb("◀","Page précédente",page-1);p.appendChild(el("span",null," Page "+page+" / "+pages+" "));pb("▶","Page suivante",page+1);pb("⏭","Dernière page",pages);
  dessinerDetail();
@@ -710,9 +702,11 @@ picker(document.getElementById("nPick"),nIll,function(v){nIll=v});document.getEl
 
 /* ---------- que faire ? ---------- */
 var boxB=document.getElementById("besoins");
-BESOINS.forEach(function(b){var l=el("label");var i=el("input");i.type="checkbox";i.value=b[0];i.addEventListener("change",conseiller);l.appendChild(i);l.appendChild(document.createTextNode(" "+b[1]));boxB.appendChild(l)});
-document.getElementById("phrase").addEventListener("input",conseiller);document.getElementById("seulStock").addEventListener("change",conseiller);
-document.getElementById("raz").addEventListener("click",function(){boxB.querySelectorAll("input").forEach(function(i){i.checked=false});document.getElementById("phrase").value="";conseiller()});
+var besoinsMemorises=Array.isArray(etat.preferences.besoins)?etat.preferences.besoins:[];
+BESOINS.forEach(function(b){var l=el("label");var i=el("input");i.type="checkbox";i.value=b[0];i.checked=besoinsMemorises.indexOf(b[0])>=0;i.addEventListener("change",function(){etat.preferences.besoins=Array.from(boxB.querySelectorAll("input:checked")).map(function(x){return x.value});sauver();conseiller()});l.appendChild(i);l.appendChild(document.createTextNode(" "+b[1]));boxB.appendChild(l)});
+if(typeof etat.preferences.seulStock==="boolean")document.getElementById("seulStock").checked=etat.preferences.seulStock;
+document.getElementById("phrase").addEventListener("input",conseiller);document.getElementById("seulStock").addEventListener("change",function(){etat.preferences.seulStock=this.checked;sauver();conseiller()});
+document.getElementById("raz").addEventListener("click",function(){boxB.querySelectorAll("input").forEach(function(i){i.checked=false});etat.preferences.besoins=[];document.getElementById("phrase").value="";sauver();conseiller()});
 var STOP={pour:1,dans:1,avec:1,leur:1,plus:1,sont:1,vous:1,nous:1,faire:1,obtenir:1,gagner:1,lancer:1,utiliser:1};
 function mots(t){return sa(t).split(/[^a-z0-9]+/).filter(function(w){return w.length>=4&&!STOP[w]})}
 function score(o,bes,mm){var s=0,why=[],t=sa(o.nom+" "+o.desc);bes.forEach(function(b){if(o.tags.indexOf(b)>=0){s+=4;why.push(libelle(b))}});
