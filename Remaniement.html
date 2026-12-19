@@ -69,10 +69,23 @@ body{overflow:hidden;touch-action:none;font-family:sans-serif}
 #reportModal .btns{display:flex;gap:8px;margin-top:10px}
 #reportModal button{flex:1;padding:8px;border:0;border-radius:4px;cursor:pointer;color:#fff;background:#2879a8}
 select option{color:#222 !important;background-color:#b8b8b8 !important;}
+
+#site-navigation-menu{position:relative;font:inherit;color:#222}
+#site-navigation-menu summary{cursor:pointer;list-style:none;padding:6px 28px 6px 10px;border:1px solid #b9a16c;border-radius:5px;background:#b8b8b8 !important;color:#222 !important;white-space:nowrap}
+#site-navigation-menu summary::-webkit-details-marker{display:none}
+#site-navigation-menu:not([open]) .site-navigation-options{display:none !important}
+#site-navigation-menu[open] .site-navigation-options{display:flex !important;flex-direction:column;gap:4px;padding:5px}
+#site-navigation-menu summary:after{content:"▾";position:absolute;right:9px}
+#site-navigation-menu[open] summary{border-radius:5px 5px 0 0}
+#site-navigation-menu .site-navigation-options{position:absolute;top:calc(100% + 2px);left:0;min-width:100%;max-height:70vh;overflow-y:auto;background:#b8b8b8 !important;border:1px solid #888;border-radius:0 5px 5px 5px;box-shadow:0 4px 10px #0005;z-index:1100}
+#site-navigation-menu .site-navigation-options a{display:block;margin:0;padding:7px 10px;border-radius:3px;color:#222 !important;background:#b8b8b8 !important;text-decoration:none;white-space:nowrap;font-weight:700}
+#site-navigation-menu .site-navigation-options a:hover,#site-navigation-menu .site-navigation-options a:focus,#site-navigation-menu .site-navigation-options a:active{color:#222 !important;background:#b8b8b8 !important;outline:none}
+#site-navigation-menu .site-navigation-options a:focus-visible{outline:2px solid #555;outline-offset:-2px}
+#toolbar #site-navigation-menu{position:relative;display:inline-block;font:13px Arial,sans-serif;color:#222;z-index:1100}
 </style>
 </head>
 <body>
-<div id="toolbar">
+<div id="toolbar"><details id="site-navigation-menu"><summary>Assistants</summary><div class="site-navigation-options"><a href="Academie.html">Académie</a><a href="Artisanat.html">Artisanat</a><a href="Remaniement.html">Remaniement</a><a href="Combats.html">Combats</a><a href="Module%20Tactique%20Express.html">Tactique Express</a><a href="Negociation.html">Négociations</a><a href="Stock.html">Stock</a><a href="Strategie.html">Stratégie</a></div></details>
 <label>📂 Fichier<input type="file" id="fileInput" hidden accept=".json,.txt"></label>
 <button id="btnPaste">📋 Coller</button>
 <button id="btnNotice" style="background:#8e44ad;">📖 Notice</button>
