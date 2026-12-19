@@ -1113,8 +1113,8 @@ const det = chapitreDetecte();
         if (ville && Array.isArray(ville.portails)) {
             const p = ville.portails.find(x => info.motsPortail.test(x.nom || "") || info.motsPortail.test(x.id || ""));
             situation = p
-                ? `Votre <b>${escHtml(info.portail)}</b> est dans votre cité (niveau ${escHtml(p.niveau)}).`
-                : `Votre <b>${escHtml(info.portail)}</b> n'est plus dans votre cité (d'après l'assistant de remaniement, mis à jour le ${new Date(ville.maj).toLocaleDateString("fr-FR")}).`;
+                ? `Votre <b>${info.portail}</b> est dans votre cité (niveau ${p.niveau}).`
+                : `Votre <b>${info.portail}</b> n'est plus dans votre cité (d'après l'assistant de remaniement, mis à jour le ${new Date(ville.maj).toLocaleDateString("fr-FR")}).`;
             info._present = !!p;
         } else {
             situation = "Ouvrez l'assistant de remaniement pour que cet assistant voie votre cité (et sache si ce portail s'y trouve).";
@@ -1132,10 +1132,11 @@ const det = chapitreDetecte();
                  + (nTp ? `Vous avez ${nTp} « Téléporter bâtiment » : vous pourriez en utiliser un pour mettre le portail de côté, mais ce n'est pas nécessaire puisque vous pourrez le reconstruire plus tard. ` : `Ne cherchez pas un « Téléporter bâtiment » pour lui : ces enchantements sont rares et mieux gardés pour un bâtiment difficile à reconstruire. `)
                  + `Si votre quête de fin de chapitre indique autre chose, suivez la quête.`;
         }
+        const texteAvecGras = texte => escHtml(appliquerNomsPers(texte)).replace(/&lt;(\\/?)b&gt;/g, "<$1b>");
         box.innerHTML =
             `<b>🏛 Que faire de votre ${escHtml(info.portail)} ?</b><br>` +
-            `<div style="margin:6px 0">${escHtml(appliquerNomsPers(situation))}<br>${escHtml(appliquerNomsPers(tp))}</div>` +
-            `<div style="margin:6px 0"><b>${AVIS_ASSISTANT} :</b> ${escHtml(appliquerNomsPers(avis))}</div>` +
+            `<div style="margin:6px 0">${texteAvecGras(situation)}<br>${texteAvecGras(tp)}</div>` +
+            `<div style="margin:6px 0"><b>${AVIS_ASSISTANT} :</b> ${texteAvecGras(avis)}</div>` +
             `<details style="margin-top:6px"><summary style="cursor:pointer">Pourquoi cet avis ? (faits et sources)</summary><ul style="margin:6px 0 0 18px">` +
             FAITS_PORTAIL.map(f => `<li style="margin-bottom:4px">${escHtml(appliquerNomsPers(f.t))}${badgeSource(f.s)}</li>`).join("") +
             `</ul></details>`;
