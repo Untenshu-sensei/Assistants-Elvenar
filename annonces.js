@@ -251,6 +251,16 @@
     }
     #scene-banniere.annonces-actives .annonce-brume::before,
     #scene-banniere.annonces-actives .annonce-brume::after { opacity: 1; }
+    /* Réglages finaux : enchaînement immédiat et nuage nettement plus dense. */
+    .annonce-brume { z-index:12; transition:transform 3.2s cubic-bezier(.18,.72,.24,1), opacity 3.2s ease, filter 3.2s ease; }
+    .annonce-brume::before { background:radial-gradient(ellipse at 16% 54%,rgba(255,218,148,1) 0%,rgba(255,218,148,.94) 30%,transparent 57%),radial-gradient(ellipse at 36% 30%,rgba(190,137,255,1) 0%,rgba(190,137,255,.92) 36%,transparent 64%),radial-gradient(ellipse at 61% 60%,rgba(105,174,255,.98) 0%,rgba(105,174,255,.88) 35%,transparent 64%),radial-gradient(ellipse at 82% 37%,rgba(255,235,184,1) 0%,rgba(255,235,184,.9) 31%,transparent 60%),radial-gradient(ellipse at 50% 50%,rgba(216,188,255,.95) 0%,rgba(216,188,255,.82) 52%,transparent 78%); filter:blur(4px) saturate(2.4); }
+    .annonce-brume::after { background:radial-gradient(ellipse at 20% 54%,rgba(255,228,174,.96),transparent 48%),radial-gradient(ellipse at 48% 42%,rgba(157,111,255,.95),transparent 56%),radial-gradient(ellipse at 80% 56%,rgba(94,174,255,.92),transparent 50%); filter:blur(8px) saturate(2.5); opacity:1; }
+    .annonce-brume-train { opacity:1; filter:blur(7px) saturate(2.5); }
+    .annonce-brume-contenu { font-size:clamp(8px,.88vw,11px) !important; line-height:1.28 !important; max-width:100% !important; width:100% !important; padding:1% !important; }
+    .annonce-brume-titre { font-size:clamp(9px,1vw,12px) !important; line-height:1.2 !important; }
+    .annonce-lettre { font-size:inherit; }
+    #scene-banniere.annonces-actives .annonce-brume { filter:blur(0) saturate(2.5) drop-shadow(0 0 25px rgba(255,211,126,1)) drop-shadow(0 0 55px rgba(151,111,255,1)); }
+    .annonce-brume.dissolution { transition:opacity 5.5s ease,filter 5.5s ease,transform 5.5s ease; }
   `;
   document.head.appendChild(style);
 
@@ -303,7 +313,7 @@
 
     requestAnimationFrame(() => scene.classList.add("annonces-actives"));
     // La brume voyage et s’épaissit avant que les lettres ne se révèlent.
-    window.setTimeout(() => scene.classList.add("annonce-texte-visible"), 4200);
+    window.setTimeout(() => scene.classList.add("annonce-texte-visible"), 3500);
     // Le texte reste un instant, puis ses lettres se dissolvent séparément.
     window.setTimeout(() => {
       scene.classList.add("annonce-texte-dissout");
@@ -326,7 +336,7 @@
     const observer = new MutationObserver(() => {
       if (intro.classList.contains("fin") || getComputedStyle(intro).display === "none") {
         observer.disconnect();
-        window.setTimeout(charger, 950);
+        charger();
       }
     });
     observer.observe(intro, { attributes: true, attributeFilter: ["class", "style"] });
