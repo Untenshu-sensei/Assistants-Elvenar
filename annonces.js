@@ -114,7 +114,7 @@
   }
 
   function afficher(data) {
-    if (sessionStorage.getItem("annoncesElvenarVues") === "1") return;
+    try { if (sessionStorage.getItem("annoncesElvenarVues") === "1") return; } catch (_) {}
     const annonces = Array.isArray(data.annonces) ? data.annonces : [];
     const parchemin = document.createElement("div");
     parchemin.className = "annonce-parchemin";
@@ -174,7 +174,7 @@
     fetch("bibliotheque/phenix.json", { cache: "no-store" })
       .then(r => { if (!r.ok) throw new Error("Journal indisponible"); return r.json(); })
       .then(afficher)
-      .catch(() => afficher({ annonces: [] }));
+      .catch(() => { /* Ne jamais annoncer "aucune amélioration" si le journal ne répond pas. */ });
   }
 
   attendreFinIntro();
