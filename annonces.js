@@ -25,7 +25,7 @@
       pointer-events: none;
       transform: translate(-24%, -135%) scale(.28);
       transform-origin: 12% 8%;
-      transition: opacity 2.7s ease, filter 2.7s ease, visibility 2.7s;
+      transition: transform 2.8s cubic-bezier(.18,.72,.24,1), opacity 2.7s ease, filter 2.7s ease, visibility 2.7s;
       filter: blur(0) drop-shadow(0 3px 14px rgba(245,218,157,.52));
     }
     /* Plusieurs nappes superposées donnent du volume à la fumée. */
@@ -132,11 +132,12 @@
     #scene-banniere.annonces-actives .annonce-brume {
       opacity: 1;
       visibility: visible;
+      transform: translate(0, 0) scale(1);
       filter: blur(0) drop-shadow(0 3px 14px rgba(245,218,157,.52));
     }
-    #scene-banniere:not(.annonces-actives) .annonce-brume {
+    .annonce-brume.dissolution {
       opacity: 0;
-      filter: blur(18px) drop-shadow(0 0 24px rgba(245,218,157,0));
+      filter: blur(22px) drop-shadow(0 0 26px rgba(245,218,157,0));
     }
     #scene-banniere.annonces-actives .annonce-brume::before,
     #scene-banniere.annonces-actives .annonce-brume::after { opacity: 1; }
@@ -199,8 +200,11 @@
     requestAnimationFrame(() => scene.classList.add("annonces-actives"));
     // Le message reste lisible, puis la brume se dissipe et libère la carte.
     window.setTimeout(() => {
-      scene.classList.remove("annonces-actives");
-      window.setTimeout(() => brume.remove(), 3100);
+      brume.classList.add("dissolution");
+      window.setTimeout(() => {
+        scene.classList.remove("annonces-actives");
+        brume.remove();
+      }, 3100);
     }, 10500);
   }
 
