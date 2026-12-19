@@ -14,7 +14,7 @@
       position: absolute;
       z-index: 4;
       left: 35%;
-      top: 48%;
+      top: 51%;
       width: 34%;
       height: 23%;
       display: flex;
@@ -25,11 +25,19 @@
       pointer-events: none;
       transform: translate(-24%, -135%) scale(.28);
       transform-origin: 12% 8%;
-      transition:
-        opacity 1.1s ease,
-        transform 2.8s cubic-bezier(.18,.72,.24,1),
-        visibility 1.1s;
-      filter: drop-shadow(0 2px 9px rgba(245,218,157,.38));
+      transition: opacity 2.7s ease, filter 2.7s ease, visibility 2.7s;
+      filter: blur(0) drop-shadow(0 3px 14px rgba(245,218,157,.52));
+    }
+    /* Plusieurs nappes superposées donnent du volume à la fumée. */
+    .annonce-brume::before {
+      background:
+        radial-gradient(ellipse at 18% 55%, rgba(245,231,205,.72), transparent 49%),
+        radial-gradient(ellipse at 38% 30%, rgba(255,249,230,.86), transparent 48%),
+        radial-gradient(ellipse at 63% 55%, rgba(229,215,193,.78), transparent 53%),
+        radial-gradient(ellipse at 82% 36%, rgba(255,244,218,.72), transparent 47%),
+        radial-gradient(ellipse at 52% 82%, rgba(213,203,190,.58), transparent 55%);
+      filter: blur(12px);
+    }
     }
     .annonce-brume::before,
     .annonce-brume::after {
@@ -38,14 +46,18 @@
       inset: 3% -5%;
       border-radius: 48% 52% 43% 57% / 52% 43% 57% 48%;
       background:
-        radial-gradient(ellipse at 50% 50%, rgba(255,247,218,.88) 0%, rgba(244,224,182,.68) 34%, rgba(220,204,174,.34) 61%, transparent 78%);
-      filter: blur(9px);
+        radial-gradient(ellipse at 50% 50%, rgba(255,248,229,.72) 0%, rgba(242,226,201,.52) 38%, rgba(207,198,188,.28) 65%, transparent 82%);
+      filter: blur(11px);
       animation: brume-vivante 4.8s ease-in-out infinite alternate;
     }
     .annonce-brume::after {
-      inset: 16% -10% -3% 8%;
-      opacity: .7;
-      filter: blur(15px);
+      inset: 10% -12% -8% 2%;
+      opacity: .82;
+      background:
+        radial-gradient(ellipse at 22% 52%, rgba(255,248,228,.55), transparent 58%),
+        radial-gradient(ellipse at 58% 40%, rgba(207,199,192,.48), transparent 62%),
+        radial-gradient(ellipse at 82% 62%, rgba(244,226,197,.5), transparent 56%);
+      filter: blur(19px);
       animation-delay: -2.1s;
       transform: rotate(-7deg);
     }
@@ -71,6 +83,10 @@
       padding: 3% 5%;
       color: #49351f;
       text-align: center;
+      opacity: 0;
+      filter: blur(7px);
+      transform: translateY(5px);
+      transition: opacity 1.8s ease .9s, filter 2s ease .9s, transform 2s ease .9s;
       font: 700 clamp(10px, 1.35vw, 17px)/1.3 Georgia, "Times New Roman", serif;
       text-shadow: 0 1px 3px rgba(255,250,226,.95), 0 0 8px rgba(255,244,208,.85);
     }
@@ -81,6 +97,11 @@
       font-size: 1.08em;
     }
     .annonce-brume-ligne { display: block; }
+    #scene-banniere.annonces-actives .annonce-brume-contenu {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0);
+    }
     .annonce-brume-etincelles {
       position: absolute;
       inset: -8% -5%;
@@ -111,18 +132,22 @@
     #scene-banniere.annonces-actives .annonce-brume {
       opacity: 1;
       visibility: visible;
-      transform: translate(0, 0) scale(1);
+      filter: blur(0) drop-shadow(0 3px 14px rgba(245,218,157,.52));
+    }
+    #scene-banniere:not(.annonces-actives) .annonce-brume {
+      opacity: 0;
+      filter: blur(18px) drop-shadow(0 0 24px rgba(245,218,157,0));
     }
     #scene-banniere.annonces-actives .annonce-brume::before,
     #scene-banniere.annonces-actives .annonce-brume::after { opacity: 1; }
 
     @media (max-width: 560px) {
-      .annonce-brume { left: 31%; top: 48%; width: 42%; height: 23%; }
+      .annonce-brume { left: 31%; top: 51%; width: 42%; height: 23%; }
       .annonce-brume-contenu { font-size: clamp(8px, 2.1vw, 12px); }
       .annonce-brume-train { left: -22%; top: -90%; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .annonce-brume { transition: opacity .4s ease; transform: none; }
+      .annonce-brume { transition: opacity .5s ease, filter .5s ease; transform: none; }
       .annonce-brume::before, .annonce-brume::after,
       .annonce-brume-etincelles span { animation: none; }
     }
@@ -175,7 +200,7 @@
     // Le message reste lisible, puis la brume se dissipe et libère la carte.
     window.setTimeout(() => {
       scene.classList.remove("annonces-actives");
-      window.setTimeout(() => brume.remove(), 1500);
+      window.setTimeout(() => brume.remove(), 3100);
     }, 10500);
   }
 
