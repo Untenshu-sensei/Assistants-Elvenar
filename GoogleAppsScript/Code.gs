@@ -15,14 +15,22 @@
 
 const CLE_DESTINATAIRE = 'DESTINATAIRE_PROPOSITIONS';
 const CLE_DERNIER_ENVOI = 'DERNIER_ENVOI_PROPOSITIONS';
-const DESTINATAIRE_INITIAL = 'untenshu63@gmail.com';
 const MAX_IMAGES = 15;
 const MAX_TOTAL_BYTES = 18 * 1024 * 1024;
 const DELAI_ENTRE_ENVOIS_MS = 60 * 60 * 1000;
 
 function configurerDestinataire() {
+  const adresse = Browser.inputBox(
+    'Adresse de réception',
+    'Saisissez votre adresse de réception des propositions :',
+    Browser.Buttons.OK_CANCEL
+  );
+  if (adresse === 'cancel') return;
+  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(adresse)) {
+    throw new Error('Adresse électronique invalide.');
+  }
   PropertiesService.getScriptProperties()
-    .setProperty(CLE_DESTINATAIRE, DESTINATAIRE_INITIAL);
+    .setProperty(CLE_DESTINATAIRE, adresse.trim());
 }
 
 function doGet() {
