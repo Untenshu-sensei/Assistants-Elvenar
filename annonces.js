@@ -23,7 +23,7 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transform: translate(-13vw, -25vh) scale(.28);
+      transform: translate(-24%, -135%) scale(.28);
       transform-origin: 12% 8%;
       transition:
         opacity 1.1s ease,
