@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Gestion banque d'images - Elvenar</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; background: #1e2430; color: #e8e8e8; margin: 0; padding: 16px; }
+  h1 { font-size: 20px; margin: 0 0 12px; color: #ffd76e; }
+  #zone-depot { border: 3px dashed #6c7a92; border-radius: 12px; padding: 34px; text-align: center; background: #262d3c; transition: background .2s, border-color .2s; cursor: pointer; }
+  #zone-depot.survol { background: #32405c; border-color: #ffd76e; }
+  #zone-depot p { margin: 6px 0; }
+  .barre { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; align-items: center; }
+  button { background: #3a75c4; color: #fff; border: none; border-radius: 6px; padding: 9px 16px; font-size: 14px; cursor: pointer; }
+  button:hover { background: #4d8ade; }
+  button.secondaire { background: #4a5468; }
+  button.danger { background: #b8443f; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  #infos { font-size: 13px; color: #aeb8ca; }
+  #recherche { padding: 8px 10px; border-radius: 6px; border: 1px solid #56607a; background: #1a1f2a; color: #e8e8e8; min-width: 220px; }
+  #grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin-top: 10px; }
+  .carte { background: #2a3143; border-radius: 10px; padding: 8px; border: 2px solid transparent; display: flex; flex-direction: column; }
+  .carte.doublon { border-color: #e0a03a; }
+  .carte img { width: 100%; height: 130px; object-fit: contain; background: #171b25; border-radius: 6px; cursor: zoom-in; }
+  .carte input { margin-top: 7px; width: 100%; background: #1a1f2a; border: 1px solid #56607a; color: #e8e8e8; border-radius: 5px; padding: 5px 6px; font-size: 12.5px; }
+  .carte .meta { font-size: 11px; color: #9aa5ba; margin-top: 5px; word-break: break-all; }
+  .badge-doublon { color: #ffd76e; font-weight: bold; font-size: 11px; margin-top: 4px; }
+  .carte .actions { display: flex; gap: 6px; margin-top: 7px; }
+  .carte .actions button { flex: 1; padding: 6px 4px; font-size: 12px; }
+  #message { position: fixed; bottom: 18px; right: 18px; background: #2f6d3f; color: #fff; padding: 12px 18px; border-radius: 8px; display: none; max-width: 340px; z-index: 10; }
+  #message.erreur { background: #a33c37; }
+  #visionneuse { position: fixed; inset: 0; background: rgba(0,0,0,.85); display: none; align-items: center; justify-content: center; z-index: 20; cursor: zoom-out; }
+  #visionneuse img { max-width: 92vw; max-height: 92vh; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<h1>Gestion banque d'images (Elvenar - Stock et Conseils)</h1>
+
+<div id="zone-depot">
+  <p><strong>Glissez-déposez vos images JPG ici</strong></p>
+  <p>(ou cliquez pour sélectionner des fichiers)</p>
+</div>
+<input type="file" id="selecteur" accept="image/jpeg" multiple class="hidden">
+
+<div class="barre">
+  <button id="btn-charger">Charger une banque JSON existante</button>
+  <input type="file" id="selecteur-json" accept=".json,application/json" class="hidden">
+  <button id="btn-enregistrer" class="secondaire">Enregistrer la banque JSON</button>
+  <button id="btn-zip" class="secondaire">Exporter toutes les images (ZIP)</button>
+  <button id="btn-vider" class="danger">Tout effacer</button>
+  <input type="text" id="recherche" placeholder="Rechercher par nom...">
+  <span id="infos"></span>
+</div>
+
+<div id="grille"></div>
+
+<div id="message"></div>
+<div id="visionneuse"><img id="visionneuse-img" alt=""></div>
+
+<script>
+"use strict";
+
+// ---------- État ----------
+let banque = []; // { id, nom, type, taille, hash, date_ajout, data (dataURL Base64) }
+let prochainId = 1;
+
+const zoneDepot   = document.getElementById("zone-depot");
+const selecteur   = document.getElementById("selecteur");
+const grille      = document.getElementById("grille");
+const infos       = document.getElementById("infos");
+const recherche   = document.getElementById("recherche");
+const message     = document.getElementById("message");
+const visionneuse = document.getElementById("visionneuse");
+const visionneuseImg = document.getElementById("visionneuse-img");
+const btnEnregistrer = document.getElementById("btn-enregistrer");
+
+// ---------- Utilitaires ----------
+function notifier(texte, erreur) {
+  message.textContent = texte;
+  message.className = erreur ? "erreur" : "";
+  message.style.display = "block";
+  clearTimeout(notifier._t);
+  notifier._t = setTimeout(function () { message.style.display = "none"; }, 4000);
+}
+
+// Hash déterministe (FNV-1a 64 bits simulé sur 2 passes) : sans dépendance, sans contexte sécurisé
+function hashChaine(ch) {
+  let h1 = 0x811c9dc5, h2 = 0x01000193;
+  for (let i = 0; i < ch.length; i++) {
+    const c = ch.charCodeAt(i);
+    h1 = (h1 ^ c) >>> 0; h1 = Math.imul(h1, 16777619) >>> 0;
+    h2 = (h2 + c) >>> 0; h2 = Math.imul(h2, 2246822519) >>> 0;
+  }
+  return ("00000000" + h1.toString(16)).slice(-8) + ("00000000" + h2.toString(16)).slice(-8);
+}
+
+function octets(n) {
+  if (n < 1024) return n + " o";
+  if (n < 1048576) return (n / 1024).toFixed(1) + " Ko";
+  return (n / 1048576).toFixed(2) + " Mo";
+}
+
+function majInfos() {
+  const total = banque.length;
+  const poids = banque.reduce(function (s, im) { return s + im.taille; }, 0);
+  const doublons = compterDoublons();
+  infos.textContent = total + " image(s) - " + octets(poids) +
+    (doublons ? " - " + doublons + " doublon(s) détecté(s)" : "");
+  btnEnregistrer.disabled = total === 0;
+}
+
+function compterDoublons() {
+  const vus = {};
+  let n = 0;
+  for (const im of banque) {
+    if (vus[im.hash]) n++; else vus[im.hash] = true;
+  }
+  return n;
+}
+
+// ---------- Chargement des images ----------
+function lireFichier(fichier) {
+  return new Promise(function (resoudre, rejeter) {
+    if (!/image\/jpe?g/.test(fichier.type)) { rejeter("Type non accepté : " + fichier.name); return; }
+    const lect = new FileReader();
+    lect.onload = function () { resoudre(lect.result); };
+    lect.onerror = function () { rejeter("Lecture impossible : " + fichier.name); };
+    lect.readAsDataURL(fichier);
+  });
+}
+
+async function ajouterFichiers(liste) {
+  let ajoutes = 0, doublons = 0, refuses = 0;
+  for (const f of liste) {
+    try {
+      const data = await lireFichier(f);
+      const hash = hashChaine(data);
+      if (banque.some(function (im) { return im.hash === hash; })) { doublons++; continue; }
+      banque.push({
+        id: prochainId++,
+        nom: f.name.replace(/\.[^.]+$/, ""),
+        type: f.type || "image/jpeg",
+        taille: f.size,
+        hash: hash,
+        date_ajout: new Date().toISOString(),
+        data: data
+      });
+      ajoutes++;
+    } catch (e) { refuses++; }
+  }
+  afficher();
+  let txt = ajoutes + " image(s) ajoutée(s)";
+  if (doublons) txt += ", " + doublons + " doublon(s) ignoré(s)";
+  if (refuses) txt += ", " + refuses + " fichier(s) refusé(s) (non JPG)";
+  notifier(txt, ajoutes === 0);
+}
+
+// ---------- Affichage ----------
+function afficher() {
+  const filtre = recherche.value.trim().toLowerCase();
+  const vus = {};
+  for (const im of banque) {
+    if (vus[im.hash]) im._doublon = true; else { vus[im.hash] = true; im._doublon = false; }
+  }
+  grille.innerHTML = "";
+  const liste = banque.filter(function (im) {
+    return !filtre || im.nom.toLowerCase().indexOf(filtre) !== -1;
+  });
+  for (const im of liste) {
+    const carte = document.createElement("div");
+    carte.className = "carte" + (im._doublon ? " doublon" : "");
+
+    const img = document.createElement("img");
+    img.src = im.data;
+    img.alt = im.nom;
+    img.title = "Cliquer pour agrandir";
+    img.addEventListener("click", function () {
+      visionneuseImg.src = im.data;
+      visionneuse.style.display = "flex";
+    });
+
+    const champ = document.createElement("input");
+    champ.type = "text";
+    champ.value = im.nom;
+    champ.title = "Nom de l'image";
+    champ.addEventListener("change", function () {
+      im.nom = champ.value.trim() || im.nom;
+      champ.value = im.nom;
+      notifier("Image renommée : " + im.nom);
+    });
+
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    meta.textContent = octets(im.taille) + " - " + im.hash.slice(0, 8) + " - " +
+      im.date_ajout.slice(0, 10);
+
+    if (im._doublon) {
+      const badge = document.createElement("div");
+      badge.className = "badge-doublon";
+      badge.textContent = "⚠ Doublon";
+      carte.appendChild(badge);
+    }
+
+    const actions = document.createElement("div");
+    actions.className = "actions";
+
+    const btnSuppr = document.createElement("button");
+    btnSuppr.className = "danger";
+    btnSuppr.textContent = "Supprimer";
+    btnSuppr.addEventListener("click", function () {
+      if (window.confirm("Supprimer définitivement « " + im.nom + " » de la banque ?")) {
+        banque = banque.filter(function (x) { return x.id !== im.id; });
+        afficher();
+        notifier("Image supprimée.");
+      }
+    });
+
+    const btnCopier = document.createElement("button");
+    btnCopier.className = "secondaire";
+    btnCopier.textContent = "Copier nom";
+    btnCopier.addEventListener("click", function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(im.nom);
+      notifier("Nom copié : " + im.nom);
+    });
+
+    const btnTelech = document.createElement("button");
+    btnTelech.textContent = "Télécharger";
+    btnTelech.title = "Enregistrer le fichier image sur le PC";
+    btnTelech.addEventListener("click", function () {
+      const ext = extensionDepuis(im.data, im.type);
+      const nomFichier = (im.nom || "image").replace(/[\\/:*?"<>|]/g, "_") + "." + ext;
+      telechargerOctets(nomFichier, decodBase64(im.data), im.type || "image/jpeg");
+      notifier("Image téléchargée : " + nomFichier);
+    });
+
+    const btnJson = document.createElement("button");
+    btnJson.className = "secondaire";
+    btnJson.textContent = "JSON";
+    btnJson.title = "Enregistrer cette image seule au format JSON";
+    btnJson.addEventListener("click", function () {
+      const json = JSON.stringify({
+        banque: "images",
+        application: "Elvenar - Stock et Conseils",
+        version: 1,
+        date_export: new Date().toISOString(),
+        nb_images: 1,
+        images: [{
+          id: im.id,
+          nom: im.nom,
+          img: im.data,
+          type: im.type,
+          taille: im.taille,
+          hash: im.hash,
+          date_ajout: im.date_ajout
+        }]
+      }, null, 2);
+      const nomFichier = (im.nom || "image").replace(/[\\/:*?"<>|]/g, "_") + ".json";
+      telechargerOctets(nomFichier, json, "application/json");
+      notifier("Image enregistrée au format JSON : " + nomFichier);
+    });
+
+    actions.appendChild(btnSuppr);
+    actions.appendChild(btnTelech);
+    actions.appendChild(btnJson);
+    actions.appendChild(btnCopier);    carte.appendChild(img);
+    carte.appendChild(champ);
+    carte.appendChild(meta);
+    carte.appendChild(actions);
+    grille.appendChild(carte);
+  }
+  majInfos();
+}
+
+// ---------- JSON / Enregistrement ----------
+function exporterBanque() {
+  return {
+    banque: "images",
+    application: "Elvenar - Stock et Conseils",
+    version: 1,
+    date_export: new Date().toISOString(),
+    nb_images: banque.length,
+    images: banque.map(function (im) {
+      return {
+        id: im.id,
+        nom: im.nom,
+        img: im.data,   // image intégrée en Base64 (Data URI)
+        type: im.type,
+        taille: im.taille,
+        hash: im.hash,
+        date_ajout: im.date_ajout
+      };
+    })
+  };
+}
+
+// ---------- Téléchargement / ZIP ----------
+function decodBase64(dataURL) {
+  const b64 = dataURL.substring(dataURL.indexOf(",") + 1);
+  const bin = atob(b64);
+  const oct = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) oct[i] = bin.charCodeAt(i);
+  return oct;
+}
+
+function extensionDepuis(dataURL, type) {
+  if (dataURL.indexOf("image/png") !== -1 || type === "image/png") return "png";
+  if (dataURL.indexOf("image/gif") !== -1 || type === "image/gif") return "gif";
+  if (dataURL.indexOf("image/webp") !== -1 || type === "image/webp") return "webp";
+  return "jpg";
+}
+
+function telechargerOctets(nom, donnees, mime) {
+  const blob = new Blob([donnees], { type: mime || "application/octet-stream" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = nom;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+}
+
+function nomFichierUnique(nomBase, extension, utilise) {
+  let nom = (nomBase || "image").replace(/[\\/:*?"<>|]/g, "_") + "." + extension;
+  let n = 1;
+  while (utilise[nom]) { nom = (nomBase || "image") + "_" + (++n) + "." + extension; }
+  utilise[nom] = true;
+  return nom;
+}
+
+// Création d'un ZIP sans compression (méthode "store"), 100% autonome
+const tableCrc = (function () {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+
+function crc32(octets) {
+  let c = 0xFFFFFFFF;
+  for (let i = 0; i < octets.length; i++) c = tableCrc[(c ^ octets[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+
+function creerZip(entries) {
+  // entries : [{ nom (latin1), donnees : Uint8Array }]
+  const parties = [];
+  const centrales = [];
+  let offset = 0;
+  const encodeur = new TextEncoder();
+
+  for (const e of entries) {
+    const nomBytes = encodeur.encode(e.nom);
+    const crc = crc32(e.donnees);
+    const taille = e.donnees.length;
+
+    const local = new Uint8Array(30 + nomBytes.length);
+    const lv = new DataView(local.buffer);
+    lv.setUint32(0, 0x04034b50, true);      // signature fichier local
+    lv.setUint16(4, 20, true);              // version
+    lv.setUint16(6, 0x0800, true);          // drapeau UTF-8
+    lv.setUint16(8, 0, true);               // méthode : store
+    lv.setUint16(10, 0, true);              // heure
+    lv.setUint16(12, 0x21, true);           // date (1996-01-01, constante)
+    lv.setUint32(14, crc, true);
+    lv.setUint32(18, taille, true);
+    lv.setUint32(22, taille, true);
+    lv.setUint16(26, nomBytes.length, true);
+    lv.setUint16(28, 0, true);
+    local.set(nomBytes, 30);
+
+    const central = new Uint8Array(46 + nomBytes.length);
+    const cv = new DataView(central.buffer);
+    cv.setUint32(0, 0x02014b50, true);      // signature répertoire central
+    cv.setUint16(4, 20, true);
+    cv.setUint16(6, 20, true);
+    cv.setUint16(8, 0x0800, true);
+    cv.setUint16(10, 0, true);
+    cv.setUint16(12, 0, true);
+    cv.setUint16(14, 0x21, true);
+    cv.setUint32(16, crc, true);
+    cv.setUint32(20, taille, true);
+    cv.setUint32(24, taille, true);
+    cv.setUint16(28, nomBytes.length, true);
+    cv.setUint16(30, 0, true);
+    cv.setUint16(32, 0, true);
+    cv.setUint16(34, 0, true);
+    cv.setUint16(36, 0, true);
+    cv.setUint32(38, 0, true);
+    cv.setUint32(42, offset, true);
+    central.set(nomBytes, 46);
+
+    parties.push(local, e.donnees);
+    centrales.push(central);
+    offset += local.length + taille;
+  }
+
+  let tailleCentrale = 0;
+  for (const c of centrales) tailleCentrale += c.length;
+  const fin = new Uint8Array(22);
+  const fv = new DataView(fin.buffer);
+  fv.setUint32(0, 0x06054b50, true);
+  fv.setUint16(8, entries.length, true);
+  fv.setUint16(10, entries.length, true);
+  fv.setUint32(12, tailleCentrale, true);
+  fv.setUint32(16, offset, true);
+
+  const total = offset + tailleCentrale + 22;
+  const zip = new Uint8Array(total);
+  let pos = 0;
+  for (const p of parties) { zip.set(p, pos); pos += p.length; }
+  for (const c of centrales) { zip.set(c, pos); pos += c.length; }
+  zip.set(fin, pos);
+  return zip;
+}
+
+function exporterZip() {
+  if (banque.length === 0) { notifier("Aucune image à exporter.", true); return; }
+  const entries = [];
+  const utilise = {};
+  for (const im of banque) {
+    const ext = extensionDepuis(im.data, im.type);
+    const nom = nomFichierUnique(im.nom, ext, utilise);
+    try {
+      entries.push({ nom: nom, donnees: decodBase64(im.data) });
+    } catch (e) { /* image illisible : ignorée */ }
+  }
+  if (entries.length === 0) { notifier("Aucune image exportable.", true); return; }
+  const zip = creerZip(entries);
+  telechargerOctets("banque_images.zip", zip, "application/zip");
+  notifier("ZIP créé : " + entries.length + " image(s).");
+}
+
+btnEnregistrer.addEventListener("click", function () {
+  if (banque.length === 0) return;
+  const json = JSON.stringify(exporterBanque(), null, 2);
+  const blob = new Blob([json], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "banque_images.json";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  notifier("banque_images.json enregistré (" + banque.length + " image(s)).");
+});
+
+document.getElementById("btn-zip").addEventListener("click", exporterZip);
+
+function importerJson(texte) {
+  let obj;
+  try { obj = JSON.parse(texte); }
+  catch (e) { notifier("Fichier JSON invalide.", true); return; }
+  const images = Array.isArray(obj) ? obj : (obj.images || []);
+  if (!Array.isArray(images) || images.length === 0) {
+    notifier("Aucune image trouvée dans ce JSON.", true);
+    return;
+  }
+  let ajoutes = 0, doublons = 0;
+  for (const im of images) {
+    if (!im || !(im.img || im.data)) continue;
+    const contenu = im.img || im.data; // accepte les deux formats ("img" ou ancien "data")
+    const hash = im.hash || hashChaine(contenu);
+    if (banque.some(function (x) { return x.hash === hash; })) { doublons++; continue; }
+    const idCourant = prochainId++;
+    banque.push({
+      id: (typeof im.id === "number" || typeof im.id === "string") ? im.id : idCourant,
+      nom: im.nom || "image_sans_nom",
+      type: im.type || "image/jpeg",
+      taille: im.taille || 0,
+      hash: hash,
+      date_ajout: im.date_ajout || new Date().toISOString(),
+      data: contenu
+    });
+    ajoutes++;
+  }
+  // Évite les collisions d'id avec les ids importés
+  for (const im of banque) {
+    const n = parseInt(im.id, 10);
+    if (!isNaN(n) && n >= prochainId) prochainId = n + 1;
+  }
+  afficher();
+  notifier("Banque chargée : " + ajoutes + " image(s) ajoutée(s)" +
+    (doublons ? ", " + doublons + " doublon(s) ignoré(s)" : "") + ".");
+}
+
+// ---------- Événements ----------
+zoneDepot.addEventListener("click", function () { selecteur.click(); });
+selecteur.addEventListener("change", function () {
+  ajouterFichiers(Array.from(selecteur.files));
+  selecteur.value = "";
+});
+
+["dragenter", "dragover"].forEach(function (ev) {
+  zoneDepot.addEventListener(ev, function (e) {
+    e.preventDefault(); e.stopPropagation();
+    zoneDepot.classList.add("survol");
+  });
+});
+["dragleave", "drop"].forEach(function (ev) {
+  zoneDepot.addEventListener(ev, function (e) {
+    e.preventDefault(); e.stopPropagation();
+    zoneDepot.classList.remove("survol");
+  });
+});
+zoneDepot.addEventListener("drop", function (e) {
+  if (e.dataTransfer && e.dataTransfer.files.length) {
+    ajouterFichiers(Array.from(e.dataTransfer.files));
+  }
+});
+
+document.getElementById("btn-charger").addEventListener("click", function () {
+  document.getElementById("selecteur-json").click();
+});
+document.getElementById("selecteur-json").addEventListener("change", function () {
+  const f = this.files[0];
+  if (!f) return;
+  const lect = new FileReader();
+  lect.onload = function () { importerJson(lect.result); };
+  lect.readAsText(f);
+  this.value = "";
+});
+
+document.getElementById("btn-vider").addEventListener("click", function () {
+  if (banque.length === 0) return;
+  if (window.confirm("Effacer TOUTES les images de la banque en mémoire ?")) {
+    banque = [];
+    afficher();
+    notifier("Banque vidée (le fichier JSON existant n'est pas modifié).");
+  }
+});
+
+recherche.addEventListener("input", afficher);
+
+visionneuse.addEventListener("click", function () {
+  visionneuse.style.display = "none";
+  visionneuseImg.src = "";
+});
+
+afficher();
+</script>
+</body>
+</html>
