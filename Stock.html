@@ -119,6 +119,13 @@ th,td{border:1px solid var(--ligne);padding:.35rem .5rem;text-align:left}
 @media(max-width:560px){.liste{grid-template-columns:1fr}.pc{grid-template-columns:1fr}.tuiles{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
 }
 select option{color:#222 !important;background-color:#b8b8b8 !important;}
+
+/* Bandeau d'information défilant du Stock */
+.stock-conseil-defilant{overflow:hidden;width:100%;margin:10px auto 14px;padding:10px 0;background:#b95712;border:2px solid #f2b35e;border-radius:8px;color:#fff;font:700 15px/1.35 Arial,sans-serif;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.stock-conseil-defilant .defilement{display:flex;width:max-content;animation:stock-defilement 26s linear infinite}
+.stock-conseil-defilant .message{flex:0 0 auto;padding-right:5rem}
+@keyframes stock-defilement{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.stock-conseil-defilant .defilement{animation:none}.stock-conseil-defilant{white-space:normal;text-align:center}}
 </style>
 <style id="site-navigation-style">
 #site-navigation{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:7px 12px;margin:0 0 10px;background:#202a33;color:#fff;border-bottom:2px solid #c69a50;font:13px/1.3 Arial,sans-serif;position:sticky;top:0;z-index:1000}
@@ -132,6 +139,12 @@ select option{color:#222 !important;background-color:#b8b8b8 !important;}
 <nav id="site-navigation" aria-label="Navigation des assistants"><a href="index.html">⌂ Accueil</a><label for="site-navigation-select">Aller à : </label><select id="site-navigation-select" aria-label="Choisir un assistant" onchange="if(this.value)window.location.href=this.value"><option value="">Choisir un assistant…</option><option value="Academie.html">Académie</option><option value="Artisanat.html">Artisanat</option><option value="Assistant_de_remaniement.html">Remaniement</option><option value="Combats.html">Combats</option><option value="Module%20Tactique%20Express.html">Tactique Express</option><option value="Negociation.html">Négociations</option><option value="Stock.html">Stock</option><option value="Strategie.html">Stratégie</option></select></nav>
 <main>
 <div id="phenixBanner" style="background:#0f3460;border:1px solid #3498db;padding:8px;margin:10px auto;border-radius:6px;font-size:12px;color:#d9f5d9;text-align:center"></div>
+<div id="stockConseilDefilant" class="stock-conseil-defilant" role="note" aria-label="Conseil important">
+ <div class="defilement">
+  <span class="message">🔔 À NE PAS MANQUER ! Tenez votre Stock à jour : les assistants vous signaleront les améliorations possibles de vos bâtiments !</span>
+  <span class="message" aria-hidden="true">🔔 À NE PAS MANQUER ! Tenez votre Stock à jour : les assistants vous signaleront les améliorations possibles de vos bâtiments !</span>
+ </div>
+</div>
 <header>
  <div><h1>🎒 Stock</h1><p class="sous">Sachez ce que vous avez en réserve, quoi utiliser selon la situation, et quoi désenchanter.</p></div>
  <div class="ligne">
