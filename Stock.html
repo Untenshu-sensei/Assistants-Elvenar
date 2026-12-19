@@ -413,7 +413,7 @@ charger();
 var descriptionsArtefactsNettoyees=false;
 etat.objets.forEach(function(x){if((/artefact/i.test(String(x.nom||""))||String(x.batimentConcerne||"").trim())&&x.desc){x.desc="";descriptionsArtefactsNettoyees=true}});
 if(descriptionsArtefactsNettoyees)sauver();
-iconesPersoBrouillon=(etat.iconesPerso||[]).map(function(x){return {id:x.id,nom:x.nom,img:x.img}});
+iconesPersoBrouillon=(etat.iconesPerso||[]).map(function(x){return {id:x.id,nom:x.nom,img:x.img,partage:!!x.partage}});
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
 function trouver(id){for(var i=0;i<etat.objets.length;i++)if(etat.objets[i].id===id)return etat.objets[i];return null}
 function estArtefactStock(o){return /artefact/i.test(String(o&&o.nom||""))||!!String(o&&o.batimentConcerne||"").trim()}
@@ -425,7 +425,7 @@ var pickerPanneauOuvert=false;
 function picker(cont,courant,choisir){
  cont.textContent="";cont.className="picker";cont.setAttribute("role","group");cont.setAttribute("aria-label","Choisir l'illustration");
  function redessiner(c){picker(cont,c||courant,choisir)}
- function copiePerso(){return iconesPersoBrouillon.map(function(x){return {id:x.id,nom:x.nom,img:x.img}})}
+ function copiePerso(){return iconesPersoBrouillon.map(function(x){return {id:x.id,nom:x.nom,img:x.img,partage:!!x.partage}})}
  function remplacerUtilises(id,nom){var n=etat.objets.filter(function(o){return o.ic===id}).length;if(!n)return false;
   if(confirm(n+" objet(s) utilisent encore l'icône « "+nom+" ».\nOK = leur donner une icône neutre à la place.\nAnnuler = leur laisser cette icône."))
   {var r=iconeDeSecours();etat.objets.forEach(function(o){if(o.ic===id){o.ic=r;o.img=""}});return true}return false}
@@ -453,19 +453,23 @@ function picker(cont,courant,choisir){
     etat.iconesRetirees.push(c.id);var chg=remplacerUtilises(c.id,c.nom);sauver();if(chg)dessinerStock();redessiner();msg("✔ Icône supprimée.")}))});
  /* 2) icônes personnelles */
  iconesPersoBrouillon.forEach(function(x){
-  cont.appendChild(caseIcone({id:x.id,nom:x.nom,img:x.img},courant.ic===x.id,
+  var carte=caseIcone({id:x.id,nom:x.nom,img:x.img},courant.ic===x.id,
    function(){var v={ic:x.id,img:x.img};choisir(v);redessiner(v)},"✕ Supprimer",
    function(){
     if(!confirm("Supprimer votre icône « "+x.nom+" » ?"))return;
     iconesPersoBrouillon=iconesPersoBrouillon.filter(function(z){return z.id!==x.id});etat.iconesPerso=copiePerso();
-    var chg=remplacerUtilises(x.id,x.nom);sauver();if(chg)dessinerStock();redessiner();msg("✔ Icône supprimée.")}))});
- /* 3) ajouter ses propres images */
+    var chg=remplacerUtilises(x.id,x.nom);sauver();if(chg)dessinerStock();redessiner();msg("✔ Icône supprimée.")});
+  var partage=el("label","aide","");partage.style.cssText="display:flex;align-items:flex-start;gap:4px;max-width:118px;font-size:.68rem;line-height:1.2;cursor:pointer";
+  var cb=el("input");cb.type="checkbox";cb.checked=!!x.partage;cb.style.margin="1px 0 0";cb.setAttribute("aria-label","Proposer "+x.nom+" à la banque commune après confirmation des droits");
+  cb.addEventListener("change",function(){x.partage=cb.checked;etat.iconesPerso=copiePerso();sauver();msg(cb.checked?"Image marquée pour proposition à la banque commune.":"Image conservée à titre personnel.")});
+  partage.appendChild(cb);partage.appendChild(document.createTextNode("Proposer à la banque commune (image libre de droits)"));
+  carte.appendChild(partage);cont.appendChild(carte)});/* 3) ajouter ses propres images */
  var l=el("label","fich","＋ Ajouter mes images");var f=el("input");f.type="file";f.accept="image/*";f.multiple=true;f.hidden=true;f.setAttribute("aria-label","Ajouter mes images comme icônes");
  f.addEventListener("change",function(){var fs=Array.prototype.slice.call(f.files||[]);f.value="";if(!fs.length)return;
   var restant=fs.length,dernier=null,ajoutees=0;
   fs.forEach(function(x,i){var nom=(x.name||"Nouvelle icône").replace(/\.[^.]+$/,"").replace(/[_-]+/g," ")||"Nouvelle icône";
    reduireImage(x,function(d){
-    if(d){var id="perso-icone-"+Date.now()+"-"+i;iconesPersoBrouillon.push({id:id,nom:nom,img:d});dernier={ic:id,img:d};ajoutees++}
+    if(d){var id="perso-icone-"+Date.now()+"-"+i;iconesPersoBrouillon.push({id:id,nom:nom,img:d,partage:false});dernier={ic:id,img:d};ajoutees++}
     restant--;
     if(restant===0){etat.iconesPerso=copiePerso();if(sauver()&&dernier){choisir(dernier);redessiner(dernier);msg("✔ "+ajoutees+" icône(s) ajoutée(s) et enregistrée(s).")}else redessiner()}})})});
  l.appendChild(f);cont.appendChild(l);
@@ -474,9 +478,9 @@ function picker(cont,courant,choisir){
  var zone=el("div");zone.style.cssText="flex-basis:100%;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px";
  if(aj.length){var bt=el("button","btn petit","🎨 Icônes proposées ("+aj.length+") "+(pickerPanneauOuvert?"▲":"▼"));bt.type="button";bt.style.cssText="width:auto;height:auto;padding:4px 8px";
   bt.addEventListener("click",function(){pickerPanneauOuvert=!pickerPanneauOuvert;redessiner()});zone.appendChild(bt)}
- if(iconesPersoBrouillon.length){var cp=el("button","btn petit","📋 Copier le code de mes icônes");cp.type="button";cp.style.cssText="width:auto;height:auto;padding:4px 8px";
-  cp.title="Pour l'auteur : colle ce code dans la liste ICONES_PROPOSEES afin de proposer ces icônes à tous les joueurs.";
-  cp.addEventListener("click",function(){var t=iconesPersoBrouillon.map(function(x){return ' {id:'+JSON.stringify(x.id.replace(/\s+/g,"-"))+',nom:'+JSON.stringify(x.nom)+',img:'+JSON.stringify(x.img)+'},'}).join("\n");
+ if(iconesPersoBrouillon.length){var cp=el("button","btn petit","📋 Copier le code des images proposées");cp.type="button";cp.style.cssText="width:auto;height:auto;padding:4px 8px";
+  cp.title="Copie uniquement les images cochées. Elles seront vérifiées avant leur intégration à la banque commune.";
+  cp.addEventListener("click",function(){var selection=iconesPersoBrouillon.filter(function(x){return x.partage===true});if(!selection.length){msg("Cochez d’abord les images que vous souhaitez proposer.",true);return}var t=selection.map(function(x){return ' {id:'+JSON.stringify(x.id.replace(/\s+/g,"-"))+',nom:'+JSON.stringify(x.nom)+',img:'+JSON.stringify(x.img)+'},'}).join("\n");
    function secours(){var ta=el("textarea");ta.value=t;ta.readOnly=true;ta.style.cssText="width:100%;height:90px";cont.appendChild(ta);ta.focus();ta.select();msg("Copiez le texte affiché (Ctrl+C).")}
    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){msg("✔ Code copié.")},secours)}else secours()});zone.appendChild(cp)}
  zone.appendChild(el("span","aide","Ajouts et suppressions enregistrés tout de suite."));
