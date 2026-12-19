@@ -11,10 +11,10 @@
     .annonce-parchemin {
       position: absolute;
       z-index: 4;
-      left: 31%;
-      top: 56%;
-      width: 38%;
-      min-height: 25%;
+      left: 30%;
+      top: 58%;
+      width: 40%;
+      min-height: 18%;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -22,7 +22,7 @@
       box-sizing: border-box;
       opacity: 0;
       visibility: hidden;
-      transform: translateY(12px) scale(.82) rotate(-2deg);
+      transform: translateY(12px) scale(.82) rotate(-4deg) skewX(-4deg);
       transform-origin: center;
       color: #493016;
       text-align: center;
@@ -91,11 +91,11 @@
       45%, 60% { opacity: 1; transform: scale(1.15) rotate(35deg); }
     }
     #scene-banniere.annonces-actives .annonce-parchemin {
-      opacity: 1; visibility: visible; transform: translateY(0) scale(1) rotate(0);
+      opacity: 1; visibility: visible; transform: translateY(0) scale(1) rotate(-4deg) skewX(-4deg);
     }
     #scene-banniere.annonces-actives .annonce-etoiles span { animation-play-state: running; }
     @media (max-width: 560px) {
-      .annonce-parchemin { left: 29%; top: 56%; width: 42%; min-height: 25%; padding: 2% 4%; }
+      .annonce-parchemin { left: 28%; top: 58%; width: 44%; min-height: 18%; padding: 1.5% 4%; }
       .annonce-parchemin-contenu { font-size: clamp(8px, 2.1vw, 12px); }
       .annonce-etoiles { inset: 49% 23% 18% 23%; }
     }
