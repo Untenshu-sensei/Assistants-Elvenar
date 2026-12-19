@@ -447,8 +447,8 @@ if(descriptionsArtefactsNettoyees)sauver();
 iconesPersoBrouillon=(etat.iconesPerso||[]).map(function(x){return {id:x.id,nom:x.nom,img:x.img,partage:!!x.partage,partageEnvoye:!!x.partageEnvoye}});
 /* Nettoyage unique des anciennes sélections de partage déjà traitées */
 if(!etat.nettoyageAnciennesSelectionsPartage){
- iconesPersoBrouillon.forEach(function(x){x.partage=false});
- etat.iconesPerso=iconesPersoBrouillon.map(function(x){return {id:x.id,nom:x.nom,img:x.img,partage:false}});
+ iconesPersoBrouillon.forEach(function(x){if(x.partage)x.partageEnvoye=true;x.partage=false});
+ etat.iconesPerso=iconesPersoBrouillon.map(function(x){return {id:x.id,nom:x.nom,img:x.img,partage:false,partageEnvoye:!!x.partageEnvoye}});
  etat.nettoyageAnciennesSelectionsPartage=true;
  sauver();
 }
