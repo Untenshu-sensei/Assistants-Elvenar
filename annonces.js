@@ -12,68 +12,67 @@
     .annonce-brume {
       position: absolute;
       z-index: 12;
-      left: 13%;
-      top: 34%;
-      width: 76%;
-      height: 48%;
+      left: 18%;
+      top: 48%;
+      width: 70%;
+      height: 43%;
       display: flex;
       align-items: center;
       justify-content: center;
       opacity: 0;
       visibility: visible;
       pointer-events: none;
-      transform: translate(0, 0) scale(.055) rotate(-18deg);
-      transform-origin: 7% 72%;
-      filter: blur(24px) saturate(1.2);
+      transform: scaleX(.035) scaleY(.42);
+      transform-origin: 0% 66%;
+      filter: blur(18px);
       transition:
-        transform 4.1s cubic-bezier(.18,.72,.2,1),
-        opacity 3.5s ease,
-        filter 4.1s ease;
+        transform 4.2s cubic-bezier(.2,.72,.2,1),
+        opacity 3.2s ease,
+        filter 4.2s ease;
     }
 
-    /* La fumée reste translucide : elle traverse légèrement la scène sans l'effacer. */
+    /* Une nappe de brume claire et nacrée, sans masse colorée au centre. */
     .annonce-brume::before,
     .annonce-brume::after {
       content: "";
       position: absolute;
-      inset: -10% -8%;
-      border-radius: 48% 52% 43% 57% / 52% 43% 57% 48%;
+      inset: 12% -3% 4% 0;
+      border-radius: 50%;
       background:
-        radial-gradient(ellipse at 14% 62%, rgba(255,218,153,.78), transparent 34%),
-        radial-gradient(ellipse at 32% 35%, rgba(190,151,255,.76), transparent 42%),
-        radial-gradient(ellipse at 53% 62%, rgba(116,177,255,.72), transparent 43%),
-        radial-gradient(ellipse at 75% 38%, rgba(255,226,168,.72), transparent 39%),
-        radial-gradient(ellipse at 52% 50%, rgba(219,192,255,.64), transparent 65%);
-      filter: blur(12px) saturate(1.65);
-      animation: brume-ondule 5.5s ease-in-out infinite alternate;
+        radial-gradient(ellipse 18% 36% at 8% 68%, rgba(255,239,205,.38), transparent 100%),
+        radial-gradient(ellipse 27% 48% at 27% 55%, rgba(222,235,255,.34), transparent 100%),
+        radial-gradient(ellipse 24% 40% at 48% 64%, rgba(247,239,224,.32), transparent 100%),
+        radial-gradient(ellipse 28% 46% at 70% 48%, rgba(213,230,255,.3), transparent 100%),
+        radial-gradient(ellipse 19% 34% at 91% 61%, rgba(255,239,205,.28), transparent 100%);
+      filter: blur(17px);
+      animation: brume-ondule 6s ease-in-out infinite alternate;
     }
     .annonce-brume::after {
-      inset: 9% -13% -12% 5%;
-      opacity: .8;
+      inset: 28% -2% -2% 5%;
+      opacity: .7;
       background:
-        radial-gradient(ellipse at 20% 58%, rgba(255,236,190,.62), transparent 42%),
-        radial-gradient(ellipse at 48% 38%, rgba(158,123,255,.68), transparent 49%),
-        radial-gradient(ellipse at 80% 56%, rgba(105,185,255,.62), transparent 44%);
-      filter: blur(19px) saturate(1.7);
-      animation-direction: alternate-reverse;
-      animation-duration: 7s;
+        radial-gradient(ellipse 30% 28% at 18% 50%, rgba(255,248,231,.25), transparent 100%),
+        radial-gradient(ellipse 34% 30% at 54% 46%, rgba(218,231,250,.24), transparent 100%),
+        radial-gradient(ellipse 26% 26% at 83% 56%, rgba(255,248,231,.22), transparent 100%);
+      filter: blur(22px);
+      animation: brume-ondule 7s ease-in-out infinite alternate-reverse;
     }
     .annonce-brume-train {
       position: absolute;
       z-index: 0;
       left: -1%;
-      top: 59%;
-      width: 44%;
-      height: 27%;
+      top: 56%;
+      width: 36%;
+      height: 22%;
       border-radius: 50%;
       background:
-        radial-gradient(ellipse at 15% 50%, rgba(255,218,153,.42), transparent 42%),
-        radial-gradient(ellipse at 56% 48%, rgba(177,137,255,.34), transparent 62%);
-      filter: blur(19px);
+        radial-gradient(ellipse at 10% 55%, rgba(255,235,190,.36), transparent 70%),
+        radial-gradient(ellipse at 58% 48%, rgba(224,235,250,.28), transparent 75%);
+      filter: blur(15px);
       opacity: 0;
-      transform: rotate(-12deg) scale(.35);
+      transform: scaleX(.08);
       transform-origin: 0% 50%;
-      transition: opacity 3.5s ease, transform 4.1s cubic-bezier(.18,.72,.2,1);
+      transition: opacity 3.2s ease, transform 4.2s cubic-bezier(.2,.72,.2,1);
     }
     .annonce-brume-contenu {
       position: relative;
@@ -152,13 +151,13 @@
       opacity: 1;
       visibility: visible;
       transform: translate(0, 0) scale(1) rotate(0);
-      filter: blur(0) saturate(1.5)
-        drop-shadow(0 0 13px rgba(255,211,126,.48))
-        drop-shadow(0 0 27px rgba(151,111,255,.38));
+      filter: blur(0)
+        drop-shadow(0 0 12px rgba(255,239,205,.22))
+        drop-shadow(0 0 20px rgba(190,213,245,.18));
     }
     #scene-banniere.annonces-actives .annonce-brume-train {
-      opacity: .95;
-      transform: rotate(-12deg) scale(1);
+      opacity: .85;
+      transform: scaleX(1);
     }
     #scene-banniere.annonce-texte-visible .annonce-brume-contenu {
       opacity: 1;
@@ -173,15 +172,15 @@
     }
 
     @keyframes brume-ondule {
-      from { transform: translate(-2%, 2%) scale(.96) rotate(-3deg); }
-      to { transform: translate(3%, -2%) scale(1.06) rotate(3deg); }
+      from { transform: translate(-1%, 2%) scale(1); }
+      to { transform: translate(2%, -2%) scale(1.04); }
     }
     @keyframes poussiere-feerique {
       0%, 100% { opacity: 0; transform: translateY(7px) scale(.45) rotate(-10deg); }
       38%, 62% { opacity: .95; transform: translateY(-5px) scale(1.08) rotate(20deg); }
     }
     @media (max-width: 560px) {
-      .annonce-brume { left: 5%; top: 38%; width: 90%; height: 43%; }
+      .annonce-brume { left: 8%; top: 49%; width: 88%; height: 39%; }
       .annonce-brume-contenu { font-size: clamp(10px, 2.7vw, 15px); }
       .annonce-brume-titre { font-size: 1.12em; }
     }
