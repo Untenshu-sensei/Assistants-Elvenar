@@ -129,7 +129,7 @@ function render(){const a=$("app");a.replaceChildren(el("h1",{},"Elvenar · Assi
  // 2
  const all=GROUPS.reduce((n,g)=>n+g[1].length,0),dn=Object.keys(S.done).filter(k=>S.done[k]).length;
  const gb=el("div",{});GROUPS.forEach(([t,l])=>{gb.append(el("b",{},t),el("div",{cls:"g"},l.map(n=>{const c=el("input",{type:"checkbox"});c.checked=!!S.done[n];c.onchange=()=>{S.done[n]=c.checked;save();render()};return el("label",{},c," "+n)})))});
- a.append(el("div",{cls:"card"},el("h2",{},"2 · Bâtiments uniques à créer puis garder en inventaire"),el("p",{},"Un bâtiment unique n’existe qu’en 1 exemplaire (en ville ou en inventaire) : tant que vous l’avez, il ne réapparaît plus dans les recettes. Cochez ceux que vous avez déjà créés."),
+ a.append(el("div",{cls:"card"},el("h2",{},"2 · Bâtiments uniques créés"),el("p",{},"Un bâtiment unique n’existe qu’en un seul exemplaire. Tant que vous le possédez, qu’il soit posé dans votre cité ou conservé en inventaire, il ne réapparaît plus dans les recettes. Cochez ceux que vous avez déjà créés."),
   el("div",{cls:"bar"},el("i",{style:"width:"+Math.round(dn/all*100)+"%"})),el("p",{},dn+" / "+all+" faits"+(dn===all?" ✔":"")),gb));
  window.__open=window.__open||{};
  [...a.querySelectorAll(":scope > .card")].forEach((c,i)=>{const h=c.querySelector(":scope > h2");if(!h||i<2)return;const d=document.createElement("details"),s=document.createElement("summary"),k=h.textContent;d.className="card";s.textContent=k;s.style.cssText="font-weight:700;cursor:pointer";h.remove();while(c.firstChild)d.append(c.firstChild);d.prepend(s);d.open=!!window.__open[k];d.ontoggle=()=>{window.__open[k]=d.open};c.replaceWith(d)});
