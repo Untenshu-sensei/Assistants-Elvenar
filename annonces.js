@@ -114,7 +114,6 @@
   }
 
   function afficher(data) {
-    try { if (sessionStorage.getItem("annoncesElvenarVues") === "1") return; } catch (_) {}
     const annonces = Array.isArray(data.annonces) ? data.annonces : [];
     const parchemin = document.createElement("div");
     parchemin.className = "annonce-parchemin";
@@ -152,7 +151,6 @@
         etoiles.remove();
       }, 900);
     }, 10000);
-    try { sessionStorage.setItem("annoncesElvenarVues", "1"); } catch (_) {}
   }
 
   function attendreFinIntro() {
