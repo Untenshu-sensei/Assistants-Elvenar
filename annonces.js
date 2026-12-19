@@ -12,23 +12,23 @@
     .annonce-brume {
       position: absolute;
       z-index: 12;
-      left: 12%;
-      top: 29%;
-      width: 78%;
-      height: 62%;
+      left: 13%;
+      top: 34%;
+      width: 76%;
+      height: 48%;
       display: flex;
       align-items: center;
       justify-content: center;
       opacity: 0;
-      visibility: hidden;
+      visibility: visible;
       pointer-events: none;
-      transform: translate(-17%, 12%) scale(.34) rotate(-7deg);
-      transform-origin: 12% 72%;
-      filter: blur(12px) saturate(1.35);
+      transform: translate(0, 0) scale(.055) rotate(-18deg);
+      transform-origin: 7% 72%;
+      filter: blur(24px) saturate(1.2);
       transition:
-        transform 3.2s cubic-bezier(.2,.68,.22,1),
-        opacity 2.8s ease,
-        filter 3.2s ease;
+        transform 4.1s cubic-bezier(.18,.72,.2,1),
+        opacity 3.5s ease,
+        filter 4.1s ease;
     }
 
     /* La fumée reste translucide : elle traverse légèrement la scène sans l'effacer. */
@@ -61,17 +61,19 @@
     .annonce-brume-train {
       position: absolute;
       z-index: 0;
-      left: -18%;
-      top: 43%;
-      width: 58%;
-      height: 48%;
+      left: -1%;
+      top: 59%;
+      width: 44%;
+      height: 27%;
       border-radius: 50%;
       background:
         radial-gradient(ellipse at 15% 50%, rgba(255,218,153,.42), transparent 42%),
         radial-gradient(ellipse at 56% 48%, rgba(177,137,255,.34), transparent 62%);
       filter: blur(19px);
-      opacity: .8;
-      transform: rotate(-12deg);
+      opacity: 0;
+      transform: rotate(-12deg) scale(.35);
+      transform-origin: 0% 50%;
+      transition: opacity 3.5s ease, transform 4.1s cubic-bezier(.18,.72,.2,1);
     }
     .annonce-brume-contenu {
       position: relative;
@@ -154,6 +156,10 @@
         drop-shadow(0 0 13px rgba(255,211,126,.48))
         drop-shadow(0 0 27px rgba(151,111,255,.38));
     }
+    #scene-banniere.annonces-actives .annonce-brume-train {
+      opacity: .95;
+      transform: rotate(-12deg) scale(1);
+    }
     #scene-banniere.annonce-texte-visible .annonce-brume-contenu {
       opacity: 1;
       filter: blur(0);
@@ -175,7 +181,7 @@
       38%, 62% { opacity: .95; transform: translateY(-5px) scale(1.08) rotate(20deg); }
     }
     @media (max-width: 560px) {
-      .annonce-brume { left: 5%; top: 29%; width: 90%; height: 62%; }
+      .annonce-brume { left: 5%; top: 38%; width: 90%; height: 43%; }
       .annonce-brume-contenu { font-size: clamp(10px, 2.7vw, 15px); }
       .annonce-brume-titre { font-size: 1.12em; }
     }
@@ -240,7 +246,7 @@
     requestAnimationFrame(() => scene.classList.add("annonces-actives"));
 
     // La fumée se forme pendant que le texte commence doucement à apparaître.
-    window.setTimeout(() => scene.classList.add("annonce-texte-visible"), 2450);
+    window.setTimeout(() => scene.classList.add("annonce-texte-visible"), 3650);
 
     // Lecture courte, puis dissolution des lettres et disparition de la brume.
     window.setTimeout(() => {
