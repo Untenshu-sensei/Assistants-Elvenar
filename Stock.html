@@ -437,7 +437,7 @@ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==und
 function trouver(id){for(var i=0;i<etat.objets.length;i++)if(etat.objets[i].id===id)return etat.objets[i];return null}
 function estArtefactStock(o){return /artefact/i.test(String(o&&o.nom||""))||!!String(o&&o.batimentConcerne||"").trim()}
 
-function iconeNode(o){if(o.img){var i=document.createElement("img");i.className="ill";i.src=o.img;i.alt="";return i}return svgIcone(o.ic)}
+function iconeNode(o){if(o.img){var i=document.createElement("img");i.className="ill";i.src=o.img;i.alt="";return i}if(o.ic)return svgIcone(o.ic);var vide=el("span","aide","");vide.setAttribute("aria-label","Aucune illustration");return vide}
 function reduireImage(file,fin){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){var cv=document.createElement("canvas");cv.width=cv.height=384;var c=cv.getContext("2d"),m=Math.min(im.naturalWidth,im.naturalHeight),sx=(im.naturalWidth-m)/2,sy=(im.naturalHeight-m)/2;c.drawImage(im,sx,sy,m,m,0,0,384,384);var d=cv.toDataURL("image/jpeg",0.85);URL.revokeObjectURL(u);fin(d)};im.onerror=function(){URL.revokeObjectURL(u);msg("Ce fichier n'est pas une image lisible.",true);fin(null)};im.src=u}
 /* sélecteur d'illustration : dessins génériques fantasmagoriques + image personnelle */
 var pickerPanneauOuvert=false;
@@ -675,7 +675,7 @@ document.getElementById("ajouter").addEventListener("click",function(){
  if(!nom||(!artefact&&!desc)){msgA(artefact?"Indiquez le nom de l'artefact, puis cliquez de nouveau.":"Indiquez le nom ET la description de l'objet (recopiez-la depuis le jeu), puis cliquez de nouveau.",true);document.getElementById(!nom?"nNom":"nDesc").focus();return}
  if(artefact&&!batimentConcerne){msgA("Indiquez obligatoirement le bâtiment concerné par cet artefact. Reprenez le nom indiqué dans le jeu.",true);document.getElementById("nBatiment").focus();return}
  var tags=etiqueter((artefact?"":desc)+" "+nom),nb=parseFloat(vr.replace(",","."))||1,cat=nCat.value;
- var ic=nIll.ic||iconeGenerique(nom+" "+vr,cat,tags);
+ var ic=nIll.ic||(cat==="invocation"?"":iconeGenerique(nom+" "+vr,cat,tags));
  etat.objets.push({id:"p-"+Date.now(),nom:nom,vr:vr,val:nb,cat:cat,ic:ic,tags:tags,desc:artefact?"":desc,batimentConcerne:artefact?batimentConcerne:"",verif:true,img:nIll.img||"",stock:Math.max(0,Math.floor(Number(document.getElementById("nQte").value)||0)),retour:"",src:"perso"});
  ["nNom","nVar","nDesc","nBatiment"].forEach(function(i){document.getElementById(i).value=""});majFormulaireArtefact();nIll={ic:"",img:""};
 picker(document.getElementById("nPick"),nIll,function(v){nIll=v});document.getElementById("nQte").value="0";
