@@ -181,6 +181,32 @@
             margin-top: 12px;
         }
 
+        .merveilles-info-bandeau {
+            overflow: hidden;
+            white-space: nowrap;
+            background: rgba(105, 130, 139, 0.10);
+            border: 1px solid rgba(145, 169, 176, 0.28);
+            border-radius: 5px;
+            padding: 6px 0;
+            margin: 0 0 12px;
+            color: #b7c5c8;
+            font-size: 11px;
+        }
+        .merveilles-info-defilement {
+            display: flex;
+            width: max-content;
+            animation: defilementMerveilles 34s linear infinite;
+        }
+        .merveilles-info-defilement span { flex: 0 0 auto; padding-right: 55px; }
+        @keyframes defilementMerveilles {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .merveilles-info-defilement { animation: none; width: auto; }
+            .merveilles-info-defilement span[aria-hidden="true"] { display: none; }
+        }
+
         .merveille-card {
             background: var(--input-bg);
             border: 1px solid var(--border-col);
@@ -1723,8 +1749,14 @@ createCardWrapper(
     function createMerveillesContent() {
         const d = getActiveData();
         merveillesRef = [...DEFAULT_MERVEILLES, ...(d.customMerveilles || [])];
-
         const container = document.createElement("div");
+
+        const infoBandeau = document.createElement("div");
+        infoBandeau.className = "merveilles-info-bandeau";
+        infoBandeau.setAttribute("role", "note");
+        const infoTexte = "ℹ️ Les niveaux de vos Merveilles antiques sont récupérés automatiquement depuis votre plan de cité dans Remaniement. En tenant ce plan à jour, vous actualisez aussi Stratégie.";
+        infoBandeau.innerHTML = '<div class="merveilles-info-defilement"><span>' + infoTexte + '</span><span aria-hidden="true">' + infoTexte + '</span></div>';
+        container.append(infoBandeau);
 
         const topActions = document.createElement("div");
         topActions.style.cssText = "display: flex; gap: 10px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; font-size: 13px;";
