@@ -41,10 +41,10 @@ textarea{width:100%;min-height:76px}
 .onglets button[aria-selected=true]{background:#2b3c66;color:#fff;font-weight:700;box-shadow:0 2px 0 var(--or) inset}
 .tuiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:12px}
 .tuiles.liste-invocations{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:12px}
-.tuile.sans-illustration{background:linear-gradient(180deg,#f8ebc9 0%,#ead6a7 52%,#d7bd83 100%);border:2px solid #9a7541;color:#49351e;box-shadow:inset 0 0 0 3px rgba(255,250,224,.55),inset 0 0 18px rgba(117,78,32,.18)}
-.tuile.sans-illustration:before{content:"";position:absolute;inset:9px 8px;border:1px solid rgba(112,78,37,.58);border-radius:4px 9px 4px 9px;pointer-events:none}
-.tuile .nom-parchemin{position:absolute;inset:17% 13%;display:flex;align-items:center;justify-content:center;text-align:center;padding:5px;font:700 clamp(12px,1.35vw,16px)/1.2 Georgia,serif;color:#49351e;overflow-wrap:anywhere;overflow:hidden;text-shadow:0 1px rgba(255,255,255,.55)}
-.tuile.sans-illustration .qte{color:#49351e;text-shadow:none}
+.tuile.sans-illustration{background:linear-gradient(180deg,#fff5d8 0%,#f5dfaa 48%,#e7c77f 100%);border:3px solid #70451f;color:#241609;box-shadow:inset 0 0 0 3px #fff9e8,inset 0 0 16px rgba(104,62,20,.22),0 2px 5px rgba(0,0,0,.35)}
+.tuile.sans-illustration:before{content:"";position:absolute;inset:9px 8px;border:2px solid rgba(112,69,31,.72);border-radius:5px 12px 5px 12px;box-shadow:inset 0 0 8px rgba(111,70,25,.15);pointer-events:none}
+.tuile .nom-parchemin{position:absolute;inset:15% 11%;display:flex;align-items:center;justify-content:center;text-align:center;padding:7px;font:700 clamp(13px,1.45vw,17px)/1.22 Georgia,serif;color:#241609;overflow-wrap:anywhere;overflow:hidden;text-shadow:0 1px 0 #fff8e6}
+.tuile.sans-illustration .qte{color:#241609;text-shadow:none}
 /* Les invocations sont présentées en liste textuelle, sans dépendre d’une illustration. */
 .tuiles.liste-invocations{display:flex;flex-direction:column;gap:6px}
 .invocation-ligne{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:10px 14px;border:1px solid var(--ligne);border-radius:9px;background:var(--panneau);color:var(--texte);text-align:left;cursor:pointer}
@@ -542,8 +542,9 @@ var gros=document.getElementById("gros");gros.addEventListener("click",function(
 var catCourante="sortilege",page=1,PAR_PAGE=12,selId=null;
 var ong=document.getElementById("ongCats");
 Object.keys(CATS).forEach(function(k){var b=el("button",null,CATS[k]);b.type="button";b.dataset.c=k;b.setAttribute("role","tab");b.setAttribute("aria-selected",k===catCourante?"true":"false");
- b.addEventListener("click",function(){catCourante=k;page=1;selId=null;ong.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-selected",x.dataset.c===k?"true":"false")});dessinerStock()});ong.appendChild(b)});
+ b.addEventListener("click",function(){catCourante=k;page=1;selId=null;nCat.value=k;ong.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-selected",x.dataset.c===k?"true":"false")});dessinerStock()});ong.appendChild(b)});
 var nCat=document.getElementById("nCat"),nIll={ic:"",img:""};Object.keys(CATS).forEach(function(k){var o=el("option",null,CATS[k].replace(/s$/,""));o.value=k;nCat.appendChild(o)});
+nCat.value=catCourante;
 if(typeof etat.preferences.masquerVides==="boolean")document.getElementById("masquerVides").checked=etat.preferences.masquerVides;
 ["rech","tri","masquerVides"].forEach(function(id){document.getElementById(id).addEventListener("input",function(){page=1;if(id==="masquerVides"){etat.preferences.masquerVides=this.checked;sauver()}dessinerStock()})});
 document.getElementById("evalGo").addEventListener("click",evaluerRapide);
@@ -643,6 +644,10 @@ function dessinerDetail(){
  if(!o){d.appendChild(el("p","aide","Touchez un objet pour voir ses informations, changer sa quantité, l'utiliser ou le désenchanter."));return}
  d.appendChild(el("div","cat",CATS[o.cat].replace(/s$/,"")+(o.bat?" · bâtiment à poser":"")));
  d.appendChild(el("h3",null,o.nom+(o.vr?" · "+o.vr:"")));
+ var choixCat=el("label",null,"Déplacer dans la catégorie : ");choixCat.style.display="block";choixCat.style.margin=".5rem 0";
+ var selectCat=el("select");Object.keys(CATS).forEach(function(k){var op=el("option",null,CATS[k]);op.value=k;selectCat.appendChild(op)});selectCat.value=o.cat;
+ selectCat.addEventListener("change",function(){var ancienne=o.cat;o.cat=selectCat.value;catCourante=o.cat;nCat.value=o.cat;page=1;ong.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-selected",x.dataset.c===catCourante?"true":"false")});if(!sauver()){o.cat=ancienne;return}dessinerStock();dessinerDetail();msg("✔ Objet déplacé dans "+CATS[o.cat]+".")});
+ choixCat.appendChild(selectCat);d.appendChild(choixCat);
  var l=el("div");l.appendChild(el("span","etiq "+(o.verif?"v":"a"),o.verif?"confirmé":"à vérifier"));o.tags.forEach(function(t){l.appendChild(el("span","etiq",libelle(t)))});d.appendChild(l);
  if(estArtefactStock(o)){
   var lb=el("label",null,"Bâtiment concerné (obligatoire) : ");lb.title="Cette précision est obligatoire : le jeu indique à quel bâtiment s'applique l'effet de l'artefact. Sans le nom du bâtiment, les autres joueurs ne peuvent pas savoir à quel bâtiment il se rapporte.";lb.style.display="block";lb.style.marginTop=".6rem";
