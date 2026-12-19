@@ -557,7 +557,7 @@ function dessinerStock(){
  var pages=estListeInvocations?1:Math.max(1,Math.ceil(liste.length/PAR_PAGE));if(page>pages)page=pages;
  var box=document.getElementById("tuiles");box.textContent="";box.classList.toggle("liste-invocations",estListeInvocations);
  liste.slice((page-1)*PAR_PAGE,estListeInvocations?liste.length:page*PAR_PAGE).forEach(function(o){
-  var b=el("button",estListeInvocations?"invocation-ligne":"tuile cat-"+o.cat+(o.stock<=0?" vide":"")+(o.id===selId?" sel":""));b.type="button";
+  var b=el("button",estListeInvocations?"invocation-ligne"+(o.id===selId?" sel":"")+(o.stock<=0?" vide":""):"tuile cat-"+o.cat+(o.stock<=0?" vide":"")+(o.id===selId?" sel":""));b.type="button";
   b.setAttribute("aria-label",o.nom+(o.vr?" "+o.vr:"")+", quantité "+o.stock);b.setAttribute("aria-pressed",o.id===selId?"true":"false");
   if(estListeInvocations){
    var nomInv=el("span","inv-nom",o.nom);
