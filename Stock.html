@@ -498,7 +498,7 @@ function picker(cont,courant,choisir){
  var zone=el("div");zone.style.cssText="flex-basis:100%;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px";
  if(aj.length){var bt=el("button","btn petit","🎨 Icônes proposées ("+aj.length+") "+(pickerPanneauOuvert?"▲":"▼"));bt.type="button";bt.style.cssText="width:auto;height:auto;padding:4px 8px";
   bt.addEventListener("click",function(){pickerPanneauOuvert=!pickerPanneauOuvert;redessiner()});zone.appendChild(bt)}
- if(iconesPersoBrouillon.some(function(x){return x.partage===true})){var cp=el("button","btn or","📨 Partager");cp.id="partagerImages";cp.type="button";cp.title="Envoyer uniquement les images cochées au responsable de la banque commune.";
+ if(iconesPersoBrouillon.some(function(x){return x.partage===true})){var cp=el("button","btn or","📨 Partager");cp.id="partagerImages";cp.type="button";cp.title="Les images que vous avez cochées seront envoyées au responsable de la banque commune pour vérification. Si elles sont acceptées et ajoutées à la banque, elles seront partagées avec les autres joueurs et pourront être utilisées par tous.";
   cp.addEventListener("click",function(){
    var selection=iconesPersoBrouillon.filter(function(x){return x.partage===true});
    if(!selection.length){msg("Cochez les images que vous souhaitez proposer.",true);return}
