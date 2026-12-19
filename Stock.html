@@ -478,11 +478,11 @@ function picker(cont,courant,choisir){
     if(!confirm("Supprimer votre icône « "+x.nom+" » ?"))return;
     iconesPersoBrouillon=iconesPersoBrouillon.filter(function(z){return z.id!==x.id});etat.iconesPerso=copiePerso();
     var chg=remplacerUtilises(x.id,x.nom);sauver();if(chg)dessinerStock();redessiner();msg("✔ Icône supprimée.")});
-  var partage=el("label","aide","");partage.style.cssText="display:flex;align-items:flex-start;gap:4px;max-width:118px;font-size:.68rem;line-height:1.2;cursor:pointer";
-  var cb=el("input");cb.type="checkbox";cb.checked=!!x.partage;cb.style.margin="1px 0 0";cb.setAttribute("aria-label","Proposer "+x.nom+" à la banque commune après confirmation des droits");
+  var partage=el("label","aide","");partage.style.cssText="display:flex;align-items:center;justify-content:center;gap:4px;margin-top:3px;cursor:pointer";
+  partage.title="Je confirme avoir les droits nécessaires et autoriser le partage de cette image dans la banque commune.";
+  var cb=el("input");cb.type="checkbox";cb.checked=!!x.partage;cb.style.margin="0";cb.title=partage.title;cb.setAttribute("aria-label","Je confirme avoir les droits nécessaires et autoriser le partage de l’image « "+x.nom+" » dans la banque commune");
   cb.addEventListener("change",function(){x.partage=cb.checked;etat.iconesPerso=copiePerso();sauver();msg(cb.checked?"Image marquée pour proposition à la banque commune.":"Image conservée à titre personnel.")});
-  partage.appendChild(cb);partage.appendChild(document.createTextNode("Je confirme avoir les droits nécessaires et autoriser le partage de cette image dans la banque commune."));
-  carte.appendChild(partage);cont.appendChild(carte)});/* 3) ajouter ses propres images */
+  partage.appendChild(cb);carte.appendChild(partage);cont.appendChild(carte)});/* 3) ajouter ses propres images */
  var l=el("label","fich","＋ Ajouter mes images");var f=el("input");f.type="file";f.accept="image/*";f.multiple=true;f.hidden=true;f.setAttribute("aria-label","Ajouter mes images comme icônes");
  f.addEventListener("change",function(){var fs=Array.prototype.slice.call(f.files||[]);f.value="";if(!fs.length)return;
   var restant=fs.length,dernier=null,ajoutees=0;
