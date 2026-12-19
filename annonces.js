@@ -152,6 +152,89 @@
       .annonce-brume::before, .annonce-brume::after,
       .annonce-brume-etincelles span { animation: none; }
     }
+    /* Apparition féerique : la magie jaillit de la petite lampe sur la table. */
+    .annonce-brume {
+      left: 35%; top: 51%; width: 34%; height: 23%;
+      transform-origin: 100% 88%;
+      transform: translate(82%, 34%) scale(.10);
+      transition: left 5s cubic-bezier(.2,.7,.2,1), top 5s cubic-bezier(.2,.7,.2,1), width 5s ease, height 5s ease, transform 5s cubic-bezier(.2,.7,.2,1), opacity 2s ease, filter 5s ease;
+      filter: blur(1px) drop-shadow(0 0 9px rgba(255,211,126,.95)) drop-shadow(0 0 22px rgba(151,111,255,.7));
+    }
+    .annonce-brume::before, .annonce-brume::after {
+      border-radius: 48% 52% 43% 57% / 52% 43% 57% 48%;
+      background:
+        radial-gradient(ellipse at 18% 55%, rgba(255,211,126,.92), transparent 43%),
+        radial-gradient(ellipse at 36% 30%, rgba(192,145,255,.86), transparent 48%),
+        radial-gradient(ellipse at 57% 62%, rgba(106,174,255,.78), transparent 48%),
+        radial-gradient(ellipse at 78% 35%, rgba(255,232,169,.82), transparent 43%),
+        radial-gradient(ellipse at 52% 50%, rgba(211,194,255,.56), transparent 68%);
+      filter: blur(15px) saturate(1.55);
+      animation: brume-ensorcelee 5.2s ease-in-out infinite alternate;
+    }
+    .annonce-brume::after {
+      inset: 14% -13% -12% 4%; opacity: .9;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(255,219,139,.65), transparent 50%),
+        radial-gradient(ellipse at 52% 42%, rgba(145,111,255,.68), transparent 58%),
+        radial-gradient(ellipse at 82% 58%, rgba(101,190,255,.62), transparent 52%);
+      filter: blur(23px) saturate(1.7);
+      animation: brume-ensorcelee 6.4s ease-in-out infinite alternate-reverse;
+    }
+    .annonce-brume-train {
+      left: 55%; top: 45%; width: 95%; height: 42%;
+      background:
+        radial-gradient(ellipse at 8% 50%, rgba(255,211,126,.9), transparent 25%),
+        radial-gradient(ellipse at 38% 50%, rgba(174,132,255,.62), transparent 43%),
+        radial-gradient(ellipse at 72% 50%, rgba(101,174,255,.52), transparent 48%);
+      filter: blur(15px) saturate(1.8); opacity: .95;
+      transform: rotate(-12deg);
+      animation: train-feerique 4.5s ease-in-out infinite alternate;
+    }
+    .annonce-brume-contenu {
+      color: #38264f;
+      text-shadow: 0 0 4px #fff4cf, 0 0 12px rgba(210,179,255,.95), 0 0 22px rgba(120,165,255,.8);
+      transition: opacity 3.2s ease, filter 3.2s ease, transform 3.2s ease;
+    }
+    .annonce-brume-titre { color: #53336f; }
+    #scene-banniere.annonces-actives .annonce-brume-contenu { opacity: 0; filter: blur(9px); transform: translateY(8px); }
+    #scene-banniere.annonce-texte-visible .annonce-brume-contenu { opacity: 1; filter: blur(0); transform: translateY(0); }
+    .annonce-brume-etincelles span {
+      color: #fff3bd; font-size: clamp(11px, 1.7vw, 21px);
+      text-shadow: 0 0 5px #fff, 0 0 13px #d5a5ff, 0 0 23px #78baff;
+      animation: poussiere-feerique 3.4s ease-in-out infinite;
+    }
+    .annonce-brume-etincelles span:nth-child(6) { left: 17%; top: 65%; animation-delay: .9s; }
+    .annonce-brume-etincelles span:nth-child(7) { left: 43%; top: 8%; animation-delay: 1.6s; }
+    .annonce-brume-etincelles span:nth-child(8) { right: 17%; top: 72%; animation-delay: .4s; }
+    .annonce-brume-etincelles span:nth-child(9) { right: 38%; top: 18%; animation-delay: 2s; }
+    .annonce-brume-etincelles span:nth-child(10) { left: 3%; top: 48%; animation-delay: 1.2s; }
+    .annonce-brume-etincelles span:nth-child(11) { right: 3%; top: 48%; animation-delay: 2.4s; }
+    .annonce-brume-etincelles span:nth-child(12) { left: 68%; bottom: 4%; animation-delay: .7s; }
+    @keyframes brume-ensorcelee {
+      from { transform: translate(-3%, 2%) rotate(-5deg) scale(.92); }
+      to { transform: translate(4%, -3%) rotate(6deg) scale(1.12); }
+    }
+    @keyframes train-feerique {
+      from { opacity: .48; transform: translate(-3%, 5%) rotate(-17deg) scale(.86); }
+      to { opacity: 1; transform: translate(4%, -4%) rotate(-7deg) scale(1.12); }
+    }
+    @keyframes poussiere-feerique {
+      0%,100% { opacity: 0; transform: translateY(8px) scale(.35) rotate(0); }
+      35%,65% { opacity: 1; transform: translateY(-7px) scale(1.15) rotate(35deg); }
+    }
+    #scene-banniere.annonces-actives .annonce-brume {
+      left: 35%; top: 51%; width: 34%; height: 23%;
+      transform: translate(0,0) scale(1);
+      opacity: 1; visibility: visible;
+      filter: blur(0) drop-shadow(0 0 13px rgba(255,211,126,.95)) drop-shadow(0 0 30px rgba(151,111,255,.85));
+    }
+    .annonce-brume.dissolution {
+      opacity: 0; transform: translate(-2%,-5%) scale(1.22);
+      filter: blur(28px) drop-shadow(0 0 35px rgba(151,111,255,0));
+      transition: opacity 6s ease, filter 6s ease, transform 6s ease;
+    }
+    #scene-banniere.annonces-actives .annonce-brume::before,
+    #scene-banniere.annonces-actives .annonce-brume::after { opacity: 1; }
   `;
   document.head.appendChild(style);
 
@@ -189,7 +272,7 @@
     const etincelles = document.createElement("div");
     etincelles.className = "annonce-brume-etincelles";
     etincelles.setAttribute("aria-hidden", "true");
-    ["✦", "✧", "✦", "✧", "✦"].forEach(s => {
+    ["✦", "✧", "✦", "✧", "✦", "·", "✧", "✦", "·", "✧", "✦", "✧"].forEach(s => {
       const e = document.createElement("span");
       e.textContent = s;
       etincelles.appendChild(e);
@@ -198,14 +281,16 @@
     scene.appendChild(brume);
 
     requestAnimationFrame(() => scene.classList.add("annonces-actives"));
-    // Le message reste lisible, puis la brume se dissipe et libère la carte.
+    // La magie atteint la carte avant que le texte ne se révèle.
+    window.setTimeout(() => scene.classList.add("annonce-texte-visible"), 5200);
     window.setTimeout(() => {
+      scene.classList.remove("annonce-texte-visible");
       brume.classList.add("dissolution");
       window.setTimeout(() => {
         scene.classList.remove("annonces-actives");
         brume.remove();
-      }, 3100);
-    }, 10500);
+      }, 6200);
+    }, 15500);
   }
 
   function attendreFinIntro() {
