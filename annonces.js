@@ -143,21 +143,21 @@
     #scene-banniere.annonces-actives .annonce-brume::after { opacity: 1; }
 
     /* Apparition de la lampe vers l'avant de la table : lente, dense et féerique. */
-    .annonce-brume { z-index:12; left:29%; top:50%; width:45%; height:30%; transform-origin:0% 55%; transform:translate(-22%,-8%) scale(.08) rotate(-18deg); opacity:0; filter:blur(20px) saturate(1.7); transition:transform 8s cubic-bezier(.16,.68,.18,1), opacity 8s ease, filter 8s ease; }
-    .annonce-brume::before, .annonce-brume::after { inset:-10% -12%; background:radial-gradient(ellipse at 16% 54%,rgba(255,215,137,.98) 0%,rgba(255,215,137,.7) 27%,transparent 54%),radial-gradient(ellipse at 35% 32%,rgba(184,139,255,.96) 0%,rgba(184,139,255,.68) 32%,transparent 62%),radial-gradient(ellipse at 59% 61%,rgba(111,174,255,.92) 0%,rgba(111,174,255,.62) 31%,transparent 62%),radial-gradient(ellipse at 80% 38%,rgba(255,232,177,.98) 0%,rgba(255,232,177,.66) 28%,transparent 57%),radial-gradient(ellipse at 49% 52%,rgba(202,174,255,.82) 0%,rgba(202,174,255,.5) 48%,transparent 78%); filter:blur(9px) saturate(1.85); animation:brume-ensorcelee 6s ease-in-out infinite alternate; }
-    .annonce-brume::after { inset:3% -14% -13% -8%; opacity:1; background:radial-gradient(ellipse at 21% 63%,rgba(255,225,164,.86),transparent 44%),radial-gradient(ellipse at 47% 38%,rgba(164,124,255,.9),transparent 54%),radial-gradient(ellipse at 79% 55%,rgba(101,184,255,.86),transparent 50%),radial-gradient(ellipse at 58% 76%,rgba(242,205,255,.68),transparent 58%); filter:blur(17px) saturate(1.9); animation:brume-ensorcelee 7.5s ease-in-out infinite alternate-reverse; }
-    .annonce-brume-train { left:42%; top:4%; width:90%; height:76%; background:radial-gradient(ellipse at 4% 50%,rgba(255,220,147,.95),transparent 24%),radial-gradient(ellipse at 38% 50%,rgba(182,134,255,.8),transparent 46%),radial-gradient(ellipse at 73% 50%,rgba(105,176,255,.72),transparent 50%); filter:blur(12px) saturate(1.9); opacity:.95; }
-    .annonce-brume-contenu { z-index:5; max-width:94%; padding:4% 5%; color:#fff0c9; font:600 clamp(13px,1.65vw,21px)/1.55 'Segoe Script','Monotype Corsiva','Lucida Calligraphy',cursive; letter-spacing:.04em; white-space:pre-wrap; text-shadow:0 0 5px #fff,0 0 14px rgba(226,190,255,.98),0 0 26px rgba(114,169,255,.9),0 1px 3px #28143d; transition:opacity 4.5s ease,filter 4.5s ease,transform 4.5s ease; }
-    .annonce-brume-titre { color:#fff2ce; font:600 clamp(16px,2.1vw,26px)/1.4 'Monotype Corsiva','Segoe Script',cursive; letter-spacing:.055em; text-shadow:0 0 7px #fff,0 0 17px #d5a5ff,0 0 30px #78baff; }
+    .annonce-brume { z-index:12; left:29%; top:50%; width:45%; height:30%; transform-origin:0% 55%; transform:translate(-22%,-8%) scale(.08) rotate(-18deg); opacity:0; filter:blur(20px) saturate(1.7); transition:transform 3.8s cubic-bezier(.16,.68,.18,1), opacity 3.8s ease, filter 3.8s ease; }
+    .annonce-brume::before, .annonce-brume::after { inset:-10% -12%; background:radial-gradient(ellipse at 16% 54%,rgba(255,215,137,.98) 0%,rgba(255,215,137,.7) 27%,transparent 54%),radial-gradient(ellipse at 35% 32%,rgba(184,139,255,.96) 0%,rgba(184,139,255,.68) 32%,transparent 62%),radial-gradient(ellipse at 59% 61%,rgba(111,174,255,.92) 0%,rgba(111,174,255,.62) 31%,transparent 62%),radial-gradient(ellipse at 80% 38%,rgba(255,232,177,.98) 0%,rgba(255,232,177,.66) 28%,transparent 57%),radial-gradient(ellipse at 49% 52%,rgba(202,174,255,.82) 0%,rgba(202,174,255,.5) 48%,transparent 78%); filter:blur(6px) saturate(2.15); animation:brume-ensorcelee 6s ease-in-out infinite alternate; }
+    .annonce-brume::after { inset:3% -14% -13% -8%; opacity:1; background:radial-gradient(ellipse at 21% 63%,rgba(255,225,164,.86),transparent 44%),radial-gradient(ellipse at 47% 38%,rgba(164,124,255,.9),transparent 54%),radial-gradient(ellipse at 79% 55%,rgba(101,184,255,.86),transparent 50%),radial-gradient(ellipse at 58% 76%,rgba(242,205,255,.68),transparent 58%); filter:blur(12px) saturate(2.2); animation:brume-ensorcelee 7.5s ease-in-out infinite alternate-reverse; }
+    .annonce-brume-train { left:42%; top:4%; width:90%; height:76%; background:radial-gradient(ellipse at 4% 50%,rgba(255,220,147,.95),transparent 24%),radial-gradient(ellipse at 38% 50%,rgba(182,134,255,.8),transparent 46%),radial-gradient(ellipse at 73% 50%,rgba(105,176,255,.72),transparent 50%); filter:blur(8px) saturate(2.2); opacity:1; }
+    .annonce-brume-contenu { z-index:5; max-width:100%; width:100%; box-sizing:border-box; padding:2% 2%; color:#fff0c9; font:600 clamp(10px,1.25vw,16px)/1.45 'Segoe Script','Monotype Corsiva','Lucida Calligraphy',cursive; letter-spacing:.04em; white-space:pre-wrap; text-shadow:0 0 5px #fff,0 0 14px rgba(226,190,255,.98),0 0 26px rgba(114,169,255,.9),0 1px 3px #28143d; transition:opacity 3s ease,filter 3s ease,transform 3s ease; }
+    .annonce-brume-titre { color:#fff2ce; font:600 clamp(13px,1.55vw,19px)/1.35 'Monotype Corsiva','Segoe Script',cursive; letter-spacing:.035em; text-shadow:0 0 7px #fff,0 0 17px #d5a5ff,0 0 30px #78baff; }
     .annonce-brume-titre::before { content:'✧  '; color:#ffe4a0; } .annonce-brume-titre::after { content:'  ✧'; color:#d9c0ff; } .annonce-brume-ligne { font-style:italic; }
-    .annonce-lettre { display:inline-block; opacity:0; filter:blur(7px); transform:translateY(5px); transition:opacity 4s ease,filter 4s ease,transform 4s ease; }
+    .annonce-lettre { display:inline-block; opacity:0; filter:blur(7px); transform:translateY(5px); transition:opacity 2.8s ease,filter 2.8s ease,transform 2.8s ease; }
     #scene-banniere.annonces-actives .annonce-brume { left:29%; top:50%; width:45%; height:30%; transform:translate(0,0) scale(1) rotate(0); opacity:1; visibility:visible; filter:blur(0) saturate(1.9) drop-shadow(0 0 22px rgba(255,211,126,1)) drop-shadow(0 0 46px rgba(151,111,255,.95)); }
     #scene-banniere.annonces-actives .annonce-brume-contenu { opacity:1; filter:blur(0); transform:translateY(0); }
     #scene-banniere.annonce-texte-visible .annonce-lettre { opacity:1; filter:blur(0); transform:translateY(0); }
-    #scene-banniere.annonce-texte-dissout .annonce-lettre { animation:lettre-sucre 4.8s ease-in forwards; }
+    #scene-banniere.annonce-texte-dissout .annonce-lettre { animation:lettre-sucre 4.2s ease-in forwards; }
     #scene-banniere.annonce-texte-dissout .annonce-lettre:nth-child(5n+1) { animation-delay:0s; } #scene-banniere.annonce-texte-dissout .annonce-lettre:nth-child(5n+2) { animation-delay:.7s; } #scene-banniere.annonce-texte-dissout .annonce-lettre:nth-child(5n+3) { animation-delay:1.5s; } #scene-banniere.annonce-texte-dissout .annonce-lettre:nth-child(5n+4) { animation-delay:.35s; } #scene-banniere.annonce-texte-dissout .annonce-lettre:nth-child(5n) { animation-delay:1.1s; }
     @keyframes lettre-sucre { 0%{opacity:1;filter:blur(0);transform:translate(0,0) scale(1)} 35%{opacity:.9;filter:blur(1px);transform:translate(var(--derive-x,4px),-4px) scale(.96)} 100%{opacity:0;filter:blur(9px);transform:translate(12px,-17px) rotate(18deg) scale(.55)} }
-    .annonce-brume.dissolution { opacity:0; transform:scale(1.16) rotate(4deg); filter:blur(32px) saturate(1.8); transition:opacity 7s ease,filter 7s ease,transform 7s ease; }
+    .annonce-brume.dissolution { opacity:0; transform:scale(1.16) rotate(4deg); filter:blur(32px) saturate(1.8); transition:opacity 5.5s ease,filter 5.5s ease,transform 5.5s ease; }
     @media (max-width: 560px) {
       .annonce-brume { left: 31%; top: 51%; width: 42%; height: 23%; }
       .annonce-brume-contenu { font-size: clamp(8px, 2.1vw, 12px); }
@@ -303,7 +303,7 @@
 
     requestAnimationFrame(() => scene.classList.add("annonces-actives"));
     // La brume voyage et s’épaissit avant que les lettres ne se révèlent.
-    window.setTimeout(() => scene.classList.add("annonce-texte-visible"), 10500);
+    window.setTimeout(() => scene.classList.add("annonce-texte-visible"), 4200);
     // Le texte reste un instant, puis ses lettres se dissolvent séparément.
     window.setTimeout(() => {
       scene.classList.add("annonce-texte-dissout");
@@ -312,7 +312,7 @@
         window.setTimeout(() => {
           scene.classList.remove("annonces-actives", "annonce-texte-visible", "annonce-texte-dissout");
           brume.remove();
-        }, 7200);
+        }, 5600);
       }, 5200);
     }, 24500);
   }
