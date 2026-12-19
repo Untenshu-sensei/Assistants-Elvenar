@@ -445,6 +445,13 @@ var descriptionsArtefactsNettoyees=false;
 etat.objets.forEach(function(x){if((/artefact/i.test(String(x.nom||""))||String(x.batimentConcerne||"").trim())&&x.desc){x.desc="";descriptionsArtefactsNettoyees=true}});
 if(descriptionsArtefactsNettoyees)sauver();
 iconesPersoBrouillon=(etat.iconesPerso||[]).map(function(x){return {id:x.id,nom:x.nom,img:x.img,partage:!!x.partage}});
+/* Nettoyage unique des anciennes sélections de partage déjà traitées */
+if(!etat.nettoyageAnciennesSelectionsPartage){
+ iconesPersoBrouillon.forEach(function(x){x.partage=false});
+ etat.iconesPerso=iconesPersoBrouillon.map(function(x){return {id:x.id,nom:x.nom,img:x.img,partage:false}});
+ etat.nettoyageAnciennesSelectionsPartage=true;
+ sauver();
+}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
 function trouver(id){for(var i=0;i<etat.objets.length;i++)if(etat.objets[i].id===id)return etat.objets[i];return null}
 function estArtefactStock(o){return /artefact/i.test(String(o&&o.nom||""))||!!String(o&&o.batimentConcerne||"").trim()}
