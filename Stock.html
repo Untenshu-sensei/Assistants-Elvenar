@@ -334,6 +334,25 @@ function slug(s){return sa(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
 var ICONES_PROPOSEES=[
  /* {id:"unique-sans-espace",nom:"Nom affiché",img:"data:image/webp;base64,…"}, */
 ];
+/* Banque commune publiée à la racine du site : les nouvelles images sont proposées,
+   sans toucher aux icônes déjà choisies ou masquées par chaque joueur. */
+function chargerBanqueImages(){
+ return fetch("./banque_images.json",{cache:"no-store"})
+  .then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})
+  .then(function(b){
+   if(!b||!Array.isArray(b.images))throw new Error("Format JSON invalide");
+   var n=0;
+   b.images.forEach(function(x){
+    var nom=String(x&&x.nom||"").trim(),img=x&&(x.img||x.data);
+    if(!nom||typeof img!=="string"||!/^data:image\\/(png|jpeg|jpg|webp|gif);base64,/i.test(img))return;
+    var identifiant=String(x.id==null?"":x.id).trim();
+    var id="banque_"+(identifiant?slug(identifiant):slug(nom));
+    if(ICONES_PROPOSEES.some(function(y){return y.id===id}))return;
+    ICONES_PROPOSEES.push({id:id,nom:nom,img:img});n++;
+   });
+   return n;
+  });
+}
 function catalogueIcones(){var c=Object.keys(ICONES).map(function(k){return {id:k,nom:k.replace(/_/g," "),img:""}});
  ICONES_PROPOSEES.forEach(function(x){if(x&&x.id&&x.img)c.push({id:x.id,nom:x.nom||x.id,img:x.img})});return c}
 function migrerIcones(){
@@ -787,6 +806,9 @@ document.getElementById("reinit").addEventListener("click",function(){if(!confir
 
 window.addEventListener("storage",function(ev){if(ev.key!==PARTAGE||!ev.newValue)return;try{var msgPartage=JSON.parse(ev.newValue);if(msgPartage&&msgPartage.source==="Assistant stratégique & Orientation"&&msgPartage.orientation){etat.orientationPartage=msgPartage.orientation;sauver()}}catch(e){}});
 picker(document.getElementById("nPick"),nIll,function(v){nIll=v});
+chargerBanqueImages().then(function(n){
+ if(n>0)picker(document.getElementById("nPick"),nIll,function(v){nIll=v});
+}).catch(function(e){console.warn("Banque d'images indisponible :",e)});
 dessinerStock();resume();
 window.__stock={etat:function(){return etat},conseiller:conseiller,utiliser:utiliser,bilan:bilan,depart:depart,etiqueter:etiqueter};
 
