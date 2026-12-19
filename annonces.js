@@ -12,10 +12,10 @@
     .annonce-brume {
       position: absolute;
       z-index: 12;
-      left: 17%;
-      top: 38%;
-      width: 68%;
-      height: 48%;
+      left: 12%;
+      top: 29%;
+      width: 78%;
+      height: 62%;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -39,22 +39,22 @@
       inset: -10% -8%;
       border-radius: 48% 52% 43% 57% / 52% 43% 57% 48%;
       background:
-        radial-gradient(ellipse at 14% 62%, rgba(255,218,153,.48), transparent 34%),
-        radial-gradient(ellipse at 32% 35%, rgba(190,151,255,.48), transparent 42%),
-        radial-gradient(ellipse at 53% 62%, rgba(116,177,255,.43), transparent 43%),
-        radial-gradient(ellipse at 75% 38%, rgba(255,226,168,.43), transparent 39%),
-        radial-gradient(ellipse at 52% 50%, rgba(219,192,255,.34), transparent 65%);
-      filter: blur(17px) saturate(1.45);
+        radial-gradient(ellipse at 14% 62%, rgba(255,218,153,.78), transparent 34%),
+        radial-gradient(ellipse at 32% 35%, rgba(190,151,255,.76), transparent 42%),
+        radial-gradient(ellipse at 53% 62%, rgba(116,177,255,.72), transparent 43%),
+        radial-gradient(ellipse at 75% 38%, rgba(255,226,168,.72), transparent 39%),
+        radial-gradient(ellipse at 52% 50%, rgba(219,192,255,.64), transparent 65%);
+      filter: blur(12px) saturate(1.65);
       animation: brume-ondule 5.5s ease-in-out infinite alternate;
     }
     .annonce-brume::after {
       inset: 9% -13% -12% 5%;
       opacity: .8;
       background:
-        radial-gradient(ellipse at 20% 58%, rgba(255,236,190,.34), transparent 42%),
-        radial-gradient(ellipse at 48% 38%, rgba(158,123,255,.42), transparent 49%),
-        radial-gradient(ellipse at 80% 56%, rgba(105,185,255,.38), transparent 44%);
-      filter: blur(25px) saturate(1.5);
+        radial-gradient(ellipse at 20% 58%, rgba(255,236,190,.62), transparent 42%),
+        radial-gradient(ellipse at 48% 38%, rgba(158,123,255,.68), transparent 49%),
+        radial-gradient(ellipse at 80% 56%, rgba(105,185,255,.62), transparent 44%);
+      filter: blur(19px) saturate(1.7);
       animation-direction: alternate-reverse;
       animation-duration: 7s;
     }
@@ -81,7 +81,7 @@
       padding: 2% 3%;
       box-sizing: border-box;
       text-align: center;
-      color: #fff3d4;
+      color: #fff8e8;
       opacity: 0;
       filter: blur(8px);
       transform: translateY(8px);
@@ -89,10 +89,11 @@
       font: 600 clamp(12px, 1.65vw, 19px)/1.4 "Segoe Script", "Monotype Corsiva", "URW Chancery L", cursive;
       letter-spacing: .025em;
       text-shadow:
-        0 0 4px rgba(255,255,255,.95),
-        0 0 12px rgba(222,190,255,.95),
-        0 0 23px rgba(115,170,255,.75),
-        0 1px 3px rgba(30,18,48,.8);
+        0 0 3px rgba(255,255,255,1),
+        0 0 9px rgba(255,255,255,1),
+        0 0 17px rgba(222,190,255,1),
+        0 0 28px rgba(115,170,255,.95),
+        0 1px 4px rgba(30,18,48,.95);
     }
     .annonce-brume-titre {
       display: block;
@@ -174,7 +175,7 @@
       38%, 62% { opacity: .95; transform: translateY(-5px) scale(1.08) rotate(20deg); }
     }
     @media (max-width: 560px) {
-      .annonce-brume { left: 8%; top: 38%; width: 84%; height: 48%; }
+      .annonce-brume { left: 5%; top: 29%; width: 90%; height: 62%; }
       .annonce-brume-contenu { font-size: clamp(10px, 2.7vw, 15px); }
       .annonce-brume-titre { font-size: 1.12em; }
     }
