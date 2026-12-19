@@ -9,7 +9,7 @@
   style.textContent = `
     #scene-banniere { position: relative; overflow: hidden; }
 
-    /* La brume magique rejoint la carte depuis la lanterne suspendue. */
+    /* La brume magique jaillit de la petite lampe posée au bout de la table. */
     .annonce-brume {
       position: absolute;
       z-index: 4;
@@ -156,7 +156,7 @@
     .annonce-brume {
       left: 35%; top: 51%; width: 34%; height: 23%;
       transform-origin: 100% 88%;
-      transform: translate(82%, 34%) scale(.10);
+      transform: translate(22%, 18%) scale(.10);
       transition: left 5s cubic-bezier(.2,.7,.2,1), top 5s cubic-bezier(.2,.7,.2,1), width 5s ease, height 5s ease, transform 5s cubic-bezier(.2,.7,.2,1), opacity 2s ease, filter 5s ease;
       filter: blur(1px) drop-shadow(0 0 9px rgba(255,211,126,.95)) drop-shadow(0 0 22px rgba(151,111,255,.7));
     }
