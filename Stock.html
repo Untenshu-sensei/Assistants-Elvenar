@@ -159,7 +159,7 @@ select option{color:#222 !important;background-color:#b8b8b8 !important;}
    <input type="text" id="nVar" placeholder="Valeur (ex. 15 %, 1 h, 2×3)" aria-label="Valeur ou niveau" style="width:9.5rem">
    <select id="nCat" aria-label="Catégorie"></select></div>
   <div id="nDescZone"><textarea id="nDesc" placeholder="Description du jeu…" aria-label="Description" style="margin-top:.6rem"></textarea></div>
-  <div id="nBatimentZone" hidden style="margin-top:.6rem"><label for="nBatiment"><strong>Bâtiment concerné</strong> (facultatif)</label><input type="text" id="nBatiment" placeholder="Nom du bâtiment — vous pourrez le renseigner plus tard" aria-label="Bâtiment concerné" style="width:100%;margin-top:.25rem"><p class="aide" style="margin:.25rem 0 0">Si vous ne connaissez pas encore son nom, laissez ce champ vide. Vous pourrez le compléter en modifiant l'artefact.</p></div>
+  <div id="nBatimentZone" hidden style="margin-top:.6rem"><label for="nBatiment" title="Cette précision est obligatoire : le jeu indique à quel bâtiment s'applique l'effet de l'artefact. Sans le nom du bâtiment, les autres joueurs ne peuvent pas savoir à quel bâtiment il se rapporte."><strong>Bâtiment concerné (obligatoire)</strong></label><input type="text" id="nBatiment" required placeholder="Nom du bâtiment indiqué dans le jeu" aria-label="Bâtiment concerné — obligatoire" style="width:100%;margin-top:.25rem"><p class="aide" style="margin:.25rem 0 0">Reprenez le nom du bâtiment tel qu'il est indiqué dans le jeu.</p></div>
   <p class="aide" style="margin:.6rem 0 0">Illustration générique fantasmagorique (ou votre propre image) :</p><div id="nPick"></div>
   <div class="ligne" style="margin-top:.6rem"><label>Quantité <input type="number" id="nQte" min="0" value="0" style="width:6rem"></label>
    <button class="btn or" id="ajouter" type="button">Ajouter à mon stock</button></div>
@@ -634,9 +634,9 @@ function dessinerDetail(){
  d.appendChild(el("h3",null,o.nom+(o.vr?" · "+o.vr:"")));
  var l=el("div");l.appendChild(el("span","etiq "+(o.verif?"v":"a"),o.verif?"confirmé":"à vérifier"));o.tags.forEach(function(t){l.appendChild(el("span","etiq",libelle(t)))});d.appendChild(l);
  if(estArtefactStock(o)){
-  var lb=el("label",null,"Bâtiment concerné (facultatif) : ");lb.style.display="block";lb.style.marginTop=".6rem";
-  var ib=el("input");ib.type="text";ib.value=o.batimentConcerne||"";ib.placeholder="Nom du bâtiment — modifiable plus tard";ib.style.width="min(28rem,100%)";
-  ib.addEventListener("change",function(){o.batimentConcerne=ib.value.trim();sauver();msg("✔ Bâtiment concerné enregistré.")});
+  var lb=el("label",null,"Bâtiment concerné (obligatoire) : ");lb.title="Cette précision est obligatoire : le jeu indique à quel bâtiment s'applique l'effet de l'artefact. Sans le nom du bâtiment, les autres joueurs ne peuvent pas savoir à quel bâtiment il se rapporte.";lb.style.display="block";lb.style.marginTop=".6rem";
+  var ib=el("input");ib.type="text";ib.required=true;ib.value=o.batimentConcerne||"";ib.placeholder="Nom du bâtiment indiqué dans le jeu";ib.style.width="min(28rem,100%)";
+  ib.addEventListener("change",function(){var valeur=ib.value.trim();if(!valeur){ib.value=o.batimentConcerne||"";msg("⚠ Le bâtiment concerné est obligatoire pour un artefact.",true);ib.focus();return}o.batimentConcerne=valeur;ib.value=valeur;sauver();msg("✔ Bâtiment concerné enregistré.")});
   lb.appendChild(ib);d.appendChild(lb);
  }else d.appendChild(el("p",null,o.desc));
  var cp=el("div","compteur");var m=el("button",null,"−");m.type="button";m.setAttribute("aria-label","Retirer un");var ch=el("input");ch.type="number";ch.min="0";ch.value=o.stock;ch.setAttribute("aria-label","Quantité de "+o.nom);var pl=el("button",null,"+");pl.type="button";pl.setAttribute("aria-label","Ajouter un");
@@ -660,8 +660,8 @@ function dessinerDetail(){
 }
 function modifier(o){var n=prompt("Nom :",o.nom);if(n===null)return;n=n.trim()||o.nom;
  if(/artefact/i.test(n)||estArtefactStock(o)){
-  var b=prompt("Bâtiment concerné (facultatif ; vous pourrez le renseigner plus tard) :",o.batimentConcerne||"");if(b===null)return;
-  o.nom=n;o.batimentConcerne=b.trim();o.desc="";o.verif=true;
+  var b;do{b=prompt("Bâtiment concerné (obligatoire — reprenez le nom indiqué dans le jeu) :",o.batimentConcerne||"");if(b===null)return;b=b.trim();if(!b)alert("Vous devez indiquer le bâtiment concerné par cet artefact.")}while(!b);
+  o.nom=n;o.batimentConcerne=b;o.desc="";o.verif=true;
  }else{
   var d=prompt("Description (telle qu'elle apparaît dans le jeu) :",o.desc);if(d===null)return;
   o.nom=n;o.desc=d.trim()||o.desc;var a=etiqueter(o.desc+" "+o.nom);if(a.length)o.tags=a;o.verif=true;
@@ -673,6 +673,7 @@ document.getElementById("ajouter").addEventListener("click",function(){
  var nom=document.getElementById("nNom").value.trim(),desc=document.getElementById("nDesc").value.trim(),batimentConcerne=document.getElementById("nBatiment").value.trim(),vr=document.getElementById("nVar").value.trim(),artefact=/artefact/i.test(nom);
  function msgA(t,err){msg(t,err);var m=document.getElementById("msgAjout");if(m){m.textContent=t;m.style.color=err?"var(--non)":"var(--ok)"}}
  if(!nom||(!artefact&&!desc)){msgA(artefact?"Indiquez le nom de l'artefact, puis cliquez de nouveau.":"Indiquez le nom ET la description de l'objet (recopiez-la depuis le jeu), puis cliquez de nouveau.",true);document.getElementById(!nom?"nNom":"nDesc").focus();return}
+ if(artefact&&!batimentConcerne){msgA("Indiquez obligatoirement le bâtiment concerné par cet artefact. Reprenez le nom indiqué dans le jeu.",true);document.getElementById("nBatiment").focus();return}
  var tags=etiqueter((artefact?"":desc)+" "+nom),nb=parseFloat(vr.replace(",","."))||1,cat=nCat.value;
  var ic=nIll.ic||iconeGenerique(nom+" "+vr,cat,tags);
  etat.objets.push({id:"p-"+Date.now(),nom:nom,vr:vr,val:nb,cat:cat,ic:ic,tags:tags,desc:artefact?"":desc,batimentConcerne:artefact?batimentConcerne:"",verif:true,img:nIll.img||"",stock:Math.max(0,Math.floor(Number(document.getElementById("nQte").value)||0)),retour:"",src:"perso"});
