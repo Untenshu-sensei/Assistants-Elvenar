@@ -497,12 +497,18 @@ function picker(cont,courant,choisir){
  var zone=el("div");zone.style.cssText="flex-basis:100%;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px";
  if(aj.length){var bt=el("button","btn petit","🎨 Icônes proposées ("+aj.length+") "+(pickerPanneauOuvert?"▲":"▼"));bt.type="button";bt.style.cssText="width:auto;height:auto;padding:4px 8px";
   bt.addEventListener("click",function(){pickerPanneauOuvert=!pickerPanneauOuvert;redessiner()});zone.appendChild(bt)}
- if(iconesPersoBrouillon.some(function(x){return x.partage===true})){var cp=el("button","btn petit","📥 Télécharger mes propositions");cp.type="button";cp.style.cssText="width:auto;height:auto;padding:4px 8px";
-  cp.title="Prépare un fichier à transmettre au responsable du site. Rien n'est envoyé automatiquement.";
-  cp.addEventListener("click",function(){var selection=iconesPersoBrouillon.filter(function(x){return x.partage===true});if(!selection.length){msg("Cochez les images que vous souhaitez proposer.",true);return}
-   var dossier={format:"propositions-images-assistants-elvenar-v1",date:new Date().toISOString(),accord:"Le contributeur déclare disposer des droits nécessaires sur les images et autorise leur intégration à la banque commune des Assistants Elvenar après vérification.",images:selection.map(function(x){return {nom:x.nom,image:x.img}})};
-   var b=new Blob([JSON.stringify(dossier,null,2)],{type:"application/json"}),u=URL.createObjectURL(b),a=el("a");a.href=u;a.download="propositions-images-elvenar.json";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},1000);msg("✔ Fichier préparé. Transmettez-le au responsable du site pour vérification.")});zone.appendChild(cp)}
- if(iconesPersoBrouillon.some(function(x){return x.partage===true})){zone.appendChild(el("span","aide","Le fichier contient uniquement les images cochées. Il n'est pas envoyé automatiquement : vous devez le transmettre au responsable du site."))}
+ if(iconesPersoBrouillon.some(function(x){return x.partage===true})){var cp=el("button","btn petit","📨 Partager");cp.type="button";cp.style.cssText="width:auto;height:auto;padding:4px 8px";
+  cp.title="Envoyer uniquement les images cochées au responsable de la banque commune.";
+  cp.addEventListener("click",function(){
+   var selection=iconesPersoBrouillon.filter(function(x){return x.partage===true});
+   if(!selection.length){msg("Cochez les images que vous souhaitez proposer.",true);return}
+   if(selection.length>15){msg("Vous pouvez partager 15 images maximum par envoi.",true);return}
+   var dossier={format:"propositions-images-assistants-elvenar-v1",date:new Date().toISOString(),images:selection.map(function(x){return {nom:x.nom,image:x.img}})};
+   cp.disabled=true;cp.textContent="Envoi en cours…";
+   fetch("https://script.google.com/macros/s/AKfycbzP3rjMPKvczWs4HhI-61cJk2vMlDZB0uQCFSj-L2WpBMGPQ_n6Atfmk9Bnd9zoWsQakA/exec",{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify(dossier)})
+    .then(function(){msg("Demande envoyée. Vérifiez la réception du courriel avant de considérer le partage terminé.");cp.disabled=false;cp.textContent="📨 Partager"})
+    .catch(function(){msg("L’envoi n’a pas pu être lancé. Réessayez.",true);cp.disabled=false;cp.textContent="📨 Partager"});
+  });zone.appendChild(cp)}
  zone.appendChild(el("span","aide","Ajouts et suppressions enregistrés tout de suite."));
  cont.appendChild(zone);
  if(pickerPanneauOuvert&&aj.length){var pan=el("div");pan.style.cssText="flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;margin-top:6px";
