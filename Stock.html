@@ -166,7 +166,7 @@ select option{color:#222 !important;background-color:#b8b8b8 !important;}
 
  <div class="cadre">
   <h2>➕ Ajouter un objet</h2>
-  <p class="aide">Indiquez le nom de l'objet. Pour un artefact, inutile de recopier sa description : vous pourrez simplement préciser le bâtiment concerné, maintenant ou plus tard. L'outil choisit automatiquement une icône générique fantasmagorique selon le type d'effet (modifiable ensuite si besoin).</p>
+  <p class="aide">Choisissez d'abord la catégorie dans la liste, puis renseignez le nom et les informations. L'illustration est facultative. Pour un artefact, précisez le bâtiment concerné.</p>
   <div class="ligne"><input type="text" id="nNom" placeholder="Nom (ex. Artefact du Phénix, Pluie de pièces…)" aria-label="Nom" style="flex:1 1 13rem">
    <input type="text" id="nVar" placeholder="Valeur (ex. 15 %, 1 h, 2×3)" aria-label="Valeur ou niveau" style="width:9.5rem">
    <select id="nCat" aria-label="Catégorie"></select></div>
@@ -545,6 +545,7 @@ Object.keys(CATS).forEach(function(k){var b=el("button",null,CATS[k]);b.type="bu
  b.addEventListener("click",function(){catCourante=k;page=1;selId=null;nCat.value=k;ong.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-selected",x.dataset.c===k?"true":"false")});dessinerStock()});ong.appendChild(b)});
 var nCat=document.getElementById("nCat"),nIll={ic:"",img:""};Object.keys(CATS).forEach(function(k){var o=el("option",null,CATS[k].replace(/s$/,""));o.value=k;nCat.appendChild(o)});
 nCat.value=catCourante;
+nCat.addEventListener("change",function(){if(!CATS[this.value]){this.value=catCourante;return}catCourante=this.value;page=1;selId=null;ong.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-selected",x.dataset.c===catCourante?"true":"false")});dessinerStock()});
 if(typeof etat.preferences.masquerVides==="boolean")document.getElementById("masquerVides").checked=etat.preferences.masquerVides;
 ["rech","tri","masquerVides"].forEach(function(id){document.getElementById(id).addEventListener("input",function(){page=1;if(id==="masquerVides"){etat.preferences.masquerVides=this.checked;sauver()}dessinerStock()})});
 document.getElementById("evalGo").addEventListener("click",evaluerRapide);
@@ -690,13 +691,14 @@ document.getElementById("ajouter").addEventListener("click",function(){
  function msgA(t,err){msg(t,err);var m=document.getElementById("msgAjout");if(m){m.textContent=t;m.style.color=err?"var(--non)":"var(--ok)"}}
  if(!nom||(!artefact&&!desc)){msgA(artefact?"Indiquez le nom de l'artefact, puis cliquez de nouveau.":"Indiquez le nom ET la description de l'objet (recopiez-la depuis le jeu), puis cliquez de nouveau.",true);document.getElementById(!nom?"nNom":"nDesc").focus();return}
  if(artefact&&!batimentConcerne){msgA("Indiquez obligatoirement le bâtiment concerné par cet artefact. Reprenez le nom indiqué dans le jeu.",true);document.getElementById("nBatiment").focus();return}
- var tags=etiqueter((artefact?"":desc)+" "+nom),nb=parseFloat(vr.replace(",","."))||1,cat=nCat.value;
+ var cat=nCat.value;if(!CATS[cat]||cat!==catCourante){msgA("La catégorie choisie n'est pas cohérente avec l'onglet actif. Vérifiez la catégorie avant l'ajout.",true);nCat.value=catCourante;return}
+ var tags=etiqueter((artefact?"":desc)+" "+nom),nb=parseFloat(vr.replace(",","."))||1;
  var ic=nIll.ic||"";
  etat.objets.push({id:"p-"+Date.now(),nom:nom,vr:vr,val:nb,cat:cat,ic:ic,tags:tags,desc:artefact?"":desc,batimentConcerne:artefact?batimentConcerne:"",verif:true,img:nIll.img||"",stock:Math.max(0,Math.floor(Number(document.getElementById("nQte").value)||0)),retour:"",src:"perso"});
  ["nNom","nVar","nDesc","nBatiment"].forEach(function(i){document.getElementById(i).value=""});majFormulaireArtefact();nIll={ic:"",img:""};
 picker(document.getElementById("nPick"),nIll,function(v){nIll=v});document.getElementById("nQte").value="0";
- if(sauver()){msg("✔ « "+nom+" » ajouté avec l'icône générique « "+ic+" ».");
-  var ma=document.getElementById("msgAjout");if(ma){ma.textContent="✔ « "+nom+" » ajouté dans l'onglet "+CATS[cat]+", tout en haut de la page. ";ma.style.color="var(--ok)";
+ if(sauver()){msg("✔ « "+nom+" » ajouté dans "+CATS[cat]+".");
+  var ma=document.getElementById("msgAjout");if(ma){ma.textContent="✔ « "+nom+" » ajouté dans la catégorie "+CATS[cat]+". ";ma.style.color="var(--ok)";
    var go=document.createElement("button");go.type="button";go.className="btn petit";go.textContent="Voir l'objet ↑";go.addEventListener("click",function(){var dt=document.getElementById("detail");if(dt&&dt.scrollIntoView)dt.scrollIntoView({block:"center"})});ma.appendChild(go)}}
  var nouveau=etat.objets[etat.objets.length-1];
  catCourante=cat;document.getElementById("rech").value="";document.getElementById("masquerVides").checked=false;
