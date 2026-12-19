@@ -1158,7 +1158,7 @@ const det = chapitreDetecte();
                  + (nTp ? `Vous avez ${nTp} « Téléporter bâtiment » : vous pourriez en utiliser un pour mettre le portail de côté, mais ce n'est pas nécessaire puisque vous pourrez le reconstruire plus tard. ` : `Ne cherchez pas un « Téléporter bâtiment » pour lui : ces enchantements sont rares et mieux gardés pour un bâtiment difficile à reconstruire. `)
                  + `Si votre quête de fin de chapitre indique autre chose, suivez la quête.`;
         }
-        const texteAvecGras = texte => escHtml(appliquerNomsPers(texte)).replace(/&lt;(\\/?)b&gt;/g, "<$1b>");
+        const texteAvecGras = texte => escHtml(appliquerNomsPers(texte)).replace(/&lt;(\/?)b&gt;/g, "<$1b>");
         box.innerHTML =
             `<b>🏛 Que faire de votre ${escHtml(info.portail)} ?</b><br>` +
             `<div style="margin:6px 0">${texteAvecGras(situation)}<br>${texteAvecGras(tp)}</div>` +
