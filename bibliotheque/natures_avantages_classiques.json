@@ -3359,13 +3359,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -3377,13 +3385,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -3395,13 +3411,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -3413,13 +3437,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -3431,13 +3463,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -3449,13 +3489,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -3467,13 +3515,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -3485,13 +3541,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -3503,13 +3567,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -3521,13 +3593,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -3539,13 +3619,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -3557,13 +3645,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -3575,13 +3671,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -3593,13 +3697,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -3611,13 +3723,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -3629,13 +3749,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -3647,13 +3775,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -3665,13 +3801,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -3683,13 +3827,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -3701,13 +3853,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -3719,13 +3879,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -3737,13 +3905,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -3755,13 +3931,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -3773,13 +3957,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -3791,13 +3983,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -3809,13 +4009,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -3827,13 +4035,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -3845,13 +4061,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -3863,13 +4087,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -3881,13 +4113,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -3899,13 +4139,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -3917,13 +4165,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -3935,13 +4191,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -14269,13 +14533,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -14287,13 +14559,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -14305,13 +14585,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -14323,13 +14611,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -14341,13 +14637,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -14359,13 +14663,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -14377,13 +14689,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -14395,13 +14715,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -14413,13 +14741,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -14431,13 +14767,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -14449,13 +14793,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -14467,13 +14819,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -14485,13 +14845,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -14503,13 +14871,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -14521,13 +14897,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -14539,13 +14923,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -14557,13 +14949,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -14575,13 +14975,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -14593,13 +15001,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -14611,13 +15027,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -14629,13 +15053,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -14647,13 +15079,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -14665,13 +15105,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -14683,13 +15131,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -14701,13 +15157,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -14719,13 +15183,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -14737,13 +15209,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -14755,13 +15235,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -14773,13 +15261,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -14791,13 +15287,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -14809,13 +15313,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -14827,13 +15339,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
@@ -14845,13 +15365,21 @@
       "productions_natures": [],
       "apports_natures": [],
       "avantages_natures": [
+        "Vitesse d'entraînement",
+        "Emplacements d'unités",
         "Points de classement"
       ],
-      "releve": "verifie_elvenar_tools_barracks",
+      "releve": "verifie_elvenar_tools_military_barracks_colonnes",
       "colonnes_avantages": {
         "Fourni": [],
         "Points de classement": [
           "Points de classement"
+        ],
+        "Vitesse d'entraînement": [
+          "Vitesse d'entraînement"
+        ],
+        "Emplacements débloqués": [
+          "Emplacements d'unités"
         ]
       }
     },
