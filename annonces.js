@@ -5,21 +5,58 @@
   if (!scene || scene.dataset.annoncesInitialisees) return;
   scene.dataset.annoncesInitialisees = "1";
 
+  const style = document.createElement("style");
+  style.textContent = `
+    .bandeau-annonces {
+      display: block;
+      width: 100%;
+      overflow: hidden;
+      padding: 9px 0;
+      color: #f8e7bd;
+      background: rgba(8, 15, 29, .92);
+      border-top: 1px solid rgba(231, 199, 123, .35);
+      font: 600 14px/1.35 Georgia, "Times New Roman", serif;
+      white-space: nowrap;
+    }
+    .bandeau-annonces-defilement {
+      display: flex;
+      width: max-content;
+      animation: defilement-annonces 24s linear infinite;
+    }
+    .bandeau-annonces-texte {
+      flex: 0 0 auto;
+      padding-right: 5rem;
+    }
+    @keyframes defilement-annonces {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bandeau-annonces-defilement { animation: none; }
+      .bandeau-annonces { white-space: normal; text-align: center; }
+    }
+  `;
+  document.head.appendChild(style);
+
   function afficher(data) {
     const annonces = Array.isArray(data.annonces) ? data.annonces : [];
-    const bloc = document.createElement("div");
-    bloc.setAttribute("role", "status");
-    bloc.setAttribute("aria-live", "polite");
-    bloc.style.cssText = "position:absolute;z-index:12;left:10%;right:10%;bottom:5%;padding:8px 12px;text-align:center;color:#fff8e8;font:600 clamp(12px,1.5vw,18px)/1.4 Georgia,serif;text-shadow:0 1px 3px #24182d;pointer-events:none;";
-
-    if (!annonces.length) {
-      bloc.textContent = "Aucune amélioration disponible actuellement";
-    } else {
-      const noms = [...new Set(annonces.map(a => a.assistant || a.titre || "Assistant"))];
-      bloc.textContent = "Amélioration(s) disponible(s) dans " + noms.join(", ");
+    const texte = annonces.length
+      ? "✦ Amélioration(s) disponible(s) dans " + [...new Set(annonces.map(a => a.assistant || a.titre || "un assistant"))].join(", ") + " ✦"
+      : "Aucune amélioration disponible actuellement";
+    const bandeau = document.createElement("div");
+    bandeau.className = "bandeau-annonces";
+    bandeau.setAttribute("role", "status");
+    bandeau.setAttribute("aria-live", "polite");
+    const defilement = document.createElement("div");
+    defilement.className = "bandeau-annonces-defilement";
+    for (let i = 0; i < 2; i++) {
+      const repetition = document.createElement("span");
+      repetition.className = "bandeau-annonces-texte";
+      repetition.textContent = texte;
+      defilement.appendChild(repetition);
     }
-    scene.appendChild(bloc);
-    window.setTimeout(() => bloc.remove(), 6500);
+    bandeau.appendChild(defilement);
+    scene.appendChild(bandeau);
   }
 
   function charger() {
