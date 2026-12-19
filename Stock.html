@@ -705,6 +705,8 @@ picker(document.getElementById("nPick"),nIll,function(v){nIll=v});document.getEl
  ong.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-selected",x.dataset.c===cat?"true":"false")});
  var ordre=etat.objets.filter(function(x){return x.cat===cat}).sort(tri);page=Math.floor(ordre.indexOf(nouveau)/PAR_PAGE)+1;selId=nouveau.id;
  dessinerStock();
+ var tuileNouvelle=document.querySelector("#tuiles .tuile.sel");
+ if(tuileNouvelle){tuileNouvelle.scrollIntoView({behavior:"smooth",block:"center"});tuileNouvelle.focus({preventScroll:true});}
 });
 
 /* ---------- que faire ? ---------- */
