@@ -83,6 +83,19 @@ select option{color:#222 !important;background-color:#b8b8b8 !important;}
 #site-navigation-menu .site-navigation-options a:focus-visible{outline:2px solid #555;outline-offset:-2px}
 #toolbar > #site-navigation-menu{position:relative;display:block !important;visibility:visible !important;opacity:1 !important;flex:0 0 auto !important;order:-1000 !important;align-self:flex-start;font:13px Arial,sans-serif;color:#222;z-index:1100}#toolbar > #site-navigation-menu > summary{display:block !important;visibility:visible !important;}
 </style>
+
+<style id="menus-deroulants-lisibles">
+/* Garantit un contraste lisible dans toutes les listes natives, quel que soit le thème. */
+select option, select optgroup {
+  color: #202020 !important;
+  background-color: #eeeeee !important;
+  color-scheme: light;
+}
+select option:checked {
+  color: #111111 !important;
+  background-color: #c9d8e8 !important;
+}
+</style>
 </head>
 <body>
 <div id="toolbar"><details id="site-navigation-menu"><summary>Assistants</summary><div class="site-navigation-options"><a href="index.html">⌂ Accueil</a><a href="Academie.html">Académie</a><a href="Remaniement.html">Remaniement</a><a href="Combats.html">Combats</a><a href="Module%20Tactique%20Express.html">Tactique Express</a><a href="Negociation.html">Négociations</a><a href="Stock.html">Stock</a><a href="Strategie.html">Stratégie</a></div></details>
