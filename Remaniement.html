@@ -100,6 +100,7 @@ select option{color:#222 !important;background-color:#b8b8b8 !important;}
 <button id="btnCheck">✔ Vérifier</button>
 <button id="btnList">📂 Liste</button>
 <button id="btnPanel">📝 Fiche</button>
+<label style="display:flex;align-items:center;gap:4px">🔎 <input id="searchBuilding" type="search" placeholder="Rechercher un bâtiment…" style="width:175px;padding:5px;border-radius:4px;border:1px solid #888" title="Saisir tout ou partie du nom du bâtiment"></label>
 <label class="chk"><input type="checkbox" id="chkPanel" checked> Fiche au clic</label>
 <button id="btnSave">💾 Enregistrer</button>
 <button id="btnExport">📤 Exporter</button>
@@ -1377,6 +1378,16 @@ function draw(){
   ctx.strokeStyle='#f1c40f';ctx.lineWidth=Math.max(0.08,2/scale);
   for(const b of buildings){if(b.entityId===highlightedType)ctx.strokeRect(b.x,b.y,b.w,b.h)}
  }
+ const recherche=(document.getElementById('searchBuilding')?.value||'').trim().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
+ if(recherche){
+  for(const b of buildings){
+   const nom=String(b.name||b.entityId||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
+   if(nom.includes(recherche)){
+    const col=(()=>{const m=String(colorForBuilding(b)).match(/^#([0-9a-f]{6})$/i);if(!m)return '#f1c40f';const n=parseInt(m[1],16),lum=(0.299*((n>>16)&255)+0.587*((n>>8)&255)+0.114*(n&255))/255;return lum<0.5?'#ffeb00':'#ff3030'})();
+    ctx.strokeStyle=col;ctx.lineWidth=Math.max(0.16,4/scale);ctx.setLineDash([]);ctx.strokeRect(b.x+0.04,b.y+0.04,b.w-0.08,b.h-0.08);
+   }
+  }
+ }
  if(selectedBuilding){
   ctx.strokeStyle='#e74c3c';ctx.lineWidth=Math.max(0.12,3/scale);
   ctx.strokeRect(selectedBuilding.x,selectedBuilding.y,selectedBuilding.w,selectedBuilding.h);
@@ -1415,6 +1426,8 @@ function draw(){
   }
  }
 }
+
+document.getElementById('searchBuilding').addEventListener('input',draw);
 
 /* ---------- SOURIS / DOIGT ---------- */
 let pan=null,drag=null,painting=null;
