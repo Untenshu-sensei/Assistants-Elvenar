@@ -1351,14 +1351,58 @@ function drawNameInBox(b,sx,sy,sw,sh){
  ctx.restore();
 }
 function draw(){
- for(const b of batimentsTrouves){
-   const col=(()=>{const m=String(colorForBuilding(b)).match(/^#([0-9a-f]{6})$/i);if(!m)return '#f1c40f';const n=parseInt(m[1],16),lum=(0.299*((n>>16)&255)+0.587*((n>>8)&255)+0.114*(n&255))/255;return lum<0.5?'#ffeb00':'#ff3030'})();
-   ctx.strokeStyle=col;ctx.lineWidth=Math.max(0.16,4/scale);ctx.setLineDash([]);ctx.strokeRect(b.x+0.04,b.y+0.04,b.w-0.08,b.h-0.08);
+ const normaliserRecherche=s=>String(s||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+ const simplifierPluriels=s=>s.split(/\s+/).map(m=>m.length>3&&m.endsWith('s')?m.slice(0,-1):m).join(' ');
+ const recherche=normaliserRecherche(document.getElementById('searchBuilding')?.value||'');
+ const rechercheSouple=simplifierPluriels(recherche);
+ const batimentsTrouves=new Set();
+ if(recherche){
+  for(const b of buildings){
+   const fiche=b.reference||BIBLIOTHEQUE.get(b.entityId)||types[b.entityId];
+   const memoire=types[b.entityId];
+   const noms=[b.name,fiche&&fiche.nom_fr,fiche&&fiche.name,memoire&&memoire.name,b.entityId].map(normaliserRecherche).filter(Boolean);
+   const correspond=noms.some(n=>n.includes(recherche)||n.split(/\\s+/).some(m=>m.startsWith(recherche))||simplifierPluriels(n).includes(rechercheSouple)||simplifierPluriels(n).includes(recherche));
+   if(correspond)batimentsTrouves.add(b);
   }
-  const compteurRecherche=document.getElementById('searchBuildingCount');
-  if(compteurRecherche)compteurRecherche.textContent=recherche?(batimentsTrouves.size+' trouvé'+(batimentsTrouves.size>1?'s':'') ):'';
-  
-  if(selectedBuilding){
+ }
+ ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);
+ ctx.save();ctx.translate(offsetX,offsetY);ctx.scale(scale,scale);
+ let drawBounds=unlockedBounds||{minX:-20,minY:-20,maxX:40,maxY:40};
+ for(let y=drawBounds.minY;y<=drawBounds.maxY;y++){
+  for(let x=drawBounds.minX;x<=drawBounds.maxX;x++){
+   if(unlockedCells.size && !unlockedCells.has(x+','+y))continue;
+   ctx.fillStyle='rgba(255,255,255,0.10)';ctx.fillRect(x,y,1,1);
+   ctx.strokeStyle='rgba(25,25,25,0.62)';ctx.lineWidth=Math.max(0.025,0.30/scale);ctx.strokeRect(x,y,1,1);
+  }
+ }
+ for(const b of buildings){
+  ctx.globalAlpha=recherche&&!batimentsTrouves.has(b)?0.16:1;
+  const drawColor=colorForBuilding(b);
+  ctx.fillStyle=drawColor;ctx.fillRect(b.x,b.y,b.w,b.h);
+  drawDecadePattern(b.x,b.y,b.w,b.h,b.level);
+  const fam=(types[b.entityId]&&types[b.entityId].family)||b.family;
+  if(isFluoFamily(fam)){ctx.strokeStyle='rgba(0,0,0,0.85)';ctx.lineWidth=0.08}else{ctx.strokeStyle='rgba(0,0,0,0.3)';ctx.lineWidth=0.04}ctx.strokeRect(b.x,b.y,b.w,b.h);
+  if(b.unknown){ctx.strokeStyle='#e74c3c';ctx.lineWidth=Math.max(0.06,1.5/scale);ctx.setLineDash([0.3,0.18]);ctx.strokeRect(b.x-0.06,b.y-0.06,b.w+0.12,b.h+0.12);ctx.setLineDash([])}
+ }
+ ctx.globalAlpha=1;
+ for(const b of buildings){
+  if(b._isolated){
+   ctx.fillStyle='#e74c3c';
+   for(let dx=0;dx<b.w;dx++)for(let dy=0;dy<b.h;dy++)ctx.fillRect(b.x+dx,b.y+dy,1,1);
+  }
+ }
+ if(highlightedType){
+  ctx.strokeStyle='#f1c40f';ctx.lineWidth=Math.max(0.08,2/scale);
+  for(const b of buildings){if(b.entityId===highlightedType)ctx.strokeRect(b.x,b.y,b.w,b.h)}
+ }
+ for(const b of batimentsTrouves){
+  const col=(()=>{const m=String(colorForBuilding(b)).match(/^#([0-9a-f]{6})$/i);if(!m)return '#f1c40f';const n=parseInt(m[1],16),lum=(0.299*((n>>16)&255)+0.587*((n>>8)&255)+0.114*(n&255))/255;return lum<0.5?'#ffeb00':'#ff3030'})();
+  ctx.strokeStyle=col;ctx.lineWidth=Math.max(0.16,4/scale);ctx.setLineDash([]);ctx.strokeRect(b.x+0.04,b.y+0.04,b.w-0.08,b.h-0.08);
+ }
+ const compteurRecherche=document.getElementById('searchBuildingCount');
+ if(compteurRecherche)compteurRecherche.textContent=recherche?(batimentsTrouves.size+' trouvé'+(batimentsTrouves.size>1?'s':'') ):'';
+
+ if(selectedBuilding){
   ctx.strokeStyle='#e74c3c';ctx.lineWidth=Math.max(0.12,3/scale);
   ctx.strokeRect(selectedBuilding.x,selectedBuilding.y,selectedBuilding.w,selectedBuilding.h);
  }
