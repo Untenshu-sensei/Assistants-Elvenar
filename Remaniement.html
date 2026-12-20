@@ -1252,6 +1252,32 @@ function drawFreeMark(sx,sy,sw,sh){
  ctx.save();ctx.beginPath();ctx.moveTo(sx+sw-t,sy);ctx.lineTo(sx+sw,sy);ctx.lineTo(sx+sw,sy+t);ctx.closePath();
  ctx.fillStyle='#ffffff';ctx.fill();ctx.lineWidth=1;ctx.strokeStyle='rgba(0,0,0,0.75)';ctx.stroke();ctx.restore();
 }
+
+/* Motif discret par dizaine : repère le cycle sans masquer la couleur de famille. */
+function drawDecadePattern(x,y,w,h,level){
+ const decade=Math.floor((Math.max(1,Number(level)||1)-1)/10);
+ if(decade<1)return;
+ const motif=(decade-1)%7;
+ ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();
+ ctx.lineWidth=0.055;ctx.strokeStyle='rgba(255,255,255,0.30)';ctx.fillStyle='rgba(255,255,255,0.34)';
+ const step=0.38;
+ if(motif===0){
+  for(let xx=x+0.12;xx<x+w;xx+=step)for(let yy=y+0.12;yy<y+h;yy+=step){ctx.beginPath();ctx.arc(xx,yy,0.035,0,Math.PI*2);ctx.fill()}
+ }else if(motif===1){
+  for(let k=-h;k<w;k+=step){ctx.beginPath();ctx.moveTo(x+k,y+h);ctx.lineTo(x+k+h,y);ctx.stroke()}
+ }else if(motif===2){
+  for(let k=-h;k<w;k+=step){ctx.beginPath();ctx.moveTo(x+k,y+h);ctx.lineTo(x+k+h,y);ctx.moveTo(x+k,y);ctx.lineTo(x+k+h,y+h);ctx.stroke()}
+ }else if(motif===3){
+  for(let yy=y+0.16;yy<y+h;yy+=step){ctx.beginPath();ctx.moveTo(x,yy);ctx.lineTo(x+w,yy);ctx.stroke()}
+ }else if(motif===4){
+  for(let xx=x+0.16;xx<x+w;xx+=step){ctx.beginPath();ctx.moveTo(xx,y);ctx.lineTo(xx,y+h);ctx.stroke()}
+ }else if(motif===5){
+  for(let xx=x+0.08;xx<x+w;xx+=step)for(let yy=y+0.08;yy<y+h;yy+=step)ctx.strokeRect(xx,yy,0.12,0.12);
+ }else{
+  for(let xx=x+0.18;xx<x+w;xx+=step)for(let yy=y+0.18;yy<y+h;yy+=step){ctx.beginPath();ctx.moveTo(xx,yy-0.09);ctx.lineTo(xx+0.09,yy);ctx.lineTo(xx,yy+0.09);ctx.lineTo(xx-0.09,yy);ctx.closePath();ctx.stroke()}
+ }
+ ctx.restore();
+}
 let wrapCut=false;
 function wrapName(text,maxW){wrapCut=false;const words=String(text||'').split(/\s+/).filter(Boolean);const lines=[];let cur='';
  for(let w of words){
@@ -1285,7 +1311,7 @@ function drawNameInBox(b,sx,sy,sw,sh){
  lines.forEach((ln,i)=>ctx.fillText(ln,sx+pad,sy+pad+(fs+1)*(i+1)-1));
  const used=lines.length*(fs+1)+pad;
  let niveauMontre=false;
- if(b.level&&sh>=8){ctx.font='bold 7px sans-serif';ctx.textAlign='right';ctx.textBaseline='bottom';ctx.lineWidth=2;ctx.strokeStyle='rgba(255,255,255,0.9)';ctx.strokeText('N'+b.level,sx+sw-2,sy+sh-2);ctx.fillStyle='rgba(0,0,0,0.9)';ctx.fillText('N'+b.level,sx+sw-2,sy+sh-2);niveauMontre=true}
+ if(b.level&&sh>=8){ctx.font='bold 7px sans-serif';ctx.textAlign='right';ctx.textBaseline='bottom';ctx.lineWidth=2.6;ctx.strokeStyle='rgba(20,20,20,0.95)';ctx.strokeText('N'+b.level,sx+sw-2,sy+sh-2);ctx.fillStyle=Number(b.level)>=10?'#fff000':'rgba(255,255,255,0.96)';ctx.fillText('N'+b.level,sx+sw-2,sy+sh-2);niveauMontre=true}
  /* pas assez de place pour « Niv. N » : le niveau reste toujours visible sous forme de petit numéro dans le coin */
  if(b.level&&!niveauMontre&&sw>=5&&sh>=5){ctx.font='bold 7px sans-serif';ctx.textAlign='right';ctx.textBaseline='bottom';ctx.lineWidth=2;ctx.strokeStyle='rgba(255,255,255,0.9)';ctx.strokeText('N'+b.level,sx+sw-2,sy+sh-2);ctx.fillStyle='rgba(0,0,0,0.9)';ctx.fillText('N'+b.level,sx+sw-2,sy+sh-2)}
  ctx.restore();
@@ -1304,6 +1330,7 @@ function draw(){
  for(const b of buildings){
   const drawColor=colorForBuilding(b);
   ctx.fillStyle=drawColor;ctx.fillRect(b.x,b.y,b.w,b.h);
+  drawDecadePattern(b.x,b.y,b.w,b.h,b.level);
   const fam=(types[b.entityId]&&types[b.entityId].family)||b.family;
   if(isFluoFamily(fam)){ctx.strokeStyle='rgba(0,0,0,0.85)';ctx.lineWidth=0.08}else{ctx.strokeStyle='rgba(0,0,0,0.3)';ctx.lineWidth=0.04}ctx.strokeRect(b.x,b.y,b.w,b.h);
   if(b.unknown){ctx.strokeStyle='#e74c3c';ctx.lineWidth=Math.max(0.06,1.5/scale);ctx.setLineDash([0.3,0.18]);ctx.strokeRect(b.x-0.06,b.y-0.06,b.w+0.12,b.h+0.12);ctx.setLineDash([])}
@@ -1354,7 +1381,8 @@ function draw(){
      const lum=(0.299*r+0.587*g+0.114*bl)/255;
      txt=lum>0.55?'rgba(0,0,0,0.75)':'rgba(255,255,255,0.85)';
     }
-    ctx.fillStyle=txt;
+    ctx.fillStyle=Number(b.level)>=10?'#fff000':txt;
+    if(Number(b.level)>=10){ctx.lineWidth=2.4;ctx.strokeStyle='rgba(20,20,20,0.95)';ctx.strokeText(num,sx+sw-2,sy+sh-1)}
     ctx.fillText(num,sx+sw-2,sy+sh-1);
     ctx.restore();
    }
