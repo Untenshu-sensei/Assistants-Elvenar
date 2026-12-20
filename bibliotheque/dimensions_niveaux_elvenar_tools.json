@@ -3,10 +3,10 @@
   "version_schema": 4,
   "source": "Tableaux publics Elvenar Tools",
   "date_extraction": "2026-12-20",
-  "method": "Relevé des lignes dont les dimensions apparaissent explicitement dans les pages et résultats de recherche Elvenar Tools consultés. Complément chapitre 26 : niveaux nouvellement accessibles et dimensions finales ajoutés depuis Elvenar Tools et le guide communautaire du chapitre 26. Les données de production, coûts et temps ne sont pas ajoutées dans ce fichier de dimensions.",
-  "status": "Relevé partiel vérifié, complété pour les dimensions de référence du chapitre 26. Les niveaux absents ne sont pas interpolés ; les valeurs issues du guide communautaire sont signalées par leur source_url.",
-  "nombre_entrees": 208,
-  "nombre_fiches_distinctes": 44,
+  "method": "Relevé des lignes dont les dimensions apparaissent explicitement dans les pages Elvenar Tools consultées, complété par les dimensions du chapitre 26 transmises et confirmées dans l’échange. Les dimensions sont enregistrées par niveau et par peuple ; aucun niveau absent n’est interpolé.",
+  "status": "Relevé partiel vérifié. Chapitre 26 : Hôtel de ville, résidences, ateliers, armureries et manufactures complétés pour les niveaux concernés. Les données de production, coûts et temps ne sont pas dans ce fichier ; les ensembles sont traités séparément.",
+  "nombre_entrees": 202,
+  "nombre_fiches_distinctes": 40,
   "categories": [
     "Bâtiments de base",
     "Manufactures",
@@ -754,15 +754,6 @@
       "niveau": 44,
       "largeur": 5,
       "longueur": 9,
-      "source_url": "https://elvenar-tools.com/buildings/military"
-    },
-    {
-      "categorie": "Militaire",
-      "nom_source": "Barracks",
-      "race": "Elves",
-      "niveau": 48,
-      "largeur": 7,
-      "longueur": 7,
       "source_url": "https://elvenar-tools.com/buildings/military"
     },
     {
@@ -1612,33 +1603,6 @@
       "source_url": "https://www.elvenar-fan-forum.de/t806f64649-Kapitel-Die-Emanzipationsmaschine.html"
     },
     {
-      "categorie": "Militaire",
-      "nom_source": "Training Grounds",
-      "race": "Elves",
-      "niveau": 39,
-      "largeur": 8,
-      "longueur": 4,
-      "source_url": "https://elvenar-tools.com/buildings/military"
-    },
-    {
-      "categorie": "Militaire",
-      "nom_source": "Mercenary Camp",
-      "race": "Elves",
-      "niveau": 27,
-      "largeur": 8,
-      "longueur": 4,
-      "source_url": "https://elvenar-tools.com/buildings/military"
-    },
-    {
-      "categorie": "Militaire",
-      "nom_source": "Armory",
-      "race": "Elves",
-      "niveau": 48,
-      "largeur": 5,
-      "longueur": 5,
-      "source_url": "https://elvenar-tools.com/buildings/military"
-    },
-    {
       "categorie": "Manufactures",
       "nom_source": "Marble Manufactory",
       "race": "Elves",
@@ -1774,42 +1738,6 @@
       "source_url": "https://www.elvenar-fan-forum.de/t806f64649-Kapitel-Die-Emanzipationsmaschine.html"
     },
     {
-      "categorie": "Militaire",
-      "nom_source": "Barracks",
-      "race": "Humans",
-      "niveau": 48,
-      "largeur": 7,
-      "longueur": 7,
-      "source_url": "https://elvenar-tools.com/buildings/military"
-    },
-    {
-      "categorie": "Militaire",
-      "nom_source": "Training Grounds",
-      "race": "Humans",
-      "niveau": 39,
-      "largeur": 8,
-      "longueur": 4,
-      "source_url": "https://elvenar-tools.com/buildings/military"
-    },
-    {
-      "categorie": "Militaire",
-      "nom_source": "Mercenary Camp",
-      "race": "Humans",
-      "niveau": 27,
-      "largeur": 8,
-      "longueur": 4,
-      "source_url": "https://elvenar-tools.com/buildings/military"
-    },
-    {
-      "categorie": "Militaire",
-      "nom_source": "Armory",
-      "race": "Humans",
-      "niveau": 48,
-      "largeur": 5,
-      "longueur": 5,
-      "source_url": "https://elvenar-tools.com/buildings/military"
-    },
-    {
       "categorie": "Manufactures",
       "nom_source": "Marble Manufactory",
       "race": "Humans",
@@ -1889,6 +1817,22 @@
       "largeur": 5,
       "longueur": 7,
       "source_url": "https://www.elvenar-fan-forum.de/t806f64649-Kapitel-Die-Emanzipationsmaschine.html"
+    },
+    {
+      "categorie": "Militaire",
+      "nom_source": "Armory",
+      "race": "Elves",
+      "niveau": 44,
+      "largeur": 5,
+      "longueur": 5
+    },
+    {
+      "categorie": "Militaire",
+      "nom_source": "Armory",
+      "race": "Humans",
+      "niveau": 44,
+      "largeur": 5,
+      "longueur": 5
     }
   ]
 }
