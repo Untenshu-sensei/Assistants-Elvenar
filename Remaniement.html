@@ -100,7 +100,7 @@ select option{color:#222 !important;background-color:#b8b8b8 !important;}
 <button id="btnCheck">✔ Vérifier</button>
 <button id="btnList">📂 Liste</button>
 <button id="btnPanel">📝 Fiche</button>
-<label style="display:flex;align-items:center;gap:4px">🔎 <input id="searchBuilding" type="search" placeholder="Rechercher un bâtiment…" style="width:175px;padding:5px;border-radius:4px;border:1px solid #888" title="Saisir tout ou partie du nom du bâtiment"></label>
+<label id="searchBuildingBox" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">🔎 <input id="searchBuilding" type="search" placeholder="Rechercher un bâtiment…" style="width:175px;padding:5px;border-radius:4px;border:1px solid #888" title="Saisir tout ou partie du nom du bâtiment"><span id="searchBuildingCount" style="font-size:12px;color:#b9e6c8;white-space:nowrap;min-width:76px" aria-live="polite"></span></label>
 <label class="chk"><input type="checkbox" id="chkPanel" checked> Fiche au clic</label>
 <button id="btnSave">💾 Enregistrer</button>
 <button id="btnExport">📤 Exporter</button>
@@ -1381,6 +1381,7 @@ function draw(){
  const normaliserRecherche=s=>String(s||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
  const simplifierPluriels=s=>s.split(/\s+/).map(m=>m.length>3&&m.endsWith('s')?m.slice(0,-1):m).join(' ');
  const recherche=normaliserRecherche(document.getElementById('searchBuilding')?.value||'');
+ let nbTrouves=0;
  if(recherche){
   const rechercheSouple=simplifierPluriels(recherche);
   for(const b of buildings){
@@ -1389,11 +1390,15 @@ function draw(){
    const noms=[b.name,fiche&&fiche.nom_fr,fiche&&fiche.name,memoire&&memoire.name,b.entityId].map(normaliserRecherche).filter(Boolean);
    const correspond=noms.some(n=>n.includes(recherche)||n.split(/\\s+/).some(m=>m.startsWith(recherche))||simplifierPluriels(n).includes(rechercheSouple)||simplifierPluriels(n).includes(recherche));
    if(correspond){
+    nbTrouves++;
     const col=(()=>{const m=String(colorForBuilding(b)).match(/^#([0-9a-f]{6})$/i);if(!m)return '#f1c40f';const n=parseInt(m[1],16),lum=(0.299*((n>>16)&255)+0.587*((n>>8)&255)+0.114*(n&255))/255;return lum<0.5?'#ffeb00':'#ff3030'})();
     ctx.strokeStyle=col;ctx.lineWidth=Math.max(0.16,4/scale);ctx.setLineDash([]);ctx.strokeRect(b.x+0.04,b.y+0.04,b.w-0.08,b.h-0.08);
    }
   }
  }
+ const compteurRecherche=document.getElementById('searchBuildingCount');
+ if(compteurRecherche)compteurRecherche.textContent=recherche?(nbTrouves+' trouvé'+(nbTrouves>1?'s':'') ):'';
+
  if(selectedBuilding){
   ctx.strokeStyle='#e74c3c';ctx.lineWidth=Math.max(0.12,3/scale);
   ctx.strokeRect(selectedBuilding.x,selectedBuilding.y,selectedBuilding.w,selectedBuilding.h);
