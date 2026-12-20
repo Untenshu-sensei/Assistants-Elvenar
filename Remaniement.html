@@ -1415,11 +1415,9 @@ function draw(){
     ctx.font=fs+'px sans-serif';
     ctx.textAlign='right';
     ctx.textBaseline='bottom';
-    const txt=couleurTexteComplementaire(b);
-    ctx.fillStyle=txt;
-    ctx.lineWidth=2.4;
-    ctx.strokeStyle=txt==='#ffffff'?'rgba(0,0,0,0.95)':'rgba(255,255,255,0.95)';
-    ctx.strokeText(num,sx+sw-2,sy+sh-1);
+    const fond=String(colorForBuilding(b)).match(/^#([0-9a-f]{6})$/i);
+    const lum=fond?((0.299*parseInt(fond[1].slice(0,2),16)+0.587*parseInt(fond[1].slice(2,4),16)+0.114*parseInt(fond[1].slice(4,6),16))/255):0;
+    ctx.fillStyle=lum>=0.55?'#000000':'#ffffff';
     ctx.fillText(num,sx+sw-2,sy+sh-1);
     ctx.restore();
    }
