@@ -1311,7 +1311,7 @@ function couleurTexteComplementaire(b){
  if(h<0)h+=360;
  h=(h+180)%360;
  const lum=(0.299*r+0.587*g+0.114*bl);
- l=lum<0.48?0.88:0.12;
+ l=lum<0.70?0.88:0.12;
  const c=(1-Math.abs(2*l-1))*sat,x=c*(1-Math.abs((h/60)%2-1)),o=l-c/2;
  let rr=0,gg=0,bb=0;
  if(h<60){rr=c;gg=x}else if(h<120){rr=x;gg=c}else if(h<180){gg=c;bb=x}else if(h<240){gg=x;bb=c}else if(h<300){rr=x;bb=c}else{rr=c;bb=x}
