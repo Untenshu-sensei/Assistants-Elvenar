@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "titre": "Chapitre 26 — La Machine d’émancipation",
+  "date_mise_a_jour": "2026-12-20",
+  "statut": "Première version communautaire — publiée pour relecture et corrections des joueurs",
+  "sources": [
+    {
+      "nom": "Forum communautaire Elvenar — chapitre 26",
+      "url": "https://www.elvenar-fan-forum.de/t806f64649-Kapitel-Die-Emanzipationsmaschine.html"
+    },
+    {
+      "nom": "Annonce officielle Elvenar — chapitre 26",
+      "url": "https://play.google.com/store/apps/eventdetails/4829531319571136835"
+    }
+  ],
+  "avertissement": "Les appellations françaises des outils sont des traductions de travail lorsqu’elles ne sont pas confirmées en jeu. Les quantités de production varient selon les bonus et ne sont pas indiquées ici.",
+  "colonie": {
+    "noyau": {
+      "nom_de": "Maschinenkern",
+      "nom_fr": "Noyau de la machine",
+      "dimensions": "6×6",
+      "niveaux": 4,
+      "route": "Aucune liaison routière classique ; chaque élément possède sa propre conduite vers le noyau."
+    },
+    "conduites": {
+      "nom_de": "Energieleitungen",
+      "nom_fr": "Conduites énergétiques",
+      "elements": [
+        "Eau",
+        "Feu",
+        "Terre",
+        "Vent"
+      ],
+      "regle": "Une conduite distincte par élément relie les générateurs correspondants au noyau."
+    },
+    "generateurs": {
+      "nom_de": "Energiegeneratoren",
+      "dimensions": "5×5",
+      "elements": [
+        "Eau",
+        "Feu",
+        "Terre",
+        "Vent"
+      ],
+      "fonction": "Produisent automatiquement et gratuitement l’énergie de leur élément ; chacun doit être raccordé à sa conduite dédiée."
+    },
+    "salles": {
+      "nom_de": "Maschinenräume",
+      "dimensions": "3×3",
+      "elements": [
+        "Eau",
+        "Feu",
+        "Terre",
+        "Vent"
+      ],
+      "fonction": "Transforme l’énergie en outils. Chaque salle peut utiliser n’importe quelle conduite reliée au noyau. Le contact direct avec les générateurs augmente leur production."
+    },
+    "bonus_ensemble": {
+      "valeur_annoncee": "jusqu’à 250 %",
+      "regle": "Pour le bonus complet, chaque générateur doit toucher les trois salles des trois autres éléments. Valeur annoncée par le guide communautaire ; à confronter à l’affichage en jeu."
+    }
+  },
+  "outils": [
+    {
+      "nom_de": "Ampullen",
+      "nom_fr_provisoire": "Ampoules",
+      "salle": "Eau / Feu / Terre / Vent",
+      "recette": "Mana"
+    },
+    {
+      "nom_de": "Glühende Kelle",
+      "nom_fr_provisoire": "Louche ardente",
+      "salle": "Eau ou Feu",
+      "recettes": [
+        "Phioles + énergie Feu + biens ascensionnés",
+        "Phioles + énergie Eau + pièces"
+      ]
+    },
+    {
+      "nom_de": "Wurzelspaten",
+      "nom_fr_provisoire": "Bêche à racines",
+      "salle": "Eau ou Terre",
+      "recettes": [
+        "Ampoules + énergie Terre + conserves",
+        "Ampoules + énergie Eau + biens sensibles"
+      ]
+    },
+    {
+      "nom_de": "Magisches Manometer",
+      "nom_fr_provisoire": "Manomètre magique",
+      "salle": "Eau ou Vent",
+      "recettes": [
+        "Phioles + énergie Vent + biens illuminés",
+        "Phioles + énergie Eau + pièces"
+      ]
+    },
+    {
+      "nom_de": "Taschenlampenzange",
+      "nom_fr_provisoire": "Pince à lampe",
+      "salle": "Feu",
+      "recette": "Ampoules + énergie Terre + Nox"
+    },
+    {
+      "nom_de": "Flammender Blasebalg",
+      "nom_fr_provisoire": "Soufflet flamboyant",
+      "salle": "Feu ou Vent",
+      "recettes": [
+        "Phioles + énergie Vent + biens illuminés",
+        "Flacons + énergie Feu + conserves"
+      ]
+    },
+    {
+      "nom_de": "Rindenpendel",
+      "nom_fr_provisoire": "Pendule d’écorce",
+      "salle": "Terre ou Vent",
+      "recettes": [
+        "Ampoules + énergie Vent + accessoires",
+        "Ampoules + énergie Terre + biens sensibles"
+      ]
+    },
+    {
+      "nom_de": "Fackelzange",
+      "nom_fr_provisoire": "Pince à torche",
+      "salle": "Terre",
+      "recette": "Phioles + énergie Feu + biens sensibles"
+    }
+  ],
+  "ressources": [
+    {
+      "nom": "Acier-dragon",
+      "nom_source": "Drachenstahl",
+      "obtention": "Produit dans les armureries à partir du niveau 48, en utilisant du Nox ; apparaît dans les ressources découvertes après la première technologie du chapitre.",
+      "note": "Comme les autres ressources découvertes, se dégrade chaque nuit."
+    },
+    {
+      "nom": "Nox",
+      "fonction": "Ressource nécessaire à la fabrication de l’acier-dragon et à la progression de la colonie."
+    },
+    {
+      "nom": "Énergies élémentaires",
+      "fonction": "Eau, Feu, Terre et Vent ; produites automatiquement par les générateurs."
+    }
+  ],
+  "changements_batiments_classiques": [
+    {
+      "batiment": "Hôtel de ville",
+      "niveaux": [
+        56,
+        57
+      ],
+      "dimensions": "8×8",
+      "changement": "Deux niveaux supplémentaires ; dimensions inchangées selon le guide."
+    },
+    {
+      "batiment": "Résidence",
+      "niveaux": [
+        56,
+        57
+      ],
+      "dimensions": "6×5",
+      "changement": "Deux niveaux supplémentaires ; dimensions inchangées."
+    },
+    {
+      "batiment": "Atelier",
+      "niveaux": [
+        56,
+        57
+      ],
+      "dimensions": "5×6",
+      "changement": "Deux niveaux supplémentaires ; passe de 4×7 à 5×6."
+    },
+    {
+      "batiment": "Caserne",
+      "niveaux": [
+        48
+      ],
+      "dimensions": "7×7",
+      "changement": "Un niveau supplémentaire ; dimensions inchangées."
+    },
+    {
+      "batiment": "Terrain d’entraînement",
+      "niveaux": [
+        39
+      ],
+      "dimensions": "8×4",
+      "changement": "Un niveau supplémentaire ; dimensions inchangées."
+    },
+    {
+      "batiment": "Camp de mercenaires",
+      "niveaux": [
+        31
+      ],
+      "dimensions": "6×6",
+      "changement": "Un niveau supplémentaire ; dimensions inchangées."
+    },
+    {
+      "batiment": "Armurerie",
+      "niveaux": [
+        48
+      ],
+      "dimensions": "5×5",
+      "changement": "Un niveau supplémentaire ; passe de 3×8 à 5×5."
+    },
+    {
+      "batiment": "Manufacture de marbre",
+      "niveaux": [
+        40
+      ],
+      "dimensions": "7×4",
+      "changement": "Un niveau supplémentaire ; passe de 8×3 à 7×4."
+    },
+    {
+      "batiment": "Manufacture de acier",
+      "niveaux": [
+        40
+      ],
+      "dimensions": "7×4",
+      "changement": "Un niveau supplémentaire ; passe de 8×3 à 7×4."
+    },
+    {
+      "batiment": "Manufacture de bois",
+      "niveaux": [
+        40
+      ],
+      "dimensions": "7×4",
+      "changement": "Un niveau supplémentaire ; passe de 8×3 à 7×4."
+    },
+    {
+      "batiment": "Manufacture de cristal",
+      "niveaux": [
+        40
+      ],
+      "dimensions": "4×8",
+      "changement": "Un niveau supplémentaire ; dimensions inchangées."
+    },
+    {
+      "batiment": "Manufacture de parchemins",
+      "niveaux": [
+        40
+      ],
+      "dimensions": "4×8",
+      "changement": "Un niveau supplémentaire ; dimensions inchangées."
+    },
+    {
+      "batiment": "Manufacture de soie",
+      "niveaux": [
+        40
+      ],
+      "dimensions": "4×8",
+      "changement": "Un niveau supplémentaire ; dimensions inchangées."
+    },
+    {
+      "batiment": "Manufacture de élixir",
+      "niveaux": [
+        40
+      ],
+      "dimensions": "5×7",
+      "changement": "Un niveau supplémentaire ; passe de 7×5 à 5×7."
+    },
+    {
+      "batiment": "Manufacture de poussière magique",
+      "niveaux": [
+        40
+      ],
+      "dimensions": "5×7",
+      "changement": "Un niveau supplémentaire ; passe de 7×5 à 5×7."
+    },
+    {
+      "batiment": "Manufacture de gemmes",
+      "niveaux": [
+        40
+      ],
+      "dimensions": "5×7",
+      "changement": "Un niveau supplémentaire ; passe de 7×5 à 5×7."
+    }
+  ],
+  "merveilles": [
+    {
+      "nom_de": "Turm-Forschungslabor",
+      "nom_fr_provisoire": "Laboratoire de recherche de la Tour",
+      "dimensions": "6×5",
+      "effet": "Accorde du Nox pour chaque coffre de la Tour de l’Éternité et de la restauration royale lors de l’achèvement d’une étape de la Tour."
+    },
+    {
+      "nom_de": "Turm des Froschprinzen",
+      "nom_fr_provisoire": "Tour du Prince Grenouille",
+      "dimensions": "3×5",
+      "effet": "Produit des grenouilles et accorde des orcs lors de la collecte de Nox."
+    }
+  ],
+  "unites": [
+    {
+      "nom": "Divine Orc Strategist",
+      "nom_fr_provisoire": "Stratège orc divin",
+      "type": "Nouvelle amélioration d’unité lourde à distance ; rattachement exact au bâtiment à confirmer."
+    },
+    {
+      "nom": "Divine Golem",
+      "nom_fr_provisoire": "Golem divin",
+      "type": "Nouvelle amélioration d’unité lourde à distance ; rattachement exact au bâtiment à confirmer."
+    },
+    {
+      "nom": "Divine Fainéant Frog",
+      "nom_fr_provisoire": "Grenouille fainéante divine",
+      "type": "Nom relevé dans le tableau de recherches ; traduction et rattachement à confirmer."
+    }
+  ],
+  "points_a_confirmer": [
+    "Appellations françaises exactes des outils dans le jeu.",
+    "Correspondance exacte des trois technologies d’unités avec les bâtiments militaires.",
+    "Valeurs numériques de production selon les bonus du joueur.",
+    "Données des ensembles, à compléter avec le classeur Ensembles."
+  ]
+}
