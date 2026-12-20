@@ -1296,8 +1296,31 @@ function abrevNom(name,fort){
  if(fort)mots=mots.map(m=>m.length>6&&!/\.$/.test(m)?m.slice(0,4)+'.':m);
  return mots.join(' ');
 }
+function couleurTexteComplementaire(b){
+ const m=String(colorForBuilding(b)).match(/^#([0-9a-f]{6})$/i);
+ if(!m)return '#ffffff';
+ const n=parseInt(m[1],16),r=((n>>16)&255)/255,g=((n>>8)&255)/255,bl=(n&255)/255;
+ const max=Math.max(r,g,bl),min=Math.min(r,g,bl),d=max-min;
+ let h=0,sat=0,l=(max+min)/2;
+ if(d){
+  sat=d/(1-Math.abs(2*l-1));
+  if(max===r)h=60*(((g-bl)/d)%6);
+  else if(max===g)h=60*((bl-r)/d+2);
+  else h=60*((r-g)/d+4);
+ }
+ if(h<0)h+=360;
+ h=(h+180)%360;
+ const lum=(0.299*r+0.587*g+0.114*bl);
+ l=lum<0.48?0.88:0.12;
+ const c=(1-Math.abs(2*l-1))*sat,x=c*(1-Math.abs((h/60)%2-1)),o=l-c/2;
+ let rr=0,gg=0,bb=0;
+ if(h<60){rr=c;gg=x}else if(h<120){rr=x;gg=c}else if(h<180){gg=c;bb=x}else if(h<240){gg=x;bb=c}else if(h<300){rr=x;bb=c}else{rr=c;bb=x}
+ return '#'+[rr+o,gg+o,bb+o].map(v=>Math.round(Math.max(0,Math.min(1,v))*255).toString(16).padStart(2,'0')).join('');
+}
 function drawNameInBox(b,sx,sy,sw,sh){
  const full=String(b.name||b.entityId||'?'),pad=2;
+ const textColor=couleurTexteComplementaire(b);
+ const outlineColor=textColor==='#ffffff'?'rgba(0,0,0,0.95)':'rgba(255,255,255,0.95)';
  ctx.save();ctx.beginPath();ctx.rect(sx,sy,sw,sh);ctx.clip();ctx.textAlign='left';ctx.textBaseline='alphabetic';
  const ab1=abrevNom(full,false),ab2=abrevNom(full,true);
  const essais=[[full,8],[ab1,8],[full,7],[ab1,7],[ab1,6],[ab2,6]];   // ordre : lisible d'abord, de plus en plus court ensuite
@@ -1307,13 +1330,12 @@ function drawNameInBox(b,sx,sy,sw,sh){
   if(ok)break;
  }
  if(!ok){fs=6;ctx.font='6px sans-serif';lines=wrapName(abrevNom(full,true),sw-2*pad)}
- ctx.fillStyle='rgba(0,0,0,0.7)';
- lines.forEach((ln,i)=>ctx.fillText(ln,sx+pad,sy+pad+(fs+1)*(i+1)-1));
- const used=lines.length*(fs+1)+pad;
+ ctx.font=fs+'px sans-serif';ctx.lineWidth=2;ctx.strokeStyle=outlineColor;ctx.fillStyle=textColor;
+ lines.forEach((ln,i)=>{const yy=sy+pad+(fs+1)*(i+1)-1;ctx.strokeText(ln,sx+pad,yy);ctx.fillText(ln,sx+pad,yy)});
  let niveauMontre=false;
- if(b.level&&sh>=8){ctx.font='bold 7px sans-serif';ctx.textAlign='right';ctx.textBaseline='bottom';ctx.lineWidth=2.6;ctx.strokeStyle='rgba(20,20,20,0.95)';ctx.strokeText('N'+b.level,sx+sw-2,sy+sh-2);ctx.fillStyle=Number(b.level)>=10?'#fff000':'rgba(255,255,255,0.96)';ctx.fillText('N'+b.level,sx+sw-2,sy+sh-2);niveauMontre=true}
+ if(b.level&&sh>=8){ctx.font='bold 7px sans-serif';ctx.textAlign='right';ctx.textBaseline='bottom';ctx.lineWidth=2.6;ctx.strokeStyle=outlineColor;ctx.strokeText('N'+b.level,sx+sw-2,sy+sh-2);ctx.fillStyle=textColor;ctx.fillText('N'+b.level,sx+sw-2,sy+sh-2);niveauMontre=true}
  /* pas assez de place pour « Niv. N » : le niveau reste toujours visible sous forme de petit numéro dans le coin */
- if(b.level&&!niveauMontre&&sw>=5&&sh>=5){ctx.font='bold 7px sans-serif';ctx.textAlign='right';ctx.textBaseline='bottom';ctx.lineWidth=2;ctx.strokeStyle='rgba(255,255,255,0.9)';ctx.strokeText('N'+b.level,sx+sw-2,sy+sh-2);ctx.fillStyle='rgba(0,0,0,0.9)';ctx.fillText('N'+b.level,sx+sw-2,sy+sh-2)}
+ if(b.level&&!niveauMontre&&sw>=5&&sh>=5){ctx.font='bold 7px sans-serif';ctx.textAlign='right';ctx.textBaseline='bottom';ctx.lineWidth=2;ctx.strokeStyle=outlineColor;ctx.strokeText('N'+b.level,sx+sw-2,sy+sh-2);ctx.fillStyle=textColor;ctx.fillText('N'+b.level,sx+sw-2,sy+sh-2)}
  ctx.restore();
 }
 function draw(){
@@ -1372,17 +1394,11 @@ function draw(){
     ctx.font=fs+'px sans-serif';
     ctx.textAlign='right';
     ctx.textBaseline='bottom';
-    const bg=colorForBuilding(b);
-    const m=String(bg).match(/^#([0-9a-f]{6})$/i);
-    let txt='#000';
-    if(m){
-     const n=parseInt(m[1],16);
-     const r=(n>>16)&255,g=(n>>8)&255,bl=n&255;
-     const lum=(0.299*r+0.587*g+0.114*bl)/255;
-     txt=lum>0.55?'rgba(0,0,0,0.75)':'rgba(255,255,255,0.85)';
-    }
-    ctx.fillStyle=Number(b.level)>=10?'#fff000':txt;
-    if(Number(b.level)>=10){ctx.lineWidth=2.4;ctx.strokeStyle='rgba(20,20,20,0.95)';ctx.strokeText(num,sx+sw-2,sy+sh-1)}
+    const txt=couleurTexteComplementaire(b);
+    ctx.fillStyle=txt;
+    ctx.lineWidth=2.4;
+    ctx.strokeStyle=txt==='#ffffff'?'rgba(0,0,0,0.95)':'rgba(255,255,255,0.95)';
+    ctx.strokeText(num,sx+sw-2,sy+sh-1);
     ctx.fillText(num,sx+sw-2,sy+sh-1);
     ctx.restore();
    }
