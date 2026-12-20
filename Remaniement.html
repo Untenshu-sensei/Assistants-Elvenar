@@ -1326,7 +1326,7 @@ function drawNameInBox(b,sx,sy,sw,sh){
  const fondClair=lum>=0.55;
  const textColor=fondClair?'#000000':'#ffffff';
  ctx.save();ctx.beginPath();ctx.rect(sx,sy,sw,sh);ctx.clip();ctx.textAlign='left';ctx.textBaseline='alphabetic';
- const nomAffiche=full.replace(/^manufacture\\s+(?:de\\s+|d[’']\\s*)/i,'');
+ const nomAffiche=full.replace(/^manufacture\s+(?:de\s+|d[’']\s*)/i,'');
  const ab1=abrevNom(nomAffiche,false),ab2=abrevNom(nomAffiche,true);
  const essais=[[nomAffiche,8],[ab1,8],[nomAffiche,7],[ab1,7],[ab1,6],[ab2,6]];   // nom simplifié prioritaire, puis adaptations à la place disponible
  let fs=6,lines=[],ok=false;
