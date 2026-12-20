@@ -1384,9 +1384,10 @@ function draw(){
  if(recherche){
   const rechercheSouple=simplifierPluriels(recherche);
   for(const b of buildings){
-   const fiche=types[b.entityId];
-   const noms=[b.name,fiche&&fiche.name,b.entityId].map(normaliserRecherche).filter(Boolean);
-   const correspond=noms.some(n=>n.includes(recherche)||simplifierPluriels(n).includes(rechercheSouple)||simplifierPluriels(n).includes(recherche));
+   const fiche=b.reference||BIBLIOTHEQUE.get(b.entityId)||types[b.entityId];
+   const memoire=types[b.entityId];
+   const noms=[b.name,fiche&&fiche.nom_fr,fiche&&fiche.name,memoire&&memoire.name,b.entityId].map(normaliserRecherche).filter(Boolean);
+   const correspond=noms.some(n=>n.includes(recherche)||n.split(/\\s+/).some(m=>m.startsWith(recherche))||simplifierPluriels(n).includes(rechercheSouple)||simplifierPluriels(n).includes(recherche));
    if(correspond){
     const col=(()=>{const m=String(colorForBuilding(b)).match(/^#([0-9a-f]{6})$/i);if(!m)return '#f1c40f';const n=parseInt(m[1],16),lum=(0.299*((n>>16)&255)+0.587*((n>>8)&255)+0.114*(n&255))/255;return lum<0.5?'#ffeb00':'#ff3030'})();
     ctx.strokeStyle=col;ctx.lineWidth=Math.max(0.16,4/scale);ctx.setLineDash([]);ctx.strokeRect(b.x+0.04,b.y+0.04,b.w-0.08,b.h-0.08);
