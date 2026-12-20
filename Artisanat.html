@@ -200,6 +200,19 @@
 #site-navigation a:focus,#site-navigation select:focus{outline:2px solid #f3d28a;outline-offset:2px}
 #toolbar #site-navigation{position:static;margin:0;padding:0;border:0;background:transparent;z-index:auto}
 </style>
+
+<style id="menus-deroulants-lisibles">
+/* Garantit un contraste lisible dans toutes les listes natives, quel que soit le thème. */
+select option, select optgroup {
+  color: #202020 !important;
+  background-color: #eeeeee !important;
+  color-scheme: light;
+}
+select option:checked {
+  color: #111111 !important;
+  background-color: #c9d8e8 !important;
+}
+</style>
 </head>
 <body>
 <nav id="site-navigation" aria-label="Navigation des assistants"><span>Aller à :</span><details id="site-navigation-menu"><summary>Choisir un assistant…</summary><div class="site-navigation-options"><a href="index.html">⌂ Accueil</a><a href="Academie.html">Académie</a><a href="Artisanat.html">Artisanat</a><a href="Remaniement.html">Remaniement</a><a href="Combats.html">Combats</a><a href="Module%20Tactique%20Express.html">Tactique Express</a><a href="Negociation.html">Négociations</a><a href="Stock.html">Stock</a><a href="Strategie.html">Stratégie</a></div></details></nav>
