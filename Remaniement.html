@@ -1330,7 +1330,7 @@ function drawNameInBox(b,sx,sy,sw,sh){
   if(ok)break;
  }
  if(!ok){fs=6;ctx.font='6px sans-serif';lines=wrapName(abrevNom(full,true),sw-2*pad)}
- ctx.font=fs+'px sans-serif';ctx.lineWidth=2;ctx.strokeStyle=outlineColor;ctx.fillStyle=textColor;
+ ctx.font=fs+'px sans-serif';ctx.lineWidth=0.7;ctx.strokeStyle=outlineColor;ctx.fillStyle=textColor;
  lines.forEach((ln,i)=>{const yy=sy+pad+(fs+1)*(i+1)-1;ctx.strokeText(ln,sx+pad,yy);ctx.fillText(ln,sx+pad,yy)});
  let niveauMontre=false;
  if(b.level&&sh>=8){ctx.font='bold 7px sans-serif';ctx.textAlign='right';ctx.textBaseline='bottom';ctx.lineWidth=2.6;ctx.strokeStyle=outlineColor;ctx.strokeText('N'+b.level,sx+sw-2,sy+sh-2);ctx.fillStyle=textColor;ctx.fillText('N'+b.level,sx+sw-2,sy+sh-2);niveauMontre=true}
