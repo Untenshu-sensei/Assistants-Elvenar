@@ -1290,7 +1290,8 @@ function wrapName(text,maxW){wrapCut=false;const words=String(text||'').split(/\
 const ABREV_MOTS={'manufacture':'Manuf.','résidence':'Rés.','residence':'Rés.','bibliothèque':'Biblio.','académie':'Acad.','fonderie':'Fond.','monastère':'Mon.','entraînement':'entr.','entrainement':'entr.','bâtisseurs':'bâtis.','armurerie':'Armur.','poussière':'pouss.','parchemins':'parch.','merveille':'Merv.','sorcellerie':'Sorc.','bénédiction':'Bénéd.','invocation':'Invoc.','magique':'mag.','étincelante':'étinc.','éternelle':'étern.','portail':'Port.','marchand':'March.','caserne':'Cas.','temple':'Temp.','atelier':'Atel.'};
 const MOTS_VIDES=new Set(['de','du','des','la','le','les','l','d','et','aux','au','un','une']);
 function abrevNom(name,fort){
- let mots=String(name||'').replace(/[’']/g,' ').split(/\s+/).filter(Boolean);
+ let nom=String(name||'').replace(/^manufacture\s+(?:de\s+|d[’']\s*)/i,'');
+ let mots=nom.replace(/[’']/g,' ').split(/\s+/).filter(Boolean);
  const garde=mots.filter((m,i)=>i===0||!MOTS_VIDES.has(m.toLowerCase()));
  mots=(garde.length?garde:mots).map(m=>ABREV_MOTS[m.toLowerCase()]||m);
  if(fort)mots=mots.map(m=>m.length>6&&!/\.$/.test(m)?m.slice(0,4)+'.':m);
