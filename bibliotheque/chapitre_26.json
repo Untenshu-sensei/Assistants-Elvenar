@@ -13,7 +13,7 @@
       "url": "https://play.google.com/store/apps/eventdetails/4829531319571136835"
     }
   ],
-  "avertissement": "Les appellations françaises des outils sont des traductions de travail lorsqu’elles ne sont pas confirmées en jeu. Les quantités de production varient selon les bonus et ne sont pas indiquées ici. Les numéros de niveaux non vérifiés ne sont pas indiqués ; les intitulés français restent provisoires.",
+  "avertissement": "Les appellations françaises des outils sont des traductions de travail lorsqu’elles ne sont pas confirmées en jeu. Les quantités de production varient selon les bonus et ne sont pas indiquées ici. Les numéros de niveaux non vérifiés ne sont pas indiqués ; les intitulés français restent provisoires. Les quantités de générateurs et de salles indiquées correspondent aux objectifs de l’histoire, pas à une recommandation d’aménagement.",
   "colonie": {
     "noyau": {
       "nom_de": "Maschinenkern",
@@ -57,7 +57,13 @@
     "bonus_ensemble": {
       "valeur_annoncee": "jusqu’à 250 %",
       "regle": "Pour le bonus complet, chaque générateur doit toucher les trois salles des trois autres éléments. Valeur annoncée par le guide communautaire ; à confronter à l’affichage en jeu."
-    }
+    },
+    "quantites_histoire": {
+      "generateurs": 12,
+      "salles_des_machines": 24,
+      "note": "Quantités indiquées dans le guide communautaire pour accomplir l’ensemble de la trame du chapitre. Elles ne constituent pas une obligation de construction au-delà des objectifs de quête."
+    },
+    "regle_bonus_complet": "Chaque générateur doit toucher les trois salles des machines des trois autres éléments. Le guide annonce alors le bonus complet de 250 %."
   },
   "outils": [
     {
@@ -130,6 +136,10 @@
     {
       "nom": "Énergies élémentaires",
       "fonction": "Eau, Feu, Terre et Vent ; produites automatiquement par les générateurs."
+    },
+    {
+      "nom": "Fioles",
+      "note": "Ressource consommée dans certaines recettes des salles des machines ; à distinguer des ampoules."
     }
   ],
   "changements_batiments_classiques": [
