@@ -321,6 +321,19 @@
     }
   select option{color:#222 !important;background-color:#b8b8b8 !important;}
 </style>
+
+<style id="menus-deroulants-lisibles">
+/* Garantit un contraste lisible dans toutes les listes natives, quel que soit le thème. */
+select option, select optgroup {
+  color: #202020 !important;
+  background-color: #eeeeee !important;
+  color-scheme: light;
+}
+select option:checked {
+  color: #111111 !important;
+  background-color: #c9d8e8 !important;
+}
+</style>
 </head>
 
 <body data-peuple="" data-age="">
