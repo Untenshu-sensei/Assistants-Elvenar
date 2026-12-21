@@ -777,7 +777,7 @@ select option:checked {
        Pour ajouter un chapitre : ajouter une entrée dans NOMS_CHAPITRES et dans CHAPITRES_INFO.
        ===================================================================================== */
     /* Noms des chapitres : races invitées (VI-XXV) + chapitres initiaux (I-V, noms EN officiels, FR à confirmer dans le jeu) */
-    const NOMS_CHAPITRES = { 1: "The Arrival (EN)", 2: "Evolving (EN)", 3: "Ascending Magic (EN)", 4: "Wisdom and Wonders (EN)", 5: "A Path to Heritage (EN)", 6: "Nains", 7: "Fées", 8: "Orcs et Gobelins", 9: "Elfes sylvains", 10: "Sorciers et Dragons", 11: "Halfelins", 12: "Élémentaires", 13: "Amuni", 14: "Construits", 15: "Elvenars", 16: "Ambassades", 17: "Marchands d'Unur", 18: "Team Spirit (EN)", 19: "Revenge of the Exile (EN)", 20: "The Power of Music (EN)" };
+    const NOMS_CHAPITRES = { 1: "The Arrival (EN)", 2: "Evolving (EN)", 3: "Ascending Magic (EN)", 4: "Wisdom and Wonders (EN)", 5: "A Path to Heritage (EN)", 6: "Nains", 7: "Fées", 8: "Orcs et Gobelins", 9: "Elfes sylvains", 10: "Sorciers et Dragons", 11: "Halfelins", 12: "Élémentaires", 13: "Amuni", 14: "Construits", 15: "Elvenars", 16: "Ambassades", 17: "Marchands d'Unur", 18: "Team Spirit", 19: "Revenge of the Exile", 20: "The Power of Music", 21: "The Vallorian Legend", 22: "Harbours of the Deep", 23: "Secrets of the Unicorn", 24: "Fate of the Bastet", 25: "The Purpose of Life", 26: "The Emancipation Machine" };
     /* badgeSource : couleur par défaut pour les sources inconnues ; Elvenarchy (EN) utilise la couleur "données" */
     const SRC_OFFICIEL = "Aide officielle InnoGames, vérifiée le 02/12/2026";
     const SRC_EQUIPE = "Messages de l'équipe du jeu (2020-2022), à confirmer dans votre quête";
@@ -803,7 +803,7 @@ select option:checked {
                 { t: "Dernier chapitre avant les nains", d: "Profitez-en pour finir vos recherches et stocker pièces et matériaux : le chapitre 6 (portail des nains, mines de granit) arrive ensuite. Utilisez le simulateur de réserve ci-dessous pour vos besoins propres.", s: SRC_ASSISTANT } ] },
         6: { race: "Nains", portail: "Portail des nains", motsPortail: /portail des nains|dwarven portal/i,
             conseils: [
-                { t: "Dimensions du Portail des nains", d: "Niveau 1 : 2×2 ; niveau 2 : 3×3 ; niveau 3 : 4×4 ; niveau 4 : 5×5 cases. La taille augmente à chaque amélioration.", s: SRC_JOUEURS }
+                { t: "Dimensions du Portail des nains", d: "À la pose : 2×2 cases.", s: SRC_JOUEURS }
             ] },
         7: {
             race: "Fées", portail: "Portail des fées", motsPortail: /portail des f[ée]es|fairy portal/i,
@@ -811,7 +811,7 @@ select option:checked {
                 { t: "Raccordement", d: "Portail → Hôtel de Ville : rue normale. Fermes → Portail : allées fleuries.", s: SRC_OFFICIEL },
                 { t: "Deux types de fermes", d: "Construisez des fermes de jour et de nuit : elles sont complémentaires.", s: SRC_OFFICIEL },
                 { t: "Priorité au portail", d: "Améliorez-le : sa production et sa capacité de stockage augmentent avec son niveau.", s: SRC_DONNEES },
-                { t: "Dimensions du Portail des fées", d: "Niveau 1 : 2×2 ; niveau 4 : 5×5 cases. Le portail grandit à chaque amélioration ; les dimensions exactes des niveaux 2 et 3 restent à confirmer.", s: SRC_JOUEURS },
+                { t: "Dimensions du Portail des fées", d: "À la pose : 2×2 cases.", s: SRC_JOUEURS },
                 { t: "Gestion des fermes", d: "Adaptez leur nombre et leur niveau à vos besoins. Surveillez les réserves pour éviter qu'elles soient pleines.", s: SRC_JOUEURS }
             ]
         },
@@ -822,14 +822,14 @@ select option:checked {
                 { t: "Deux ressources à stockage limité", d: "La sagesse des champignons et le butin plafonnent : quand la barre est pleine, utilisez-les, jetez l'excédent ou montez le niveau du bâtiment concerné.", s: SRC_OFFICIEL },
                 { t: "Les orcs viennent des armureries niveau 20 et plus", d: "Sans orcs, le point de ralliement ne produit rien. Les bonnes armureries sont à préparer tôt.", s: SRC_OFFICIEL },
                 { t: "Chaque activité du point de ralliement demande des entrées différentes", d: "Temps libre : pièces et provisions. Fête sauvage et parcours d'obstacles : champignons magiques. Raid : champignons et armement.", s: SRC_OFFICIEL },
-                { t: "Dimensions du Portail des orcs", d: "Niveau 1 : 3×4 ; niveau 4 : 4×6 cases. Une taille de 3×5 est mentionnée dans un guide, mais les niveaux exacts restent à confirmer.", s: SRC_JOUEURS },
+                { t: "Dimensions du Portail des orcs", d: "À la pose : 3×4 cases.", s: SRC_JOUEURS },
                 { t: "Vendre le portail garde vos marchandises", d: "Les marchandises stockées sont conservées, mais l'aide officielle recommande de le garder jusqu'à avoir terminé toutes les quêtes des orcs.", s: SRC_OFFICIEL }
             ]
         },
         9: {
             race: "Elfes sylvains", portail: "Clairière de la forêt", motsPortail: /clairi[eè]re de la for[eê]t|portail des elfes|woodelves? portal/i,
             conseils: [
-                { t: "Dimensions de la Clairière de la forêt", d: "Niveau 1 : 4×2 ; niveau 2 : 4×3 ; niveau 3 : 5×3 ; niveau 4 : 5×4 cases. Dimensions relevées dans un tableau espagnol détaillant les quatre niveaux.", s: SRC_JOUEURS },
+                { t: "Dimensions de la Clairière de la forêt", d: "À la pose : 4×2 cases.", s: SRC_JOUEURS },
                 { t: "Le mana arrive avec ce chapitre", d: "Il faut du Mana pour les recherches et certaines productions. La culture « Saule pleureur » (5×5) en produit régulièrement ; le guide conseille d'en placer 10. Attention : chaque nuit, votre stock de mana perd 10 % de sa valeur.", s: SRC_JOUEURS },
                 { t: "Fabrications forestières : 6 conseillées", d: "Elles évoluent jusqu'au niveau 4 (même dimensions) et produisent larmes de mana, esprits sylvains, carillons à vent et pousses de tréants.", s: SRC_JOUEURS },
                 { t: "Raffineries (non évolutives)", d: "Guide de confrérie : 6 raffineries de marbre (2×3), 6 raffineries d'acier (3×2) et 4 raffineries de planches (3×3).", s: SRC_JOUEURS },
@@ -839,7 +839,7 @@ select option:checked {
         10: {
             race: "Sorciers et Dragons", portail: "Campus des sorciers", motsPortail: /campus|portail des sorciers|sorcerers? portal/i,
             conseils: [
-                { t: "Dimensions du Campus universitaire", d: "Niveau 1 : 7×7 ; niveau 2 : 8×8 ; niveau 3 : 9×9 ; niveau 4 : 10×10 cases. Chaque amélioration ajoute une case en largeur et en hauteur, selon le guide détaillé du forum allemand.", s: SRC_JOUEURS },
+                { t: "Dimensions du Campus universitaire", d: "À la pose : 7×7 cases.", s: SRC_JOUEURS },
                 { t: "Trois facultés, trois diplômés", d: "Chaque apprentis étudie une discipline et devient Arcaniste, Alchimiste ou Nécromancien : Faculté de l'Arcane (4×6), d'Alchimie (4×4), de Nécromancie (5×5). Chaque diplômé peut ensuite faire une seconde étude dans une autre discipline.", s: SRC_ELVENARCHY },
                 { t: "Ordre de grandeur du campement", d: "D'après les dispositions types du site de données : ~2 facultés de Nécromancie, 2 d'Alchimie, 3 d'Arcane en version compacte (18×18 cases), et jusqu'à 4/4/6 en version production maximale.", s: SRC_ELVENARCHY },
                 { t: "Utilisez le simulateur de réserve ci-dessous", d: "Recopiez la capacité et la production lues dans le jeu.", s: SRC_ASSISTANT }
@@ -848,7 +848,7 @@ select option:checked {
         11: {
             race: "Halfelins", portail: "Bosquet printanier", motsPortail: /bosquet printanier|portail des halfelins|halflings? portal/i,
             conseils: [
-                { t: "Le portail s'appelle le Bosquet printanier", d: "À relier à l'Hôtel de Ville par une rue normale. Il grandit à chaque niveau : 2×3 au niveau 1, 3×4 au niveau 2, 4×5 au niveau 3, 5×6 au niveau 4 (attention : 5 de large et 6 de haut, pas l'inverse).", s: SRC_JOUEURS },
+                { t: "Le portail s'appelle le Bosquet printanier", d: "À la pose : 2×3 cases.", s: SRC_JOUEURS },
                 { t: "Fermes et champs : la chaîne Halfeline", d: "Les fermes (3×3 à tous les niveaux, 4 niveaux) sont reliées au Bosquet par des canaux d'irrigation. Les champs (4×4, un type par niveau : céréales, carottes, citrouilles, pommes) doivent toucher une ferme pour produire. Le guide conseille de commencer avec 6 fermes plutôt que 8.", s: SRC_JOUEURS },
                 { t: "Les Graines divines", d: "Nouvelle ressource déclinante : chaque province complétée envoie des Graines divines à votre marchand chaque jour. Plus vous complétez de provinces, plus la livraison quotidienne est grosse.", s: SRC_JOUEURS },
                 { t: "Utilisez le simulateur de réserve ci-dessous", d: "Recopiez la capacité et la production lues dans le jeu.", s: SRC_ASSISTANT }
@@ -857,7 +857,7 @@ select option:checked {
         12: {
             race: "Élémentaires", portail: "Portail des éléments", motsPortail: /portail des [ée]l[ée]ments|portail des [ée]l[ée]mentaires|elementals? portal/i,
             conseils: [
-                { t: "Dimensions du Portail des éléments", d: "Niveau 1 : 8×5 ; niveau 2 : 8×6 ; niveau 3 : 8×7 ; niveau 4 : 8×8 cases. Les quatre tailles sont détaillées dans un guide espagnol du chapitre.", s: SRC_JOUEURS },
+                { t: "Dimensions du Portail des éléments", d: "À la pose : 8×5 cases.", s: SRC_JOUEURS },
                 { t: "Quatre Manifestations à relier par les canaux", d: "Manifestation de l'Air (6×4), du Feu (4×6), de la Terre (4×4), de l'Eau (3×6). Dispositions types : 3 à 4 Air, 3 Feu, 5 Terre, 4 Eau.", s: SRC_ELVENARCHY },
                 { t: "Marchandises sensibles et Péage", d: "Ce chapitre introduit les Marchandises sensibles (Platine, Pierres de lune, Gomme d'arbre elfique) produites avec les Graines divines des Halfelins. Les ressources du campement (Péage, Essence) sont à stockage limité : utilisez le simulateur.", s: SRC_ELVENARCHY }
             ]
@@ -865,7 +865,7 @@ select option:checked {
         13: {
             race: "Amuni", portail: "Temple des dunes", motsPortail: /temple des dunes|portail d'?amuni|amuni portal/i,
             conseils: [
-                { t: "Le portail est le Temple des dunes", d: "Le campement des Amuni assèche les terres alentour (désert) et honore leur déesse féline Bastet. Le Temple évolue sur 4 niveaux et grandit : 6×4 au niveau 1, 7×5, 8×6, puis 9×7 au niveau 4.", s: SRC_ELVENARCHY },
+                { t: "Le portail est le Temple des dunes", d: "À la pose : 6×4 cases.", s: SRC_ELVENARCHY },
                 { t: "Bâtiments du campement (tailles)", d: "Piliers du Temple (4×2, ×4), Jardins de palmiers (3×3, ×3), Temples de la durabilité (5×5, ×2), Orfèvres (5×5, ×8 et plus), Fabricants de pièges (5×5, ×4 et plus).", s: SRC_ELVENARCHY },
                 { t: "Ressources à stockage limité", d: "Offrandes funéraires et Pièges : ce qui dépasse la capacité est perdu. Utilisez le simulateur de réserve ci-dessous.", s: SRC_ELVENARCHY }
             ]
@@ -874,14 +874,14 @@ select option:checked {
             race: "Construits", portail: "Île centrale (D000-b « Core »)", motsPortail: /île centrale|core|portail des construits|noyau|constructs? portal/i,
             conseils: [
                 { t: "Les Construits (Constructs) viennent d'Unur", d: "Des êtres fabriqués par les Elvenar (leurs « Hauts Hommes »), arrivés sur une île flottante au-dessus de votre cité. Le campement est un ensemble de « ports » : Port de l'île centrale, Ports des îles de production.", s: SRC_ELVENARCHY },
-                { t: "Bâtiments du campement", d: "Île centrale « Core » (D000-b) : 7×8 dès le niveau 1, taille inchangée aux niveaux suivants. Les autres bâtiments du campement ont leurs dimensions propres et évolutives.", s: SRC_ELVENARCHY },
+                { t: "Bâtiments du campement", d: "À la pose : 7×8 cases.", s: SRC_ELVENARCHY },
                 { t: "Ressources et recherches", d: "Le campement produit les ressources Nutri (Nutria à Nutrid) ; les recherches demandent aussi beaucoup d'Elvarium et Humanium, et ~160 millions de pièces au total. Utilisez le simulateur pour la réserve.", s: SRC_ELVENARCHY }
             ]
         },
         16: {
             race: "Ambassades", portail: "Sénat", motsPortail: /s[ée]nat|portail des ambassades|embass(y|ies) portal/i,
             conseils: [
-                { t: "Dimensions du Sénat", d: "Bâtiment principal : 8×8 cases aux quatre niveaux, d'après un relevé de joueurs. Les deux ambassades sont des bâtiments secondaires distincts.", s: SRC_JOUEURS },
+                { t: "Dimensions du Sénat", d: "À la pose : 8×8 cases. Les deux ambassades sont secondaires.", s: SRC_JOUEURS },
                 { t: "Le portail est le Sénat", d: "Il consomme beaucoup de pièces et de provisions : assurez-vous d'avoir des revenus confortables avant de lancer le chapitre.", s: SRC_ELVENARCHY },
                 { t: "Deux ambassades, deux chaînes", d: "Ambassade naine et Ambassade féerique, prolongées par des bâtiments qui doivent se toucher en chaîne : les Festivals de bière des nains (18 cases) touchent l'Ambassade naine, et chacun peut toucher le précédent ; côté fées, la Maison de thé.", s: SRC_ELVENARCHY },
                 { t: "Ressources du chapitre", d: "Lois, Amendements (nains/fées, avec versions « propositions ») : le campement n'en produit qu'une partie, le reste vient des manufactures et échanges. Utilisez le simulateur pour les réserves.", s: SRC_ELVENARCHY }
@@ -890,36 +890,35 @@ select option:checked {
         17: {
             race: "Marchands d'Unur", portail: "Centre de négoce", motsPortail: /centre de n[ée]goce|trading center|marchands d'?unur|traders? of unur/i,
             conseils: [
-                { t: "Le portail est le Centre de négoce (Trading Center)", d: "8×8 au niveau 4 dans les dispositions types. Le campement est une flotte de navires marchands reliés au portail.", s: SRC_ELVENARCHY },
+                { t: "Le portail est le Centre de négoce (Trading Center)", d: "À la pose : 8×8 cases. Le campement est une flotte de navires reliés au Centre de négoce.", s: SRC_ELVENARCHY },
                 { t: "Les navires (tailles et nombres types)", d: "Perle rouge (9×4), Douce Sorena (6×6), Espéria (4×9), grands navires : Pirate 7×4, Gourmet 5×5, Collectionneur 4×7 ; petits navires : Pirate 5×3 (×3 à 14), Gourmet 4×4 (×6 à 14), Collectionneur 3×5 (×4 à 15) selon la production visée.", s: SRC_ELVENARCHY },
                 { t: "Ressources du chapitre", d: "Productions de luxe (Luxures/Délices/Artefacts — noms FR à confirmer dans le jeu) ; le résumé du site indique ~636 à 912 cases utilisées selon la disposition. Utilisez le simulateur pour les réserves.", s: SRC_ELVENARCHY }
             ]
         },
-        18: {
-            race: "Team Spirit (nom EN officiel)", portail: "portail vers la dimension des Élémentaires", motsPortail: /$^/,
-            conseils: [
-                { t: "Chapitre 18 — Team Spirit", d: "Le conflit avec les Elvenar s'intensifie : avec l'Unurium, les Construits apprennent aux Humains et aux Elfes à construire un portail vers la dimension des Élémentaires. Recherche plus longue (≈5 000 points de connaissance au total) : gardez le rythme des points de connaissance.", s: SRC_ELVENARCHY },
-                { t: "Structure générique + simulateur", d: "Détail du campement non documenté ici : utilisez le simulateur de réserve ci-dessous avec les valeurs lues dans le jeu.", s: SRC_ASSISTANT }
-            ]
-        },
-        19: {
-            race: "Revenge of the Exile (nom EN officiel)", portail: "(à confirmer)", motsPortail: /$^/,
-            conseils: [
-                { t: "Chapitre 19 — Revenge of the Exile", d: "Arrivée des Marchandises ascendantes raffinées (2e groupe), échangées via le Marchand : il faut un Marchand de niveau 8. Dans l'histoire, le sorcier sylvain Peregrim menace la cité et on lui construit un repaire.", s: SRC_ELVENARCHY },
-                { t: "Structure générique + simulateur", d: "Détail du campement non documenté ici : utilisez le simulateur de réserve ci-dessous.", s: SRC_ASSISTANT }
-            ]
-        },
-        20: {
-            race: "The Power of Music (nom EN officiel)", portail: "(à confirmer)", motsPortail: /$^/,
-            conseils: [
-                { t: "Chapitre 20 — The Power of Music", d: "Dernier groupe de Marchandises ascendantes (précieuses), toujours via le Marchand : il faut un Marchand de niveau 9. Une sylvaine, Luania, lève une malédiction par la musique depuis une petite scène dressée dans la cité.", s: SRC_ELVENARCHY },
-                { t: "Structure générique + simulateur", d: "Détail du campement non documenté ici : utilisez le simulateur de réserve ci-dessous.", s: SRC_ASSISTANT }
-            ]
-        },
+        18: { race: "Team Spirit", portail: "Portail dimensionnel", motsPortail: /dimensionstor|dimension gate|portail dimensionnel/i,
+            conseils: [{ t: "Emprise à réserver pour la pose", d: "Le Portail dimensionnel se pose sur 5×6 cases.", s: SRC_JOUEURS }] },
+        19: { race: "Revenge of the Exile", portail: "Forteresse de la vengeance", motsPortail: /festung der rache|fortress of revenge|forteresse de la vengeance/i,
+            conseils: [{ t: "Emprise à réserver pour la pose", d: "La Forteresse de la vengeance se pose sur 9×6 cases.", s: SRC_JOUEURS }] },
+        20: { race: "The Power of Music", portail: "Hain de l'harmonie", motsPortail: /hain de l'harmonie|hain der harmonie|harmony grove/i,
+            conseils: [{ t: "Emprise à réserver pour la pose", d: "Le Hain de l'harmonie se pose sur 5×5 cases.", s: SRC_JOUEURS }] },
+        21: { race: "The Vallorian Legend", portail: "Tour du dragon vallorien", motsPortail: /vallorianischer drachenturm|vallorian dragon tower|tour du dragon vallorien/i,
+            conseils: [{ t: "Emprise à réserver pour la pose", d: "La Tour du dragon vallorien se pose sur 7×3 cases.", s: SRC_JOUEURS }] },
+        22: { race: "Harbours of the Deep", portail: "Baie des baleines", motsPortail: /walbucht|whale bay|baie des baleines/i,
+            conseils: [{ t: "Emprise à réserver pour la pose", d: "La Baie des baleines se pose sur 8×8 cases.", s: SRC_JOUEURS }] },
+        23: { race: "Secrets of the Unicorn", portail: "Sanctuaire d'Enar", motsPortail: /enar.?s sanctum|sanctuaire d.?enar/i,
+            conseils: [{ t: "Emprise à réserver pour la pose", d: "Le Sanctuaire d'Enar se pose sur 6×6 cases.", s: SRC_OFFICIEL }] },
+        24: { race: "Fate of the Bastet", portail: "Temple de Sa Divine Félinerie", motsPortail: /temple of her divine purriness|temple de sa divine f[eé]linerie/i,
+            conseils: [{ t: "Emprise à réserver pour la pose", d: "Le Temple de Sa Divine Félinerie se pose sur 6×7 cases.", s: SRC_OFFICIEL }] },
+        25: { race: "The Purpose of Life", portail: "Trône de Vallorion", motsPortail: /vallorion.?s throne|tr[oô]ne de vallorion/i,
+            conseils: [{ t: "Emprise à réserver pour la pose", d: "Le Trône de Vallorion se pose sur 9×4 cases.", s: SRC_OFFICIEL }] },
+        26: { race: "The Emancipation Machine", portail: "Noyau mécanique", motsPortail: /maschinenkern|machine core|noyau m[eé]canique/i,
+            conseils: [{ t: "Emprise à réserver pour la pose", d: "Le Noyau mécanique se pose sur 6×6 cases.", s: SRC_JOUEURS }] },
+
+
         15: {
             race: "Elvenars", portail: "Salle du conseil", motsPortail: /salle du conseil|elvenars? portal|council hall/i,
             conseils: [
-                { t: "Le portail des Elvenars s'appelle la Salle du conseil", d: "Elle se relie à l'Hôtel de Ville par une rue normale et sert de réserve aux ressources du campement. Elle fait 8×8 cases à tous ses niveaux (4 niveaux). Chaque niveau augmente le stockage (Collections et Manifestes, humains et elfes) et donne un bonus aux bâtiments de production du campement.", s: SRC_JOUEURS },
+                { t: "Le portail des Elvenars s'appelle la Salle du conseil", d: "À la pose : 8×8 cases.", s: SRC_JOUEURS },
                 { t: "L'Académie est le cœur de la production (5×5, 4 niveaux)", d: "Les académies produisent les Idées (avec des Pièces ou du Mana) et la Main-d'œuvre (avec des Matériaux et des Orcs). Elles sont la base de toute production Elvenar : les académies doivent toucher la Salle du conseil.", s: SRC_JOUEURS },
                 { t: "Les autres bâtiments (tous 4×7, non améliorables)", d: "Galerie (Tableaux vivants et Sculptures), Agriculture (Boules de cristal et Plantes), Usine (Modèles et Créateurs). Chacun doit toucher une académie.", s: SRC_JOUEURS },
                 { t: "Le Coffre de la sagesse (6×4, 4 niveaux)", d: "Il transforme les productions en Manifestes et Collections (spécifiques à chaque race, humains ou elfes). Il doit toucher à la fois une galerie, une agriculture et une usine. La fonction d'échange entre races est disponible à partir de son niveau 2.", s: SRC_JOUEURS },
