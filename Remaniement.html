@@ -1464,15 +1464,18 @@ function couleurTexteComplementaire(b){
    Les familles non listées restent « maximum non vérifié ».
    Les Merveilles antiques non répertoriées individuellement sont plafonnées
    à 35 selon les fiches officielles InnoGames. */
+/* Plafonds recoupés sur les tableaux actuels d'Elvenar Tools.
+   Les familles non listées restent « maximum non vérifié ».
+   Les Merveilles antiques sont traitées à part : plafond 35. */
 const NIVEAUX_MAX_VERIFIES = new Map([
  ['H_Elves_Townhall_',57],
  ['H_Humans_Townhall_',57],
  ['R_Elves_Residential_',57],
  ['R_Humans_Residential_',57],
  ['R_Elves_Premium_Residential_',26],
- ['R_Humans_Premium_Residential_',21],
+ ['R_Humans_Premium_Residential_',26],
  ['M_Elves_Barracks_',48],
- ['M_Humans_Barracks_',43],
+ ['M_Humans_Barracks_',48],
  ['M_Fairies_Barracks_',31],
  ['M_Orcs_Barracks_',39],
  ['O_Elves_Armory_',48],
