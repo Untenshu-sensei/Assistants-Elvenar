@@ -1416,7 +1416,7 @@ function couleurTexteComplementaire(b){
 }
 function hasKnownHigherLevel(b){
  const id=String(b.entityId||'');
- const m=id.match(/^(.*_)(\\d+)$/);
+ const m=id.match(/^(.*_)(\d+)$/);
  if(!m)return false;
  const current=BIBLIOTHEQUE.get(id);
  if(!current)return false;
