@@ -1544,15 +1544,32 @@ const NIVEAUX_MAX_VERIFIES = new Map([
  ['B_Fairies_Production1_',4],
  ['B_Fairies_Production2_',4]
 ]);
+function maximumEvolutionDepuisFiche(fiche){
+ if(!fiche)return null;
+ let maximum=0;
+ // Les effets d'alimentation des bâtiments évolutifs donnent leurs stades explicites.
+ for(const effet of Object.values(fiche.details_bonus||{})){
+  const stades=Object.keys(effet&&effet.valuesStages||{}).map(Number).filter(Number.isFinite);
+  if(stades.length)maximum=Math.max(maximum,...stades);
+ }
+ // Les données iDavis indexent les stades à partir de zéro dans chaque chapitre.
+ for(const chapitre of Object.values(fiche.chapitres||{})){
+  const stades=Object.keys(chapitre||{}).map(Number).filter(Number.isFinite);
+  if(stades.length)maximum=Math.max(maximum,Math.max(...stades)+1);
+ }
+ return maximum||null;
+}
 function niveauxConnusBatiment(b){
  const id=String(b&&b.entityId||'');
- const m=id.match(/^(.*_)(\d+)$/);
- if(!m)return null;
- const prefix=m[1];
  const fiche=BIBLIOTHEQUE.get(id)||{};
- const niveau=Number(b.level)||Number(fiche.niveau)||Number(m[2]);
- const maximum=NIVEAUX_MAX_VERIFIES.get(prefix)??null;
- return niveau>0?{niveau,maximum}:null;
+ const m=id.match(/^(.*_)(\d+)$/);
+ const niveau=Number(b&&b.level)||Number(b&&b.stage)||Number(fiche.niveau)||(m?Number(m[2]):0);
+ if(!(niveau>0))return null;
+ let maximum=m?(NIVEAUX_MAX_VERIFIES.get(m[1])??null):null;
+ // Les bâtiments évolutifs ont un identifiant unique sans suffixe numérique.
+ // Leur maximum est extrait des stades documentés dans iDavis / details_bonus.
+ if(maximum===null&&id.includes('_Evo_'))maximum=maximumEvolutionDepuisFiche(fiche);
+ return {niveau,maximum};
 }
 function hasKnownHigherLevel(b){
  const niveaux=niveauxConnusBatiment(b);
