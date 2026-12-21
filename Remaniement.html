@@ -315,6 +315,8 @@ const BIBLIOTHEQUE_PROMESSE = (async()=>{
      apports_natures:Array.isArray(f.apports_natures)?f.apports_natures:(old.apports_natures||[]),
      avantages_natures:Array.isArray(f.avantages_natures)?f.avantages_natures:(old.avantages_natures||[]),
      production_statut:f.production_statut||old.production_statut||null,
+     productions_par_niveau:Array.isArray(f.productions_par_niveau)?f.productions_par_niveau:(old.productions_par_niveau||[]),
+     productions_par_chapitre:Array.isArray(f.productions_par_chapitre)?f.productions_par_chapitre:(old.productions_par_chapitre||[]),
      origine_natures_avantages:data.source||old.origine_natures_avantages||null
     }));
    }
@@ -380,11 +382,11 @@ function dureeFr(sec){
 function detailsSurvol(b){
  const id=String(b.entityId||''),f=BIBLIOTHEQUE.get(id)||{};
  const niveau=Number(b.level)||Number((id.match(/_(\d+)$/)||[])[1])||1;
- const actuelles=[],futures=new Map();
+ const actuelles=[],futures=new Map(),conditions=[];
  const ajouter=(liste,nom)=>{nom=String(nom||'').trim();if(nom&&!liste.includes(nom))liste.push(nom)};
  const noms={
-  money:'Pièces',monnaie:'Pièces',supplies:'Approvisionnements',mana:'Mana',seeds:'Graines',orcs:'Orcs',
-  marble:'Marbre',steel:'Acier',planks:'Planches',crystal:'Cristal',scrolls:'Parchemins',silk:'Soie',
+  money:'Pièces',monnaie:'Pièces',supplies:'Approvisionnements',approvisionnements:'Approvisionnements',mana:'Mana',seeds:'Graines',orcs:'Orcs',
+  marble:'Marbre',steel:'Acier',planks:'Planches',crystal:'Cristal',scrolls:'Parchemins',parchemins:'Parchemins',silk:'Soie',
   elixir:'Élixir',magic_dust:'Poussière magique',gems:'Gemmes',knowledge_points:'Points de connaissance',
   craft_spell_fragments:'Fragments de sort',combiningcatalyst:'Catalyseurs de combinaison',broken_shards:'Éclats brisés',
   unurium:'Unurium',sentientmarble:'Marbre éveillé',sentientsteel:'Acier éveillé',sentientplanks:'Planches éveillées',
@@ -405,36 +407,40 @@ function detailsSurvol(b){
   return null;
  };
  const normaliser=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
- const alias=BIBLIOTHEQUE_NOMS.find(x=>(x.aliases||[]).some(a=>normaliser(a)===normaliser(b.name||f.nom_fr||f.nom)));
- const sansProduction=f.production_statut==='aucune'||(alias&&alias.production_statut==='aucune'&&!f.production_statut);
- if(!sansProduction){
-  if(Array.isArray(f.productions_natures))for(const x of f.productions_natures)ajouter(actuelles,x);
-  else{
-   for(const p of (f.productions||[])){
-    if(p&&p.produits&&typeof p.produits==='object')for(const [k,v] of Object.entries(p.produits))if(Number(v)>0){const nom=nomSortie(k);if(nom)ajouter(actuelles,nom)}
-    else if(p&&Number(p.valeur)>0)ajouter(actuelles,p.produit||p.code||'');
-   }
-   if(f.chapitres&&typeof f.chapitres==='object')for(const levels of Object.values(f.chapitres)){
-    if(!levels||typeof levels!=='object')continue;
-    const nested=Object.keys(levels).length>0&&Object.keys(levels).every(k=>/^\d+$/.test(k));
-    for(const obj of (nested?Object.values(levels):[levels]))if(obj&&typeof obj==='object')for(const [k,v] of Object.entries(obj)){
-     if(k==='production_time'||!v||typeof v!=='object'||typeof v.value!=='number'||v.value<=0)continue;
-     const nom=nomSortie(k);if(nom)ajouter(actuelles,nom);
-    }
+ const candidats=[b.name,f.nom_fr,f.nom].filter(Boolean).map(normaliser);
+ const alias=BIBLIOTHEQUE_NOMS.find(x=>(x.aliases||[]).some(a=>candidats.includes(normaliser(a))));
+ const reglesNiveau=[...(f.productions_par_niveau||[]),...((alias&&alias.productions_par_niveau)||[])];
+ const reglesChapitre=[...(f.productions_par_chapitre||[]),...((alias&&alias.productions_par_chapitre)||[])];
+ const aDesDonnees=(f.productions_natures||[]).length||(alias&&((alias.productions_natures||[]).length||reglesNiveau.length||reglesChapitre.length));
+ const explicitementSansProduction=!aDesDonnees&&f.production_statut==='aucune'&&(!alias||alias.production_statut==='aucune');
+ if(!explicitementSansProduction){
+  for(const x of (f.productions_natures||[]))ajouter(actuelles,x);
+  for(const p of (f.productions||[])){
+   if(p&&p.produits&&typeof p.produits==='object')for(const [k,v] of Object.entries(p.produits))if(Number(v)>0){const nom=nomSortie(k);if(nom)ajouter(actuelles,nom)}
+   else if(p&&Number(p.valeur)>0)ajouter(actuelles,p.produit||p.code||'');
+  }
+  if(f.chapitres&&typeof f.chapitres==='object')for(const levels of Object.values(f.chapitres)){
+   if(!levels||typeof levels!=='object')continue;
+   const nested=Object.keys(levels).length>0&&Object.keys(levels).every(k=>/^\d+$/.test(k));
+   for(const obj of (nested?Object.values(levels):[levels]))if(obj&&typeof obj==='object')for(const [k,v] of Object.entries(obj)){
+    if(k==='production_time'||!v||typeof v!=='object'||typeof v.value!=='number'||v.value<=0)continue;
+    const nom=nomSortie(k);if(nom)ajouter(actuelles,nom);
    }
   }
-  if(alias){
-   for(const x of (alias.productions_natures||[]))ajouter(actuelles,x);
-   for(const rule of (alias.productions_par_niveau||[])){
-    const seuil=Number(rule.niveau_min)||0;
-    if(seuil<=niveau)for(const x of (rule.productions||[]))ajouter(actuelles,x);
-    else if(seuil>niveau){
-     if(!futures.has(seuil))futures.set(seuil,[]);
-     for(const x of (rule.productions||[]))ajouter(futures.get(seuil),x);
-    }
+  for(const x of ((alias&&alias.productions_natures)||[]))ajouter(actuelles,x);
+  for(const rule of reglesNiveau){
+   const seuil=Number(rule.niveau_min)||0;
+   if(seuil<=niveau)for(const x of (rule.productions||[]))ajouter(actuelles,x);
+   else if(seuil>niveau){
+    if(!futures.has(seuil))futures.set(seuil,[]);
+    for(const x of (rule.productions||[]))ajouter(futures.get(seuil),x);
    }
   }
-  if(!actuelles.length&&!alias&&!Array.isArray(f.productions_natures)){
+  for(const rule of reglesChapitre){
+   const seuil=Number(rule.chapitre_min)||0;
+   if(seuil>0)for(const x of (rule.productions||[]))ajouter(conditions,'À partir du chapitre '+seuil+' : '+x);
+  }
+  if(!actuelles.length&&f.production_statut!=='aucune'&&(!alias||alias.production_statut!=='aucune')){
    const cle=idavisResolve(id),e=cle&&IDAVIS_BASE&&IDAVIS_BASE[cle],prod=idavisProductions(cle,niveau);
    if(prod)for(const x of prod.lines)ajouter(actuelles,x);
    if(e&&e.p)for(const lv of Object.keys(e.p).map(Number).filter(x=>x>niveau).sort((a,b)=>a-b)){
@@ -449,6 +455,7 @@ function detailsSurvol(b){
   const nouvelles=productions.filter(x=>!actuelles.includes(x));
   if(nouvelles.length)lignes.push('En améliorant au niveau '+lv+' : '+nouvelles.join(', '));
  }
+ for(const x of conditions)lignes.push(x);
  return lignes.length?'\n'+lignes.join('\n'):'';
 }
 
