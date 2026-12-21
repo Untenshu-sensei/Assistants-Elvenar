@@ -1543,7 +1543,62 @@ const NIVEAUX_MAX_VERIFIES = new Map([
  ['B_Fairies_Portal_',4],
  ['B_Fairies_Production1_',4],
  ['B_Fairies_Production2_',4]
-]);
+ ]);
+const NIVEAUX_MAX_PAR_NOM = new Map([
+ ['Académie',4],
+ ['Atelier de la horde de diabhal',4],
+ ['Ateliers valloriens',4],
+ ['Baie des baleines',4],
+ ["Bosquet de l'harmonie",4],
+ ['Bosquet printanier',4],
+ ['Campus',4],
+ ['Canyon des fossiles',2],
+ ['Centre de négoce',4],
+ ['Clairière de la forêt',4],
+ ['Coffre de la sagesse',4],
+ ['D001-o "moteur"',4],
+ ['D002-l "jardin"',4],
+ ['D003-r "assemblage"',4],
+ ['D004-w "zoo"',4],
+ ['Fabrication forestière',4],
+ ['Fabriquant de pièges',4],
+ ["Faculté d'alchimie",4],
+ ['Faculté de nécromancie',4],
+ ['Faculté des arcanes',4],
+ ['Ferme de varech',2],
+ ['Ferme des champignons',4],
+ ['Ferme des halfelins',4],
+ ['Ferme diurne',4],
+ ['Ferme nocturne',4],
+ ['Fonderie de cuivre',4],
+ ['Forteresse de la vengeance',4],
+ ['Foyer d’eau',3],
+ ['Foyer de feu',3],
+ ['Foyer de l’air',3],
+ ['Foyer de terre',3],
+ ['Ile centrale',4],
+ ["Manifestation d'air",3],
+ ["Manifestation d'eau",3],
+ ['Manifestation de feu',3],
+ ['Manifestation de terre',3],
+ ['Mine de granit',4],
+ ['Orfèvrerie',4],
+ ['Point de ralliement des orcs',4],
+ ['Portail des éléments',4],
+ ['Portail des fées',4],
+ ['Portail des nains',4],
+ ['Portail dimensionnel',4],
+ ['Portail orc',4],
+ ['Salle du conseil',4],
+ ['Sénat',4],
+ ['Site de pêche',2],
+ ['Temple des dunes',4],
+ ['Tour du dragon vallorien',4],
+ ['Usine de dessalement',2]
+].map(([nom,niveau])=>[normaliserNomNiveau(nom),niveau]));
+function normaliserNomNiveau(nom){
+ return String(nom||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+}
 function maximumEvolutionDepuisFiche(fiche){
  if(!fiche)return null;
  let maximum=0;
@@ -1566,6 +1621,12 @@ function niveauxConnusBatiment(b){
  const niveau=Number(b&&b.level)||Number(fiche.niveau)||(m?Number(m[2]):0);
  if(!(niveau>0))return null;
  let maximum=m?(NIVEAUX_MAX_VERIFIES.get(m[1])??null):null;
+ // Certains bâtiments de campement n'ont pas encore de famille technique dans la bibliothèque.
+ // Leur nom français est rapproché du relevé de niveaux des classeurs.
+ if(maximum===null){
+  const noms=[b&&b.name,fiche.nom_fr,fiche.name,fiche.nom].filter(Boolean);
+  for(const nom of noms){maximum=NIVEAUX_MAX_PAR_NOM.get(normaliserNomNiveau(nom))??null;if(maximum!==null)break;}
+ }
  // Les bâtiments évolutifs ont un identifiant unique sans suffixe numérique.
  // Leur maximum est extrait des stades documentés dans iDavis / details_bonus.
  if(maximum===null&&id.includes('_Evo_'))maximum=maximumEvolutionDepuisFiche(fiche);
