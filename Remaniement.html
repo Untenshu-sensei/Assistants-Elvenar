@@ -1554,7 +1554,7 @@ const NIVEAUX_MAX_PAR_NOM = new Map([
  ['Campus',4],
  ['Canyon des fossiles',2],
  ['Centre de négoce',4],
- ['Camp des mercenaires',31],
+ ['Camp des mercenaires',26],
  ['Clairière de la forêt',4],
  ['Coffre de la sagesse',4],
  ['D001-o "moteur"',4],
@@ -1594,6 +1594,7 @@ const NIVEAUX_MAX_PAR_NOM = new Map([
  ['Sénat',4],
  ['Serpent de mer vallorien',1],
  ['Taverne du vagabond',1],
+ ['Véloria',10],
  ['Site de pêche',2],
  ['Temple des dunes',4],
  ["Terrain d'entrainement",33],
@@ -1620,7 +1621,16 @@ function maximumEvolutionDepuisFiche(fiche){
 }
 function niveauxConnusBatiment(b){
  const id=String(b&&b.entityId||'');
- const fiche=BIBLIOTHEQUE.get(id)||BIBLIOTHEQUE.get(baseEntityId(id))||{};
+ let fiche=BIBLIOTHEQUE.get(id)||BIBLIOTHEQUE.get(baseEntityId(id))||null;
+ // Certains exports n'emploient pas l'identifiant interne exact : rapprochement secondaire par nom français.
+ if(!fiche&&b&&b.name){
+  const nomRecherche=normaliserNomNiveau(b.name);
+  for(const candidate of BIBLIOTHEQUE.values()){
+   const noms=[candidate.nom_fr,candidate.nom_source,candidate.name].filter(Boolean).map(normaliserNomNiveau);
+   if(noms.some(n=>n===nomRecherche||(nomRecherche.length>=5&&n.startsWith(nomRecherche+' '))||(n.length>=5&&nomRecherche.startsWith(n+' ')))){fiche=candidate;break;}
+  }
+ }
+ fiche=fiche||{};
  const m=id.match(/^(.*_)(\d+)$/);
  const niveau=Number(b&&b.level)||Number(fiche.niveau)||(m?Number(m[2]):0);
  if(!(niveau>0))return null;
