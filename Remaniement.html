@@ -1649,7 +1649,12 @@ function niveauxConnusBatiment(b){
    const match=String(cle).match(/^(.*_)(\d+)$/);
    if(match&&match[1]===prefix)maximum=Math.max(maximum||0,Number(match[2]));
   }
-  if(!maximum)maximum=NIVEAUX_MAX_VERIFIES.get(prefix)??null;
+  // Les niveaux observés dans la bibliothèque peuvent être incomplets.
+  // Le relevé vérifié par famille complète donc le maximum, sans être ignoré
+  // dès qu'une seule variante technique a été trouvée.
+  const maximumVerifie=NIVEAUX_MAX_VERIFIES.get(prefix)??null;
+  if(maximumVerifie!==null)maximum=Math.max(maximum||0,maximumVerifie);
+  if(!maximum)maximum=null;
  }
  // Certains bâtiments de campement n'ont pas encore de famille technique dans la bibliothèque.
  // Leur nom français est rapproché du relevé de niveaux des classeurs.
