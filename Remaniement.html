@@ -9,6 +9,11 @@
 body{overflow:hidden;touch-action:none;font-family:sans-serif}
 #canvas{display:block;cursor:crosshair}
 #toolbar{position:fixed;top:0;left:0;right:0;background:#1a1a2e;color:#fff;padding:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;z-index:10}
+#toolbar{transition:transform .35s ease}
+#toolbar.auto-hidden{transform:translateY(calc(-100% + 7px))}
+#toolbar:hover,#toolbar:focus-within{transform:translateY(0)}
+#searchBuildingBox{flex-wrap:nowrap!important;min-width:0}
+#phenixBanner{min-width:0}
 #toolbar button,#toolbar label{padding:6px 10px;border-radius:4px;background:#333;color:#fff;border:none;cursor:pointer;font-size:13px}
 #toolbar button:active{background:#555}
 #toolbar .stat{font-size:11px;color:#aaa;margin-left:auto}
@@ -135,8 +140,7 @@ select option:checked {
 <select id="selChemin" style="display:none" title="Quel chemin d'ensemble poser"></select>
 <button id="btnList">📂 Liste</button><button id="btnPanel">📝 Fiche</button>
 <label class="chk"><input type="checkbox" id="chkPanel" checked> Fiche au clic</label>
-<label id="searchBuildingBox" title="Rechercher par nom (ou une partie du nom). Saisir « temporaire » pour afficher tous les bâtiments dont la fiche indique Temporaire : Oui." style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">🔎 <input id="searchBuilding" type="search" placeholder="Rechercher un bâtiment…" style="width:175px;padding:5px;border-radius:4px;border:1px solid #888" title="Nom ou partie du nom ; saisir « temporaire » pour afficher les bâtiments temporaires"><span id="searchBuildingCount" style="font-size:12px;color:#b9e6c8;white-space:nowrap;min-width:76px" aria-live="polite"></span></label>
-<span id="phenixBanner" style="flex:0 1 auto;max-width:480px;background:#0f3460;border:1px solid #3498db;border-radius:4px;padding:4px 8px;color:#d9f5d9;font:11px Arial,sans-serif;white-space:normal"></span>
+<label id="searchBuildingBox" title="Rechercher par nom (ou une partie du nom). Saisir « temporaire » pour afficher tous les bâtiments dont la fiche indique Temporaire : Oui." style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">🔎 <input id="searchBuilding" type="search" placeholder="Rechercher un bâtiment…" style="width:175px;padding:5px;border-radius:4px;border:1px solid #888" title="Nom ou partie du nom ; saisir « temporaire » pour afficher les bâtiments temporaires"><span id="searchBuildingCount" style="font-size:12px;color:#b9e6c8;white-space:nowrap;min-width:76px" aria-live="polite"></span><span id="phenixBanner" title="État de la cité connectée" style="flex:0 1 auto;max-width:min(42vw,480px);overflow:hidden;text-overflow:ellipsis;background:#0f3460;border:1px solid #3498db;border-radius:4px;padding:4px 8px;color:#d9f5d9;font:11px Arial,sans-serif;white-space:nowrap"></span></label>
 </div>
 <div id="list" style="display:none">
 <button id="btnCloseList" style="position:absolute;top:6px;right:8px;background:#333;color:#fff;border:none;border-radius:3px;padding:2px 6px;cursor:pointer;font-size:11px;">✕</button>
@@ -3179,6 +3183,18 @@ window.addEventListener("DOMContentLoaded",actualiserBannierePhenix);
 window.addEventListener("storage",e=>{if(e.key==="elvenar_assistants_partage_v1")actualiserBannierePhenix()});
 window.addEventListener("elvenar:stock-update",actualiserBannierePhenix);
 window.addEventListener("elvenar:city-update",actualiserBannierePhenix);
+
+// Barre escamotable : elle se replie après quelques secondes et revient au survol du bord supérieur.
+(function(){
+ const bar=document.getElementById("toolbar");if(!bar)return;
+ let timer=null;
+ const masquer=()=>{clearTimeout(timer);timer=setTimeout(()=>{if(!bar.matches(":hover,:focus-within")&&!bar.querySelector("details[open]"))bar.classList.add("auto-hidden")},4500)};
+ bar.addEventListener("pointerenter",()=>{clearTimeout(timer);bar.classList.remove("auto-hidden")});
+ bar.addEventListener("pointerleave",masquer);
+ bar.addEventListener("focusin",()=>{clearTimeout(timer);bar.classList.remove("auto-hidden")});
+ bar.addEventListener("focusout",e=>{if(!bar.contains(e.relatedTarget))masquer()});
+ masquer();
+})();
 </script>
   
 </body>
