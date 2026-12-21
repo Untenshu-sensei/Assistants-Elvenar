@@ -1676,6 +1676,8 @@ createCardWrapper(
     }
 
     /* ---------- Place nécessaire pour le bâtiment principal du chapitre suivant ---------- */
+    // Emprise au niveau 1 (nombre de cases), relevée dans le classeur comparatif.
+    // Le Noyau des Construits (chapitre 14) n'a pas de valeur niveau 1 vérifiée : il reste volontairement absent.
     const BATIMENTS_PRINCIPAUX_N1 = {
         5: { nom: "Portail des Nains", cases: 4 },
         6: { nom: "Portail des Fées", cases: 4 },
@@ -1685,7 +1687,9 @@ createCardWrapper(
         10: { nom: "Bosquet printanier", cases: 6 },
         11: { nom: "Portail des éléments", cases: 40 },
         12: { nom: "Temple des Dunes", cases: 24 },
-        13: { nom: "Île centrale", cases: 56 },
+        14: { nom: "Salle du conseil", cases: 64 },
+        15: { nom: "Sénat", cases: 64 },
+        16: { nom: "Centre de négoce", cases: 64 },
     };
 
     const BATIMENTS_ENSEMBLES = {
@@ -1756,16 +1760,17 @@ createCardWrapper(
         const feuOrange = !feuVert && disponiblesApresEnsemble >= necessaires;
         const f = n => Number(n).toLocaleString("fr-FR");
         const diagnostic = feuVert
-            ? "<b style='color:#7bc59d'>🟢 CHANGEMENT POSSIBLE</b><br>Les cases déjà libres suffisent : seule la suppression de l'ancien ensemble est nécessaire."
+            ? "<b style='color:#7bc59d'>🟢 NOMBRE DE CASES SUFFISANT</b><br>La réserve actuelle atteint la superficie du bâtiment niveau 1. Cela ne garantit pas qu'un rectangle de la bonne forme soit disponible."
             : feuOrange
-                ? "<b style='color:#e5b15d'>🟠 CHANGEMENT RISQUÉ</b><br>Les cases libres ne suffisent pas. Il faudra modifier l'organisation de la cité pour libérer la place nécessaire."
-                : "<b style='color:var(--danger)'>🔴 CHANGEMENT DÉCONSEILLÉ</b><br>Même en libérant l'emprise de l'ensemble actuel, il manque " + f(necessaires - disponiblesApresEnsemble) + " cases.";
+                ? "<b style='color:#e5b15d'>🟠 RÉORGANISATION NÉCESSAIRE</b><br>La superficie libre ne suffit pas seule. La suppression de l'ensemble actuel permettrait d'atteindre le nombre de cases requis, sans garantir leur forme ni leur contiguïté."
+                : "<b style='color:var(--danger)'>🔴 SUPERFICIE INSUFFISANTE</b><br>Même en libérant l'emprise de l'ensemble actuel, il manquerait " + f(necessaires - disponiblesApresEnsemble) + " cases. La forme de l'emplacement n'est pas évaluée.";
         container.innerHTML = `
             <div class="action-box ${feuVert ? "transition-box" : (feuOrange ? "" : "alerte-box")}">
                 <b>📐 Place pour le bâtiment principal du prochain chapitre</b><br><br>
                 Ensemble actuel : <b>${f(actuel)} cases</b><br>
                 Cases libres dans la cité : <b>${f(casesLibres)} cases</b><br>
-                Prochain bâtiment principal (${suivant.nom}, niveau 1) : <b>${f(necessaires)} cases</b><br><br>
+                Prochain bâtiment principal (${suivant.nom}, niveau 1) : <b>${f(necessaires)} cases</b><br>
+                <small>Comparaison de superficie uniquement : la forme et la contiguïté des cases ne sont pas contrôlées.</small><br><br>
                 ${diagnostic}
             </div>`;
         return container;
