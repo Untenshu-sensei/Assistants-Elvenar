@@ -179,7 +179,11 @@ select option:checked {
 <label>Temporaire ?</label>
 <select id="fTemp"><option value="false">Non</option><option value="true">Oui</option></select>
 <label>Date et heure de départ</label>
-<input id="fStartDate" type="datetime-local">
+<div style="display:flex;gap:6px;align-items:center">
+<input id="fStartDate" type="datetime-local" style="flex:1;min-width:0">
+<button type="button" id="btnStartNow" style="width:auto;white-space:nowrap;margin:4px 0 8px;padding:6px 9px;background:#2879a8;color:#fff;border:0;border-radius:4px;cursor:pointer">Aujourd'hui + heure</button>
+</div>
+<div id="fStartDateStatus" style="font-size:11px;color:#9fdfb0;margin:-3px 0 7px;min-height:14px"></div>
 <label>Durée du bonus (en heures)</label>
 <input id="fDuration" type="number" min="0" value="0">
 <label class="chk" id="lblAll" style="display:none;margin-top:8px;color:#f9d98a;cursor:pointer;"><input type="checkbox" id="fApplyAll" style="width:auto;margin-right:6px;"> Appliquer le niveau, la taille, le verrouillage et les dates à <b>tous</b> les bâtiments de ce type</label>
@@ -832,6 +836,20 @@ function buildList(){
  refreshCheminList();
 }
 
+function dateTimeLocalValue(value){
+ if(!value)return '';
+ const raw=String(value).trim();
+ if(/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}$/.test(raw))return raw;
+ const d=new Date(raw);
+ if(isNaN(d.getTime()))return '';
+ const pad=n=>String(n).padStart(2,'0');
+ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes());
+}
+function updateStartDateStatus(){
+ const input=document.getElementById('fStartDate'),status=document.getElementById('fStartDateStatus');
+ if(!input||!status)return;
+ status.textContent=input.value?'Départ enregistré : '+new Date(input.value).toLocaleString('fr-FR'):'Aucune date de départ renseignée';
+}
 function openPanel(key){
  const t=types[key];if(!t)return;selectedType=key;
  panel.style.display='block';
@@ -851,9 +869,17 @@ function openPanel(key){
  document.getElementById('fW').value=sb?sb.w:t.w;
  document.getElementById('fH').value=sb?sb.h:t.h;
  document.getElementById('fTemp').value=(sb?sb.temp:t.temp)?'true':'false';
- document.getElementById('fStartDate').value=(sb?sb.startDate:t.startDate)||'';
+ document.getElementById('fStartDate').value=dateTimeLocalValue(sb?sb.startDate:t.startDate);
+ updateStartDateStatus();
  document.getElementById('fDuration').value=(sb?sb.duration:t.duration)||0;
 }
+
+document.getElementById('btnStartNow').onclick=()=>{
+ const d=new Date(),pad=n=>String(n).padStart(2,'0');
+ document.getElementById('fStartDate').value=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes());
+ updateStartDateStatus();
+};
+document.getElementById('fStartDate').addEventListener('input',updateStartDateStatus);
 
 document.getElementById('btnSaveType').onclick=()=>{
  if(!selectedType||!types[selectedType])return;
