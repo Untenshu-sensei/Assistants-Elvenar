@@ -878,6 +878,17 @@ select option:checked {
                 { t: "Ressources et recherches", d: "Le campement produit les ressources Nutri (Nutria à Nutrid) ; les recherches demandent aussi beaucoup d'Elvarium et Humanium, et ~160 millions de pièces au total. Utilisez le simulateur pour la réserve.", s: SRC_ELVENARCHY }
             ]
         },
+        15: {
+            race: "Elvenars", portail: "Salle du conseil", motsPortail: /salle du conseil|elvenars? portal|council hall/i,
+            conseils: [
+                { t: "Le portail des Elvenars s'appelle la Salle du conseil", d: "À la pose : 8×8 cases.", s: SRC_JOUEURS },
+                { t: "L'Académie est le cœur de la production (5×5, 4 niveaux)", d: "Les académies produisent les Idées (avec des Pièces ou du Mana) et la Main-d'œuvre (avec des Matériaux et des Orcs). Elles sont la base de toute production Elvenar : les académies doivent toucher la Salle du conseil.", s: SRC_JOUEURS },
+                { t: "Les autres bâtiments (tous 4×7, non améliorables)", d: "Galerie (Tableaux vivants et Sculptures), Agriculture (Boules de cristal et Plantes), Usine (Modèles et Créateurs). Chacun doit toucher une académie.", s: SRC_JOUEURS },
+                { t: "Le Coffre de la sagesse (6×4, 4 niveaux)", d: "Il transforme les productions en Manifestes et Collections (spécifiques à chaque race, humains ou elfes). Il doit toucher à la fois une galerie, une agriculture et une usine. La fonction d'échange entre races est disponible à partir de son niveau 2.", s: SRC_JOUEURS },
+                { t: "Combien en construire ? (guide de confrérie)", d: "Au fil du chapitre : 4 académies, 2 galeries, 2 agricultures, 2 usines, 2 coffres de la sagesse. Astuce du même guide : poser un maximum d'académies (8) au départ et monter la Salle du conseil niveau 2 ; ensuite, les académies en trop peuvent être déplacées car leurs productions ne servent qu'aux premières recherches.", s: SRC_JOUEURS },
+                { t: "Chaîne de production", d: "Académie (Idées, Main-d'œuvre) → Galerie / Agriculture / Usine → Coffre de la sagesse (Manifestes et Collections). Tous les bâtiments touchent des académies, et tous les coffres touchent chaque type de bâtiment.", s: SRC_JOUEURS }
+            ]
+        }
         16: {
             race: "Ambassades", portail: "Sénat", motsPortail: /s[ée]nat|portail des ambassades|embass(y|ies) portal/i,
             conseils: [
@@ -915,17 +926,7 @@ select option:checked {
             conseils: [{ t: "Emprise à réserver pour la pose", d: "Le Noyau mécanique se pose sur 6×6 cases et conserve cette dimension à ses quatre niveaux.", s: SRC_JOUEURS }] },
 
 
-        15: {
-            race: "Elvenars", portail: "Salle du conseil", motsPortail: /salle du conseil|elvenars? portal|council hall/i,
-            conseils: [
-                { t: "Le portail des Elvenars s'appelle la Salle du conseil", d: "À la pose : 8×8 cases.", s: SRC_JOUEURS },
-                { t: "L'Académie est le cœur de la production (5×5, 4 niveaux)", d: "Les académies produisent les Idées (avec des Pièces ou du Mana) et la Main-d'œuvre (avec des Matériaux et des Orcs). Elles sont la base de toute production Elvenar : les académies doivent toucher la Salle du conseil.", s: SRC_JOUEURS },
-                { t: "Les autres bâtiments (tous 4×7, non améliorables)", d: "Galerie (Tableaux vivants et Sculptures), Agriculture (Boules de cristal et Plantes), Usine (Modèles et Créateurs). Chacun doit toucher une académie.", s: SRC_JOUEURS },
-                { t: "Le Coffre de la sagesse (6×4, 4 niveaux)", d: "Il transforme les productions en Manifestes et Collections (spécifiques à chaque race, humains ou elfes). Il doit toucher à la fois une galerie, une agriculture et une usine. La fonction d'échange entre races est disponible à partir de son niveau 2.", s: SRC_JOUEURS },
-                { t: "Combien en construire ? (guide de confrérie)", d: "Au fil du chapitre : 4 académies, 2 galeries, 2 agricultures, 2 usines, 2 coffres de la sagesse. Astuce du même guide : poser un maximum d'académies (8) au départ et monter la Salle du conseil niveau 2 ; ensuite, les académies en trop peuvent être déplacées car leurs productions ne servent qu'aux premières recherches.", s: SRC_JOUEURS },
-                { t: "Chaîne de production", d: "Académie (Idées, Main-d'œuvre) → Galerie / Agriculture / Usine → Coffre de la sagesse (Manifestes et Collections). Tous les bâtiments touchent des académies, et tous les coffres touchent chaque type de bâtiment.", s: SRC_JOUEURS }
-            ]
-        }
+
     };
 
     const FAITS_PORTAIL = [
