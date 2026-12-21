@@ -1425,16 +1425,32 @@ function couleurTexteComplementaire(b){
  if(h<60){rr=c;gg=x}else if(h<120){rr=x;gg=c}else if(h<180){gg=c;bb=x}else if(h<240){gg=x;bb=c}else if(h<300){rr=x;bb=c}else{rr=c;bb=x}
  return '#'+[rr+o,gg+o,bb+o].map(v=>Math.round(Math.max(0,Math.min(1,v))*255).toString(16).padStart(2,'0')).join('');
 }
-function hasKnownHigherLevel(b){
- const id=String(b.entityId||'');
+const BIBLIOTHEQUE_NIVEAUX_MAX = new Map();
+function niveauxConnusBatiment(b){
+ const id=String(b&&b.entityId||'');
  const m=id.match(/^(.*_)(\d+)$/);
- if(!m)return false;
- const current=BIBLIOTHEQUE.get(id);
- if(!current)return false;
- const level=Number(current.niveau)||Number(m[2]);
- if(!level||Number(m[2])!==level)return false;
- const next=BIBLIOTHEQUE.get(m[1]+(level+1));
- return Boolean(next&&Number(next.niveau)===level+1);
+ if(!m)return null;
+ const prefix=m[1];
+ let maximum=BIBLIOTHEQUE_NIVEAUX_MAX.get(prefix);
+ if(maximum===undefined){
+  maximum=0;
+  for(const [cle,fiche] of BIBLIOTHEQUE){
+   if(!cle.startsWith(prefix))continue;
+   const suffix=cle.slice(prefix.length);
+   if(!/^\d+$/.test(suffix))continue;
+   const niveau=Number(fiche&&fiche.niveau)||Number(suffix);
+   if(niveau>maximum)maximum=niveau;
+  }
+  maximum=maximum||null;
+  BIBLIOTHEQUE_NIVEAUX_MAX.set(prefix,maximum);
+ }
+ const fiche=BIBLIOTHEQUE.get(id)||{};
+ const niveau=Number(b.level)||Number(fiche.niveau)||Number(m[2]);
+ return niveau>0?{niveau,maximum}:null;
+}
+function hasKnownHigherLevel(b){
+ const niveaux=niveauxConnusBatiment(b);
+ return Boolean(niveaux&&niveaux.maximum&&niveaux.niveau<niveaux.maximum);
 }
 function drawNameInBox(b,sx,sy,sw,sh){
  const full=String(b.name||b.entityId||'?'),pad=2;
@@ -1629,7 +1645,9 @@ canvas.addEventListener('pointermove',e=>{
  if(b){
   tooltip.querySelector('.tt-building-name').textContent=b.name;
   tooltip.querySelector('.tt-upgrade').style.display=hasKnownHigherLevel(b)?'inline':'none';
-  tooltip.querySelector('.tt-info').textContent='Niv. '+b.level+' | '+b.w+'×'+b.h+(b.stage!==null&&b.stage!==undefined?' | Étape '+b.stage:'')+(b.locked?' | 🔒':'');
+  const niveaux=niveauxConnusBatiment(b);
+  const niveauTexte=niveaux?(niveaux.maximum?'Niv. '+niveaux.niveau+' / '+niveaux.maximum+' max répertorié':'Niv. '+niveaux.niveau):'Niv. '+b.level;
+  tooltip.querySelector('.tt-info').textContent=niveauTexte+' | '+b.w+'×'+b.h+(b.stage!==null&&b.stage!==undefined?' | Étape '+b.stage:'')+(b.locked?' | 🔒':'');
    tooltip.querySelector('.tt-details').textContent=detailsSurvol(b);
   tooltip.style.display='block';tooltip.style.left=(e.clientX+14)+'px';tooltip.style.top=(e.clientY+14)+'px';
  }else tooltip.style.display='none';
