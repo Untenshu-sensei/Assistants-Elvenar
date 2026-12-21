@@ -66,9 +66,10 @@
     "CH26_FrogPrinceTower": {
       "nom_fr": "Tour du Prince Grenouille",
       "productions_natures": [
-        "Grenouilles"
+        "Grenouilles",
+        "Orcs"
       ],
-      "note": "Produit des grenouilles ; récompense également des orcs lors de la collecte de Nox."
+      "note": "Produit des grenouilles et récompense en orcs lors de la collecte de Nox."
     },
     "CH26_MachineCore": {
       "nom_fr": "Noyau de la machine",
