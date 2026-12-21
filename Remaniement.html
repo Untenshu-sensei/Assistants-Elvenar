@@ -359,7 +359,7 @@ async function idavisRestore(){try{const x=localStorage.getItem(IDAVIS_KEY);if(!
 function idavisResolve(id){id=String(id||'');if(!IDAVIS_BASE||!id)return null;if(Object.prototype.hasOwnProperty.call(IDAVIS_RESOLU,id))return IDAVIS_RESOLU[id];let k=IDAVIS_BASE[id]?id:null,base=idavisBaseId(id);if(!k&&IDAVIS_BASE[base])k=base;
  if(!k){const m=id.match(/^(.*?)(_\d+)+$/),pre=m?m[1]:id,want=Number((id.match(/(\d+)$/)||[])[1]||0),c=Object.keys(IDAVIS_BASE).filter(x=>x.startsWith(pre+'_')&&/^\d+$/.test(x.slice(pre.length+1)));c.sort((a,b)=>Math.abs(Number(a.match(/(\d+)$/)[1])-want)-Math.abs(Number(b.match(/(\d+)$/)[1])-want));if(c.length)k=c[0]}IDAVIS_RESOLU[id]=k;return k}
 function idavisProductions(id,level){const e=id&&IDAVIS_BASE&&IDAVIS_BASE[id];if(!e||!e.p)return null;const keys=Object.keys(e.p).map(Number).sort((a,b)=>a-b);if(!keys.length)return null;const n=Number(level)||1;let lv=keys.includes(n)?n:keys.filter(x=>x<=n).pop();if(lv===undefined)lv=keys[0];const names={c:'Culture',p:'Population',m:'Mana',s:'Approvisionnements',g:'Pièces',sd:'Graines',o:'Orcs',rM:'Marbre',rS:'Acier',rP:'Planches',rC:'Cristal',rSc:'Parchemins',rSi:'Soie',rE:'Élixir',rD:'Poussière magique',rG:'Gemmes',kp:'Points de connaissance',fragments:'Fragments de sort',catalyst:'Catalyseurs de combinaison',shards:'Éclats brisés',unurium:'Unurium',smarble:'Marbre éveillé',ssteel:'Acier éveillé',splanks:'Planches éveillées',scrystal:'Cristal éveillé',sscrolls:'Parchemins éveillés',ssilk:'Soie éveillée',acrystal:'Cristal ascendant',ascrolls:'Parchemins ascendants',asilk:'Soie ascendante',random:'Récompenses aléatoires',fragments:'Fragments de sort',catalyst:'Catalyseurs de combinaison',shards:'Éclats brisés',unurium:'Unurium',u1:'Unités de mêlée légère',u2:'Unités à distance légère',u3:'Mages',u4:'Unités de mêlée lourde',u5:'Unités à distance lourde',tg_hm:'Guerriers orcs',tg_hr:'Stratèges orcs',tg_lm:'Lanciers orcs',tg_lr:'Arbalétriers orcs',tg_ma:'Mages orcs',mc_hm:'Gardes valloriens',mc_hr:'Archers valloriens',mc_lm:'Lanciers valloriens',mc_lr:'Arbalétriers valloriens',mc_ma:'Mages valloriens',INS_KP_AW_1:'Instantané de points de connaissance',INS_KP_AW_3:'Instantané de points de connaissance',INS_KP_AW_7:'Instantané de points de connaissance',INS_KP_AW_10:'Instantané de points de connaissance',INS_KP_AW_15:'Instantané de points de connaissance',INS_KP_AW_20:'Instantané de points de connaissance',INS_KP_AW_30:'Instantané de points de connaissance',INS_REV_SQD_5:'Bonus de durée d’aide de voisinage',INS_REV_SQD_10:'Bonus de durée d’aide de voisinage',INS_RF_CN_5:'Pluie de pièces',INS_RF_CN_10:'Pluie de pièces',INS_RF_CN_15:'Pluie de pièces',INS_RF_CN_20:'Pluie de pièces',INS_RF_GRR_5:'Pluie de graines',INS_RF_GRR_10:'Pluie de graines',INS_RF_GRR_15:'Pluie de graines',INS_RF_SPL_5:'Bonus de production d’approvisionnements',INS_RF_SPL_10:'Bonus de production d’approvisionnements',INS_TR_AMT_10:'Bonus de tournoi',INS_TR_AMT_30:'Bonus de tournoi',INS_TR_AMT_45:'Bonus de tournoi',INS_TR_AMT_60:'Bonus de tournoi',spell_good_production_boost_1:'Sortilège de production de marchandises',spell_pet_food_1:'Nourriture pour familier',spell_settlement_production_boost_1:'Sortilège de production de colonie',royalrestoration:'Restauration royale',spire_diplomacy_joker:'Joker diplomatique',ins_rf_cn_10:'Pluie de pièces',ins_rf_cn_15:'Pluie de pièces',ins_rf_cn_20:'Pluie de pièces',ins_rf_grr_5:'Pluie de graines',ins_rf_grr_10:'Pluie de graines',ins_rf_grr_15:'Pluie de graines',ins_rf_spl_5:'Bonus de production d’approvisionnements',ins_rf_spl_10:'Bonus de production d’approvisionnements'},out=[];
- for(const part of e.p[lv].split('|')){const i=part.indexOf(':');if(i<1)continue;const c=part.slice(0,i);if(c==='c'||c==='p'||c==='undefined')continue;let label=names[c];if(!label&&c[0]==='b'){const q=c.slice(c[1]==='S'||c[1]==='A'||c[1]==='R'?2:1);label='Marchandises '+(c[1]==='S'?'éveillées ':c[1]==='A'?'ascendantes ':c[1]==='R'?'reliques ':'')+'T'+q[0]}if(!label&&c.startsWith('INS_'))label='Bonus de points de connaissance';if(!label&&c.startsWith('ins_'))label='Bonus de production';if(!label&&c.startsWith('spell_'))label='Sortilège';if(!label)label=c.replace(/_/g,' ');if(!out.includes(label))out.push(label)}return out.length?{lines:out,level:lv}:null}
+ for(const part of e.p[lv].split('|')){const i=part.indexOf(':');if(i<1)continue;const c=part.slice(0,i);if(c==='c'||c==='p'||c==='undefined'||c.startsWith('INS_')||c.startsWith('ins_')||c.startsWith('spell_'))continue;let label=names[c];if(!label&&c[0]==='b'){const q=c.slice(c[1]==='S'||c[1]==='A'||c[1]==='R'?2:1);label='Marchandises '+(c[1]==='S'?'éveillées ':c[1]==='A'?'ascendantes ':c[1]==='R'?'reliques ':'')+'T'+q[0]}if(!label&&c.startsWith('INS_'))label='Bonus de points de connaissance';if(!label&&c.startsWith('ins_'))label='Bonus de production';if(!label&&c.startsWith('spell_'))label='Sortilège';if(!label&&c[0]!=='b')continue;if(!label)label=c.replace(/_/g,' ');if(!out.includes(label))out.push(label)}return out.length?{lines:out,level:lv}:null}
 function idavisReconnaissance(){if(!IDAVIS_BASE)return 0;let n=0;for(const b of buildings){if(!b.unknown||b.family==='Donjon'||b.type==='guardian')continue;const k=idavisResolve(b.entityId),f=k&&IDAVIS_BASE[k];if(!f)continue;if(b.w===1&&b.h===1&&f.w&&f.h){b.w=f.w;b.h=f.h;b.nextW=f.w;b.nextH=f.h}if(!b.family&&f.f)b.family=f.f;const mem=readTypeMemory()[b.entityId]||{},name=(IDAVIS_FR&&(IDAVIS_FR[b.entityId]||IDAVIS_FR[k]))||f.n;if(!mem.name&&name)b.name=name;b.unknown=false;b.color=colorForBuilding(b);n++}
  for(const [id,t] of Object.entries(types)){if(!t.unknown)continue;const k=idavisResolve(id),f=k&&IDAVIS_BASE[k];if(!f)continue;if(t.w===1&&t.h===1&&f.w&&f.h){t.w=f.w;t.h=f.h;t.nextW=f.w;t.nextH=f.h}if(!t.family&&f.f)t.family=f.f;if(!t.name||t.name===id)t.name=(IDAVIS_FR&&(IDAVIS_FR[id]||IDAVIS_FR[k]))||f.n||t.name;t.unknown=false}return n}
 function idavisBouton(){const b=document.getElementById('btnIDavis');if(!b)return;b.textContent=IDAVIS_BASE?'📚 Base ✓':'📚 Base';b.title=IDAVIS_BASE?'Base iDavis chargée ('+Object.keys(IDAVIS_BASE).length+' bâtiments) ; cliquer pour actualiser.':'Télécharger noms français, dimensions, catégories et productions par niveau.'}
@@ -379,50 +379,68 @@ function dureeFr(sec){
 }
 function detailsSurvol(b){
  const id=String(b.entityId||''),f=BIBLIOTHEQUE.get(id)||{};
- const groupes={productions:[],apports:[],bonus:[]};
- const ajouter=(g,nom)=>{nom=String(nom||'').trim();if(nom&&!groupes[g].includes(nom))groupes[g].push(nom)};
+ const sorties=[];
+ const ajouter=nom=>{nom=String(nom||'').trim();if(nom&&!sorties.includes(nom))sorties.push(nom)};
  const noms={
-  money:'Pièces',monnaie:'Pièces',supplies:'Approvisionnements',mana:'Mana',providedCulture:'Culture',provided_population:'Population',population:'Population',
-  prosperity:'Prospérité',providedProsperity:'Prospérité',prestige:'Prestige',knowledge_points:'Points de connaissance',craft_spell_fragments:'Fragments de sort',
-  combiningcatalyst:'Catalyseurs de combinaison',broken_shards:'Éclats brisés',marble:'Marbre',steel:'Acier',planks:'Planches',crystal:'Cristal',scrolls:'Parchemins',
-  silk:'Soie',elixir:'Élixir',magic_dust:'Poussière magique',gems:'Gemmes',seeds:'Graines',orcs:'Orcs',unurium:'Unurium',
-  sentientmarble:'Marbre éveillé',sentientsteel:'Acier éveillé',sentientplanks:'Planches éveillées',sentientcrystal:'Cristal éveillé',sentientscrolls:'Parchemins éveillés',sentientsilk:'Soie éveillée',
+  money:'Pièces',monnaie:'Pièces',supplies:'Approvisionnements',mana:'Mana',seeds:'Graines',orcs:'Orcs',
+  marble:'Marbre',steel:'Acier',planks:'Planches',crystal:'Cristal',scrolls:'Parchemins',silk:'Soie',
+  elixir:'Élixir',magic_dust:'Poussière magique',gems:'Gemmes',knowledge_points:'Points de connaissance',
+  craft_spell_fragments:'Fragments de sort',combiningcatalyst:'Catalyseurs de combinaison',broken_shards:'Éclats brisés',
+  unurium:'Unurium',sentientmarble:'Marbre éveillé',sentientsteel:'Acier éveillé',sentientplanks:'Planches éveillées',
+  sentientcrystal:'Cristal éveillé',sentientscrolls:'Parchemins éveillés',sentientsilk:'Soie éveillée',
   ascendedcrystal:'Cristal ascendant',ascendedscrolls:'Parchemins ascendants',ascendedsilk:'Soie ascendante',
   unit_1:'Unités de mêlée légère',unit_2:'Unités à distance légère',unit_3:'Mages',unit_4:'Unités de mêlée lourde',unit_5:'Unités à distance lourde',
   tg_hm:'Guerriers orcs',tg_hr:'Stratèges orcs',tg_lm:'Lanciers orcs',tg_lr:'Arbalétriers orcs',tg_ma:'Mages orcs',
   mc_hm:'Gardes valloriens',mc_hr:'Archers valloriens',mc_lm:'Lanciers valloriens',mc_lr:'Arbalétriers valloriens',mc_ma:'Mages valloriens'
  };
- const nomRessource=k=>noms[k]||(/^boosted_/.test(k)?'Marchandises boostées':String(k).replace(/_/g,' '));
- const estApport=k=>/^(providedCulture|provided_population|population|prosperity|providedProsperity|prestige)$/.test(k);
- const ajouterObjet=obj=>{if(!obj||typeof obj!=='object')return;for(const [k,v] of Object.entries(obj)){if(!v||typeof v!=='object'||typeof v.value!=='number'||v.value<=0)continue;if(estApport(k))ajouter('apports',nomRessource(k));else if(k!=='production_time'&&k!=='value')ajouter('productions',nomRessource(k));}};
- for(const p of (f.productions||[])){if(p&&p.produits&&typeof p.produits==='object'){for(const [k,v] of Object.entries(p.produits))if(Number(v)>0){if(estApport(k))ajouter('apports',nomRessource(k));else ajouter('productions',nomRessource(k));}}else if(p&&Number(p.valeur)>0)ajouter('productions',nomRessource(p.produit||p.code||'Production'));}
- if(f.chapitres&&typeof f.chapitres==='object')for(const levels of Object.values(f.chapitres)){if(!levels||typeof levels!=='object')continue;const nested=Object.keys(levels).length>0&&Object.keys(levels).every(k=>/^\d+$/.test(k));for(const obj of (nested?Object.values(levels):[levels]))ajouterObjet(obj);}
- for(const x of (f.effets_pose||[]))if(x&&x.produit)ajouter('bonus',nomRessource(x.produit));
- const bonus=f.details_bonus||{};if(bonus.ensemble&&Array.isArray(bonus.ensemble.bonuses))for(const x of bonus.ensemble.bonuses)if(x&&x.type)ajouter('bonus','Bonus d’ensemble : '+(x.type==='self'?'bâtiment':nomRessource(x.type)));
- if(bonus.temporaire)ajouter('bonus','Bonus temporaire');if(bonus.recompenses_aleatoires)ajouter('bonus','Récompenses aléatoires');
- if(bonus.alimentation){const a=bonus.alimentation;ajouter('bonus','Bonus lié à l’alimentation : '+(a.iconId==='barrack_small_boosted'?'production des unités':a.iconId==='tournaments'?'tournois':a.iconId==='goods_all_small'?'marchandises':'effet spécial'));}
- let ficheNature=f,alias=null;
- const normNom=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
- if(!Array.isArray(f.productions_natures)&&!f.production_statut)alias=BIBLIOTHEQUE_NOMS.find(x=>(x.aliases||[]).some(a=>normNom(a)===normNom(b.name)));
- if(alias){
-  for(const x of (alias.productions_natures||[]))ajouter('productions',x);
-  for(const rule of (alias.productions_par_niveau||[]))if(Number(b.level)>=Number(rule.niveau_min||0))for(const x of (rule.productions||[]))ajouter('productions',x);
-  if(alias.production_statut==='aucune'&&!groupes.productions.length)ficheNature={...f,production_statut:'aucune'};
- }
- const aFiche=Array.isArray(f.productions_natures)||Array.isArray(f.apports_natures)||Array.isArray(f.avantages_natures);
+ const estGainPose=new Set(['c','p','providedCulture','provided_population','population','prosperity','providedProsperity','prestige','culture']);
+ const nomSortie=k=>{
+  if(estGainPose.has(k)||/^(INS_|ins_|spell_)/.test(k))return null;
+  if(noms[k])return noms[k];
+  if(/^b(?:S|A|R)?\d/.test(k)){
+   const prefix=k[1]==='S'?'éveillées ':k[1]==='A'?'ascendantes ':k[1]==='R'?'reliques ':'';
+   const tier=k.slice(prefix?2:/^b\d/.test(k)?1:2,3);
+   return 'Marchandises '+prefix+'T'+tier[0];
+  }
+  return null;
+ };
+ const ajouterObjet=obj=>{
+  if(!obj||typeof obj!=='object')return;
+  for(const [k,v] of Object.entries(obj)){
+   if(k==='production_time'||!v||typeof v!=='object'||typeof v.value!=='number'||v.value<=0)continue;
+   const nom=nomSortie(k);if(nom)ajouter(nom);
+  }
+ };
+ const aFiche=Array.isArray(f.productions_natures);
  if(aFiche){
-  groupes.productions.length=0;groupes.apports.length=0;groupes.bonus.length=0;
-  for(const x of (f.productions_natures||[]))ajouter('productions',x);
-  for(const x of (f.apports_natures||[]))ajouter('apports',x);
-  for(const x of (f.avantages_natures||[]))ajouter('bonus',x);
+  for(const x of f.productions_natures)ajouter(x);
+ }else{
+  for(const p of (f.productions||[])){
+   if(p&&p.produits&&typeof p.produits==='object'){
+    for(const [k,v] of Object.entries(p.produits)){if(Number(v)>0){const nom=nomSortie(k);if(nom)ajouter(nom);}}
+   }else if(p&&Number(p.valeur)>0)ajouter(p.produit||p.code||'');
+  }
+  if(f.chapitres&&typeof f.chapitres==='object'){
+   for(const levels of Object.values(f.chapitres)){
+    if(!levels||typeof levels!=='object')continue;
+    const nested=Object.keys(levels).length>0&&Object.keys(levels).every(k=>/^\d+$/.test(k));
+    for(const obj of (nested?Object.values(levels):[levels]))ajouterObjet(obj);
+   }
+  }
+  if(!sorties.length){
+   const normNom=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+   const alias=BIBLIOTHEQUE_NOMS.find(x=>(x.aliases||[]).some(a=>normNom(a)===normNom(b.name)));
+   if(alias){
+    for(const x of (alias.productions_natures||[]))ajouter(x);
+    for(const rule of (alias.productions_par_niveau||[]))if(Number(b.level)>=Number(rule.niveau_min||0))for(const x of (rule.productions||[]))ajouter(x);
+   }
+  }
+  if(!sorties.length){
+   const cle=idavisResolve(id),prod=idavisProductions(cle,b.level);
+   if(prod)for(const x of prod.lines)ajouter(x);
+  }
  }
- const lignes=[];
- if(groupes.productions.length)lignes.push('Productions : '+groupes.productions.join(', '));
- if(groupes.apports.length)lignes.push('Apports : '+groupes.apports.join(', '));
- if(groupes.bonus.length)lignes.push('Bonus : '+groupes.bonus.join(', '));
- if(!aFiche&&!alias){const cle=idavisResolve(id),prod=idavisProductions(cle,b.level);if(prod)for(const x of prod.lines)ajouter('productions',x);if(prod&&prod.lines.length)lignes.push('Productions : '+prod.lines.join(', '));}
- if(!lignes.length&&(f.production_statut==='aucune'||ficheNature.production_statut==='aucune'||alias?.production_statut==='aucune'))lignes.push('Aucune production directe.');
- return lignes.length?'\n'+lignes.join('\n'):'';
+ return sorties.length?'\nProductions : '+sorties.join(', '):'';
 }
 
 let undoStack=[];
