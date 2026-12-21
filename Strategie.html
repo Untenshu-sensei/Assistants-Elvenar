@@ -868,10 +868,10 @@ select option:checked {
             ]
         },
         14: {
-            race: "Construits", portail: "Noyau (D000)", motsPortail: /portail des construits|noyau|constructs? portal/i,
+            race: "Construits", portail: "Île centrale (D000-b « Core »)", motsPortail: /île centrale|core|portail des construits|noyau|constructs? portal/i,
             conseils: [
                 { t: "Les Construits (Constructs) viennent d'Unur", d: "Des êtres fabriqués par les Elvenar (leurs « Hauts Hommes »), arrivés sur une île flottante au-dessus de votre cité. Le campement est un ensemble de « ports » : Port de l'île centrale, Ports des îles de production.", s: SRC_ELVENARCHY },
-                { t: "Bâtiments du campement (tailles au niveau 4)", d: "Noyau « Core » (7×8), Moteur « Engine » (5×6, ×4 ou plus), Jardin « Garden » (7×4, ×4 ou plus), Assemblage « Assembly » (6×4, ×4), Zoo (4×5, ×4).", s: SRC_ELVENARCHY },
+                { t: "Bâtiments du campement", d: "Île centrale « Core » (D000-b) : 7×8 dès le niveau 1, taille inchangée aux niveaux suivants. Les autres bâtiments du campement ont leurs dimensions propres et évolutives.", s: SRC_ELVENARCHY },
                 { t: "Ressources et recherches", d: "Le campement produit les ressources Nutri (Nutria à Nutrid) ; les recherches demandent aussi beaucoup d'Elvarium et Humanium, et ~160 millions de pièces au total. Utilisez le simulateur pour la réserve.", s: SRC_ELVENARCHY }
             ]
         },
@@ -1676,8 +1676,7 @@ createCardWrapper(
     }
 
     /* ---------- Place nécessaire pour le bâtiment principal du chapitre suivant ---------- */
-    // Emprise au niveau 1 (nombre de cases), relevée dans le classeur comparatif.
-    // Le Noyau des Construits (chapitre 14) n'a pas de valeur niveau 1 vérifiée : il reste volontairement absent.
+    // Emprise au niveau 1 (nombre de cases). La clé correspond au chapitre en cours.
     const BATIMENTS_PRINCIPAUX_N1 = {
         5: { nom: "Portail des Nains", cases: 4 },
         6: { nom: "Portail des Fées", cases: 4 },
@@ -1687,6 +1686,7 @@ createCardWrapper(
         10: { nom: "Bosquet printanier", cases: 6 },
         11: { nom: "Portail des éléments", cases: 40 },
         12: { nom: "Temple des Dunes", cases: 24 },
+        13: { nom: "Île centrale (D000-b « Core »)", cases: 56 },
         14: { nom: "Salle du conseil", cases: 64 },
         15: { nom: "Sénat", cases: 64 },
         16: { nom: "Centre de négoce", cases: 64 },
