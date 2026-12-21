@@ -125,9 +125,9 @@ select option:checked {
 <label class="chk" title="Sélection multiple : un clic ajoute ou retire un bâtiment de la sélection (sur ordinateur : Ctrl ou Maj + clic)"><input type="checkbox" id="chkMulti"> ☑ Multi</label>
 <label class="chk" title="Petit triangle blanc dans le coin d'un bâtiment qui n'a pas besoin d'être relié à une rue : il peut être placé n'importe où."><input type="checkbox" id="chkFree" checked> ◥ Sans rue</label>
 <label id="searchBuildingBox" title="Rechercher par nom (ou une partie du nom). Saisir « temporaire » pour afficher tous les bâtiments dont la fiche indique Temporaire : Oui." style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">🔎 <input id="searchBuilding" type="search" placeholder="Rechercher un bâtiment…" style="width:175px;padding:5px;border-radius:4px;border:1px solid #888" title="Nom ou partie du nom ; saisir « temporaire » pour afficher les bâtiments temporaires"><span id="searchBuildingCount" style="font-size:12px;color:#b9e6c8;white-space:nowrap;min-width:76px" aria-live="polite"></span></label>
-<span id="phenixBanner" style="flex-basis:100%;background:#0f3460;border:1px solid #3498db;padding:6px 10px;color:#d9f5d9;font:12px Arial,sans-serif;text-align:center"></span>
+<span id="phenixBanner" style="flex:0 1 auto;max-width:480px;background:#0f3460;border:1px solid #3498db;border-radius:4px;padding:4px 8px;color:#d9f5d9;font:11px Arial,sans-serif;white-space:normal"></span>
 </div>
-<div id="list">
+<div id="list" style="display:none">
 <button id="btnCloseList" style="position:absolute;top:6px;right:8px;background:#333;color:#fff;border:none;border-radius:3px;padding:2px 6px;cursor:pointer;font-size:11px;">✕</button>
 <h3>Bâtiments & Rails</h3>
 <button id="btnAddFromList" style="width:100%;margin-bottom:8px;padding:6px;background:#27ae60;color:#fff;border:none;border-radius:4px;cursor:pointer;font-size:12px;font-weight:bold;">➕ Ajouter un nouveau bâtiment</button>
