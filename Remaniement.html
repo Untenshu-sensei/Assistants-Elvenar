@@ -380,8 +380,13 @@ function dureeFr(sec){
  return h?(h+' h'+(m?' '+m+' min':'')):(m+' min');
 }
 function detailsSurvol(b){
- const id=String(b.entityId||''),f=BIBLIOTHEQUE.get(id)||{};
- const niveau=Number(b.level)||Number((id.match(/_(\d+)$/)||[])[1])||1;
+ const id=String(b.entityId||'');
+ const normaliserNomFiche=x=>String(x||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+ const nomsFiche=[b.name].filter(Boolean).map(normaliserNomFiche);
+ const ficheExacte=BIBLIOTHEQUE.get(id)||{};
+ const ficheParNom=Object.keys(ficheExacte).length?null:[...BIBLIOTHEQUE.values()].find(x=>x&&nomsFiche.includes(normaliserNomFiche(x.nom_fr||x.name||x.nom)));
+ const f=Object.keys(ficheExacte).length?ficheExacte:(ficheParNom||{});
+ const niveau=Number(b.level)||Number((id.match(/_(\\d+)$/)||[])[1])||1;
  const actuelles=[],possibles=[],futures=new Map();
  const ajouter=(liste,nom)=>{nom=String(nom||'').trim();if(nom&&!liste.includes(nom))liste.push(nom)};
  const noms={
@@ -455,6 +460,8 @@ function detailsSurvol(b){
  }
  const lignes=[];
  if(actuelles.length)lignes.push('Productions : '+actuelles.join(', '));
+ if((f.apports_natures||[]).length)lignes.push('Apports : '+f.apports_natures.join(', '));
+ if((f.avantages_natures||[]).length)lignes.push('Avantages : '+f.avantages_natures.join(', '));
  if(possibles.length)lignes.push('Autres productions possibles selon le chapitre : '+possibles.join(', '));
  for(const [lv,productions] of [...futures.entries()].sort((a,b)=>a[0]-b[0])){
   const nouvelles=productions.filter(x=>!actuelles.includes(x));
