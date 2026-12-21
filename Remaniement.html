@@ -1563,7 +1563,7 @@ function niveauxConnusBatiment(b){
  const id=String(b&&b.entityId||'');
  const fiche=BIBLIOTHEQUE.get(id)||{};
  const m=id.match(/^(.*_)(\d+)$/);
- const niveau=Number(b&&b.level)||Number(b&&b.stage)||Number(fiche.niveau)||(m?Number(m[2]):0);
+ const niveau=Number(b&&b.level)||Number(fiche.niveau)||(m?Number(m[2]):0);
  if(!(niveau>0))return null;
  let maximum=m?(NIVEAUX_MAX_VERIFIES.get(m[1])??null):null;
  // Les bâtiments évolutifs ont un identifiant unique sans suffixe numérique.
