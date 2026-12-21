@@ -1457,21 +1457,25 @@ function couleurTexteComplementaire(b){
    Les autres familles restent « maximum non vérifié » tant que leur plafond
    n'a pas été confirmé par une source indépendante et actuelle.
    Ne jamais déduire le maximum du dernier niveau d'une bibliothèque incomplète. */
+/* Maxima contrôlés sur les références actuelles d'Elvenar Tools et InnoGames.
+   Les autres familles restent « maximum non vérifié » tant qu'une source
+   indépendante ne confirme pas leur plafond. */
 const NIVEAUX_MAX_VERIFIES = new Map([
  ['H_Elves_Townhall_',57],
  ['H_Humans_Townhall_',57],
  ['R_Elves_Residential_',57],
  ['R_Humans_Residential_',57],
- ['B_Elves_AW1_',35],
- ['B_Elves_AW2_',35],
- ['B_Humans_AW1_',35],
- ['B_Humans_AW2_',35],
- ['B_Dwarfs_AW1_',35],
- ['B_All_AW1_',35],
- ['B_All_AW2_',35],
- ['B_All_AW3_',35],
- ['B_All_AW4_',35],
- ['B_All_Spire_AW_',35],
+ ['R_Elves_Premium_Residential_',26],
+ ['R_Humans_Premium_Residential_',21],
+ ['M_Elves_Barracks_',48],
+ ['M_Humans_Barracks_',48],
+ ['M_Fairies_Barracks_',31],
+ ['M_Orcs_Barracks_',39],
+ ['D_Elves_MagicAcademy_',5],
+ ['D_Humans_MagicAcademy_',5],
+ ['Y_Elves_Trader_',9],
+ ['Y_Humans_Trader_',9],
+ ['B_Fairies_Portal_',4],
  ['B_Fairies_Production1_',4],
  ['B_Fairies_Production2_',4]
 ]);
@@ -1482,7 +1486,8 @@ function niveauxConnusBatiment(b){
  const prefix=m[1];
  const fiche=BIBLIOTHEQUE.get(id)||{};
  const niveau=Number(b.level)||Number(fiche.niveau)||Number(m[2]);
- const maximum=NIVEAUX_MAX_VERIFIES.get(prefix)??null;
+ const maximum=(fiche.type==='ancient_wonder' && !NIVEAUX_MAX_VERIFIES.has(prefix))
+  ?35:(NIVEAUX_MAX_VERIFIES.get(prefix)??null);
  return niveau>0?{niveau,maximum}:null;
 }
 function hasKnownHigherLevel(b){
