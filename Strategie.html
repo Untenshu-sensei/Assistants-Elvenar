@@ -822,14 +822,14 @@ select option:checked {
                 { t: "Deux ressources à stockage limité", d: "La sagesse des champignons et le butin plafonnent : quand la barre est pleine, utilisez-les, jetez l'excédent ou montez le niveau du bâtiment concerné.", s: SRC_OFFICIEL },
                 { t: "Les orcs viennent des armureries niveau 20 et plus", d: "Sans orcs, le point de ralliement ne produit rien. Les bonnes armureries sont à préparer tôt.", s: SRC_OFFICIEL },
                 { t: "Chaque activité du point de ralliement demande des entrées différentes", d: "Temps libre : pièces et provisions. Fête sauvage et parcours d'obstacles : champignons magiques. Raid : champignons et armement.", s: SRC_OFFICIEL },
-                { t: "Dimensions du Portail des orcs", d: "Niveau 1 : 3×4 ; niveau 2 : 3×5 ; niveau 3 : 4×5 ; niveau 4 : 4×6 cases.", s: SRC_JOUEURS },
+                { t: "Dimensions du Portail des orcs", d: "Niveau 1 : 3×4 ; niveau 4 : 4×6 cases. Une taille de 3×5 a également été relevée, mais son niveau n'est pas confirmé ; les niveaux intermédiaires restent à vérifier.", s: SRC_JOUEURS },
                 { t: "Vendre le portail garde vos marchandises", d: "Les marchandises stockées sont conservées, mais l'aide officielle recommande de le garder jusqu'à avoir terminé toutes les quêtes des orcs.", s: SRC_OFFICIEL }
             ]
         },
         9: {
             race: "Elfes sylvains", portail: "Clairière de la forêt", motsPortail: /clairi[eè]re de la for[eê]t|portail des elfes|woodelves? portal/i,
             conseils: [
-                { t: "Dimensions de la Clairière de la forêt", d: "Niveau 1 : 4×2 ; niveau 4 : 5×4 cases. La Clairière grandit à chaque amélioration ; les dimensions exactes des niveaux 2 et 3 restent à confirmer. À relier à l'Hôtel de Ville par une rue normale. Le sentier forestier relie la Clairière aux raffineries et aux fabrications forestières.", s: SRC_JOUEURS },
+                { t: "Le portail s'appelle la Clairière de la forêt", d: "À relier à l'Hôtel de Ville par une rue normale. Il évolue jusqu'au niveau 4. Ses dimensions exactes par niveau restent à relever. Le sentier forestier relie la Clairière aux raffineries et aux fabrications forestières.", s: SRC_JOUEURS },
                 { t: "Le mana arrive avec ce chapitre", d: "Il faut du Mana pour les recherches et certaines productions. La culture « Saule pleureur » (5×5) en produit régulièrement ; le guide conseille d'en placer 10. Attention : chaque nuit, votre stock de mana perd 10 % de sa valeur.", s: SRC_JOUEURS },
                 { t: "Fabrications forestières : 6 conseillées", d: "Elles évoluent jusqu'au niveau 4 (même dimensions) et produisent larmes de mana, esprits sylvains, carillons à vent et pousses de tréants.", s: SRC_JOUEURS },
                 { t: "Raffineries (non évolutives)", d: "Guide de confrérie : 6 raffineries de marbre (2×3), 6 raffineries d'acier (3×2) et 4 raffineries de planches (3×3).", s: SRC_JOUEURS },
@@ -839,7 +839,7 @@ select option:checked {
         10: {
             race: "Sorciers et Dragons", portail: "Campus des sorciers", motsPortail: /campus|portail des sorciers|sorcerers? portal/i,
             conseils: [
-                { t: "Dimensions du Campus universitaire", d: "Niveau 1 : 7×7 ; niveau 2 : 8×8 ; niveau 3 : 9×9 ; niveau 4 : 10×10 cases. Le Campus gagne une case en largeur et en hauteur à chaque amélioration.", s: SRC_JOUEURS },
+                { t: "Dimensions du Campus universitaire", d: "Le niveau 4 atteint 10×10 cases. Les dimensions des niveaux 1 à 3 restent à relever. Plus le Campus est grand, plus il accueille d'apprentis et rapporte de connaissances.", s: SRC_ELVENARCHY },
                 { t: "Trois facultés, trois diplômés", d: "Chaque apprentis étudie une discipline et devient Arcaniste, Alchimiste ou Nécromancien : Faculté de l'Arcane (4×6), d'Alchimie (4×4), de Nécromancie (5×5). Chaque diplômé peut ensuite faire une seconde étude dans une autre discipline.", s: SRC_ELVENARCHY },
                 { t: "Ordre de grandeur du campement", d: "D'après les dispositions types du site de données : ~2 facultés de Nécromancie, 2 d'Alchimie, 3 d'Arcane en version compacte (18×18 cases), et jusqu'à 4/4/6 en version production maximale.", s: SRC_ELVENARCHY },
                 { t: "Utilisez le simulateur de réserve ci-dessous", d: "Recopiez la capacité et la production lues dans le jeu.", s: SRC_ASSISTANT }
@@ -857,7 +857,7 @@ select option:checked {
         12: {
             race: "Élémentaires", portail: "Portail des éléments", motsPortail: /portail des [ée]l[ée]ments|portail des [ée]l[ée]mentaires|elementals? portal/i,
             conseils: [
-                { t: "Dimensions du Portail des éléments", d: "Niveau 1 : 8×5 ; niveau 2 : 8×6 ; niveau 3 : 8×7 ; niveau 4 : 8×8 cases. Le campement est relié par des canaux (Est-Ouest 2×6, Nord-Sud 6×2).", s: SRC_JOUEURS },
+                { t: "Dimensions du Portail des éléments", d: "Niveau 1 : 8×5 ; niveau 4 : 8×8 cases. Les dimensions des niveaux 2 et 3 restent à relever. Le campement est relié par des canaux (Est-Ouest 2×6, Nord-Sud 6×2).", s: SRC_JOUEURS },
                 { t: "Quatre Manifestations à relier par les canaux", d: "Manifestation de l'Air (6×4), du Feu (4×6), de la Terre (4×4), de l'Eau (3×6). Dispositions types : 3 à 4 Air, 3 Feu, 5 Terre, 4 Eau.", s: SRC_ELVENARCHY },
                 { t: "Marchandises sensibles et Péage", d: "Ce chapitre introduit les Marchandises sensibles (Platine, Pierres de lune, Gomme d'arbre elfique) produites avec les Graines divines des Halfelins. Les ressources du campement (Péage, Essence) sont à stockage limité : utilisez le simulateur.", s: SRC_ELVENARCHY }
             ]
