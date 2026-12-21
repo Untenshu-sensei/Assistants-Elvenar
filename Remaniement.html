@@ -1467,6 +1467,11 @@ function couleurTexteComplementaire(b){
 /* Plafonds recoupés sur les tableaux actuels d'Elvenar Tools.
    Les familles non listées restent « maximum non vérifié ».
    Les Merveilles antiques sont traitées à part : plafond 35. */
+/* Plafonds recoupés dans les références actuelles du jeu et les historiques
+   de chapitres 24-26. Les niveaux des bâtiments magiques sont leurs niveaux
+   propres (ils peuvent compter davantage dans certaines quêtes).
+   Les Merveilles antiques sont plafonnées à 35.
+   Les fermes et le portail féériques sont gérés séparément plus bas. */
 const NIVEAUX_MAX_VERIFIES = new Map([
  ['H_Elves_Townhall_',57],
  ['H_Humans_Townhall_',57],
@@ -1474,6 +1479,16 @@ const NIVEAUX_MAX_VERIFIES = new Map([
  ['R_Humans_Residential_',57],
  ['R_Elves_Premium_Residential_',26],
  ['R_Humans_Premium_Residential_',26],
+ ['P_Elves_Workshop_',57],
+ ['P_Humans_Workshop_',57],
+ ['P_Elves_Premium_Workshop_',26],
+ ['P_Humans_Premium_Workshop_',26],
+ ['Y_Elves_Trader_',10],
+ ['Y_Humans_Trader_',10],
+ ['Z_Elves_WorkerHut_',5],
+ ['Z_Humans_WorkerHut_',5],
+ ['D_Elves_MagicAcademy_',5],
+ ['D_Humans_MagicAcademy_',5],
  ['M_Elves_Barracks_',48],
  ['M_Humans_Barracks_',48],
  ['M_Fairies_Barracks_',31],
@@ -1481,10 +1496,43 @@ const NIVEAUX_MAX_VERIFIES = new Map([
  ['O_Elves_Armory_',48],
  ['O_Humans_Armory_',48],
  ['G_Elves_FactoryStone_',40],
+ ['G_Elves_FactoryMetal_',40],
+ ['G_Elves_FactoryWood_',40],
+ ['G_Elves_FactoryGlass_',40],
+ ['G_Elves_FactoryPaper_',40],
+ ['G_Elves_FactoryFabric_',40],
+ ['G_Elves_FactoryElixir_',40],
+ ['G_Elves_FactoryMagic_',40],
+ ['G_Elves_FactoryGems_',40],
+ ['G_Elves_FactoryMarble_',40],
+ ['G_Elves_FactorySteel_',40],
+ ['G_Elves_FactoryCrystal_',40],
+ ['G_Elves_FactorySilk_',40],
+ ['G_Elves_FactoryGem_',40],
  ['G_Humans_FactoryStone_',40],
- ['B_Fairies_Portal_',4],
- ['B_Fairies_Production1_',4],
- ['B_Fairies_Production2_',4]
+ ['G_Humans_FactoryMetal_',40],
+ ['G_Humans_FactoryWood_',40],
+ ['G_Humans_FactoryGlass_',40],
+ ['G_Humans_FactoryPaper_',40],
+ ['G_Humans_FactoryFabric_',40],
+ ['G_Humans_FactoryElixir_',40],
+ ['G_Humans_FactoryMagic_',40],
+ ['G_Humans_FactoryGems_',40],
+ ['G_Humans_FactoryMarble_',40],
+ ['G_Humans_FactorySteel_',40],
+ ['G_Humans_FactoryCrystal_',40],
+ ['G_Humans_FactorySilk_',40],
+ ['G_Humans_FactoryGem_',40],
+ ['B_Elves_AW1_',35],
+ ['B_Elves_AW2_',35],
+ ['B_Humans_AW1_',35],
+ ['B_Humans_AW2_',35],
+ ['B_Dwarfs_AW1_',35],
+ ['B_All_AW1_',35],
+ ['B_All_AW2_',35],
+ ['B_All_AW3_',35],
+ ['B_All_AW4_',35],
+ ['B_All_Spire_AW_',35]
 ]);
 function niveauxConnusBatiment(b){
  const id=String(b&&b.entityId||'');
