@@ -45,7 +45,7 @@ body{overflow:hidden;touch-action:none;font-family:sans-serif}
 #panel .section{margin-top:10px;padding-top:8px;border-top:1px solid #333}
 #panel .warn{color:#f39c12;font-size:11px;margin-top:4px;display:none}
 #tooltip{position:fixed;display:none;background:rgba(0,0,0,.9);color:#fff;padding:6px 10px;border-radius:4px;font-size:12px;pointer-events:none;z-index:200;max-width:250px}
-#tooltip .tt-name{font-weight:bold;font-size:13px}
+#tooltip .tt-name{font-weight:bold;font-size:13px;display:flex;align-items:center;gap:6px}#tooltip .tt-upgrade{display:none;color:#39e66b;font-size:16px;line-height:1;text-shadow:0 1px 2px #000}
 #tooltip .tt-info{color:#aaa;font-size:11px;margin-top:2px}#tooltip .tt-details{color:#eee;font-size:11px;margin-top:5px;white-space:pre-line;max-height:45vh;overflow:auto;line-height:1.35}
 #pasteModal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);z-index:100;display:none;justify-content:center;align-items:center}
 #pasteModal .box{background:#16213e;color:#fff;padding:20px;border-radius:8px;width:90%;max-width:650px;max-height:85vh;overflow-y:auto;line-height:1.5}
@@ -278,7 +278,7 @@ select option:checked {
  <button id="pvClose" style="padding:7px 12px;border:0;border-radius:4px;cursor:pointer;background:#555;color:#fff">✖ Fermer sans modifier</button>
 </div>
 <div id="reportModal"><div class="box"><h3 id="reportTitle">Compte rendu</h3><textarea id="reportText" readonly></textarea><div class="btns"><button id="btnReportCopy" style="background:#218c57">📋 Copier tout le texte</button><button id="btnReportClose" style="background:#555">Fermer</button></div></div></div>
-<div id="tooltip"><div class="tt-name"></div><div class="tt-info"></div><div class="tt-details"></div></div>
+<div id="tooltip"><div class="tt-name"><span class="tt-building-name"></span><span class="tt-upgrade" title="Amélioration possible" aria-label="Amélioration possible">↑</span></div><div class="tt-info"></div><div class="tt-details"></div></div>
 <div id="pasteModal"><div class="box">
 <h3>Coller les données</h3>
 <textarea id="pasteArea"></textarea>
@@ -1449,11 +1449,6 @@ function drawNameInBox(b,sx,sy,sw,sh){
  if(fondClair){ctx.fillStyle=fondBatiment;ctx.fillRect(boxX,boxY,boxW,boxH);}
  ctx.fillStyle=textColor;
  lines.forEach((ln,i)=>{const yy=sy+pad+lineH*(i+1)-1;ctx.fillText(ln,sx+pad,yy)});
- if(sw>=9&&sh>=10&&hasKnownHigherLevel(b)){
-  ctx.font='bold 10px sans-serif';ctx.textAlign='right';ctx.textBaseline='top';
-  ctx.lineWidth=2;ctx.strokeStyle='rgba(0,0,0,.8)';ctx.strokeText('↑',sx+sw-2,sy+1);
-  ctx.fillStyle='#39e66b';ctx.fillText('↑',sx+sw-2,sy+1);
- }
  if(b.level&&sw>=5&&sh>=5){
   ctx.font='7px sans-serif';ctx.textAlign='right';ctx.textBaseline='bottom';
   ctx.fillStyle=textColor;ctx.fillText('N'+b.level,sx+sw-2,sy+sh-2);
@@ -1621,7 +1616,8 @@ canvas.addEventListener('pointermove',e=>{
  }
  const b=buildingAt(g.x,g.y);
  if(b){
-  tooltip.querySelector('.tt-name').textContent=b.name;
+  tooltip.querySelector('.tt-building-name').textContent=b.name;
+  tooltip.querySelector('.tt-upgrade').style.display=hasKnownHigherLevel(b)?'inline':'none';
   tooltip.querySelector('.tt-info').textContent='Niv. '+b.level+' | '+b.w+'×'+b.h+(b.stage!==null&&b.stage!==undefined?' | Étape '+b.stage:'')+(b.locked?' | 🔒':'');
    tooltip.querySelector('.tt-details').textContent=detailsSurvol(b);
   tooltip.style.display='block';tooltip.style.left=(e.clientX+14)+'px';tooltip.style.top=(e.clientY+14)+'px';
