@@ -1426,12 +1426,19 @@ function couleurTexteComplementaire(b){
  return '#'+[rr+o,gg+o,bb+o].map(v=>Math.round(Math.max(0,Math.min(1,v))*255).toString(16).padStart(2,'0')).join('');
 }
 const BIBLIOTHEQUE_NIVEAUX_MAX = new Map();
+/* Progressions vérifiées auprès de sources indépendantes.
+   Les fermes féériques peuvent atteindre le niveau 4, même si
+   la bibliothèque locale ne contient actuellement que certains niveaux. */
+const NIVEAUX_MAX_VERIFIES = new Map([
+ ['B_Fairies_Production1_',4], // Ferme diurne
+ ['B_Fairies_Production2_',4]  // Ferme nocturne
+]);
 function niveauxConnusBatiment(b){
  const id=String(b&&b.entityId||'');
  const m=id.match(/^(.*_)(\d+)$/);
  if(!m)return null;
  const prefix=m[1];
- let maximum=BIBLIOTHEQUE_NIVEAUX_MAX.get(prefix);
+ let maximum=NIVEAUX_MAX_VERIFIES.get(prefix)||BIBLIOTHEQUE_NIVEAUX_MAX.get(prefix);
  if(maximum===undefined){
   maximum=0;
   for(const [cle,fiche] of BIBLIOTHEQUE){
