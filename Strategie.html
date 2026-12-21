@@ -1247,7 +1247,9 @@ const det = chapitreDetecte();
         return change;
     }
 
-    let saved = JSON.parse(localStorage.getItem("elvenar_evolutif_v33")) || {};
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem("elvenar_evolutif_v33")) || {}; }
+    catch (e) { console.warn("Sauvegarde Stratégie illisible : démarrage avec les réglages par défaut.", e); }
     let customMerveilles = saved.customMerveilles || [];
     let merveillesRef = [...DEFAULT_MERVEILLES, ...customMerveilles];
 
@@ -2233,8 +2235,6 @@ function checkGlobalCityData() {
         setInterval(() => { checkGlobalCityData(); if (synchroniserVille()) render(); }, 3000);
     });
 </script>
-<script data-goatcounter="https://assistants-elvenar.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js">
-  
+<script data-goatcounter="https://assistants-elvenar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
