@@ -311,10 +311,10 @@ const BIBLIOTHEQUE_PROMESSE = (async()=>{
    if(data&&data.fiches&&typeof data.fiches==='object')for(const [id,f] of Object.entries(data.fiches)){
     const old=BIBLIOTHEQUE.get(String(id))||{};
     BIBLIOTHEQUE.set(String(id),Object.assign({},old,{
-     productions_natures:Array.isArray(f.productions_natures)?f.productions_natures:(old.productions_natures||[]),
-     apports_natures:Array.isArray(f.apports_natures)?f.apports_natures:(old.apports_natures||[]),
-     avantages_natures:Array.isArray(f.avantages_natures)?f.avantages_natures:(old.avantages_natures||[]),
-     production_statut:f.production_statut||old.production_statut||null,
+     productions_natures:Array.isArray(f.productions_natures)&&f.productions_natures.length?f.productions_natures:(old.productions_natures||[]),
+     apports_natures:Array.isArray(f.apports_natures)&&f.apports_natures.length?f.apports_natures:(old.apports_natures||[]),
+     avantages_natures:Array.isArray(f.avantages_natures)&&f.avantages_natures.length?f.avantages_natures:(old.avantages_natures||[]),
+     production_statut:f.production_statut==='aucune'&&((old.productions_natures||[]).length||(old.productions_par_niveau||[]).length||(old.productions_par_chapitre||[]).length)?(old.production_statut||'documentee'):(f.production_statut||old.production_statut||null),
      productions_par_niveau:Array.isArray(f.productions_par_niveau)?f.productions_par_niveau:(old.productions_par_niveau||[]),
      productions_par_chapitre:Array.isArray(f.productions_par_chapitre)?f.productions_par_chapitre:(old.productions_par_chapitre||[]),
      origine_natures_avantages:data.source||old.origine_natures_avantages||null
@@ -382,7 +382,7 @@ function dureeFr(sec){
 function detailsSurvol(b){
  const id=String(b.entityId||''),f=BIBLIOTHEQUE.get(id)||{};
  const niveau=Number(b.level)||Number((id.match(/_(\d+)$/)||[])[1])||1;
- const actuelles=[],futures=new Map(),conditions=[];
+ const actuelles=[],possibles=[],futures=new Map();
  const ajouter=(liste,nom)=>{nom=String(nom||'').trim();if(nom&&!liste.includes(nom))liste.push(nom)};
  const noms={
   money:'Pièces',monnaie:'Pièces',supplies:'Approvisionnements',approvisionnements:'Approvisionnements',mana:'Mana',seeds:'Graines',orcs:'Orcs',
@@ -393,12 +393,15 @@ function detailsSurvol(b){
   sentientcrystal:'Cristal éveillé',sentientscrolls:'Parchemins éveillés',sentientsilk:'Soie éveillée',
   ascendedcrystal:'Cristal ascendant',ascendedscrolls:'Parchemins ascendants',ascendedsilk:'Soie ascendante',
   unit_1:'Unités de mêlée légère',unit_2:'Unités à distance légère',unit_3:'Mages',unit_4:'Unités de mêlée lourde',unit_5:'Unités à distance lourde',
+  u1:'Unités de mêlée légère',u2:'Unités à distance légère',u3:'Mages',u4:'Unités de mêlée lourde',u5:'Unités à distance lourde',
   tg_hm:'Guerriers orcs',tg_hr:'Stratèges orcs',tg_lm:'Lanciers orcs',tg_lr:'Arbalétriers orcs',tg_ma:'Mages orcs',
-  mc_hm:'Gardes valloriens',mc_hr:'Archers valloriens',mc_lm:'Lanciers valloriens',mc_lr:'Arbalétriers valloriens',mc_ma:'Mages valloriens'
+  mc_hm:'Gardes valloriens',mc_hr:'Archers valloriens',mc_lm:'Lanciers valloriens',mc_lr:'Arbalétriers valloriens',mc_ma:'Mages valloriens',
+  random:'Récompenses aléatoires',royalrestoration:'Restauration royale',spire_diplomacy_joker:'Joker diplomatique'
  };
  const nomSortie=k=>{
-  if(['c','p','providedCulture','provided_population','population','prosperity','providedProsperity','prestige','culture'].includes(k)||/^(INS_|ins_|spell_)/.test(k))return null;
+  if(['c','p','g','m','s','providedCulture','provided_population','population','prosperity','providedProsperity','prestige','culture'].includes(k)||/^(INS_|ins_|spell_)/.test(k))return null;
   if(noms[k])return noms[k];
+  if(/^boosted_/.test(k))return 'Marchandises';
   if(/^b(?:S|A|R)?\d/.test(k)){
    const prefix=k[1]==='S'?'éveillées ':k[1]==='A'?'ascendantes ':k[1]==='R'?'reliques ':'';
    const tier=k.slice(prefix?2:/^b\d/.test(k)?1:2,3);
@@ -416,15 +419,16 @@ function detailsSurvol(b){
  if(!explicitementSansProduction){
   for(const x of (f.productions_natures||[]))ajouter(actuelles,x);
   for(const p of (f.productions||[])){
-   if(p&&p.produits&&typeof p.produits==='object')for(const [k,v] of Object.entries(p.produits))if(Number(v)>0){const nom=nomSortie(k);if(nom)ajouter(actuelles,nom)}
-   else if(p&&Number(p.valeur)>0)ajouter(actuelles,p.produit||p.code||'');
+   if(p&&p.produits&&typeof p.produits==='object'){
+    for(const [k,v] of Object.entries(p.produits))if(Number(v)>0){const nom=nomSortie(k);if(nom)ajouter(actuelles,nom)}
+   }else if(p&&Number(p.valeur)>0)ajouter(actuelles,p.produit||p.code||'');
   }
-  if(f.chapitres&&typeof f.chapitres==='object')for(const levels of Object.values(f.chapitres)){
+  for(const levels of Object.values(f.chapitres||{})){
    if(!levels||typeof levels!=='object')continue;
    const nested=Object.keys(levels).length>0&&Object.keys(levels).every(k=>/^\d+$/.test(k));
    for(const obj of (nested?Object.values(levels):[levels]))if(obj&&typeof obj==='object')for(const [k,v] of Object.entries(obj)){
     if(k==='production_time'||!v||typeof v!=='object'||typeof v.value!=='number'||v.value<=0)continue;
-    const nom=nomSortie(k);if(nom)ajouter(actuelles,nom);
+    const nom=nomSortie(k);if(nom)ajouter(possibles,nom);
    }
   }
   for(const x of ((alias&&alias.productions_natures)||[]))ajouter(actuelles,x);
@@ -438,9 +442,9 @@ function detailsSurvol(b){
   }
   for(const rule of reglesChapitre){
    const seuil=Number(rule.chapitre_min)||0;
-   if(seuil>0)for(const x of (rule.productions||[]))ajouter(conditions,'À partir du chapitre '+seuil+' : '+x);
+   if(seuil>0)for(const x of (rule.productions||[]))ajouter(possibles,'À partir du chapitre '+seuil+' : '+x);
   }
-  if(!actuelles.length&&f.production_statut!=='aucune'&&(!alias||alias.production_statut!=='aucune')){
+  if(!actuelles.length&&!alias&&!(f.productions_natures||[]).length&&f.production_statut!=='aucune'){
    const cle=idavisResolve(id),e=cle&&IDAVIS_BASE&&IDAVIS_BASE[cle],prod=idavisProductions(cle,niveau);
    if(prod)for(const x of prod.lines)ajouter(actuelles,x);
    if(e&&e.p)for(const lv of Object.keys(e.p).map(Number).filter(x=>x>niveau).sort((a,b)=>a-b)){
@@ -450,12 +454,12 @@ function detailsSurvol(b){
   }
  }
  const lignes=[];
- if(actuelles.length)lignes.push('Productions actuelles : '+actuelles.join(', '));
+ if(actuelles.length)lignes.push('Productions : '+actuelles.join(', '));
+ if(possibles.length)lignes.push('Autres productions possibles selon le chapitre : '+possibles.join(', '));
  for(const [lv,productions] of [...futures.entries()].sort((a,b)=>a[0]-b[0])){
   const nouvelles=productions.filter(x=>!actuelles.includes(x));
   if(nouvelles.length)lignes.push('En améliorant au niveau '+lv+' : '+nouvelles.join(', '));
  }
- for(const x of conditions)lignes.push(x);
  return lignes.length?'\n'+lignes.join('\n'):'';
 }
 
