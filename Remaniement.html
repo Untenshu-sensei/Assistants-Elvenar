@@ -1599,7 +1599,7 @@ const NIVEAUX_MAX_PAR_NOM = new Map([
  ['Usine de dessalement',2]
 ].map(([nom,niveau])=>[normaliserNomNiveau(nom),niveau]));
 function normaliserNomNiveau(nom){
- return String(nom||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+ return String(nom||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 }
 function maximumEvolutionDepuisFiche(fiche){
  if(!fiche)return null;
