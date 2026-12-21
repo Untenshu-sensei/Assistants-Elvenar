@@ -1444,17 +1444,15 @@ function couleurTexteComplementaire(b){
    Les familles absentes restent « maximum non vérifié » : aucun maximum n'est
    extrapolé à partir du dernier niveau d'une bibliothèque historique.
    Les Merveilles antiques sont plafonnées à 35 ; les fermes féériques à 4. */
+/* Maxima retenus uniquement lorsqu'une source récente ou officielle confirme
+   le plafond : Hôtel de ville et Résidence (57), Merveilles antiques (35),
+   fermes féériques (4). Les autres familles restent « maximum non vérifié ».
+   Ne jamais déduire un maximum du dernier niveau présent dans une ancienne base. */
 const NIVEAUX_MAX_VERIFIES = new Map([
  ['H_Elves_Townhall_',57],
  ['H_Humans_Townhall_',57],
  ['R_Elves_Residential_',57],
  ['R_Humans_Residential_',57],
- ['R_Elves_Premium_Residential_',26],
- ['R_Humans_Premium_Residential_',26],
- ['M_Elves_Barracks_',48],
- ['M_Humans_Barracks_',48],
- ['O_Elves_Armory_',48],
- ['O_Humans_Armory_',48],
  ['B_Elves_AW1_',35],
  ['B_Elves_AW2_',35],
  ['B_Humans_AW1_',35],
