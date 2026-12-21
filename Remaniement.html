@@ -381,12 +381,12 @@ function dureeFr(sec){
 }
 function detailsSurvol(b){
  const id=String(b.entityId||'');
- const normaliserNomFiche=x=>String(x||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+ const normaliserNomFiche=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
  const nomsFiche=[b.name].filter(Boolean).map(normaliserNomFiche);
  const ficheExacte=BIBLIOTHEQUE.get(id)||{};
  const ficheParNom=Object.keys(ficheExacte).length?null:[...BIBLIOTHEQUE.values()].find(x=>x&&nomsFiche.includes(normaliserNomFiche(x.nom_fr||x.name||x.nom)));
  const f=Object.keys(ficheExacte).length?ficheExacte:(ficheParNom||{});
- const niveau=Number(b.level)||Number((id.match(/_(\\d+)$/)||[])[1])||1;
+ const niveau=Number(b.level)||Number((id.match(/_(\d+)$/)||[])[1])||1;
  const actuelles=[],possibles=[],futures=new Map();
  const ajouter=(liste,nom)=>{nom=String(nom||'').trim();if(nom&&!liste.includes(nom))liste.push(nom)};
  const noms={
@@ -3366,7 +3366,7 @@ function afficherAlertesPhenix(banner){
     const partage=JSON.parse(localStorage.getItem("elvenar_assistants_partage_v1")||"{}");
     const objets=(partage.stock&&partage.stock.objets)||[];
     const batiments=(partage.ville&&partage.ville.batiments)||[];
-    const normaliser=s=>String(s||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+    const normaliser=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
     const alertes=[];
     objets.forEach(o=>{
       if(!/artefact/i.test(String(o.nom||""))||(Number(o.stock)||0)<=0||!String(o.batimentConcerne||"").trim())return;
