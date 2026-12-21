@@ -1472,6 +1472,13 @@ function couleurTexteComplementaire(b){
    propres (ils peuvent compter davantage dans certaines quêtes).
    Les Merveilles antiques sont plafonnées à 35.
    Les fermes et le portail féériques sont gérés séparément plus bas. */
+/* Plafonds recoupés dans les références actuelles du jeu :
+   - Elvenar Tools : bâtiment principal, résidences, manufactures, armée, merveilles.
+   - Quêtes du chapitre 26 (forum Elvenar, nov. 2026) : ateliers 57, caserne 48,
+     terrain d'entraînement 39, camp mercenaire 31.
+   - Support InnoGames : marchand niveau 9 ; sources spécialisées : académie 5,
+     cabane des bâtisseurs 5, bâtiments magiques niveau propre 26.
+   Toute famille non listée reste « maximum non vérifié ». */
 const NIVEAUX_MAX_VERIFIES = new Map([
  ['H_Elves_Townhall_',57],
  ['H_Humans_Townhall_',57],
@@ -1483,8 +1490,8 @@ const NIVEAUX_MAX_VERIFIES = new Map([
  ['P_Humans_Workshop_',57],
  ['P_Elves_Premium_Workshop_',26],
  ['P_Humans_Premium_Workshop_',26],
- ['Y_Elves_Trader_',10],
- ['Y_Humans_Trader_',10],
+ ['Y_Elves_Trader_',9],
+ ['Y_Humans_Trader_',9],
  ['Z_Elves_WorkerHut_',5],
  ['Z_Humans_WorkerHut_',5],
  ['D_Elves_MagicAcademy_',5],
@@ -1494,7 +1501,7 @@ const NIVEAUX_MAX_VERIFIES = new Map([
  ['M_Fairies_Barracks_',31],
  ['M_Orcs_Barracks_',39],
  ['O_Elves_Armory_',48],
- ['O_Humans_Armory_',48],
+ ['O_Humans_Armory_',43],
  ['G_Elves_FactoryStone_',40],
  ['G_Elves_FactoryMetal_',40],
  ['G_Elves_FactoryWood_',40],
@@ -1532,7 +1539,10 @@ const NIVEAUX_MAX_VERIFIES = new Map([
  ['B_All_AW2_',35],
  ['B_All_AW3_',35],
  ['B_All_AW4_',35],
- ['B_All_Spire_AW_',35]
+ ['B_All_Spire_AW_',35],
+ ['B_Fairies_Portal_',4],
+ ['B_Fairies_Production1_',4],
+ ['B_Fairies_Production2_',4]
 ]);
 function niveauxConnusBatiment(b){
  const id=String(b&&b.entityId||'');
@@ -1541,8 +1551,7 @@ function niveauxConnusBatiment(b){
  const prefix=m[1];
  const fiche=BIBLIOTHEQUE.get(id)||{};
  const niveau=Number(b.level)||Number(fiche.niveau)||Number(m[2]);
- const maximum=(fiche.type==='ancient_wonder' && !NIVEAUX_MAX_VERIFIES.has(prefix))
-  ?35:(NIVEAUX_MAX_VERIFIES.get(prefix)??null);
+ const maximum=NIVEAUX_MAX_VERIFIES.get(prefix)??null;
  return niveau>0?{niveau,maximum}:null;
 }
 function hasKnownHigherLevel(b){
