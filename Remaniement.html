@@ -1656,11 +1656,12 @@ function niveauxConnusBatiment(b){
   if(maximumVerifie!==null)maximum=Math.max(maximum||0,maximumVerifie);
   if(!maximum)maximum=null;
  }
- // Certains bâtiments de campement n'ont pas encore de famille technique dans la bibliothèque.
- // Leur nom français est rapproché du relevé de niveaux des classeurs.
- if(maximum===null){
-  const noms=[b&&b.name,fiche.nom_fr,fiche.name,fiche.nom].filter(Boolean);
-  for(const nom of noms){maximum=NIVEAUX_MAX_PAR_NOM.get(normaliserNomNiveau(nom))??null;if(maximum!==null)break;}
+ // Le relevé par nom français complète aussi les familles techniques dont les variantes chargées sont incomplètes.
+ // Il doit être fusionné même lorsqu'un maximum technique existe déjà (cas des fermes diurne et nocturne).
+ const noms=[b&&b.name,fiche.nom_fr,fiche.name,fiche.nom].filter(Boolean);
+ for(const nom of noms){
+  const maximumParNom=NIVEAUX_MAX_PAR_NOM.get(normaliserNomNiveau(nom))??null;
+  if(maximumParNom!==null)maximum=Math.max(maximum||0,maximumParNom);
  }
  // Les bâtiments spéciaux peuvent avoir des stades sans porter le marqueur _Evo_.
  // On exploite les stades réellement présents dans iDavis / details_bonus, quel que soit leur nom.
