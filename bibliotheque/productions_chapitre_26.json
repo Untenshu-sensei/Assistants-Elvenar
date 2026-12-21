@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "titre": "Natures des productions — Chapitre XXVI",
+  "source": "Elvenar Fan Forum, Kapitel 26 – Die Emanzipationsmaschine (consulté le 21 décembre 2026)",
+  "regle": "Noms des ressources et outils uniquement ; aucune quantité ni durée.",
+  "fiches": {
+    "CH26_WaterGenerator": {
+      "productions_natures": [
+        "Énergie d’eau"
+      ]
+    },
+    "CH26_FireGenerator": {
+      "productions_natures": [
+        "Énergie de feu"
+      ]
+    },
+    "CH26_EarthGenerator": {
+      "productions_natures": [
+        "Énergie de terre"
+      ]
+    },
+    "CH26_WindGenerator": {
+      "productions_natures": [
+        "Énergie de vent"
+      ]
+    },
+    "CH26_WaterRoom": {
+      "productions_natures": [
+        "Ampoules",
+        "Louche ardente",
+        "Bêche à racines",
+        "Manomètre magique"
+      ]
+    },
+    "CH26_FireRoom": {
+      "productions_natures": [
+        "Ampoules",
+        "Pince à lampe",
+        "Soufflet flamboyant",
+        "Louche ardente"
+      ]
+    },
+    "CH26_EarthRoom": {
+      "productions_natures": [
+        "Ampoules",
+        "Pendule d’écorce",
+        "Bêche à racines",
+        "Pince à torche"
+      ]
+    },
+    "CH26_WindRoom": {
+      "productions_natures": [
+        "Ampoules",
+        "Manomètre magique",
+        "Soufflet flamboyant",
+        "Pendule d’écorce"
+      ]
+    }
+  }
+}
