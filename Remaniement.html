@@ -276,7 +276,7 @@ const listBox=document.getElementById('list');
 const tooltip=document.getElementById('tooltip');
 // Bibliothèque de référence : chargée une fois, puis conservée localement pour les utilisations suivantes.
 let BIBLIOTHEQUE = new Map();
-const BIBLIOTHEQUE_URLS = ['bibliotheque_batiments.json','bibliotheque/donnees_niveaux_idavis_1.json','bibliotheque/donnees_niveaux_idavis_2.json','bibliotheque/donnees_niveaux_idavis_3.json','bibliotheque/donnees_niveaux_idavis_4.json','bibliotheque/catalogue_batiments_classiques.json','bibliotheque/natures_avantages_classiques.json'];
+const BIBLIOTHEQUE_URLS = ['bibliotheque_batiments.json','bibliotheque/donnees_niveaux_idavis_1.json','bibliotheque/donnees_niveaux_idavis_2.json','bibliotheque/donnees_niveaux_idavis_3.json','bibliotheque/donnees_niveaux_idavis_4.json','bibliotheque/catalogue_batiments_classiques.json','bibliotheque/natures_avantages_classiques.json','bibliotheque/dimensions_complementaires_remaniement.json'];
 const BIBLIOTHEQUE_PROMESSE = (async()=>{
  for(const url of BIBLIOTHEQUE_URLS){
   try{
