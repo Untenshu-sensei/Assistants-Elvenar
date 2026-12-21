@@ -126,7 +126,6 @@ select option:checked {
 </div></details>
 <details class="tool-menu"><summary>🏙️ Cité</summary><div class="tool-menu-options">
  <button id="btnAddExtension" style="background:#16a085;">🧱 + Extension (5×5)</button><button id="btnStoreAll" style="background:#e67e22;">📦 Tout ranger en réserve</button><button id="btnOriginal">🏠 Origine</button>
- <label id="lblReserve" title="L'assistant garde un carré libre pour poser plus tard le portail de la prochaine race et ses premières mines" style="font-size:12px;color:#ddd;white-space:nowrap"><input type="checkbox" id="optReserve"> Garder une place pour le prochain portail <input type="number" id="optReserveSize" value="8" min="4" max="16" style="width:42px"> × <span id="optReserveSize2">8</span></label>
 </div></details>
 <details class="tool-menu"><summary>🧩 Outils</summary><div class="tool-menu-options">
  <button id="btnOptimize" title="Analyse votre cité actuelle et prépare des aperçus de remaniement : retirer les rues inutiles, déplacer certains bâtiments ou combler des espaces. Rien ne change tant que vous n’avez pas choisi une proposition puis cliqué sur « Appliquer ».">🧩 Proposer des remaniements</button><button id="btnUndo" disabled>↩ Annuler</button><button id="btnCheck">✔ Vérifier</button>
@@ -254,7 +253,6 @@ select option:checked {
       <li style="margin-bottom:4px;"><strong>🧩 Proposer des remaniements :</strong> l'assistant cherche d'abord les <strong>rues inutiles</strong> de votre cité actuelle et vous propose, en option, de les retirer sans déplacer aucun bâtiment. Il peut aussi proposer quelques déplacements ciblés ou le comblement de trous, avec pour chaque plan un aperçu et une mesure de la place libre (bloc ou dispersée). Un plan n'est affiché que s'il fait mieux que votre disposition actuelle : jamais de bâtiment sans place, jamais plus de rues. Sinon, l'assistant vous le dit : « Aucun remaniement utile trouvé ».</li>
       <li style="margin-bottom:4px;"><strong>🧱 + Extension (5×5) :</strong> un cadre vert suit la souris, cliquez pour poser l'extension à côté de votre zone débloquée (rouge = emplacement refusé, Échap = annuler).</li>
       <li style="margin-bottom:4px;"><strong>🏷 Catégories du portail :</strong> « Portail / Principal » (relié à une rue commune), « Portail / Marchandises » (mines, fonderies : reliés par les rails « Chemin d'ensemble »), « Culture (/Résidentiel) » (avec rue) et « Culture (/Résidentiel) Autonome » (sans rue). Les propositions par déplacements ne touchent pas à l'ensemble ; seul un plan de reconstruction complète, rare, peut le redessiner.</li>
-      <li style="margin-bottom:4px;"><strong>🔵 Garder une place pour le prochain portail :</strong> case à cocher à côté du bouton « Proposer des remaniements ». Le plan garde un carré libre (cadre bleu sur la carte).</li>
       <li style="margin-bottom:4px;"><strong>🗂 Utiliser plusieurs assistants en même temps :</strong> chaque assistant est une page à part. Pour en garder plusieurs ouverts à la fois, ouvrez chacun dans un nouvel onglet : clic droit sur le lien puis <strong>« Ouvrir dans un nouvel onglet »</strong> (sur smartphone ou tablette : appui long sur le lien, puis « Ouvrir dans un nouvel onglet »).</li>
       <li style="margin-bottom:4px;"><strong>💾 Enregistrement :</strong> la pastille en bas à gauche confirme chaque sauvegarde (rouge = échec). Avant de changer de fichier, cliquez sur « Exporter » ; dans la nouvelle version, cliquez sur « Fichier » et choisissez votre sauvegarde cite_sauvegarde.json.</li>
     </ul>
@@ -1084,13 +1082,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&extPlacing)stopExtP
  const _drawBase=draw;
  draw=function(){
    _drawBase();
-  if(window.__reserveZone){
-   const R=window.__reserveZone;ctx.save();
-   ctx.fillStyle='rgba(52,152,219,0.18)';ctx.fillRect(offsetX+R.x*scale,offsetY+R.y*scale,R.w*scale,R.h*scale);
-   ctx.setLineDash([8,5]);ctx.strokeStyle='#3498db';ctx.lineWidth=2;ctx.strokeRect(offsetX+R.x*scale,offsetY+R.y*scale,R.w*scale,R.h*scale);
-   ctx.setLineDash([]);ctx.fillStyle='#9fd3f7';ctx.font='bold 12px sans-serif';ctx.fillText('Place réservée : prochain portail',offsetX+R.x*scale+6,offsetY+R.y*scale+16);
-   ctx.restore();
-  }
   /* croix rouge sur les bâtiments temporaires arrivés à échéance, cadre orange pour ceux qui le seront dans moins de 24 h */
   for(const b of buildings){
    const ti=tempInfo(b);if(!ti||(!ti.expired&&!ti.soon))continue;
@@ -1809,24 +1800,6 @@ function planCityVariant(P,opt){
  // ensemble du portail : posé juste après la rue-colonne, avec sa rue de liaison tracée tout de suite
  if(P.cluster&&!placeCluster())return null;
 
- // place gardée libre pour le prochain portail (état 6 : personne ne peut s'y poser)
- let reserveRect=null,reserveOk=true;
- if(P.reserve){
-  const rd=dimT(P.reserve.w,P.reserve.h),rw=rd[0],rh=rd[1];
-  const hc={u:hu+hw/2,v:hv+hh/2},pc=portalRect?{u:portalRect.u+portalRect.w/2,v:portalRect.v+portalRect.h/2}:null;
-  let bestR=null;
-  for(let v=0;v+rh<=H;v++)for(let u=0;u+rw<=W;u++){
-   if(!fits(u,v,rw,rh))continue;
-   const cu=u+rw/2,cv=v+rh/2;
-   let sc=Math.abs(cu-hc.u)+Math.abs(cv-hc.v);
-   if(pc)sc+=Math.abs(cu-pc.u)+Math.abs(cv-pc.v);
-   sc+=rnd()*2;
-   if(!bestR||sc>bestR.sc)bestR={u:u,v:v,sc:sc};
-  }
-  if(bestR){fill(bestR.u,bestR.v,rw,rh,6);reserveRect={u:bestR.u,v:bestR.v,w:rw,h:rh}}
-  else reserveOk=false;
- }
-
  function connectPath(src){
   const prev=new Int32Array(W*H).fill(-1);const q=[];
   for(const s of src){if(G[s]===1&&prev[s]===-1){prev[s]=-2;q.push(s)}}
@@ -2042,9 +2015,7 @@ function planCityVariant(P,opt){
  grow(hu,hv,hw,hh);
  for(const p of placedRoaded.concat(placedRoadless,placedSat))grow(p.u,p.v,p.w,p.h);
  if(portalRect)grow(portalRect.u,portalRect.v,portalRect.w,portalRect.h);
- let reserve=null;
- if(reserveRect){const b=rectBack(reserveRect.u,reserveRect.v,reserveRect.w,reserveRect.h);reserve={x:b.x,y:b.y,w:P.reserve.w,h:P.reserve.h}}
- return {positions:positions,reserve:reserve,reserveOk:reserveOk,roadCells:roadCells,railCells:railCells,unplaced:unplaced.map(o=>o.it.id),unservedFixed:unservedFixed,emprise:(maxU-minU+1)*(maxV-minV+1)};
+  return {positions:positions,roadCells:roadCells,railCells:railCells,unplaced:unplaced.map(o=>o.it.id),unservedFixed:unservedFixed,emprise:(maxU-minU+1)*(maxV-minV+1)};
 }
 
 function verifyPlan(P,r){
@@ -2563,7 +2534,6 @@ async function buildGlobalOptimization(onProgress){
   th:{id:th.id,w:th.w,h:th.h,x:th.x,y:th.y,fixed:thFixed},
   roaded:others.filter(b=>(b.needsRoad||familyOf(b)===FAM_CULT_RES)&&familyOf(b)!==FAM_AUTO).map(b=>({id:b.id,w:b.w,h:b.h,fam:familyOf(b)||b.type||'Autre'})),
   fixedRoaded:nonRoad.filter(b=>isFix(b)&&(b.needsRoad||familyOf(b)===FAM_CULT_RES)&&!isSat(b)&&familyOf(b)!==FAM_AUTO&&b.id!==th.id&&b.type!=='guardian'&&familyOf(b)!=='Donjon'&&optimizerFootprintCells(b).some(k=>unlockedCells.has(k))).map(b=>({x:b.x,y:b.y,w:b.w,h:b.h,name:b.name})),
-  reserve:(function(){const c=document.getElementById('optReserve');if(!c||!c.checked)return null;const n=Math.max(4,Math.min(16,parseInt(document.getElementById('optReserveSize').value)||8));return {w:n,h:n}})(),
   cluster:ensemble?{portal:{id:portalCand.id,w:portalCand.w,h:portalCand.h},sats:satCand.map(b=>({id:b.id,w:b.w,h:b.h}))}:null,
   roadless:others.filter(b=>(!b.needsRoad&&familyOf(b)!==FAM_CULT_RES)||familyOf(b)===FAM_AUTO).map(b=>({id:b.id,w:b.w,h:b.h,fam:familyOf(b)||b.type||'Autre'}))
  };
@@ -2608,12 +2578,11 @@ async function buildGlobalOptimization(onProgress){
     if(b.x!==p.x||b.y!==p.y)moved++;
    }
    const freeAfter=unlockedCells.size-blockedInside-placedArea-r.roadCells.length-(r.railCells||[]).length;
-   r.reserveAsked=!!P.reserve;
    r.moved=moved+r.unplaced.length;
    r.freeAfter=freeAfter;r.freeBefore=freeBefore;
    r.roadTilesNeeded=r.roadCells.length;r.roadTilesAvailable=stockTiles;
    r.railTilesNeeded=(r.railCells||[]).length;r.railTilesAvailable=ensemble?railMovable.reduce((n,x)=>n+x.w*x.h,0):0;r.ensemble=ensemble;
-   r.score=(r.unplaced.length+(r.unservedFixed||0))*1e6+((P.reserve&&!r.reserveOk)?1e5:0)+r.roadCells.length*100+(r.railCells||[]).length*30+r.emprise;
+   r.score=(r.unplaced.length+(r.unservedFixed||0))*1e6+r.roadCells.length*100+(r.railCells||[]).length*30+r.emprise;
    results.push(r);
   }
  }
@@ -2649,7 +2618,7 @@ async function buildGlobalOptimization(onProgress){
  if(removedN>0){
   const keepIds=new Set(keptMov.map(k=>roadMap.get(k)));
   scenarios.push({kind:'nettoyage',positions:new Map(),roadCells:keptMov.slice(),railCells:[],unplaced:[],keepRails:true,moved:0,
-   roadTilesNeeded:K,roadTilesAvailable:stockTiles,railTilesNeeded:0,railTilesAvailable:0,ensemble:false,reserve:null,reserveAsked:false,unservedFixed:0,
+   roadTilesNeeded:K,roadTilesAvailable:stockTiles,railTilesNeeded:0,railTilesAvailable:0,ensemble:false,unservedFixed:0,
    freeBefore:freeBefore,freeAfter:freeBefore+removedN,emprise:0,score:-1,removed:removedN,
    keepIds:keepIds});
  }
@@ -2668,7 +2637,7 @@ async function buildGlobalOptimization(onProgress){
   variants.sort((x,y)=>x.roadCells.length-y.roadCells.length||x.moved-y.moved);
   for(let i=variants.length-1;i>=0;i--){const loc=variants[i];
    scenarios.unshift({kind:'remaniement',local:true,positions:loc.positions,roadCells:loc.roadCells,railCells:[],unplaced:[],keepRails:true,moved:loc.moved,
-    roadTilesNeeded:loc.roadCells.length,roadTilesAvailable:stockTiles,railTilesNeeded:0,railTilesAvailable:0,ensemble:false,reserve:null,reserveAsked:false,unservedFixed:0,
+    roadTilesNeeded:loc.roadCells.length,roadTilesAvailable:stockTiles,railTilesNeeded:0,railTilesAvailable:0,ensemble:false,unservedFixed:0,
     freeBefore:freeBefore,freeAfter:freeBefore+(roadsInZone-loc.roadCells.length),emprise:0,score:-2,baseRues:K});
   }
  }
@@ -2682,7 +2651,7 @@ async function buildGlobalOptimization(onProgress){
   if(fg&&fg.moved>0){
    const roadsInZone3=roadMovable.filter(r=>unlockedCells.has(r.x+','+r.y)).length;
    scenarios.push({kind:'remaniement',local:true,fill:true,positions:fg.positions,roadCells:keep,railCells:[],unplaced:[],keepRails:true,moved:fg.moved,
-    roadTilesNeeded:keep.length,roadTilesAvailable:stockTiles,railTilesNeeded:0,railTilesAvailable:0,ensemble:false,reserve:null,reserveAsked:false,unservedFixed:0,
+    roadTilesNeeded:keep.length,roadTilesAvailable:stockTiles,railTilesNeeded:0,railTilesAvailable:0,ensemble:false,unservedFixed:0,
     freeBefore:freeBefore,freeAfter:freeBefore+(roadsInZone3-keep.length),emprise:0,score:-1,baseRues:K});
   }
  }
@@ -2694,14 +2663,14 @@ async function buildGlobalOptimization(onProgress){
   if(sa&&sa.moved>0&&sa.roadCells.length<=refBest-5){
    const roadsInZone2=roadMovable.filter(r=>unlockedCells.has(r.x+','+r.y)).length;
    scenarios.unshift({kind:'remaniement',local:true,positions:sa.positions,roadCells:sa.roadCells,railCells:[],unplaced:[],keepRails:true,moved:sa.moved,
-    roadTilesNeeded:sa.roadCells.length,roadTilesAvailable:stockTiles,railTilesNeeded:0,railTilesAvailable:0,ensemble:false,reserve:null,reserveAsked:false,unservedFixed:0,
+    roadTilesNeeded:sa.roadCells.length,roadTilesAvailable:stockTiles,railTilesNeeded:0,railTilesAvailable:0,ensemble:false,unservedFixed:0,
     freeBefore:freeBefore,freeAfter:freeBefore+(roadsInZone2-sa.roadCells.length),emprise:0,score:-3,baseRues:K});
   }
  }
  /* un remaniement complet n'est proposé que s'il fait VRAIMENT mieux que l'existant : jamais de bâtiment sans place en plus, jamais plus de rues */
  /* Règle : tout plan qui utilise MOINS de rues que ta cité actuelle est proposé (même s'il fait moins bien que le simple nettoyage) ; c'est au joueur de choisir. */
  const LIM=roadMovable.length;
- const meilleurs=results.filter(r=>(r.unservedFixed||0)===0&&r.roadCells.length<LIM&&(r.unplaced.length<baseUnplaced||(r.unplaced.length===baseUnplaced&&(r.roadCells.length<LIM||(P.reserve&&r.reserve&&r.roadCells.length<=LIM&&r.unplaced.length===0)))));
+ const meilleurs=results.filter(r=>(r.unservedFixed||0)===0&&r.roadCells.length<LIM&&(r.unplaced.length<baseUnplaced||(r.unplaced.length===baseUnplaced&&(r.roadCells.length<LIM))));
  for(const r of meilleurs){if(scenarios.length>=5)break;r.kind='remaniement';r.baseRues=K;scenarios.push(r)}
  if(!scenarios.length){
   return {info:"Aucune amélioration trouvée. Ta disposition actuelle est déjà aussi bonne que ce que je sais calculer : toutes tes rues sont utiles ("+roadMovable.length+") et aucun plan complet ne fait mieux sans laisser de bâtiment sans place. Rien n'a été modifié.",notes:notes,scenarios:[]};
@@ -2715,11 +2684,10 @@ function restoreOptimizerSession(clear=true){
  const o=JSON.parse(optimizerSession.snapshot);
  buildings=o.b;types=o.t;unlockedAreas=o.a;unlockedCells=new Set(o.c);unlockedBounds=o.u;generatedRoads=new Set(o.g);
  selectedBuilding=null;
- if(clear){optimizerSession=null;window.__preview=false;window.__reserveZone=null}
+ if(clear){optimizerSession=null;window.__preview=false;}
  computeGrid();buildList();updateStats();draw();
 }
 function materializeScenario(sc,sess){
- window.__reserveZone=sc.reserve||null;
  for(const b of buildings){const p=sc.positions.get(b.id);if(p){b.x=p.x;b.y=p.y}}
  const rm=new Set(sess.roadMovable.map(r=>r.id));
  const stockTiles=sess.roadMovable.reduce((n,r)=>n+r.w*r.h,0);
@@ -2945,7 +2913,6 @@ function showOptimizationScenarios(result){
   t='Rues actuelles : '+sc.roadTilesAvailable+(sc.baseRues!==undefined?' (utiles : '+sc.baseRues+')':'')+'\nRues dans ce plan : '+sc.roadTilesNeeded+'';
   t+=ecart>0?' → '+ecart+' rue(s) économisée(s), mises en stock à droite de la carte.'+((sc.kind==='remaniement'&&!sc.local&&sc.baseRues&&sc.roadTilesNeeded>sc.baseRues)?' Attention : moins économe que le simple nettoyage ('+sc.baseRues+' rues), mais cette disposition change l\'organisation de la cité : à vous de choisir.':''):(ecart===0?' → autant que maintenant.':' → ⚠ '+(-ecart)+' rue(s) de PLUS que maintenant : plan moins bon.');
   if(sc.ensemble){const re=sc.railTilesAvailable-sc.railTilesNeeded;t+='\nEnsemble du portail : '+sc.railTilesNeeded+' rail(s) utilisé(s) sur '+sc.railTilesAvailable+(re>=0?' ('+re+' en stock à droite de la carte).':' → il faudra en construire '+(-re)+' de plus.')}
-  if(sc.reserveAsked)t+=sc.reserve?'\nPlace réservée pour le prochain portail : '+sc.reserve.w+'×'+sc.reserve.h+' cases libres (cadre bleu sur la carte).':'\n⚠ Impossible de garder une place libre de cette taille dans ce plan.';
   t+='\nCases libres dans la cité : '+sc.freeBefore+' avant → '+sc.freeAfter+' après ('+(gain>=0?'+':'')+gain+').';
   t+='\nBâtiments déplacés : '+sc.moved+'.';
   if(sc.unservedFixed)t+='\n⚠ '+sc.unservedFixed+' bâtiment(s) verrouillé(s) qui demandent une rue n\'ont pas pu en recevoir une.';
@@ -2970,8 +2937,7 @@ function showOptimizationScenarios(result){
 document.getElementById('btnCloseScenarios').onclick=()=>{document.getElementById('previewBar').style.display='none';restoreOptimizerSession();document.getElementById('scenarioModal').style.display='none';};
 document.getElementById('btnOptimize').onclick=async()=>{
  if(!buildings.length){alert("Rien à analyser : charge d'abord une cité.");return;}
- window.__reserveZone=null;
- try{localStorage.setItem('opt_reserve',JSON.stringify({on:document.getElementById('optReserve').checked,n:document.getElementById('optReserveSize').value}))}catch(e){}
+ ;
  const btn=document.getElementById('btnOptimize');btn.disabled=true;
  try{
   const result=await buildGlobalOptimization((i,n)=>{btn.textContent='⏳ '+Math.round(i/n*100)+'%';});
@@ -3021,8 +2987,6 @@ document.getElementById('btnOptimize').onclick=async()=>{
 
 resize();
 (async()=>{try{await BIBLIOTHEQUE_PROMESSE;const saved=localStorage.getItem(SAVE_KEY);if(saved){await loadFromParsed(JSON.parse(saved))}}catch(err){console.error(err)}})();
-try{const o=JSON.parse(localStorage.getItem('opt_reserve')||'null');if(o){document.getElementById('optReserve').checked=!!o.on;document.getElementById('optReserveSize').value=o.n||8;document.getElementById('optReserveSize2').textContent=o.n||8}}catch(e){}
-document.getElementById('optReserveSize').addEventListener('input',()=>{document.getElementById('optReserveSize2').textContent=document.getElementById('optReserveSize').value});
 document.getElementById('fFamily').addEventListener('change',()=>{const f=document.getElementById('fFamily').value;if(f===FAM_AUTO)document.getElementById('fRoad').value='false';else if(f===FAM_CULT_RES)document.getElementById('fRoad').value='true'});
 
 document.getElementById('multiApply').onclick=()=>applyLevelBatch([...multiSel],'abs',parseInt(document.getElementById('multiLevel').value)||1);
@@ -3048,9 +3012,6 @@ btnNotice:"NOTICE — Ouvre le mode d'emploi illustré : importation d'une cité
 btnAddExtension:"AJOUTER UNE EXTENSION (5 × 5) — Ajoute une zone de 5 cases sur 5 à votre terrain. Déplacez le cadre vert avec la souris, puis cliquez pour la poser. Rouge signifie emplacement refusé. Échap annule.",
 btnStoreAll:"TOUT RANGER EN RÉSERVE — Déplace les bâtiments mobiles vers la réserve à droite de la cité pour libérer la grille. Les bâtiments ne sont pas supprimés. Les éléments verrouillés et certains éléments spéciaux restent en place.",
 btnOptimize:"PROPOSER DES REMANIEMENTS — Analyse votre cité et cherche des améliorations : retirer les rues inutiles, déplacer certains bâtiments ou combler les espaces libres. Les résultats sont des aperçus. Rien n'est validé tant que vous ne cliquez pas sur « Appliquer ».",
-lblReserve:"GARDER UNE PLACE POUR LE PROCHAIN PORTAIL — Demande à l'assistant de laisser une zone libre pour le portail de la prochaine race et ses premiers bâtiments. Cochez la case pour activer cette contrainte et indiquez la largeur et la hauteur en cases.",
-optReserve:"Active ou désactive la réservation d'un emplacement libre pour le prochain portail.",
-optReserveSize:"TAILLE DE LA RÉSERVE — Nombre de cases sur chaque côté de la zone à conserver libre. La même valeur sert à la largeur et à la hauteur.",
 btnOriginal:"ORIGINE — Replace les bâtiments importés à leur emplacement de départ, tel qu'il était au moment de l'importation. Les déplacements effectués depuis sont annulés. Une confirmation est demandée.",
 selMode:"MODE DE TRAVAIL — Choisissez l'action effectuée sur la grille : déplacer un bâtiment, tracer une rue, effacer une rue ou poser un chemin d'ensemble.",
 optChemin:"CHEMIN D'ENSEMBLE — Permet de poser les rails spéciaux reliant les bâtiments de l'ensemble du portail des marchandises. Cette option est disponible après la pose ou l'importation d'un portail principal.",
@@ -3110,7 +3071,7 @@ document.querySelectorAll('#panel input,#panel select,#panel textarea').forEach(
   if(l&&e.title)l.title=e.title;
 });
 
-const libelles={optReserve:"Réserver un emplacement pour le prochain portail.",optReserveSize:"Largeur et hauteur de la zone à réserver, en cases.",chkPanel:"Ouvrir la fiche automatiquement lors d'un clic sur un bâtiment.",chkNext:"Afficher les dimensions prévues au niveau suivant si elles sont connues.",chkHide:"Masquer les éléments dont les caractéristiques ne sont pas configurées.",chkLabels:"Afficher ou masquer les noms sur les bâtiments.",chkMulti:"Activer la sélection de plusieurs bâtiments.",chkFree:"Repérer les bâtiments qui peuvent être placés sans rue."};
+const libelles={chkPanel:"Ouvrir la fiche automatiquement lors d'un clic sur un bâtiment.",chkNext:"Afficher les dimensions prévues au niveau suivant si elles sont connues.",chkHide:"Masquer les éléments dont les caractéristiques ne sont pas configurées.",chkLabels:"Afficher ou masquer les noms sur les bâtiments.",chkMulti:"Activer la sélection de plusieurs bâtiments.",chkFree:"Repérer les bâtiments qui peuvent être placés sans rue."};
 Object.entries(libelles).forEach(([id,t])=>{const e=document.getElementById(id),l=e&&e.closest('label');if(l)l.title=t;});
 const termes={"Enregistrer":"Enregistrer = garder le travail dans la mémoire de ce navigateur, sans télécharger de fichier.","Exporter":"Exporter = créer et télécharger un fichier .json indépendant, que vous pourrez conserver ou réimporter.","Fichier":"Fichier = choisir une sauvegarde .json déjà exportée.","Coller":"Coller = importer les données copiées depuis ElvenAssist au format H24.","Largeur":"Largeur = nombre de cases de gauche à droite.","Hauteur":"Hauteur = nombre de cases de haut en bas.","Niveau":"Niveau = degré d'amélioration du bâtiment dans le jeu.","Verrouiller":"Verrouiller = empêcher l'assistant de déplacer ce bâtiment."};
 document.querySelectorAll('#toolbar button,#toolbar label,#panel label,#panel button').forEach(e=>{const t=(e.innerText||e.textContent||'').replace(/\s+/g,' ').trim();for(const [mot,exp] of Object.entries(termes)){if(t===mot||t.includes(mot)){if(!e.title)e.title=exp;break;}}});
