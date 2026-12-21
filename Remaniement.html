@@ -82,6 +82,18 @@ select option{color:#222 !important;background-color:#b8b8b8 !important;}
 #site-navigation-menu .site-navigation-options a:hover,#site-navigation-menu .site-navigation-options a:focus,#site-navigation-menu .site-navigation-options a:active{color:#222 !important;background:#b8b8b8 !important;outline:none}
 #site-navigation-menu .site-navigation-options a:focus-visible{outline:2px solid #555;outline-offset:-2px}
 #toolbar > #site-navigation-menu{position:relative;display:block !important;visibility:visible !important;opacity:1 !important;flex:0 0 auto !important;order:-1000 !important;align-self:flex-start;font:13px Arial,sans-serif;color:#222;z-index:1100}#toolbar > #site-navigation-menu > summary{display:block !important;visibility:visible !important;}
+
+/* Menus compacts pour les commandes secondaires de la barre Remaniement. */
+#toolbar .tool-menu{position:relative;display:block;flex:0 0 auto;align-self:flex-start;font:13px Arial,sans-serif}
+#toolbar .tool-menu>summary{list-style:none;cursor:pointer;white-space:nowrap;padding:6px 9px;border:1px solid #596078;border-radius:4px;background:#30364d;color:#fff}
+#toolbar .tool-menu>summary::-webkit-details-marker{display:none}
+#toolbar .tool-menu>summary:after{content:" ▾";color:#cbd5e1}
+#toolbar .tool-menu[open]>summary{background:#46516d}
+#toolbar .tool-menu-options{position:absolute;top:calc(100% + 3px);left:0;min-width:190px;max-width:min(310px,90vw);max-height:70vh;overflow-y:auto;display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:7px;background:#202a40;border:1px solid #65728c;border-radius:5px;box-shadow:0 5px 14px #0008;z-index:1101}
+#toolbar .tool-menu-options>button,#toolbar .tool-menu-options>label{width:100%;text-align:left;white-space:nowrap}
+#toolbar .tool-menu-options>label.chk{justify-content:flex-start}
+#toolbar .tool-menu-options>label input[type=checkbox]{flex:0 0 auto}
+#toolbar .tool-menu-options>label input[type=number]{color:#222}
 </style>
 
 <style id="menus-deroulants-lisibles">
@@ -99,31 +111,30 @@ select option:checked {
 </head>
 <body>
 <div id="toolbar"><details id="site-navigation-menu"><summary>Assistants</summary><div class="site-navigation-options"><a href="index.html">⌂ Accueil</a><a href="Academie.html">Académie</a><a href="Remaniement.html">Remaniement</a><a href="Combats.html">Combats</a><a href="Module%20Tactique%20Express.html">Tactique Express</a><a href="Negociation.html">Négociations</a><a href="Stock.html">Stock</a><a href="Strategie.html">Stratégie</a></div></details>
-<label>📂 Fichier<input type="file" id="fileInput" hidden accept=".json,.txt"></label>
-<button id="btnPaste">📋 Coller</button>
-<button id="btnNotice" style="background:#8e44ad;">📖 Notice</button>
+<details class="tool-menu"><summary>📁 Données</summary><div class="tool-menu-options">
+ <label>📂 Fichier<input type="file" id="fileInput" hidden accept=".json,.txt"></label>
+ <button id="btnPaste">📋 Coller</button><button id="btnNotice" style="background:#8e44ad;">📖 Notice</button>
  <button id="btnIDavis" style="background:#2c3e50;" title="Télécharge la base iDavis : noms français, dimensions, catégories et productions par niveau. Complément de notre bibliothèque locale.">📚 Base</button>
-<button id="btnAddExtension" style="background:#16a085;">🧱 + Extension (5×5)</button>
-<button id="btnStoreAll" style="background:#e67e22;">📦 Tout ranger en réserve</button>
-<button id="btnOptimize" title="Analyse votre cité actuelle et prépare des aperçus de remaniement : retirer les rues inutiles, déplacer certains bâtiments ou combler des espaces. Rien ne change tant que vous n’avez pas choisi une proposition puis cliqué sur « Appliquer ».">🧩 Proposer des remaniements</button>
-<label id="lblReserve" title="L'assistant garde un carré libre pour poser plus tard le portail de la prochaine race et ses premières mines." style="font-size:12px;color:#ddd;white-space:nowrap"><input type="checkbox" id="optReserve"> Garder une place pour le prochain portail <input type="number" id="optReserveSize" value="8" min="4" max="16" style="width:42px"> × <span id="optReserveSize2">8</span></label>
-<button id="btnOriginal">🏠 Origine</button>
+</div></details>
+<details class="tool-menu"><summary>🏙️ Cité</summary><div class="tool-menu-options">
+ <button id="btnAddExtension" style="background:#16a085;">🧱 + Extension (5×5)</button><button id="btnStoreAll" style="background:#e67e22;">📦 Tout ranger en réserve</button><button id="btnOriginal">🏠 Origine</button>
+ <label id="lblReserve" title="L'assistant garde un carré libre pour poser plus tard le portail de la prochaine race et ses premières mines" style="font-size:12px;color:#ddd;white-space:nowrap"><input type="checkbox" id="optReserve"> Garder une place pour le prochain portail <input type="number" id="optReserveSize" value="8" min="4" max="16" style="width:42px"> × <span id="optReserveSize2">8</span></label>
+</div></details>
+<details class="tool-menu"><summary>🧩 Outils</summary><div class="tool-menu-options">
+ <button id="btnOptimize" title="Analyse votre cité actuelle et prépare des aperçus de remaniement : retirer les rues inutiles, déplacer certains bâtiments ou combler des espaces. Rien ne change tant que vous n’avez pas choisi une proposition puis cliqué sur « Appliquer ».">🧩 Proposer des remaniements</button><button id="btnUndo" disabled>↩ Annuler</button><button id="btnCheck">✔ Vérifier</button>
+</div></details>
+<details class="tool-menu"><summary>💾 Sauvegarde</summary><div class="tool-menu-options">
+ <button id="btnSave">💾 Enregistrer</button><button id="btnExport">📤 Exporter</button><button id="btnClearSave">🗑️ Effacer</button>
+</div></details>
+<details class="tool-menu"><summary>👁️ Affichage</summary><div class="tool-menu-options">
+ <label class="chk"><input type="checkbox" id="chkNext" checked> Niv. suivant</label><label class="chk"><input type="checkbox" id="chkHide" checked> Masquer non conf.</label><label class="chk"><input type="checkbox" id="chkLabels" checked> Noms</label>
+ <label class="chk" title="Sélection multiple : un clic ajoute ou retire un bâtiment de la sélection (sur ordinateur : Ctrl ou Maj + clic)"><input type="checkbox" id="chkMulti"> ☑ Multi</label>
+ <label class="chk" title="Petit triangle blanc dans le coin d'un bâtiment qui n'a pas besoin d'être relié à une rue : il peut être placé n'importe où."><input type="checkbox" id="chkFree" checked> ◥ Sans rue</label>
+</div></details>
 <select id="selMode"><option value="move">✋ Déplacer</option><option value="road">🛣️ Tracer des rues</option><option value="erase">🧽 Effacer des rues</option><option value="chemin" id="optChemin" disabled>🛤️ Chemin d'ensemble (pose d'abord un Portail/règlement)</option></select>
 <select id="selChemin" style="display:none" title="Quel chemin d'ensemble poser"></select>
-<button id="btnUndo" disabled>↩ Annuler</button>
-<button id="btnCheck">✔ Vérifier</button>
-<button id="btnList">📂 Liste</button>
-<button id="btnPanel">📝 Fiche</button>
-
+<button id="btnList">📂 Liste</button><button id="btnPanel">📝 Fiche</button>
 <label class="chk"><input type="checkbox" id="chkPanel" checked> Fiche au clic</label>
-<button id="btnSave">💾 Enregistrer</button>
-<button id="btnExport">📤 Exporter</button>
-<button id="btnClearSave">🗑️</button>
-<label class="chk"><input type="checkbox" id="chkNext" checked> Niv. suivant</label>
-<label class="chk"><input type="checkbox" id="chkHide" checked> Masquer non conf.</label>
-<label class="chk"><input type="checkbox" id="chkLabels" checked> Noms</label>
-<label class="chk" title="Sélection multiple : un clic ajoute ou retire un bâtiment de la sélection (sur ordinateur : Ctrl ou Maj + clic)"><input type="checkbox" id="chkMulti"> ☑ Multi</label>
-<label class="chk" title="Petit triangle blanc dans le coin d'un bâtiment qui n'a pas besoin d'être relié à une rue : il peut être placé n'importe où."><input type="checkbox" id="chkFree" checked> ◥ Sans rue</label>
 <label id="searchBuildingBox" title="Rechercher par nom (ou une partie du nom). Saisir « temporaire » pour afficher tous les bâtiments dont la fiche indique Temporaire : Oui." style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">🔎 <input id="searchBuilding" type="search" placeholder="Rechercher un bâtiment…" style="width:175px;padding:5px;border-radius:4px;border:1px solid #888" title="Nom ou partie du nom ; saisir « temporaire » pour afficher les bâtiments temporaires"><span id="searchBuildingCount" style="font-size:12px;color:#b9e6c8;white-space:nowrap;min-width:76px" aria-live="polite"></span></label>
 <span id="phenixBanner" style="flex:0 1 auto;max-width:480px;background:#0f3460;border:1px solid #3498db;border-radius:4px;padding:4px 8px;color:#d9f5d9;font:11px Arial,sans-serif;white-space:normal"></span>
 </div>
