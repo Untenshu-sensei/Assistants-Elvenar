@@ -1425,39 +1425,89 @@ function couleurTexteComplementaire(b){
  if(h<60){rr=c;gg=x}else if(h<120){rr=x;gg=c}else if(h<180){gg=c;bb=x}else if(h<240){gg=x;bb=c}else if(h<300){rr=x;bb=c}else{rr=c;bb=x}
  return '#'+[rr+o,gg+o,bb+o].map(v=>Math.round(Math.max(0,Math.min(1,v))*255).toString(16).padStart(2,'0')).join('');
 }
-const BIBLIOTHEQUE_NIVEAUX_MAX = new Map();
-/* Progressions vérifiées auprès de sources indépendantes.
-   Les fermes féériques peuvent atteindre le niveau 4, même si
-   la bibliothèque locale ne contient actuellement que certains niveaux. */
+/* Niveaux maximums confirmés par rapprochement des classeurs, du catalogue
+   de niveaux et des références communautaires à jour.
+   Les Merveilles antiques sont plafonnées à 35 : les variantes artificielles
+   jusqu'à 100 présentes dans les données ne sont pas des niveaux jouables.
+   Les familles absentes de cette liste restent volontairement non vérifiées. */
 const NIVEAUX_MAX_VERIFIES = new Map([
- ['B_Fairies_Production1_',4], // Ferme diurne
- ['B_Fairies_Production2_',4]  // Ferme nocturne
+ ['H_Elves_Townhall_',57],
+ ['H_Humans_Townhall_',57],
+ ['Z_Elves_WorkerHut_',5],
+ ['Z_Humans_WorkerHut_',5],
+ ['R_Elves_Residential_',57],
+ ['R_Humans_Residential_',57],
+ ['P_Elves_Workshop_',45],
+ ['P_Humans_Workshop_',45],
+ ['R_Elves_Premium_Residential_',26],
+ ['R_Humans_Premium_Residential_',14],
+ ['P_Elves_Premium_Workshop_',14],
+ ['P_Humans_Premium_Workshop_',14],
+ ['Y_Elves_Trader_',9],
+ ['Y_Humans_Trader_',9],
+ ['D_Elves_MagicAcademy_',5],
+ ['D_Humans_MagicAcademy_',5],
+ ['M_Elves_Barracks_',48],
+ ['M_Humans_Barracks_',43],
+ ['M_Fairies_Barracks_',31],
+ ['M_Orcs_Barracks_',33],
+ ['O_Elves_Armory_',48],
+ ['O_Humans_Armory_',43],
+ ['G_Elves_FactoryStone_',27],
+ ['G_Elves_FactoryMetal_',27],
+ ['G_Elves_FactoryWood_',35],
+ ['G_Elves_FactoryGlass_',27],
+ ['G_Elves_FactoryPaper_',35],
+ ['G_Elves_FactoryFabric_',27],
+ ['G_Elves_FactoryElixir_',35],
+ ['G_Elves_FactoryMagic_',35],
+ ['G_Elves_FactoryGems_',35],
+ ['G_Elves_FactoryMarble_',40],
+ ['G_Elves_FactorySteel_',35],
+ ['G_Elves_FactoryCrystal_',35],
+ ['G_Elves_FactorySilk_',35],
+ ['G_Elves_FactoryGem_',35],
+ ['G_Humans_FactoryStone_',27],
+ ['G_Humans_FactoryMetal_',27],
+ ['G_Humans_FactoryWood_',35],
+ ['G_Humans_FactoryGlass_',27],
+ ['G_Humans_FactoryPaper_',35],
+ ['G_Humans_FactoryFabric_',27],
+ ['G_Humans_FactoryElixir_',35],
+ ['G_Humans_FactoryMagic_',35],
+ ['G_Humans_FactoryGems_',35],
+ ['G_Humans_FactoryMarble_',40],
+ ['G_Humans_FactorySteel_',35],
+ ['G_Humans_FactoryCrystal_',35],
+ ['G_Humans_FactorySilk_',35],
+ ['G_Humans_FactoryGem_',35],
+ ['B_Elves_AW1_',35],
+ ['B_Elves_AW2_',35],
+ ['B_Humans_AW1_',35],
+ ['B_Humans_AW2_',35],
+ ['B_Dwarfs_AW1_',35],
+ ['B_All_AW1_',35],
+ ['B_All_AW2_',35],
+ ['B_All_AW3_',35],
+ ['B_All_AW4_',35],
+ ['B_All_Spire_AW_',35],
+ ['B_Fairies_Portal_',4],
+ ['B_Fairies_Production1_',4],
+ ['B_Fairies_Production2_',4]
 ]);
 function niveauxConnusBatiment(b){
  const id=String(b&&b.entityId||'');
  const m=id.match(/^(.*_)(\d+)$/);
  if(!m)return null;
  const prefix=m[1];
- let maximum=NIVEAUX_MAX_VERIFIES.get(prefix)||BIBLIOTHEQUE_NIVEAUX_MAX.get(prefix);
- if(maximum===undefined){
-  maximum=0;
-  for(const [cle,fiche] of BIBLIOTHEQUE){
-   if(!cle.startsWith(prefix))continue;
-   const suffix=cle.slice(prefix.length);
-   if(!/^\d+$/.test(suffix))continue;
-   const niveau=Number(fiche&&fiche.niveau)||Number(suffix);
-   if(niveau>maximum)maximum=niveau;
-  }
-  maximum=maximum||null;
-  BIBLIOTHEQUE_NIVEAUX_MAX.set(prefix,maximum);
- }
  const fiche=BIBLIOTHEQUE.get(id)||{};
  const niveau=Number(b.level)||Number(fiche.niveau)||Number(m[2]);
+ const maximum=NIVEAUX_MAX_VERIFIES.get(prefix)??null;
  return niveau>0?{niveau,maximum}:null;
 }
 function hasKnownHigherLevel(b){
  const niveaux=niveauxConnusBatiment(b);
- return Boolean(niveaux&&niveaux.maximum&&niveaux.niveau<niveaux.maximum);
+ return Boolean(niveaux&&niveaux.maximum!==null&&niveaux.niveau<niveaux.maximum);
 }
 function drawNameInBox(b,sx,sy,sw,sh){
  const full=String(b.name||b.entityId||'?'),pad=2;
@@ -1653,7 +1703,7 @@ canvas.addEventListener('pointermove',e=>{
   tooltip.querySelector('.tt-building-name').textContent=b.name;
   tooltip.querySelector('.tt-upgrade').style.display=hasKnownHigherLevel(b)?'inline':'none';
   const niveaux=niveauxConnusBatiment(b);
-  const niveauTexte=niveaux?(niveaux.maximum?'Niv. '+niveaux.niveau+' / '+niveaux.maximum+' max répertorié':'Niv. '+niveaux.niveau):'Niv. '+b.level;
+  const niveauTexte=niveaux?(niveaux.maximum!==null?'Niv. '+niveaux.niveau+' / '+niveaux.maximum+' max':'Niv. '+niveaux.niveau+' / maximum non vérifié'):'Niv. '+b.level;
   tooltip.querySelector('.tt-info').textContent=niveauTexte+' | '+b.w+'×'+b.h+(b.stage!==null&&b.stage!==undefined?' | Étape '+b.stage:'')+(b.locked?' | 🔒':'');
    tooltip.querySelector('.tt-details').textContent=detailsSurvol(b);
   tooltip.style.display='block';tooltip.style.left=(e.clientX+14)+'px';tooltip.style.top=(e.clientY+14)+'px';
