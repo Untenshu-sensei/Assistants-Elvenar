@@ -11,7 +11,7 @@ body{overflow:hidden;touch-action:none;font-family:sans-serif}
 #toolbar{position:fixed;top:0;left:0;right:0;background:#1a1a2e;color:#fff;padding:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;z-index:10}
 #toolbar{transition:transform .35s ease}
 @keyframes phenixScroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
-#phenixTicker:hover #phenixBanner{animation-play-state:paused}
+#phenixTicker:hover #phenixImprovements{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){#phenixBanner{animation:none;padding-left:8px}}
 #toolbar.auto-hidden{transform:translateY(calc(-100% + 7px))}
 #toolbar:hover,#toolbar:focus-within{transform:translateY(0)}
@@ -143,8 +143,8 @@ select option:checked {
 <select id="selChemin" style="display:none" title="Quel chemin d'ensemble poser"></select>
 <button id="btnList">📂 Liste</button><button id="btnPanel">📝 Fiche</button>
 <label class="chk"><input type="checkbox" id="chkPanel" checked> Fiche au clic</label>
-<label id="searchBuildingBox" title="Rechercher par nom (ou une partie du nom). Saisir « temporaire » pour afficher tous les bâtiments dont la fiche indique Temporaire : Oui." style="display:flex;align-items:center;gap:6px;flex-wrap:nowrap">🔎 <input id="searchBuilding" type="search" placeholder="Rechercher un bâtiment…" style="width:175px;padding:5px;border-radius:4px;border:1px solid #888" title="Nom ou partie du nom ; saisir « temporaire » pour afficher les bâtiments temporaires"><span id="searchBuildingCount" style="font-size:12px;color:#b9e6c8;white-space:nowrap;min-width:76px" aria-live="polite"></span></label>
-<div id="phenixTicker" style="flex:1 0 100%;min-width:0;overflow:hidden;background:#0f3460;border:1px solid #3498db;border-radius:4px;padding:3px 0;color:#d9f5d9;font:11px Arial,sans-serif;white-space:nowrap"><span id="phenixBanner" style="display:inline-block;padding-left:100%;animation:phenixScroll 24s linear infinite"></span></div>
+<label id="searchBuildingBox" title="Rechercher par nom (ou une partie du nom). Saisir « temporaire » pour afficher tous les bâtiments dont la fiche indique Temporaire : Oui." style="display:flex;align-items:center;gap:6px;flex-wrap:nowrap">🔎 <input id="searchBuilding" type="search" placeholder="Rechercher un bâtiment…" style="width:175px;padding:5px;border-radius:4px;border:1px solid #888" title="Nom ou partie du nom ; saisir « temporaire » pour afficher les bâtiments temporaires"><span id="searchBuildingCount" style="font-size:12px;color:#b9e6c8;white-space:nowrap;min-width:76px" aria-live="polite"></span></label><span id="phenixBanner" title="État de la cité connectée" style="flex:0 1 auto;min-width:0;max-width:min(38vw,420px);overflow:hidden;text-overflow:ellipsis;background:#0f3460;border:1px solid #3498db;border-radius:4px;padding:4px 8px;color:#d9f5d9;font:11px Arial,sans-serif;white-space:nowrap"></span>
+<div id="phenixTicker" style="flex:1 0 100%;min-width:0;overflow:hidden;background:#0f3460;border:1px solid #3498db;border-radius:4px;padding:3px 0;color:#d9f5d9;font:11px Arial,sans-serif;white-space:nowrap"><span id="phenixImprovements" style="display:inline-block;padding-left:100%;animation:phenixScroll 24s linear infinite"></span></div>
 </div>
 <div id="list" style="display:none">
 <button id="btnCloseList" style="position:absolute;top:6px;right:8px;background:#333;color:#fff;border:none;border-radius:3px;padding:2px 6px;cursor:pointer;font-size:11px;">✕</button>
@@ -3156,7 +3156,7 @@ function actualiserBannierePhenix(){
  let ville={};try{ville=JSON.parse(localStorage.getItem("elvenar_shared_dashboard")||"{}")}catch(e){}
  const n=v=>Number(v||0).toLocaleString("fr-FR");
  b.textContent="📡 Cité connectée : "+n(ville.unlockedSpaces)+" cases débloquées au total | "+n(ville.freeSpaces)+" espaces libres";
- afficherAlertesPhenix(b);
+ const alertes=document.getElementById("phenixImprovements");if(alertes)afficherAlertesPhenix(alertes);
 }
 
 window.addEventListener("DOMContentLoaded",actualiserBannierePhenix);
