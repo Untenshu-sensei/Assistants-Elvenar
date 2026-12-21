@@ -1554,7 +1554,7 @@ const NIVEAUX_MAX_PAR_NOM = new Map([
  ['Campus',4],
  ['Canyon des fossiles',2],
  ['Centre de négoce',4],
- ['Camp des mercenaires',26],
+ ['Camp des mercenaires',31],
  ['Clairière de la forêt',4],
  ['Coffre de la sagesse',4],
  ['D001-o "moteur"',4],
@@ -1592,6 +1592,8 @@ const NIVEAUX_MAX_PAR_NOM = new Map([
  ['Portail orc',4],
  ['Salle du conseil',4],
  ['Sénat',4],
+ ['Serpent de mer vallorien',1],
+ ['Taverne du vagabond',1],
  ['Site de pêche',2],
  ['Temple des dunes',4],
  ["Terrain d'entrainement",33],
@@ -1618,20 +1620,29 @@ function maximumEvolutionDepuisFiche(fiche){
 }
 function niveauxConnusBatiment(b){
  const id=String(b&&b.entityId||'');
- const fiche=BIBLIOTHEQUE.get(id)||{};
+ const fiche=BIBLIOTHEQUE.get(id)||BIBLIOTHEQUE.get(baseEntityId(id))||{};
  const m=id.match(/^(.*_)(\d+)$/);
  const niveau=Number(b&&b.level)||Number(fiche.niveau)||(m?Number(m[2]):0);
  if(!(niveau>0))return null;
- let maximum=m?(NIVEAUX_MAX_VERIFIES.get(m[1])??null):null;
+ let maximum=null;
+ // Si les identifiants portent le niveau, on calcule le maximum à partir de toutes les variantes chargées.
+ if(m){
+  const prefix=m[1];
+  for(const cle of BIBLIOTHEQUE.keys()){
+   const match=String(cle).match(/^(.*_)(\d+)$/);
+   if(match&&match[1]===prefix)maximum=Math.max(maximum||0,Number(match[2]));
+  }
+  if(!maximum)maximum=NIVEAUX_MAX_VERIFIES.get(prefix)??null;
+ }
  // Certains bâtiments de campement n'ont pas encore de famille technique dans la bibliothèque.
  // Leur nom français est rapproché du relevé de niveaux des classeurs.
  if(maximum===null){
   const noms=[b&&b.name,fiche.nom_fr,fiche.name,fiche.nom].filter(Boolean);
   for(const nom of noms){maximum=NIVEAUX_MAX_PAR_NOM.get(normaliserNomNiveau(nom))??null;if(maximum!==null)break;}
  }
- // Les bâtiments évolutifs ont un identifiant unique sans suffixe numérique.
- // Leur maximum est extrait des stades documentés dans iDavis / details_bonus.
- if(maximum===null&&id.includes('_Evo_'))maximum=maximumEvolutionDepuisFiche(fiche);
+ // Les bâtiments spéciaux peuvent avoir des stades sans porter le marqueur _Evo_.
+ // On exploite les stades réellement présents dans iDavis / details_bonus, quel que soit leur nom.
+ if(maximum===null&&(fiche.chapitres||fiche.details_bonus))maximum=maximumEvolutionDepuisFiche(fiche);
  return {niveau,maximum};
 }
 function hasKnownHigherLevel(b){
