@@ -1414,6 +1414,17 @@ function couleurTexteComplementaire(b){
  if(h<60){rr=c;gg=x}else if(h<120){rr=x;gg=c}else if(h<180){gg=c;bb=x}else if(h<240){gg=x;bb=c}else if(h<300){rr=x;bb=c}else{rr=c;bb=x}
  return '#'+[rr+o,gg+o,bb+o].map(v=>Math.round(Math.max(0,Math.min(1,v))*255).toString(16).padStart(2,'0')).join('');
 }
+function hasKnownHigherLevel(b){
+ const id=String(b.entityId||'');
+ const m=id.match(/^(.*_)(\\d+)$/);
+ if(!m)return false;
+ const current=BIBLIOTHEQUE.get(id);
+ if(!current)return false;
+ const level=Number(current.niveau)||Number(m[2]);
+ if(!level||Number(m[2])!==level)return false;
+ const next=BIBLIOTHEQUE.get(m[1]+(level+1));
+ return Boolean(next&&Number(next.niveau)===level+1);
+}
 function drawNameInBox(b,sx,sy,sw,sh){
  const full=String(b.name||b.entityId||'?'),pad=2;
  const fondBatiment=colorForBuilding(b);
@@ -1438,6 +1449,11 @@ function drawNameInBox(b,sx,sy,sw,sh){
  if(fondClair){ctx.fillStyle=fondBatiment;ctx.fillRect(boxX,boxY,boxW,boxH);}
  ctx.fillStyle=textColor;
  lines.forEach((ln,i)=>{const yy=sy+pad+lineH*(i+1)-1;ctx.fillText(ln,sx+pad,yy)});
+ if(sw>=9&&sh>=10&&hasKnownHigherLevel(b)){
+  ctx.font='bold 10px sans-serif';ctx.textAlign='right';ctx.textBaseline='top';
+  ctx.lineWidth=2;ctx.strokeStyle='rgba(0,0,0,.8)';ctx.strokeText('↑',sx+sw-2,sy+1);
+  ctx.fillStyle='#39e66b';ctx.fillText('↑',sx+sw-2,sy+1);
+ }
  if(b.level&&sw>=5&&sh>=5){
   ctx.font='7px sans-serif';ctx.textAlign='right';ctx.textBaseline='bottom';
   ctx.fillStyle=textColor;ctx.fillText('N'+b.level,sx+sw-2,sy+sh-2);
