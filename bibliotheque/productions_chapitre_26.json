@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "titre": "Natures des productions — Chapitre XXVI",
-  "source": "Elvenar Fan Forum, Kapitel 26 – Die Emanzipationsmaschine (consulté le 21 décembre 2026)",
+  "source": "Elvenar Fan Forum — Kapitel 26 – Die Emanzipationsmaschine (consulté le 21 décembre 2026), recoupé avec les fiches du chapitre 26 du dépôt.",
   "regle": "Noms des ressources et outils uniquement ; aucune quantité ni durée.",
   "fiches": {
     "CH26_WaterGenerator": {
@@ -55,6 +55,25 @@
         "Soufflet flamboyant",
         "Pendule d’écorce"
       ]
+    },
+    "CH26_TowerResearchLab": {
+      "nom_fr": "Laboratoire de recherche de la Tour",
+      "productions_natures": [
+        "Nox"
+      ],
+      "note": "Production/effet lié aux coffres de la Tour de l’Éternité et à la restauration royale."
+    },
+    "CH26_FrogPrinceTower": {
+      "nom_fr": "Tour du Prince Grenouille",
+      "productions_natures": [
+        "Grenouilles"
+      ],
+      "note": "Produit des grenouilles ; récompense également des orcs lors de la collecte de Nox."
+    },
+    "CH26_MachineCore": {
+      "nom_fr": "Noyau de la machine",
+      "productions_natures": [],
+      "note": "Ne produit pas de ressource : stockage des ampoules et des ressources de la colonie ; augmente la production totale lors des améliorations."
     }
   }
 }
