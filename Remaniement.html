@@ -334,7 +334,7 @@ const BIBLIOTHEQUE_PROMESSE = (async()=>{
     }));
    }
    if(data&&data.noms&&typeof data.noms==='object')BIBLIOTHEQUE_NOMS=Object.values(data.noms).filter(x=>x&&Array.isArray(x.aliases));
-  }}}catch(_e){}}
+  }}catch(_e){}}
  }
  return BIBLIOTHEQUE;
 })();
