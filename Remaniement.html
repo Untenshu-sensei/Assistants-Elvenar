@@ -294,7 +294,8 @@ const listBox=document.getElementById('list');
 const tooltip=document.getElementById('tooltip');
 // Bibliothèque de référence : chargée une fois, puis conservée localement pour les utilisations suivantes.
 let BIBLIOTHEQUE = new Map();
-const BIBLIOTHEQUE_URLS = ['bibliotheque_batiments.json','bibliotheque/donnees_niveaux_idavis_1.json','bibliotheque/donnees_niveaux_idavis_2.json','bibliotheque/donnees_niveaux_idavis_3.json','bibliotheque/donnees_niveaux_idavis_4.json','bibliotheque/catalogue_batiments_classiques.json','bibliotheque/natures_avantages_classiques.json','bibliotheque/productions_chapitre_26.json','bibliotheque/dimensions_complementaires_remaniement.json'];
+let BIBLIOTHEQUE_NOMS = [];
+const BIBLIOTHEQUE_URLS = ['bibliotheque_batiments.json','bibliotheque/donnees_niveaux_idavis_1.json','bibliotheque/donnees_niveaux_idavis_2.json','bibliotheque/donnees_niveaux_idavis_3.json','bibliotheque/donnees_niveaux_idavis_4.json','bibliotheque/catalogue_batiments_classiques.json','bibliotheque/natures_avantages_classiques.json','bibliotheque/productions_chapitre_26.json','bibliotheque/productions_complementaires.json','bibliotheque/dimensions_complementaires_remaniement.json'];
 const BIBLIOTHEQUE_PROMESSE = (async()=>{
  for(const url of BIBLIOTHEQUE_URLS){
   try{
@@ -309,8 +310,15 @@ const BIBLIOTHEQUE_PROMESSE = (async()=>{
    }
    if(data&&data.fiches&&typeof data.fiches==='object')for(const [id,f] of Object.entries(data.fiches)){
     const old=BIBLIOTHEQUE.get(String(id))||{};
-    BIBLIOTHEQUE.set(String(id),Object.assign({},old,{productions_natures:f.productions_natures||[],apports_natures:f.apports_natures||[],avantages_natures:f.avantages_natures||[],origine_natures_avantages:data.source||null}));
+    BIBLIOTHEQUE.set(String(id),Object.assign({},old,{
+     productions_natures:Array.isArray(f.productions_natures)?f.productions_natures:(old.productions_natures||[]),
+     apports_natures:Array.isArray(f.apports_natures)?f.apports_natures:(old.apports_natures||[]),
+     avantages_natures:Array.isArray(f.avantages_natures)?f.avantages_natures:(old.avantages_natures||[]),
+     production_statut:f.production_statut||old.production_statut||null,
+     origine_natures_avantages:data.source||old.origine_natures_avantages||null
+    }));
    }
+   if(data&&data.noms&&typeof data.noms==='object')BIBLIOTHEQUE_NOMS=Object.values(data.noms).filter(x=>x&&Array.isArray(x.aliases));
   }catch(e){try{const cache=localStorage.getItem('elvenar_bib_'+url);if(cache){const data=JSON.parse(cache);for(const f of data.batiments||[])if(f&&f.id){
     const id=String(f.id),old=BIBLIOTHEQUE.get(id)||{};
     const dimensions=f.dimensions||(f.largeur&&f.longueur?{largeur:f.largeur,longueur:f.longueur}:null)||old.dimensions||null;
@@ -328,8 +336,8 @@ const IDAVIS_NO_ROAD={street:1,culture:1,expiring:1,ancient_wonder:1,guardian:1,
 let IDAVIS_BASE=null,IDAVIS_FR=null,IDAVIS_RESOLU={};
 function idavisBaseId(id){return String(id||'').replace(/(_\d+)+$/,'')}
 function idavisEncode(ch){const out=[];for(const [k,v] of Object.entries(ch||{})){if(k==='production_time'||!v||typeof v!=='object'||v.value===undefined)continue;let c=null;
- if(k==='providedCulture')c='c';else if(k==='provided_population')c='p';else if(k==='mana')c='m';else if(k==='supplies')c='s';else if(k==='money')c='g';else if(k==='seeds')c='sd';else if(k==='orcs')c='o';
- else if(k.startsWith('boosted_')){const sent=k.includes('sentient'),t=(k.match(/plus_(\d+)/)||[])[1]||'0',q=(k.match(/quality_(\d+)/)||[])[1]||'1';c='b'+(sent?'S':'')+(Number(t)+1)+q}else if(k.startsWith('unit_'))c='u'+k.slice(5);if(c)out.push(c+':'+v.value)}return out.join('|')}
+ const codes={providedCulture:'c',provided_population:'p',mana:'m',supplies:'s',money:'g',seeds:'sd',orcs:'o',marble:'rM',steel:'rS',planks:'rP',crystal:'rC',scrolls:'rSc',silk:'rSi',elixir:'rE',magic_dust:'rD',gems:'rG',knowledge_points:'kp',craft_spell_fragments:'fragments',combiningcatalyst:'catalyst',broken_shards:'shards',unurium:'unurium',sentientmarble:'smarble',sentientsteel:'ssteel',sentientplanks:'splanks',sentientcrystal:'scrystal',sentientscrolls:'sscrolls',sentientsilk:'ssilk',ascendedcrystal:'acrystal',ascendedscrolls:'ascrolls',ascendedsilk:'asilk',random:'random'};
+ if(codes[k])c=codes[k];else if(k.startsWith('boosted_')){const sent=k.includes('sentient'),asc=k.includes('ascended'),t=(k.match(/plus_(\d+)/)||[])[1]||'0',q=(k.match(/quality_(\d+)/)||[])[1]||'1';c='b'+(asc?'A':sent?'S':'')+(Number(t)+1)+q}else if(k.startsWith('unit_'))c='u'+k.slice(5);else if(/^(tg_|mc_)/.test(k))c=k;if(c)out.push(c+':'+v.value)}return out.join('|')}
 async function idavisPack(s){if(typeof CompressionStream==='undefined')return s;const b=await new Response(new Blob([s]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer(),a=new Uint8Array(b);let x='';for(let i=0;i<a.length;i+=32768)x+=String.fromCharCode(...a.subarray(i,i+32768));return 'GZ:'+btoa(x)}
 async function idavisUnpack(s){if(!s.startsWith('GZ:'))return s;const x=atob(s.slice(3)),a=new Uint8Array(x.length);for(let i=0;i<x.length;i++)a[i]=x.charCodeAt(i);return new Response(new Blob([a]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}
 async function chargerBaseIDavis(){const r=await fetch(IDAVIS_URL,{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();if(!Array.isArray(data))throw Error('format de base non reconnu');const base={};
@@ -339,8 +347,8 @@ async function chargerBaseIDavis(){const r=await fetch(IDAVIS_URL,{cache:'no-cac
 async function idavisRestore(){try{const x=localStorage.getItem(IDAVIS_KEY);if(!x)return false;IDAVIS_BASE=JSON.parse(await idavisUnpack(x));IDAVIS_FR=JSON.parse(localStorage.getItem(IDAVIS_FR_KEY)||'null');IDAVIS_RESOLU={};return !!IDAVIS_BASE}catch(e){IDAVIS_BASE=null;return false}}
 function idavisResolve(id){id=String(id||'');if(!IDAVIS_BASE||!id)return null;if(Object.prototype.hasOwnProperty.call(IDAVIS_RESOLU,id))return IDAVIS_RESOLU[id];let k=IDAVIS_BASE[id]?id:null,base=idavisBaseId(id);if(!k&&IDAVIS_BASE[base])k=base;
  if(!k){const m=id.match(/^(.*?)(_\d+)+$/),pre=m?m[1]:id,want=Number((id.match(/(\d+)$/)||[])[1]||0),c=Object.keys(IDAVIS_BASE).filter(x=>x.startsWith(pre+'_')&&/^\d+$/.test(x.slice(pre.length+1)));c.sort((a,b)=>Math.abs(Number(a.match(/(\d+)$/)[1])-want)-Math.abs(Number(b.match(/(\d+)$/)[1])-want));if(c.length)k=c[0]}IDAVIS_RESOLU[id]=k;return k}
-function idavisProductions(id,level){const e=id&&IDAVIS_BASE&&IDAVIS_BASE[id];if(!e||!e.p)return null;const keys=Object.keys(e.p).map(Number).sort((a,b)=>a-b);if(!keys.length)return null;const n=Number(level)||1;let lv=keys.includes(n)?n:keys.filter(x=>x<=n).pop();if(lv===undefined)lv=keys[0];const names={c:'Culture',p:'Population',m:'Mana',s:'Approvisionnements',g:'Pièces',sd:'Graines',o:'Orcs'},out=[];
- for(const part of e.p[lv].split('|')){const i=part.indexOf(':');if(i<1)continue;const c=part.slice(0,i),v=Number(part.slice(i+1));let label=names[c]||c;if(c[0]==='b'){const q=c.slice(c[1]==='S'?2:1);label='Marchandises '+(c[1]==='S'?'éveillées ':'')+'T'+q[0]+(q[1]&&q[1]!=='1'?' qualité '+q[1]:'')}if(c[0]==='u')label='Unités (type '+c.slice(1)+')';out.push(label+' : '+v.toLocaleString('fr-FR'))}return out.length?{lines:out,level:lv}:null}
+function idavisProductions(id,level){const e=id&&IDAVIS_BASE&&IDAVIS_BASE[id];if(!e||!e.p)return null;const keys=Object.keys(e.p).map(Number).sort((a,b)=>a-b);if(!keys.length)return null;const n=Number(level)||1;let lv=keys.includes(n)?n:keys.filter(x=>x<=n).pop();if(lv===undefined)lv=keys[0];const names={c:'Culture',p:'Population',m:'Mana',s:'Approvisionnements',g:'Pièces',sd:'Graines',o:'Orcs',rM:'Marbre',rS:'Acier',rP:'Planches',rC:'Cristal',rSc:'Parchemins',rSi:'Soie',rE:'Élixir',rD:'Poussière magique',rG:'Gemmes',kp:'Points de connaissance',fragments:'Fragments de sort',catalyst:'Catalyseurs de combinaison',shards:'Éclats brisés',unurium:'Unurium',smarble:'Marbre éveillé',ssteel:'Acier éveillé',splanks:'Planches éveillées',scrystal:'Cristal éveillé',sscrolls:'Parchemins éveillés',ssilk:'Soie éveillée',acrystal:'Cristal ascendant',ascrolls:'Parchemins ascendants',asilk:'Soie ascendante',random:'Récompenses aléatoires',u1:'Unités de mêlée légère',u2:'Unités à distance légère',u3:'Mages',u4:'Unités de mêlée lourde',u5:'Unités à distance lourde',tg_hm:'Guerriers orcs',tg_hr:'Stratèges orcs',tg_lm:'Lanciers orcs',tg_lr:'Arbalétriers orcs',tg_ma:'Mages orcs',mc_hm:'Gardes valloriens',mc_hr:'Archers valloriens',mc_lm:'Lanciers valloriens',mc_lr:'Arbalétriers valloriens',mc_ma:'Mages valloriens'},out=[];
+ for(const part of e.p[lv].split('|')){const i=part.indexOf(':');if(i<1)continue;const c=part.slice(0,i);if(c==='c'||c==='p')continue;let label=names[c];if(!label&&c[0]==='b'){const q=c.slice(c[1]==='S'||c[1]==='A'?2:1);label='Marchandises '+(c[1]==='S'?'éveillées ':c[1]==='A'?'ascendantes ':'')+'T'+q[0]}if(!label&&c.startsWith('INS_'))label='Bonus de points de connaissance';if(!label&&c.startsWith('ins_'))label='Bonus de production';if(!label&&c.startsWith('spell_'))label='Sortilège';if(!label)label=c.replace(/_/g,' ');if(!out.includes(label))out.push(label)}return out.length?{lines:out,level:lv}:null}
 function idavisReconnaissance(){if(!IDAVIS_BASE)return 0;let n=0;for(const b of buildings){if(!b.unknown||b.family==='Donjon'||b.type==='guardian')continue;const k=idavisResolve(b.entityId),f=k&&IDAVIS_BASE[k];if(!f)continue;if(b.w===1&&b.h===1&&f.w&&f.h){b.w=f.w;b.h=f.h;b.nextW=f.w;b.nextH=f.h}if(!b.family&&f.f)b.family=f.f;const mem=readTypeMemory()[b.entityId]||{},name=(IDAVIS_FR&&(IDAVIS_FR[b.entityId]||IDAVIS_FR[k]))||f.n;if(!mem.name&&name)b.name=name;b.unknown=false;b.color=colorForBuilding(b);n++}
  for(const [id,t] of Object.entries(types)){if(!t.unknown)continue;const k=idavisResolve(id),f=k&&IDAVIS_BASE[k];if(!f)continue;if(t.w===1&&t.h===1&&f.w&&f.h){t.w=f.w;t.h=f.h;t.nextW=f.w;t.nextH=f.h}if(!t.family&&f.f)t.family=f.f;if(!t.name||t.name===id)t.name=(IDAVIS_FR&&(IDAVIS_FR[id]||IDAVIS_FR[k]))||f.n||t.name;t.unknown=false}return n}
 function idavisBouton(){const b=document.getElementById('btnIDavis');if(!b)return;b.textContent=IDAVIS_BASE?'📚 Base ✓':'📚 Base';b.title=IDAVIS_BASE?'Base iDavis chargée ('+Object.keys(IDAVIS_BASE).length+' bâtiments) ; cliquer pour actualiser.':'Télécharger noms français, dimensions, catégories et productions par niveau.'}
@@ -359,71 +367,39 @@ function dureeFr(sec){
  return h?(h+' h'+(m?' '+m+' min':'')):(m+' min');
 }
 function detailsSurvol(b){
- const f=BIBLIOTHEQUE.get(String(b.entityId))||{};
+ const id=String(b.entityId||''),f=BIBLIOTHEQUE.get(id)||{};
  const groupes={productions:[],apports:[],bonus:[]};
- const ajouter=(g,nom)=>{
-  if(!nom)return;
-  nom=String(nom).trim();
-  if(nom&&!groupes[g].includes(nom))groupes[g].push(nom);
- };
+ const ajouter=(g,nom)=>{nom=String(nom||'').trim();if(nom&&!groupes[g].includes(nom))groupes[g].push(nom)};
  const noms={
-  money:'Pièces',monnaie:'Pièces',supplies:'Approvisionnements',mana:'Mana',
-  providedCulture:'Culture',provided_population:'Population',population:'Population',
-  prosperity:'Prospérité',providedProsperity:'Prospérité',prestige:'Prestige',
-  knowledge_points:'Points de connaissance',craft_spell_fragments:'Fragments de sort',
-  combiningcatalyst:'Catalyseurs de combinaison',broken_shards:'Éclats brisés',
-  marble:'Marbre',steel:'Acier',planks:'Planches',crystal:'Cristal',scrolls:'Parchemins',
-  silk:'Soie',seeds:'Graines',orcs:'Orcs',unurium:'Unurium',sentientcrystal:'Cristal éveillé',
-  sentientscrolls:'Parchemins éveillés',sentientsilk:'Soie éveillée',
-  unit_1:'Unités de combat',unit_2:'Unités de combat',unit_3:'Unités de combat',
-  unit_4:'Unités de combat',unit_5:'Unités de combat',unit_6:'Unités de combat',
-  tg_ma:'Marchandises',tg_hm:'Marchandises',tg_hr:'Marchandises',tg_lm:'Marchandises',
-  mc_hm:'Marchandises',mc_hr:'Marchandises',mc_lr:'Marchandises'
+  money:'Pièces',monnaie:'Pièces',supplies:'Approvisionnements',mana:'Mana',providedCulture:'Culture',provided_population:'Population',population:'Population',
+  prosperity:'Prospérité',providedProsperity:'Prospérité',prestige:'Prestige',knowledge_points:'Points de connaissance',craft_spell_fragments:'Fragments de sort',
+  combiningcatalyst:'Catalyseurs de combinaison',broken_shards:'Éclats brisés',marble:'Marbre',steel:'Acier',planks:'Planches',crystal:'Cristal',scrolls:'Parchemins',
+  silk:'Soie',elixir:'Élixir',magic_dust:'Poussière magique',gems:'Gemmes',seeds:'Graines',orcs:'Orcs',unurium:'Unurium',
+  sentientmarble:'Marbre éveillé',sentientsteel:'Acier éveillé',sentientplanks:'Planches éveillées',sentientcrystal:'Cristal éveillé',sentientscrolls:'Parchemins éveillés',sentientsilk:'Soie éveillée',
+  ascendedcrystal:'Cristal ascendant',ascendedscrolls:'Parchemins ascendants',ascendedsilk:'Soie ascendante',
+  unit_1:'Unités de mêlée légère',unit_2:'Unités à distance légère',unit_3:'Mages',unit_4:'Unités de mêlée lourde',unit_5:'Unités à distance lourde',
+  tg_hm:'Guerriers orcs',tg_hr:'Stratèges orcs',tg_lm:'Lanciers orcs',tg_lr:'Arbalétriers orcs',tg_ma:'Mages orcs',
+  mc_hm:'Gardes valloriens',mc_hr:'Archers valloriens',mc_lm:'Lanciers valloriens',mc_lr:'Arbalétriers valloriens',mc_ma:'Mages valloriens'
  };
- const nomRessource=k=>{
-  if(noms[k])return noms[k];
-  if(/^boosted_/.test(k))return 'Marchandises';
-  if(/^provided/.test(k))return k.replace(/^provided/,'').replace(/_/g,' ');
-  return k.replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
- };
+ const nomRessource=k=>noms[k]||(/^boosted_/.test(k)?'Marchandises boostées':String(k).replace(/_/g,' '));
  const estApport=k=>/^(providedCulture|provided_population|population|prosperity|providedProsperity|prestige)$/.test(k);
- const ajouterDepuisObjet=(obj)=>{
-  if(!obj||typeof obj!=='object')return;
-  for(const [k,v] of Object.entries(obj)){
-   if(!v||typeof v!=='object'||typeof v.value!=='number'||v.value<=0)continue;
-   if(estApport(k))ajouter('apports',nomRessource(k));
-   else if(k!=='production_time'&&k!=='value')ajouter('productions',nomRessource(k));
-  }
- };
- const prods=f.productions||[];
- for(const p of prods){
-  if(p&&p.produits&&typeof p.produits==='object'){
-   for(const [k,v] of Object.entries(p.produits))if(Number(v)>0){
-    if(estApport(k))ajouter('apports',nomRessource(k));else ajouter('productions',nomRessource(k));
-   }
-  }else if(p&&Number(p.valeur)>0)ajouter('productions',nomRessource(p.produit||p.code||'Production'));
- }
- const chap=f.chapitres;
- if(chap&&typeof chap==='object'){
-  for(const levels of Object.values(chap)){
-   if(!levels||typeof levels!=='object')continue;
-   const nested=Object.keys(levels).length>0&&Object.keys(levels).every(k=>/^\d+$/.test(k));
-   for(const obj of (nested?Object.values(levels):[levels]))ajouterDepuisObjet(obj);
-  }
- }
+ const ajouterObjet=obj=>{if(!obj||typeof obj!=='object')return;for(const [k,v] of Object.entries(obj)){if(!v||typeof v!=='object'||typeof v.value!=='number'||v.value<=0)continue;if(estApport(k))ajouter('apports',nomRessource(k));else if(k!=='production_time'&&k!=='value')ajouter('productions',nomRessource(k));}};
+ for(const p of (f.productions||[])){if(p&&p.produits&&typeof p.produits==='object'){for(const [k,v] of Object.entries(p.produits))if(Number(v)>0){if(estApport(k))ajouter('apports',nomRessource(k));else ajouter('productions',nomRessource(k));}}else if(p&&Number(p.valeur)>0)ajouter('productions',nomRessource(p.produit||p.code||'Production'));}
+ if(f.chapitres&&typeof f.chapitres==='object')for(const levels of Object.values(f.chapitres)){if(!levels||typeof levels!=='object')continue;const nested=Object.keys(levels).length>0&&Object.keys(levels).every(k=>/^\d+$/.test(k));for(const obj of (nested?Object.values(levels):[levels]))ajouterObjet(obj);}
  for(const x of (f.effets_pose||[]))if(x&&x.produit)ajouter('bonus',nomRessource(x.produit));
- const bonus=f.details_bonus||{};
- if(bonus.ensemble&&Array.isArray(bonus.ensemble.bonuses)){
-  for(const x of bonus.ensemble.bonuses)if(x&&x.type)ajouter('bonus','Bonus d’ensemble : '+(x.type==='self'?'bâtiment':nomRessource(x.type)));
+ const bonus=f.details_bonus||{};if(bonus.ensemble&&Array.isArray(bonus.ensemble.bonuses))for(const x of bonus.ensemble.bonuses)if(x&&x.type)ajouter('bonus','Bonus d’ensemble : '+(x.type==='self'?'bâtiment':nomRessource(x.type)));
+ if(bonus.temporaire)ajouter('bonus','Bonus temporaire');if(bonus.recompenses_aleatoires)ajouter('bonus','Récompenses aléatoires');
+ if(bonus.alimentation){const a=bonus.alimentation;ajouter('bonus','Bonus lié à l’alimentation : '+(a.iconId==='barrack_small_boosted'?'production des unités':a.iconId==='tournaments'?'tournois':a.iconId==='goods_all_small'?'marchandises':'effet spécial'));}
+ let ficheNature=f,alias=null;
+ const normNom=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+ if(!Array.isArray(f.productions_natures)&&!f.production_statut)alias=BIBLIOTHEQUE_NOMS.find(x=>(x.aliases||[]).some(a=>normNom(a)===normNom(b.name)));
+ if(alias){
+  for(const x of (alias.productions_natures||[]))ajouter('productions',x);
+  for(const rule of (alias.productions_par_niveau||[]))if(Number(b.level)>=Number(rule.niveau_min||0))for(const x of (rule.productions||[]))ajouter('productions',x);
+  if(alias.production_statut==='aucune'&&!groupes.productions.length)ficheNature={...f,production_statut:'aucune'};
  }
- if(bonus.temporaire)ajouter('bonus','Bonus temporaire');
- if(bonus.alimentation){
-  const a=bonus.alimentation;
-  const lib=a.iconId==='barrack_small_boosted'?'production des unités':a.iconId==='tournaments'?'tournois':a.iconId==='goods_all_small'?'marchandises':'effet spécial';
-  ajouter('bonus','Bonus lié à l’alimentation : '+lib);
- }
- if(bonus.recompenses_aleatoires)ajouter('bonus','Récompenses aléatoires');
- if(Array.isArray(f.productions_natures)||Array.isArray(f.apports_natures)||Array.isArray(f.avantages_natures)){
+ const aFiche=Array.isArray(f.productions_natures)||Array.isArray(f.apports_natures)||Array.isArray(f.avantages_natures);
+ if(aFiche){
   groupes.productions.length=0;groupes.apports.length=0;groupes.bonus.length=0;
   for(const x of (f.productions_natures||[]))ajouter('productions',x);
   for(const x of (f.apports_natures||[]))ajouter('apports',x);
@@ -433,8 +409,8 @@ function detailsSurvol(b){
  if(groupes.productions.length)lignes.push('Productions : '+groupes.productions.join(', '));
  if(groupes.apports.length)lignes.push('Apports : '+groupes.apports.join(', '));
  if(groupes.bonus.length)lignes.push('Bonus : '+groupes.bonus.join(', '));
-  const cle=idavisResolve(b.entityId),prod=idavisProductions(cle,b.level);
-  if(prod)lignes.push('Productions iDavis (niveau '+prod.level+(prod.level!==Number(b.level)?', niveau de référence le plus proche':'')+') : '+prod.lines.join(', '));
+ if(!aFiche&&!alias){const cle=idavisResolve(id),prod=idavisProductions(cle,b.level);if(prod)for(const x of prod.lines)ajouter('productions',x);if(prod&&prod.lines.length)lignes.push('Productions : '+prod.lines.join(', '));}
+ if(!lignes.length&&(f.production_statut==='aucune'||ficheNature.production_statut==='aucune'||alias?.production_statut==='aucune'))lignes.push('Aucune production directe.');
  return lignes.length?'\n'+lignes.join('\n'):'';
 }
 
