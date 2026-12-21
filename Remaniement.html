@@ -2981,8 +2981,9 @@ document.getElementById('btnOptimize').onclick=async()=>{
  b.id='btnGain';
  b.textContent='📊 Détail';
  b.style.background='#8e44ad';
- const und=document.getElementById('btnUndo');
- if(und)bar.insertBefore(b,und); else bar.appendChild(b);
+ const menu=[...bar.querySelectorAll('.tool-menu')].find(m=>m.querySelector('summary')?.textContent.includes('Outils'));
+ const target=menu&&menu.querySelector('.tool-menu-options');
+ if(target)target.appendChild(b);else bar.appendChild(b);
  b.onclick=()=>{
   const bd=cityBounds();
   const surf=unlockedCells.size||((bd.maxX-bd.minX+1)*(bd.maxY-bd.minY+1));
