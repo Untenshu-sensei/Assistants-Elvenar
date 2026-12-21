@@ -811,7 +811,7 @@ select option:checked {
                 { t: "Raccordement", d: "Portail → Hôtel de Ville : rue normale. Fermes → Portail : allées fleuries.", s: SRC_OFFICIEL },
                 { t: "Deux types de fermes", d: "Construisez des fermes de jour et de nuit : elles sont complémentaires.", s: SRC_OFFICIEL },
                 { t: "Priorité au portail", d: "Améliorez-le : sa production et sa capacité de stockage augmentent avec son niveau.", s: SRC_DONNEES },
-                { t: "Dimensions du Portail des fées", d: "Niveau 1 : 2×2 ; niveau 2 : 3×3 ; niveau 3 : 4×4 ; niveau 4 : 5×5 cases.", s: SRC_JOUEURS },
+                { t: "Dimensions du Portail des fées", d: "Niveau 1 : 2×2 ; niveau 4 : 5×5 cases. Le portail grandit à chaque amélioration ; les dimensions exactes des niveaux 2 et 3 restent à confirmer.", s: SRC_JOUEURS },
                 { t: "Gestion des fermes", d: "Adaptez leur nombre et leur niveau à vos besoins. Surveillez les réserves pour éviter qu'elles soient pleines.", s: SRC_JOUEURS }
             ]
         },
@@ -822,7 +822,7 @@ select option:checked {
                 { t: "Deux ressources à stockage limité", d: "La sagesse des champignons et le butin plafonnent : quand la barre est pleine, utilisez-les, jetez l'excédent ou montez le niveau du bâtiment concerné.", s: SRC_OFFICIEL },
                 { t: "Les orcs viennent des armureries niveau 20 et plus", d: "Sans orcs, le point de ralliement ne produit rien. Les bonnes armureries sont à préparer tôt.", s: SRC_OFFICIEL },
                 { t: "Chaque activité du point de ralliement demande des entrées différentes", d: "Temps libre : pièces et provisions. Fête sauvage et parcours d'obstacles : champignons magiques. Raid : champignons et armement.", s: SRC_OFFICIEL },
-                { t: "Dimensions du Portail des orcs", d: "Niveau 1 : 3×4 ; niveau 2 : 3×5 ; niveau 3 : 4×5 ; niveau 4 : 4×6 cases.", s: SRC_JOUEURS },
+                { t: "Dimensions du Portail des orcs", d: "Un guide indique une évolution de 3×4 à 4×6 cases. Les dimensions intermédiaires restent à confirmer ; une taille de 3×5 a également été relevée, sans niveau précisé.", s: SRC_JOUEURS },
                 { t: "Vendre le portail garde vos marchandises", d: "Les marchandises stockées sont conservées, mais l'aide officielle recommande de le garder jusqu'à avoir terminé toutes les quêtes des orcs.", s: SRC_OFFICIEL }
             ]
         },
@@ -881,6 +881,7 @@ select option:checked {
         16: {
             race: "Ambassades", portail: "Sénat", motsPortail: /s[ée]nat|portail des ambassades|embass(y|ies) portal/i,
             conseils: [
+                { t: "Dimensions du Sénat", d: "Bâtiment principal : 8×8 cases aux quatre niveaux, d'après un relevé de joueurs. Les deux ambassades sont des bâtiments secondaires distincts.", s: SRC_JOUEURS },
                 { t: "Le portail est le Sénat", d: "Il consomme beaucoup de pièces et de provisions : assurez-vous d'avoir des revenus confortables avant de lancer le chapitre.", s: SRC_ELVENARCHY },
                 { t: "Deux ambassades, deux chaînes", d: "Ambassade naine et Ambassade féerique, prolongées par des bâtiments qui doivent se toucher en chaîne : les Festivals de bière des nains (18 cases) touchent l'Ambassade naine, et chacun peut toucher le précédent ; côté fées, la Maison de thé.", s: SRC_ELVENARCHY },
                 { t: "Ressources du chapitre", d: "Lois, Amendements (nains/fées, avec versions « propositions ») : le campement n'en produit qu'une partie, le reste vient des manufactures et échanges. Utilisez le simulateur pour les réserves.", s: SRC_ELVENARCHY }
