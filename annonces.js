@@ -39,13 +39,22 @@
     const toolbar = document.getElementById("toolbar");
     const banner = document.getElementById(BANNER_ID);
     if (!toolbar || !banner) return;
+    const integre = banner.parentElement?.id === "scene-banniere" || banner.parentElement === toolbar;
     const haut = Math.ceil(toolbar.offsetHeight) + 4;
-    banner.style.position = "fixed";
-    banner.style.top = haut + "px";
-    banner.style.left = "0";
-    banner.style.right = "0";
-    banner.style.zIndex = "8";
-    const bas = banner.hidden ? haut : haut + banner.getBoundingClientRect().height + 8;
+    if (integre) {
+      banner.style.position = "static";
+      banner.style.top = "auto";
+      banner.style.left = "auto";
+      banner.style.right = "auto";
+      banner.style.zIndex = "auto";
+    } else {
+      banner.style.position = "fixed";
+      banner.style.top = haut + "px";
+      banner.style.left = "0";
+      banner.style.right = "0";
+      banner.style.zIndex = "8";
+    }
+    const bas = integre ? haut : (banner.hidden ? haut : haut + banner.getBoundingClientRect().height + 8);
     ["list", "panel"].forEach(id => {
       const el = document.getElementById(id);
       if (!el) return;
