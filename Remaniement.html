@@ -32,7 +32,7 @@ body{overflow:hidden;touch-action:none;font-family:sans-serif}
 #list .item .done{color:#2ecc71;margin-left:4px}
 #panel{position:fixed;top:50px;right:0;width:280px;max-height:calc(100vh - 60px);overflow-y:auto;background:#16213e;color:#fff;padding:12px;z-index:9;display:none;font-size:13px}
 /* Fiche de bâtiment : conserver le panneau latéral droit, jamais en pleine page. */
-#panel{position:fixed!important;top:50px!important;right:0!important;left:auto!important;width:280px!important;max-width:min(280px,90vw)!important;height:auto!important;max-height:calc(100vh - 60px)!important;overflow-y:auto!important;z-index:20!important;}
+#panel{position:fixed!important;right:0!important;left:auto!important;width:280px!important;max-width:min(280px,90vw)!important;height:auto!important;overflow-y:auto!important;z-index:20!important;}
 #panel h3{margin-bottom:8px;font-size:14px}
 #panel .info{font-size:11px;color:#8f8;margin-bottom:8px}
 #panel input,#panel select{width:100%;padding:6px;margin:4px 0 8px;background:#0f3460;color:#fff;border:1px solid #444;border-radius:4px;font-size:13px}
@@ -553,9 +553,29 @@ function shadeStandard(base, level) {
  return '#' + [rr+offset,gg+offset,bb+offset].map(v => Math.round(Math.max(0,Math.min(1,v))*255).toString(16).padStart(2,'0')).join('');
 }
 
-function placerPaneaux(){const h=document.getElementById('toolbar').offsetHeight+4;for(const id of ['list','panel']){const el=document.getElementById(id);el.style.top=h+'px';el.style.maxHeight='calc(100vh - '+(h+8)+'px)'}}
+function placerPaneaux(){
+ const toolbar=document.getElementById('toolbar');
+ const banner=document.getElementById('bandeau-assistants-commun');
+ let bas=toolbar?toolbar.getBoundingClientRect().bottom:0;
+ if(banner&&!banner.hidden)bas=Math.max(bas,banner.getBoundingClientRect().bottom);
+ const h=Math.ceil(bas+8);
+ for(const id of ['list','panel']){
+  const el=document.getElementById(id);
+  if(!el)continue;
+  el.style.top=h+'px';
+  el.style.maxHeight='calc(100vh - '+(h+8)+'px)';
+ }
+}
 function resize(){placerPaneaux();canvas.width=window.innerWidth;canvas.height=window.innerHeight;draw()}
 window.addEventListener('resize',resize);
+window.addEventListener('DOMContentLoaded',()=>{
+ placerPaneaux();
+ const banner=document.getElementById('bandeau-assistants-commun');
+ if(banner&&typeof ResizeObserver!=='undefined')new ResizeObserver(placerPaneaux).observe(banner);
+ const toolbar=document.getElementById('toolbar');
+ if(toolbar&&typeof ResizeObserver!=='undefined')new ResizeObserver(placerPaneaux).observe(toolbar);
+});
+window.addEventListener('transitionend',e=>{if(e.target&&e.target.id==='toolbar')placerPaneaux()});
 
 let flashT=null;
 function flash(msg){const el=document.getElementById('stats');el.textContent=msg;clearTimeout(flashT);flashT=setTimeout(updateStats,6000)}
@@ -1808,7 +1828,11 @@ document.getElementById('searchBuilding').addEventListener('input',draw);
 
 /* ---------- SOURIS / DOIGT ---------- */
 let pan=null,drag=null,painting=null;
-function cellAt(e){return {x:Math.floor((e.clientX-offsetX)/scale),y:Math.floor((e.clientY-offsetY)/scale)}}
+function cellAt(e){
+ const rect=canvas.getBoundingClientRect();
+ const x=e.clientX-rect.left,y=e.clientY-rect.top;
+ return {x:Math.floor((x-offsetX)/scale),y:Math.floor((y-offsetY)/scale)};
+}
 /* Aucun bâtiment (rue, bâtiment, rail, ensemble) ne peut se poser sur un autre : la position n'est acceptée que si toutes ses cases sont libres. */
 function overlapsOthers(b,x,y){for(const o of buildings){if(o===b)continue;if(x<o.x+o.w&&x+b.w>o.x&&y<o.y+o.h&&y+b.h>o.y)return true}return false}
 function buildingAt(gx,gy){for(let i=buildings.length-1;i>=0;i--){const b=buildings[i];if(gx>=b.x&&gx<b.x+b.w&&gy>=b.y&&gy<b.y+b.h)return b}return null}
