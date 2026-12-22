@@ -901,6 +901,7 @@ function carteTransfert(){
     var a=document.createElement("a");
     a.href=url;a.download="Historique-combats-Elvenar.json";
     document.body.appendChild(a);a.click();a.remove();
+    if(window.elvenarSignalerExport)window.elvenarSignalerExport('combats');
     setTimeout(function(){URL.revokeObjectURL(url);},1000);
   };
   var imp=el("button",{cls:"s"},"⬆ Importer un historique (.json)");
