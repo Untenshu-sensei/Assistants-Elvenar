@@ -9,7 +9,7 @@
 body{overflow:hidden;touch-action:none;font-family:sans-serif}
 #canvas{display:block;cursor:crosshair}
 #stats{position:fixed;left:0;right:0;bottom:0;z-index:15;background:#1a1a2e;color:#fff;padding:6px 10px;font-size:12px;line-height:1.3;min-height:28px;pointer-events:none}
-#toolbar{position:fixed;top:0;left:0;right:0;background:#1a1a2e;color:#fff;padding:8px;display:flex;gap:6px;flex-wrap:nowrap;align-items:center;z-index:10;overflow-x:auto}
+#toolbar{position:fixed;top:0;left:0;right:0;background:#1a1a2e;color:#fff;padding:8px;display:flex;gap:6px;flex-wrap:nowrap;align-items:center;z-index:2147483647;overflow-x:auto}
 #toolbar{transition:transform .35s ease}
 /* Quand un menu est ouvert, il doit sortir du cadre défilant de la barre et passer devant la cité. */
 #toolbar:has(details[open]){position:fixed!important;isolation:isolate;overflow-x:visible!important;overflow-y:visible!important;z-index:2147483647!important}
