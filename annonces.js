@@ -92,7 +92,7 @@
         const n = x => Number(x || 0).toLocaleString("fr-FR");
         const date = v.maj || v.lastUpdate;
         const dateTexte = date && !isNaN(new Date(date).getTime()) ? " · mise à jour " + new Date(date).toLocaleString("fr-FR") : "";
-        return { texte: "Cité connectée : " + n(v.unlockedSpaces) + " cases débloquées · " + n(v.freeSpaces) + " espaces libres" + dateTexte, page: "Remaniement.html", cle: "cite|" + n(v.unlockedSpaces) + "|" + n(v.freeSpaces) + "|" + String(date || "") };
+        return { texte: "Cité mise à jour depuis Remaniement : " + n(v.unlockedSpaces) + " cases débloquées · " + n(v.freeSpaces) + " espaces libres" + dateTexte, page: "Remaniement.html", cle: "cite|" + n(v.unlockedSpaces) + "|" + n(v.freeSpaces) + "|" + String(date || "") };
       }
     } catch (_) {}
     return null;
@@ -149,6 +149,136 @@
       });
     });
     return alertes;
+  }
+
+
+  // Suivi des sauvegardes de transfert uniquement. Les sauvegardes locales automatiques ne sont jamais observées.
+  const META_EXPORTS = "elvenar_assistants_exports_v1";
+  const ASSISTANTS = {
+    "Remaniement.html": { id: "remaniement", nom: "Remaniement", selecteur: "#btnExport" },
+    "Combats.html": { id: "combats", nom: "Combats", selecteur: "[data-elvenar-export='combats']" },
+    "Module Tactique Express.html": { id: "tactique-express", nom: "Module Tactique Express", selecteur: "#backup-export" },
+    "Academie.html": { id: "academie", nom: "Académie", selecteur: "#backup-export" },
+    "Artisanat.html": { id: "artisanat", nom: "Artisanat", selecteur: "#backup-export" },
+    "Stock.html": { id: "stock", nom: "Stock", selecteur: "#exporter" },
+    "Strategie.html": { id: "strategie", nom: "Stratégie", selecteur: "[onclick*='exporterSauvegardeFichier']" }
+  };
+  let assistantCourant = null;
+  let observateurExports = null;
+
+  function lireHistoriqueExports() {
+    try { return JSON.parse(localStorage.getItem(META_EXPORTS) || "{}") || {}; }
+    catch (_) { return {}; }
+  }
+
+  function dateLisible(ts) {
+    return ts && Number.isFinite(Number(ts))
+      ? new Date(Number(ts)).toLocaleString("fr-FR")
+      : "date non disponible";
+  }
+
+  function ageLisible(ts) {
+    const jours = Math.floor(Math.max(0, Date.now() - Number(ts)) / 86400000);
+    if (jours === 0) return "aujourd'hui";
+    return "il y a " + jours + (jours === 1 ? " jour" : " jours");
+  }
+
+  function installerRappelVisible() {
+    let rappel = document.getElementById("rappel-sauvegarde-global");
+    if (!rappel) {
+      rappel = document.createElement("div");
+      rappel.id = "rappel-sauvegarde-global";
+      rappel.setAttribute("role", "status");
+      rappel.setAttribute("aria-live", "polite");
+      const toolbar = document.getElementById("toolbar");
+      const nav = document.getElementById("site-navigation") || document.querySelector("nav");
+      const main = document.querySelector("main");
+      if (toolbar && toolbar.parentNode) toolbar.insertAdjacentElement("afterend", rappel);
+      else if (nav && nav.parentNode) nav.insertAdjacentElement("afterend", rappel);
+      else if (main && main.parentNode) main.parentNode.insertBefore(rappel, main);
+      else document.body.insertBefore(rappel, document.body.firstChild);
+    }
+    const toolbar = document.getElementById("toolbar");
+    if (toolbar) {
+      const bas = Math.ceil(toolbar.getBoundingClientRect().bottom) + 4;
+      rappel.style.cssText = "position:fixed;top:" + bas + "px;left:12px;right:12px;z-index:2147483646;box-sizing:border-box;margin:0 auto;max-width:1500px;padding:7px 12px;border:1px solid #8b7654;border-radius:7px;background:rgba(15,24,39,.97);color:#f4ead8;font:600 13px/1.4 Arial,sans-serif;text-align:center;box-shadow:0 2px 8px #0005";
+    } else {
+      rappel.style.cssText = "position:sticky;top:0;z-index:10000;display:block;box-sizing:border-box;width:calc(100% - 24px);max-width:1500px;margin:8px auto;padding:7px 12px;border:1px solid #8b7654;border-radius:7px;background:rgba(15,24,39,.97);color:#f4ead8;font:600 13px/1.4 Arial,sans-serif;text-align:center;box-shadow:0 2px 8px #0005";
+    }
+    return rappel;
+  }
+
+  function actualiserRappelExport() {
+    if (!assistantCourant) return;
+    const rappel = installerRappelVisible();
+    const historique = lireHistoriqueExports();
+    const entree = historique[assistantCourant.id];
+    const date = entree && Number(entree.date) ? Number(entree.date) : 0;
+    if (date) {
+      const jours = Math.floor(Math.max(0, Date.now() - date) / 86400000);
+      rappel.className = jours >= 7 ? "ancien" : "recent";
+      rappel.textContent = "Dernière sauvegarde de transfert : " + dateLisible(date) + " · " + ageLisible(date) + ".";
+      rappel.title = "Date du dernier fichier de transfert créé depuis cet appareil. Les sauvegardes automatiques locales ne sont pas comptées.";
+      rappel.style.borderColor = jours >= 7 ? "#d69b45" : "#548b66";
+      rappel.style.color = jours >= 7 ? "#ffe0a3" : "#c9efce";
+    } else {
+      rappel.className = "ancien";
+      rappel.textContent = "Sauvegarde de transfert : aucune sauvegarde effectuée sur cet appareil.";
+      rappel.title = "Cette indication concerne uniquement les fichiers exportés pour transférer les données vers un autre appareil.";
+      rappel.style.borderColor = "#d69b45";
+      rappel.style.color = "#ffe0a3";
+    }
+  }
+
+  function signalerExport(id) {
+    const cfg = Object.values(ASSISTANTS).find(a => a.id === id);
+    if (!cfg) return;
+    try {
+      const historique = lireHistoriqueExports();
+      historique[id] = { date: Date.now(), assistant: cfg.nom };
+      localStorage.setItem(META_EXPORTS, JSON.stringify(historique));
+      window.dispatchEvent(new CustomEvent("elvenar:export-update"));
+      actualiserRappelExport();
+      afficher();
+    } catch (_) {}
+  }
+
+  window.elvenarSignalerExport = signalerExport;
+
+  function installerSuiviExports() {
+    const fichier = decodeURIComponent(location.pathname.split("/").pop() || "");
+    assistantCourant = ASSISTANTS[fichier] || null;
+    if (!assistantCourant) return;
+    actualiserRappelExport();
+    if (!observateurExports) {
+      observateurExports = new MutationObserver(() => actualiserRappelExport());
+      observateurExports.observe(document.documentElement, { childList: true, subtree: true });
+    }
+    window.addEventListener("storage", e => {
+      if (e.key === META_EXPORTS) {
+        actualiserRappelExport();
+        afficher();
+      }
+    });
+    window.addEventListener("elvenar:export-update", () => {
+      actualiserRappelExport();
+      afficher();
+    });
+  }
+
+  function informationsDernieresExports() {
+    const historique = lireHistoriqueExports();
+    return Object.values(ASSISTANTS)
+      .map(cfg => {
+        const entree = historique[cfg.id];
+        if (!entree || !entree.date) return null;
+        return {
+          texte: "Dernière sauvegarde de transfert — " + cfg.nom + " : " + dateLisible(entree.date) + " (" + ageLisible(entree.date) + ")",
+          page: Object.keys(ASSISTANTS).find(f => ASSISTANTS[f].id === cfg.id),
+          cle: "export|" + cfg.id + "|" + entree.date
+        };
+      })
+      .filter(Boolean);
   }
 
   function afficher() {
@@ -216,9 +346,10 @@
   function demarrer() {
     ajouterStyle();
     installerBandeau();
+    installerSuiviExports();
     afficher();
     chargerBibliotheque();
-    window.addEventListener("resize", positionnerBandeau);
+    window.addEventListener("resize", () => { positionnerBandeau(); actualiserRappelExport(); });
     window.addEventListener("storage", e => {
       if (e.key === CLE || e.key === "elvenar_shared_dashboard") afficher();
     });
