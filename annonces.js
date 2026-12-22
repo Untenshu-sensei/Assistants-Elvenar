@@ -36,7 +36,9 @@
   }
 
   function positionnerBandeau() {
-    const toolbar = document.getElementById("toolbar");
+    const toolbar = document.getElementById("toolbar")
+      || document.getElementById("site-navigation")
+      || document.getElementById("elvbar");
     const banner = document.getElementById(BANNER_ID);
     if (!toolbar || !banner) return;
     const integre = banner.parentElement?.id === "scene-banniere" || banner.parentElement === toolbar;
