@@ -151,6 +151,116 @@
     return alertes;
   }
 
+
+  // Suivi commun des sauvegardes : une date n'est créée qu'au moment d'une vraie écriture
+  // dans la clé de données propre à l'assistant. Les anciennes données sans date restent signalées comme inconnues.
+  const META_SAUVEGARDES = "elvenar_assistants_sauvegardes_v1";
+  const ASSISTANTS = {
+    "Remaniement.html": { nom: "Remaniement", cles: ["elvenar_planner_save_v1.3"], ancre: "#btnSave" },
+    "Combats.html": { nom: "Combats", cles: ["elvCombats"], ancre: "h1" },
+    "Module Tactique Express.html": { nom: "Module Tactique Express", cles: ["elvProfil"], ancre: "#btnProfil" },
+    "Academie.html": { nom: "Académie", cles: ["elvAcad"], ancre: "#app h1" },
+    "Artisanat.html": { nom: "Artisanat", cles: ["elvenar_artisanat_slots_v8"], ancre: ".save-slot-btn" },
+    "Stock.html": { nom: "Stock", cles: ["elvStock.v4"], ancre: "h1" },
+    "Strategie.html": { nom: "Stratégie", cles: ["elvenar_evolutif_v33"], ancre: "[onclick*='exporterSauvegardeFichier']" }
+  };
+  let assistantCourant = null;
+
+  function lireHistoriqueSauvegardes() {
+    try { return JSON.parse(localStorage.getItem(META_SAUVEGARDES) || "{}") || {}; }
+    catch (_) { return {}; }
+  }
+
+  function dateLisible(ts) {
+    return ts && Number.isFinite(Number(ts))
+      ? new Date(Number(ts)).toLocaleString("fr-FR")
+      : "date non disponible";
+  }
+
+  function installerSuiviSauvegardes() {
+    const fichier = decodeURIComponent(location.pathname.split("/").pop() || "");
+    assistantCourant = ASSISTANTS[fichier] || null;
+    if (!assistantCourant || window.__elvenarSuiviSauvegardesInstalle) return;
+    window.__elvenarSuiviSauvegardesInstalle = true;
+
+    const originalSetItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = function(cle, valeur) {
+      originalSetItem.call(this, cle, valeur);
+      if (this !== localStorage || !assistantCourant || !assistantCourant.cles.includes(String(cle))) return;
+      try {
+        const historique = lireHistoriqueSauvegardes();
+        historique[assistantCourant.nom] = { date: Date.now(), cle: String(cle) };
+        originalSetItem.call(localStorage, META_SAUVEGARDES, JSON.stringify(historique));
+        window.dispatchEvent(new CustomEvent("elvenar:save-update"));
+        actualiserRappelSauvegarde();
+        afficher();
+      } catch (_) {}
+    };
+    actualiserRappelSauvegarde();
+    window.addEventListener("storage", e => {
+      if (e.key === META_SAUVEGARDES) actualiserRappelSauvegarde();
+    });
+  }
+
+  function actualiserRappelSauvegarde() {
+    if (!assistantCourant) return;
+    const historique = lireHistoriqueSauvegardes();
+    const entree = historique[assistantCourant.nom];
+    const date = entree && Number(entree.date) ? Number(entree.date) : 0;
+    const existe = assistantCourant.cles.some(k => localStorage.getItem(k) !== null);
+    let rappel = document.getElementById("rappel-sauvegarde-assistant");
+    if (!rappel) {
+      rappel = document.createElement("div");
+      rappel.id = "rappel-sauvegarde-assistant";
+      rappel.setAttribute("role", "status");
+      rappel.style.cssText = "display:inline-block;margin:6px 0;padding:5px 9px;border:1px solid #8b7654;border-radius:6px;background:rgba(15,24,39,.92);color:#f4ead8;font:12px/1.4 Arial,sans-serif;vertical-align:middle";
+      const css = document.createElement("style");
+      css.textContent = "#rappel-sauvegarde-assistant.ancien{border-color:#d69b45;color:#ffe0a3}#rappel-sauvegarde-assistant.recent{border-color:#548b66;color:#c9efce}";
+      document.head.appendChild(css);
+    }
+    const age = date ? Date.now() - date : null;
+    const ancien = age !== null && age > 7 * 24 * 60 * 60 * 1000;
+    rappel.className = ancien || (!date && existe) ? "ancien" : "recent";
+    if (date) {
+      rappel.textContent = "💾 " + assistantCourant.nom + " — dernier enregistrement : " + dateLisible(date) +
+        (ancien ? " · actualisation conseillée (plus de 7 jours)" : "");
+    } else if (existe) {
+      rappel.textContent = "💾 " + assistantCourant.nom + " — données présentes, date du dernier enregistrement inconnue.";
+    } else {
+      rappel.textContent = "💾 " + assistantCourant.nom + " — aucun enregistrement trouvé.";
+    }
+
+    const ancre = document.querySelector(assistantCourant.ancre);
+    if (ancre) {
+      if (ancre.matches(".save-slot-btn")) {
+        const parent = ancre.parentElement;
+        if (parent && !parent.querySelector("#rappel-sauvegarde-assistant")) parent.appendChild(rappel);
+      } else if (ancre.matches("h1")) {
+        if (ancre.parentElement && !ancre.parentElement.querySelector("#rappel-sauvegarde-assistant")) ancre.insertAdjacentElement("afterend", rappel);
+      } else if (!document.getElementById("rappel-sauvegarde-assistant").isConnected) {
+        ancre.insertAdjacentElement("afterend", rappel);
+      }
+    } else {
+      const titre = document.querySelector("h1");
+      if (titre && !rappel.isConnected) titre.insertAdjacentElement("afterend", rappel);
+    }
+  }
+
+  function informationsDernieresSauvegardes() {
+    const historique = lireHistoriqueSauvegardes();
+    return Object.entries(ASSISTANTS)
+      .map(([fichier, cfg]) => {
+        const entree = historique[cfg.nom];
+        if (!entree || !entree.date) return null;
+        return {
+          texte: "Dernier enregistrement — " + cfg.nom + " : " + dateLisible(entree.date),
+          page: fichier,
+          cle: "sauvegarde|" + cfg.nom + "|" + entree.date
+        };
+      })
+      .filter(Boolean);
+  }
+
   function afficher() {
     if (actualisationEnCours) return;
     actualisationEnCours = true;
@@ -159,6 +269,7 @@
       const infos = [];
       const cite = informationsCite();
       if (cite) infos.push(cite);
+      infos.push(...informationsDernieresSauvegardes());
       infos.push(...alertesArtefacts(partage), ...alertesEnsembles(partage));
       const uniques = [...new Map(infos.map(a => [a.cle, a])).values()];
       const banner = installerBandeau();
@@ -216,6 +327,7 @@
   function demarrer() {
     ajouterStyle();
     installerBandeau();
+    installerSuiviSauvegardes();
     afficher();
     chargerBibliotheque();
     window.addEventListener("resize", positionnerBandeau);
