@@ -157,7 +157,7 @@
   const META_SAUVEGARDES = "elvenar_assistants_sauvegardes_v1";
   const ASSISTANTS = {
     "Remaniement.html": { nom: "Remaniement", cles: ["elvenar_planner_save_v1.3"], ancre: "#btnSave", mode: "manuel" },
-    "Combats.html": { nom: "Combats", cles: ["elvCombats"], ancre: "h1", mode: "automatique" },
+    "Combats.html": { nom: "Combats", cles: ["elvCombats"], ancre: "#app", mode: "automatique" },
     "Module Tactique Express.html": { nom: "Module Tactique Express", cles: ["elvProfil"], ancre: "#btnProfil", mode: "validation" },
     "Academie.html": { nom: "Académie", cles: ["elvAcad"], ancre: "#app h1", mode: "automatique" },
     "Artisanat.html": { nom: "Artisanat", cles: ["elvenar_artisanat_slots_v8"], ancre: ".save-slot-btn", mode: "automatique" },
@@ -243,6 +243,8 @@
         if (parent && !parent.querySelector("#rappel-sauvegarde-assistant")) parent.appendChild(rappel);
       } else if (ancre.matches("h1")) {
         if (!ancre.parentElement?.querySelector("#rappel-sauvegarde-assistant")) ancre.insertAdjacentElement("afterend", rappel);
+      } else if (ancre.id === "app") {
+        if (!ancre.contains(rappel)) ancre.insertBefore(rappel, ancre.firstChild);
       } else if (ancre.id === "btnSave") {
         const details = ancre.closest("details");
         if (details && !details.querySelector("#rappel-sauvegarde-assistant")) details.appendChild(rappel);
