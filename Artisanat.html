@@ -588,7 +588,7 @@ function checkGlobalCityData() {
 <section id="backup-universel-elvenar" style="margin:22px auto 28px;max-width:980px;padding:14px 16px;border:1px solid #8b7654;border-radius:10px;background:rgba(35,29,22,.92);color:#f4ead8;font:14px/1.5 Arial,sans-serif">
   <h2 style="margin:0 0 6px;font-size:1.15rem">💾 Sauvegarder et retrouver mes données</h2>
   <p style="margin:0 0 10px">Exportez vos données dans un fichier JSON pour les conserver où vous le souhaitez ou les récupérer sur un autre appareil.</p>
-  <button type="button" id="backup-export" style="padding:7px 12px;margin:3px;border-radius:6px;cursor:pointer">📤 Exporter mes données (.json)</button>
+  <button type="button" id="backup-export" title="Crée un fichier contenant les données de cet assistant pour les transférer vers un autre appareil. La sauvegarde automatique locale est indépendante." style="padding:7px 12px;margin:3px;border-radius:6px;cursor:pointer">📤 Exporter mes données (.json)</button><span id="rappel-export-assistant" role="status" style="display:inline-block;margin:4px 7px;padding:5px 9px;border:1px solid #d69b45;border-radius:6px;background:rgba(15,24,39,.92);color:#ffe0a3;font:12px/1.4 Arial,sans-serif;vertical-align:middle">Aucune sauvegarde de transfert enregistrée sur cet appareil.</span>
   <label for="backup-file" style="display:inline-block;padding:7px 12px;margin:3px;border-radius:6px;background:#ddd;color:#222;cursor:pointer">📂 Importer une sauvegarde</label>
   <input type="file" id="backup-file" accept=".json,application/json" style="display:none">
   <p style="margin:8px 0 0;font-size:.88em;opacity:.85">La sauvegarde reste sur votre appareil. Vous choisissez vous-même où la conserver et quand la transférer.</p>
