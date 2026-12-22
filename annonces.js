@@ -39,7 +39,7 @@
     const toolbar = document.getElementById("toolbar");
     const banner = document.getElementById(BANNER_ID);
     if (!toolbar || !banner) return;
-    const haut = Math.ceil(toolbar.getBoundingClientRect().bottom) + 4;
+    const haut = Math.ceil(toolbar.offsetHeight) + 4;
     banner.style.position = "fixed";
     banner.style.top = haut + "px";
     banner.style.left = "0";
