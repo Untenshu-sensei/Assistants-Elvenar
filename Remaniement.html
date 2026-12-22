@@ -13,7 +13,10 @@ body{overflow:hidden;touch-action:none;font-family:sans-serif}
  #scene-banniere{display:flex;align-items:center;gap:4px;flex:1 1 300px;min-width:180px;max-width:none;order:99;overflow:hidden}
  #bandeau-assistants-commun{position:static!important;inset:auto!important;display:block!important;order:1;flex:1 1 auto;width:auto!important;max-width:none!important;min-width:0;margin:0!important;padding:5px 0!important;z-index:auto!important;font-size:11px!important;line-height:1.25!important}
  #bandeau-assistants-commun[hidden]{display:none!important}
- #bandeau-assistants-commun .message{padding:0 1.5rem!important}\n #scene-banniere .defilement{animation-duration:var(--vitesse-bandeau,32s)!important}\n #reglage-vitesse-bandeau{order:2;display:flex;flex-direction:column;flex:0 0 25px;gap:2px}\n #reglage-vitesse-bandeau button{width:25px;height:20px;padding:0!important;line-height:18px;font-size:15px!important;font-weight:bold;background:#30364d;border:1px solid #71809a;border-radius:3px}
+ #bandeau-assistants-commun .message{padding:0 1.5rem!important}
+ #scene-banniere .defilement{animation-duration:var(--vitesse-bandeau,32s)!important}
+ #reglage-vitesse-bandeau{order:2;display:flex;flex-direction:column;flex:0 0 25px;gap:2px}
+ #reglage-vitesse-bandeau button{width:25px;height:20px;padding:0!important;line-height:18px;font-size:15px!important;font-weight:bold;background:#30364d;border:1px solid #71809a;border-radius:3px}
 @keyframes phenixScroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 #phenixTicker:hover #phenixImprovements{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){#phenixBanner{animation:none;padding-left:8px}}
@@ -2138,7 +2141,21 @@ document.addEventListener('click',e=>{
  if(menu&&e.target.closest('.tool-menu-options'))menu.open=false;
 });
 
-// Réglage personnel de la vitesse du bandeau commun, limité pour rester lisible.\n(function(){\n const scene=document.getElementById("scene-banniere");\n const cle="remaniement_vitesse_bandeau_v1";\n const min=8,max=80,pas=4;\n let duree=32;\n try{const v=Number(localStorage.getItem(cle));if(Number.isFinite(v)&&v>=min&&v<=max)duree=v}catch(e){}\n const appliquer=()=>{if(scene)scene.style.setProperty("--vitesse-bandeau",duree+"s")};\n const regler=(delta)=>{duree=Math.max(min,Math.min(max,duree+delta));appliquer();try{localStorage.setItem(cle,String(duree))}catch(e){}};\n document.getElementById("vitessePlus")?.addEventListener("click",()=>regler(-pas));\n document.getElementById("vitesseMoins")?.addEventListener("click",()=>regler(pas));\n appliquer();\n})();\n\n// Barre escamotable : elle se replie après quelques secondes et revient au survol du bord supérieur.
+// Réglage personnel de la vitesse du bandeau commun, limité pour rester lisible.
+(function(){
+ const scene=document.getElementById("scene-banniere");
+ const cle="remaniement_vitesse_bandeau_v1";
+ const min=8,max=80,pas=4;
+ let duree=32;
+ try{const v=Number(localStorage.getItem(cle));if(Number.isFinite(v)&&v>=min&&v<=max)duree=v}catch(e){}
+ const appliquer=()=>{if(scene)scene.style.setProperty("--vitesse-bandeau",duree+"s")};
+ const regler=(delta)=>{duree=Math.max(min,Math.min(max,duree+delta));appliquer();try{localStorage.setItem(cle,String(duree))}catch(e){}};
+ document.getElementById("vitessePlus")?.addEventListener("click",()=>regler(-pas));
+ document.getElementById("vitesseMoins")?.addEventListener("click",()=>regler(pas));
+ appliquer();
+})();
+
+// Barre escamotable : elle se replie après quelques secondes et revient au survol du bord supérieur.
 (function(){
  const bar=document.getElementById("toolbar");if(!bar)return;
  let timer=null;
