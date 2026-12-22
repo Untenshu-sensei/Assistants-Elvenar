@@ -1,81 +1,179 @@
 (() => {
   "use strict";
+  const CLE = "elvenar_assistants_partage_v1";
+  const STYLE_ID = "style-bandeau-assistants-commun";
+  const BANNER_ID = "bandeau-assistants-commun";
+  const LIB_URL = "./bibliotheque_batiments.json";
+  let bibliotheque = null;
+  let actualisationEnCours = false;
 
-  const scene = document.getElementById("scene-banniere");
-  if (!scene || scene.dataset.annoncesInitialisees) return;
-  scene.dataset.annoncesInitialisees = "1";
+  const normaliser = s => String(s || "").normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "").toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ").trim();
 
-  const style = document.createElement("style");
-  style.textContent = `
-    .bandeau-annonces {
-      display:block;width:100%;overflow:hidden;padding:9px 0;
-      color:#f8e7bd;background:rgba(8,15,29,.92);
-      border-top:1px solid rgba(231,199,123,.35);
-      font:600 14px/1.35 Georgia,"Times New Roman",serif;white-space:nowrap;
-    }
-    .bandeau-annonces-defilement {
-      display:flex;width:max-content;animation:defilement-annonces 24s linear infinite;
-    }
-    .bandeau-annonces-texte {flex:0 0 auto;padding-right:5rem}
-    @keyframes defilement-annonces {
-      from {transform:translateX(0)}
-      to {transform:translateX(-50%)}
-    }
-    @media(prefers-reduced-motion:reduce) {
-      .bandeau-annonces-defilement {animation:none}
-      .bandeau-annonces {white-space:normal;text-align:center}
-    }
-  `;
-  document.head.appendChild(style);
+  function lirePartage() {
+    try { return JSON.parse(localStorage.getItem(CLE) || "{}") || {}; }
+    catch (_) { return {}; }
+  }
 
-  const bandeau = document.createElement("div");
-  bandeau.className = "bandeau-annonces";
-  bandeau.setAttribute("role","status");
-  bandeau.setAttribute("aria-live","polite");
-  const defilement = document.createElement("div");
-  defilement.className = "bandeau-annonces-defilement";
-  bandeau.appendChild(defilement);
-  scene.appendChild(bandeau);
+  function ajouterStyle() {
+    if (document.getElementById(STYLE_ID)) return;
+    const style = document.createElement("style");
+    style.id = STYLE_ID;
+    style.textContent = `
+      .bandeau-assistants-commun{display:block;position:relative;overflow:hidden;width:calc(100% - 24px);max-width:1500px;box-sizing:border-box;margin:9px auto 13px;padding:9px 0;color:#f8e7bd;background:rgba(8,15,29,.96);border:1px solid rgba(231,199,123,.65);border-radius:7px;box-shadow:0 2px 8px rgba(0,0,0,.24);font:600 14px/1.4 Georgia,"Times New Roman",serif;white-space:nowrap;z-index:20}
+      .bandeau-assistants-commun .defilement{display:flex;width:max-content;animation:defilement-assistants-commun 32s linear infinite}
+      .bandeau-assistants-commun .message{display:inline-flex;align-items:center;gap:.45rem;flex:0 0 auto;padding:0 3rem}
+      .bandeau-assistants-commun a{color:#ffe08b;text-decoration:underline;text-underline-offset:2px;font-weight:700}
+      .bandeau-assistants-commun a:hover,.bandeau-assistants-commun a:focus{color:#fff;text-decoration-thickness:2px}
+      .bandeau-assistants-commun .repos{opacity:.9}
+      @keyframes defilement-assistants-commun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+      @media(prefers-reduced-motion:reduce){.bandeau-assistants-commun{white-space:normal;text-align:center}.bandeau-assistants-commun .defilement{display:block;width:auto;animation:none}.bandeau-assistants-commun .message{display:inline-flex;flex-wrap:wrap;padding:.15rem .5rem}}
+      /* Les anciens bandeaux locaux sont remplacés par ce bandeau unique partagé. */
+      #phenixBanner,#syncBanner,.stock-conseil-defilant{display:none!important}
+    `;
+    document.head.appendChild(style);
+  }
 
-  function lireAnnonces() {
-    try {
-      const partage = JSON.parse(localStorage.getItem("elvenar_assistants_partage_v1") || "{}");
-      const objets = partage.stock && Array.isArray(partage.stock.objets) ? partage.stock.objets : [];
-      const batiments = partage.ville && Array.isArray(partage.ville.batiments) ? partage.ville.batiments : [];
-      const normaliser = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
-      const alertes = [];
-      objets.forEach(o => {
-        if (!/artefact/i.test(String(o.nom || "")) || (Number(o.stock) || 0) <= 0 || !String(o.batimentConcerne || "").trim()) return;
-        const cible = normaliser(o.batimentConcerne);
-        batiments.forEach(b => {
-          if (cible && cible === normaliser(b.nom)) alertes.push({objet:o.nom,batiment:b.nom});
+  function installerBandeau() {
+    let banner = document.getElementById(BANNER_ID);
+    if (banner) return banner;
+    banner = document.createElement("div");
+    banner.id = BANNER_ID;
+    banner.className = "bandeau-assistants-commun";
+    banner.setAttribute("role", "status");
+    banner.setAttribute("aria-live", "polite");
+    banner.setAttribute("aria-label", "Informations partagées entre les assistants");
+    const scene = document.getElementById("scene-banniere");
+    if (scene) scene.appendChild(banner);
+    else {
+      const main = document.querySelector("main");
+      const nav = document.querySelector("#site-navigation, nav");
+      if (main && main.parentNode) main.parentNode.insertBefore(banner, main);
+      else if (nav && nav.parentNode) nav.parentNode.insertBefore(banner, nav.nextSibling);
+      else document.body.insertBefore(banner, document.body.firstChild);
+    }
+    return banner;
+  }
+
+  function alertesArtefacts(partage) {
+    const objets = partage.stock && Array.isArray(partage.stock.objets) ? partage.stock.objets : [];
+    const batiments = partage.ville && Array.isArray(partage.ville.batiments) ? partage.ville.batiments : [];
+    const alertes = [];
+    objets.forEach(o => {
+      if (!/artefact/i.test(String(o.nom || "")) || (Number(o.stock) || 0) <= 0 || !String(o.batimentConcerne || "").trim()) return;
+      const cible = normaliser(o.batimentConcerne);
+      batiments.forEach(b => {
+        if (cible && cible === normaliser(b.nom)) alertes.push({
+          texte: "Amélioration disponible pour " + b.nom + " : " + o.nom,
+          page: "Remaniement.html",
+          cle: "artefact|" + normaliser(b.nom) + "|" + normaliser(o.nom)
         });
       });
-      return [...new Map(alertes.map(a => [a.batiment + "|" + a.objet,a])).values()];
+    });
+    return alertes;
+  }
+
+  function alertesEnsembles(partage) {
+    if (!Array.isArray(bibliotheque)) return [];
+    const objets = partage.stock && Array.isArray(partage.stock.objets) ? partage.stock.objets : [];
+    const ville = partage.ville || {};
+    const poses = Array.isArray(ville.piecesPlacees) ? ville.piecesPlacees : [];
+    if (!poses.length || !objets.length) return [];
+    const groupes = new Map();
+    bibliotheque.forEach(f => {
+      const ens = f && f.details_bonus && f.details_bonus.ensemble;
+      if (!ens || !ens.setID || !f.id) return;
+      if (!groupes.has(ens.setID)) groupes.set(ens.setID, []);
+      groupes.get(ens.setID).push(f);
+    });
+    const alertes = [];
+    groupes.forEach((pieces, setID) => {
+      const idsPosees = new Set(poses.filter(p => pieces.some(f => String(f.id) === String(p.id))).map(p => String(p.id)));
+      if (!idsPosees.size) return;
+      const enReserve = pieces.reduce((total, f) => {
+        const noms = [f.nom_fr, f.nom].filter(Boolean).map(normaliser);
+        return total + objets.reduce((n, o) => {
+          const nom = normaliser(o.nom);
+          return n + (noms.some(x => x && (x === nom || x.startsWith(nom + " ") || nom.startsWith(x + " "))) ? Math.max(0, Number(o.stock) || 0) : 0);
+        }, 0);
+      }, 0);
+      if (!enReserve) return;
+      const nomSet = (pieces[0].details_bonus.ensemble.nom || pieces[0].nom_ensemble || "cet ensemble");
+      alertes.push({
+        texte: nomSet + " : des pièces sont déjà posées dans la cité et d'autres sont en réserve. Une pose supplémentaire pourrait compléter les bonus selon les contacts.",
+        page: "Stock.html",
+        cle: "set|" + setID
+      });
+    });
+    return alertes;
+  }
+
+  function afficher() {
+    if (actualisationEnCours) return;
+    actualisationEnCours = true;
+    try {
+      const partage = lirePartage();
+      const alertes = alertesArtefacts(partage).concat(alertesEnsembles(partage));
+      const uniques = [...new Map(alertes.map(a => [a.cle, a])).values()];
+      const banner = installerBandeau();
+      const defilement = document.createElement("div");
+      defilement.className = "defilement";
+      const messages = uniques.length ? uniques : [{
+        texte: "Les assistants partagent leurs informations : les nouvelles alertes détectées apparaîtront ici.",
+        page: "",
+        cle: "repos"
+      }];
+      for (let copie = 0; copie < 2; copie++) {
+        const groupe = document.createElement("span");
+        groupe.className = "message";
+        messages.forEach((a, index) => {
+          if (index) {
+            const sep = document.createElement("span");
+            sep.textContent = "✦";
+            groupe.appendChild(sep);
+          }
+          const lien = document.createElement(a.page ? "a" : "span");
+          lien.textContent = (a.page ? "🔔 " : "✦ ") + a.texte;
+          if (a.page) lien.href = a.page;
+          else lien.className = "repos";
+          groupe.appendChild(lien);
+        });
+        defilement.appendChild(groupe);
+      }
+      banner.replaceChildren(defilement);
+      banner.dataset.alertes = uniques.map(a => a.cle).join(";");
     } catch (e) {
-      return [];
+      const banner = installerBandeau();
+      banner.textContent = "Informations partagées momentanément indisponibles.";
+    } finally {
+      actualisationEnCours = false;
     }
   }
 
-  function actualiser() {
-    const alertes = lireAnnonces();
-    const texte = alertes.length
-      ? "✦ " + alertes.length + " amélioration(s) possible(s) détectée(s) dans Remaniement : " +
-        [...new Set(alertes.map(a => a.batiment))].join(", ") + " ✦"
-      : "Aucune amélioration disponible actuellement";
-    defilement.replaceChildren();
-    for (let i=0;i<2;i++) {
-      const repetition=document.createElement("span");
-      repetition.className="bandeau-annonces-texte";
-      repetition.textContent=texte;
-      defilement.appendChild(repetition);
+  async function chargerBibliotheque() {
+    try {
+      const reponse = await fetch(LIB_URL, { cache: "no-cache" });
+      if (!reponse.ok) return;
+      const data = await reponse.json();
+      bibliotheque = Array.isArray(data.batiments) ? data.batiments : [];
+    } catch (_) {
+      bibliotheque = [];
     }
+    afficher();
   }
 
-  actualiser();
-  window.addEventListener("storage", e => {
-    if (e.key === "elvenar_assistants_partage_v1") actualiser();
-  });
-  window.addEventListener("elvenar:stock-update", actualiser);
-  window.addEventListener("elvenar:city-update", actualiser);
+  function demarrer() {
+    ajouterStyle();
+    installerBandeau();
+    afficher();
+    chargerBibliotheque();
+    window.addEventListener("storage", e => {
+      if (e.key === CLE || e.key === "elvenar_shared_dashboard") afficher();
+    });
+    ["elvenar:stock-update", "elvenar:city-update"].forEach(n => window.addEventListener(n, afficher));
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", demarrer, { once: true });
+  else demarrer();
 })();
