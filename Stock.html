@@ -1072,9 +1072,16 @@ window.addEventListener("elvenar:city-update",actualiserBannierePhenix);
   const liste=document.createElement("ul");liste.style.margin=".4rem 0 .7rem 1.2rem";
   data.pieces.forEach(x=>{
    const li=document.createElement("li");
-   li.textContent=(x.fiche.nom_fr||x.fiche.nom)+" — réserve : "+x.stock+" · cité : "+x.ville;
+   const nomPiece=x.fiche.nom_fr||x.fiche.nom;
+   const manque=x.stock===0&&x.ville===0;
+   li.textContent=nomPiece+" — réserve : "+x.stock+" · cité : "+x.ville+(manque?" · pièce manquante":"");
+   if(manque)li.style.opacity=".75";
    liste.appendChild(li);
   });box.appendChild(liste);
+  const manquantes=data.pieces.filter(x=>x.stock===0&&x.ville===0);
+  const disponibles=data.pieces.filter(x=>x.stock>0&&x.ville===0);
+  if(manquantes.length)ajouterTexte(box,"p",manquantes.length+" pièce(s) de cet ensemble ne sont ni en réserve ni dans la cité.");
+  if(disponibles.length)ajouterTexte(box,"p",disponibles.length+" pièce(s) sont disponibles en réserve et peuvent être envisagées pour compléter l'ensemble.");
   if(!data.villeConnue){
    ajouterTexte(box,"p","La cité n'a pas encore transmis les positions individuelles. Ouvrez Remaniement et actualisez le partage pour calculer les contacts.");
   }else if(!data.placees.length){
