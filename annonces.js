@@ -61,7 +61,9 @@
       const v = JSON.parse(localStorage.getItem("elvenar_shared_dashboard") || "{}");
       if (v && (v.unlockedSpaces != null || v.freeSpaces != null)) {
         const n = x => Number(x || 0).toLocaleString("fr-FR");
-        return { texte: "Cité connectée : " + n(v.unlockedSpaces) + " cases débloquées · " + n(v.freeSpaces) + " espaces libres", page: "Remaniement.html", cle: "cite|" + n(v.unlockedSpaces) + "|" + n(v.freeSpaces) };
+        const date = v.maj || v.lastUpdate;
+        const dateTexte = date && !isNaN(new Date(date).getTime()) ? " · mise à jour " + new Date(date).toLocaleString("fr-FR") : "";
+        return { texte: "Cité connectée : " + n(v.unlockedSpaces) + " cases débloquées · " + n(v.freeSpaces) + " espaces libres" + dateTexte, page: "Remaniement.html", cle: "cite|" + n(v.unlockedSpaces) + "|" + n(v.freeSpaces) + "|" + String(date || "") };
       }
     } catch (_) {}
     return null;
