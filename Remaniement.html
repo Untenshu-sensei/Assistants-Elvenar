@@ -13,6 +13,8 @@ body{overflow:hidden;touch-action:none;font-family:sans-serif}
 #toolbar{transition:transform .35s ease}
 /* Quand un menu est ouvert, il doit sortir du cadre défilant de la barre et passer devant la cité. */
 #toolbar:has(details[open]){position:fixed!important;isolation:isolate;overflow-x:visible!important;overflow-y:visible!important;z-index:2147483647!important}
+/* Un menu ouvert empêche aussi le repli animé de la barre, même si le pointeur la quitte. */
+#toolbar:has(details[open]).auto-hidden{transform:translateY(0)!important}
 #toolbar:has(details[open]) .tool-menu[open],#toolbar:has(details[open]) #site-navigation-menu[open]{position:relative;z-index:2147483647!important}
 #toolbar:has(details[open]) .tool-menu-options,#toolbar:has(details[open]) .site-navigation-options{z-index:2147483647!important}
  #scene-banniere{display:flex;align-items:center;flex:0 1 auto;min-width:0;max-width:none;order:99}
