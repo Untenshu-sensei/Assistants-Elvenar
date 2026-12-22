@@ -1877,6 +1877,18 @@ function endPointer(){
 }
 canvas.addEventListener('pointerup',endPointer);
 canvas.addEventListener('pointercancel',endPointer);
+canvas.addEventListener('dblclick',e=>{
+ e.preventDefault();
+ const g=cellAt(e);
+ const b=buildingAt(g.x,g.y);
+ if(!b)return;
+ selectedBuilding=b;
+ selectedType=b.entityId;
+ highlightedType=b.entityId;
+ openPanel(b.entityId);
+ buildList();
+ draw();
+});
 canvas.addEventListener('pointerleave',()=>{tooltip.style.display='none'});
 
 canvas.addEventListener('wheel',e=>{
