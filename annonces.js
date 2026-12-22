@@ -152,23 +152,22 @@
   }
 
 
-  // Suivi commun des sauvegardes : une date n'est créée qu'au moment d'une vraie écriture
-  // dans la clé de données propre à l'assistant. Les anciennes données sans date restent signalées comme inconnues.
-  const META_SAUVEGARDES = "elvenar_assistants_sauvegardes_v1";
+  // Suivi des sauvegardes de transfert uniquement. Les sauvegardes locales automatiques ne sont jamais observées.
+  const META_EXPORTS = "elvenar_assistants_exports_v1";
   const ASSISTANTS = {
-    "Remaniement.html": { nom: "Remaniement", cles: ["elvenar_planner_save_v1.3"], ancre: "#btnSave", mode: "manuel" },
-    "Combats.html": { nom: "Combats", cles: ["elvCombats"], ancre: "#app", mode: "automatique" },
-    "Module Tactique Express.html": { nom: "Module Tactique Express", cles: ["elvProfil"], ancre: "#btnProfil", mode: "validation" },
-    "Academie.html": { nom: "Académie", cles: ["elvAcad"], ancre: "#app h1", mode: "automatique" },
-    "Artisanat.html": { nom: "Artisanat", cles: ["elvenar_artisanat_slots_v8"], ancre: ".save-slot-btn", mode: "automatique" },
-    "Stock.html": { nom: "Stock", cles: ["elvStock.v4"], ancre: "h1", mode: "automatique" },
-    "Strategie.html": { nom: "Stratégie", cles: ["elvenar_evolutif_v33"], ancre: "[onclick*='exporterSauvegardeFichier']", mode: "automatique" }
+    "Remaniement.html": { id: "remaniement", nom: "Remaniement", selecteur: "#btnExport" },
+    "Combats.html": { id: "combats", nom: "Combats", selecteur: "[data-elvenar-export='combats']" },
+    "Module Tactique Express.html": { id: "tactique-express", nom: "Module Tactique Express", selecteur: "#backup-export" },
+    "Academie.html": { id: "academie", nom: "Académie", selecteur: "#backup-export" },
+    "Artisanat.html": { id: "artisanat", nom: "Artisanat", selecteur: "#backup-export" },
+    "Stock.html": { id: "stock", nom: "Stock", selecteur: "#exporter" },
+    "Strategie.html": { id: "strategie", nom: "Stratégie", selecteur: "[onclick*='exporterSauvegardeFichier']" }
   };
   let assistantCourant = null;
-  let observateurRappel = null;
+  let observateurExports = null;
 
-  function lireHistoriqueSauvegardes() {
-    try { return JSON.parse(localStorage.getItem(META_SAUVEGARDES) || "{}") || {}; }
+  function lireHistoriqueExports() {
+    try { return JSON.parse(localStorage.getItem(META_EXPORTS) || "{}") || {}; }
     catch (_) { return {}; }
   }
 
@@ -178,99 +177,88 @@
       : "date non disponible";
   }
 
-  function installerSuiviSauvegardes() {
+  function ageLisible(ts) {
+    const jours = Math.floor(Math.max(0, Date.now() - Number(ts)) / 86400000);
+    if (jours === 0) return "aujourd'hui";
+    return "il y a " + jours + (jours === 1 ? " jour" : " jours");
+  }
+
+  function actualiserRappelExport() {
+    if (!assistantCourant) return;
+    const bouton = document.querySelector(assistantCourant.selecteur);
+    if (!bouton) return;
+    let rappel = document.getElementById("rappel-export-assistant");
+    if (!rappel) {
+      rappel = document.createElement("span");
+      rappel.id = "rappel-export-assistant";
+      rappel.setAttribute("role", "status");
+      rappel.style.cssText = "display:inline-block;margin:4px 7px;padding:5px 9px;border:1px solid #8b7654;border-radius:6px;background:rgba(15,24,39,.92);color:#f4ead8;font:12px/1.4 Arial,sans-serif;vertical-align:middle";
+      const css = document.createElement("style");
+      css.textContent = "#rappel-export-assistant.ancien{border-color:#d69b45;color:#ffe0a3}#rappel-export-assistant.recent{border-color:#548b66;color:#c9efce}";
+      document.head.appendChild(css);
+    }
+    if (rappel.previousElementSibling !== bouton) bouton.insertAdjacentElement("afterend", rappel);
+    const historique = lireHistoriqueExports();
+    const entree = historique[assistantCourant.id];
+    const date = entree && Number(entree.date) ? Number(entree.date) : 0;
+    if (date) {
+      const jours = Math.floor(Math.max(0, Date.now() - date) / 86400000);
+      rappel.className = jours >= 7 ? "ancien" : "recent";
+      rappel.textContent = "Dernière sauvegarde de transfert : " + dateLisible(date) + " · " + ageLisible(date);
+      rappel.title = "Date du dernier fichier de transfert créé depuis cet appareil.";
+    } else {
+      rappel.className = "ancien";
+      rappel.textContent = "Aucune sauvegarde de transfert effectuée sur cet appareil.";
+      rappel.title = "Ce rappel concerne uniquement les fichiers exportés pour transférer vos données vers un autre appareil.";
+    }
+  }
+
+  function signalerExport(id) {
+    const cfg = Object.values(ASSISTANTS).find(a => a.id === id);
+    if (!cfg) return;
+    try {
+      const historique = lireHistoriqueExports();
+      historique[id] = { date: Date.now(), assistant: cfg.nom };
+      localStorage.setItem(META_EXPORTS, JSON.stringify(historique));
+      window.dispatchEvent(new CustomEvent("elvenar:export-update"));
+      actualiserRappelExport();
+      afficher();
+    } catch (_) {}
+  }
+
+  window.elvenarSignalerExport = signalerExport;
+
+  function installerSuiviExports() {
     const fichier = decodeURIComponent(location.pathname.split("/").pop() || "");
     assistantCourant = ASSISTANTS[fichier] || null;
-    if (!assistantCourant || window.__elvenarSuiviSauvegardesInstalle) return;
-    window.__elvenarSuiviSauvegardesInstalle = true;
-
-    const originalSetItem = Storage.prototype.setItem;
-    Storage.prototype.setItem = function(cle, valeur) {
-      originalSetItem.call(this, cle, valeur);
-      if (this !== localStorage || !assistantCourant || !assistantCourant.cles.includes(String(cle))) return;
-      try {
-        const historique = lireHistoriqueSauvegardes();
-        historique[assistantCourant.nom] = { date: Date.now(), cle: String(cle) };
-        originalSetItem.call(localStorage, META_SAUVEGARDES, JSON.stringify(historique));
-        window.dispatchEvent(new CustomEvent("elvenar:save-update"));
-        actualiserRappelSauvegarde();
-        afficher();
-      } catch (_) {}
-    };
-    actualiserRappelSauvegarde();
-    if (!observateurRappel) {
-      observateurRappel = new MutationObserver(records => { if (records.every(m => m.target.id === "rappel-sauvegarde-assistant" || m.target.closest?.("#rappel-sauvegarde-assistant"))) return; actualiserRappelSauvegarde(); });
-      observateurRappel.observe(document.documentElement, { childList: true, subtree: true });
+    if (!assistantCourant) return;
+    actualiserRappelExport();
+    if (!observateurExports) {
+      observateurExports = new MutationObserver(() => actualiserRappelExport());
+      observateurExports.observe(document.documentElement, { childList: true, subtree: true });
     }
     window.addEventListener("storage", e => {
-      if (e.key === META_SAUVEGARDES) actualiserRappelSauvegarde();
+      if (e.key === META_EXPORTS) {
+        actualiserRappelExport();
+        afficher();
+      }
+    });
+    window.addEventListener("elvenar:export-update", () => {
+      actualiserRappelExport();
+      afficher();
     });
   }
 
-  function actualiserRappelSauvegarde() {
-    if (!assistantCourant) return;
-    const historique = lireHistoriqueSauvegardes();
-    const entree = historique[assistantCourant.nom];
-    const date = entree && Number(entree.date) ? Number(entree.date) : 0;
-    const existe = assistantCourant.cles.some(k => localStorage.getItem(k) !== null);
-    let rappel = document.getElementById("rappel-sauvegarde-assistant");
-    if (!rappel) {
-      rappel = document.createElement("div");
-      rappel.id = "rappel-sauvegarde-assistant";
-      rappel.setAttribute("role", "status");
-      rappel.style.cssText = "display:inline-block;margin:6px 0;padding:5px 9px;border:1px solid #8b7654;border-radius:6px;background:rgba(15,24,39,.92);color:#f4ead8;font:12px/1.4 Arial,sans-serif;vertical-align:middle";
-      const css = document.createElement("style");
-      css.textContent = "#rappel-sauvegarde-assistant.ancien{border-color:#d69b45;color:#ffe0a3}#rappel-sauvegarde-assistant.recent{border-color:#548b66;color:#c9efce}";
-      document.head.appendChild(css);
-    }
-    const age = date ? Date.now() - date : null;
-    const ancien = age !== null && age > 7 * 24 * 60 * 60 * 1000;
-    rappel.className = ancien || (!date && existe) ? "ancien" : "recent";
-    if (date) {
-      rappel.textContent = "💾 " + assistantCourant.nom + " — " + (assistantCourant.mode === "manuel" ? "dernier enregistrement" : "dernière sauvegarde") + " : " + dateLisible(date) +
-        (assistantCourant.mode === "automatique" ? " (automatique)" : "") +
-        (ancien ? " · actualisation conseillée (plus de 7 jours)" : "");
-    } else if (existe) {
-      rappel.textContent = "💾 " + assistantCourant.nom + " — données présentes, date du dernier enregistrement inconnue.";
-    } else {
-      rappel.textContent = "💾 " + assistantCourant.nom + " — aucun enregistrement trouvé.";
-    }
-
-    const ancre = document.querySelector(assistantCourant.ancre);
-    if (ancre) {
-      if (ancre.matches(".save-slot-btn")) {
-        const parent = ancre.parentElement;
-        if (parent && !parent.querySelector("#rappel-sauvegarde-assistant")) parent.appendChild(rappel);
-      } else if (ancre.matches("h1")) {
-        if (!ancre.parentElement?.querySelector("#rappel-sauvegarde-assistant")) ancre.insertAdjacentElement("afterend", rappel);
-      } else if (ancre.id === "app") {
-        if (!ancre.contains(rappel)) ancre.insertBefore(rappel, ancre.firstChild);
-      } else if (ancre.id === "btnSave") {
-        const details = ancre.closest("details");
-        if (details && !details.querySelector("#rappel-sauvegarde-assistant")) details.appendChild(rappel);
-      } else if (ancre.id === "btnProfil") {
-        const ligne = ancre.parentElement;
-        if (ligne && !ligne.querySelector("#rappel-sauvegarde-assistant")) ligne.appendChild(rappel);
-      } else {
-        const parent = ancre.parentElement;
-        if (parent && !parent.querySelector("#rappel-sauvegarde-assistant")) parent.appendChild(rappel);
-      }
-    } else {
-      const titre = document.querySelector("h1");
-      if (titre && !titre.parentElement?.querySelector("#rappel-sauvegarde-assistant")) titre.insertAdjacentElement("afterend", rappel);
-    }
-  }
-
-  function informationsDernieresSauvegardes() {
-    const historique = lireHistoriqueSauvegardes();
-    return Object.entries(ASSISTANTS)
-      .map(([fichier, cfg]) => {
-        const entree = historique[cfg.nom];
+  function informationsDernieresExports() {
+    const historique = lireHistoriqueExports();
+    return Object.values(ASSISTANTS)
+      .map(cfg => {
+        const entree = historique[cfg.id];
         if (!entree || !entree.date) return null;
         return {
-          texte: "Dernier enregistrement — " + cfg.nom + " : " + dateLisible(entree.date),
-          page: fichier,
-          cle: "sauvegarde|" + cfg.nom + "|" + entree.date
+          texte: "Dernière sauvegarde de transfert — " + cfg.nom + " : " + dateLisible(entree.date) + " (" + ageLisible(entree.date) + ")",
+          page: Object.keys(ASSISTANTS).find(f => ASSISTANTS[f].id === cfg.id),
+          cle: "export|" + cfg.id + "|" + entree.date
         };
       })
       .filter(Boolean);
@@ -284,7 +272,7 @@
       const infos = [];
       const cite = informationsCite();
       if (cite) infos.push(cite);
-      infos.push(...informationsDernieresSauvegardes());
+      infos.push(...informationsDernieresExports());
       infos.push(...alertesArtefacts(partage), ...alertesEnsembles(partage));
       const uniques = [...new Map(infos.map(a => [a.cle, a])).values()];
       const banner = installerBandeau();
@@ -342,7 +330,7 @@
   function demarrer() {
     ajouterStyle();
     installerBandeau();
-    installerSuiviSauvegardes();
+    installerSuiviExports();
     afficher();
     chargerBibliotheque();
     window.addEventListener("resize", positionnerBandeau);
