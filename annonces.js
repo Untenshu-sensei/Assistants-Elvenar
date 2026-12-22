@@ -199,7 +199,7 @@
     };
     actualiserRappelSauvegarde();
     if (!observateurRappel) {
-      observateurRappel = new MutationObserver(() => actualiserRappelSauvegarde());
+      observateurRappel = new MutationObserver(records => { if (records.every(m => m.target.id === "rappel-sauvegarde-assistant" || m.target.closest?.("#rappel-sauvegarde-assistant"))) return; actualiserRappelSauvegarde(); });
       observateurRappel.observe(document.documentElement, { childList: true, subtree: true });
     }
     window.addEventListener("storage", e => {
