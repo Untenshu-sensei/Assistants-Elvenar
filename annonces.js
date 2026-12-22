@@ -8,7 +8,7 @@
   let actualisationEnCours = false;
 
   const normaliser = s => String(s || "").normalize("NFD")
-    .replace(/[\\u0300-\\u036f]/g, "").toLowerCase()
+    .replace(/[\u0300-\u036f]/g, "").toLowerCase()
     .replace(/[^a-z0-9]+/g, " ").trim();
 
   function lirePartage() {
@@ -163,7 +163,6 @@
     "Strategie.html": { id: "strategie", nom: "Stratégie", selecteur: "[onclick*='exporterSauvegardeFichier']" }
   };
   let assistantCourant = null;
-  let observateurExports = null;
 
   function lireHistoriqueExports() {
     try { return JSON.parse(localStorage.getItem(META_EXPORTS) || "{}") || {}; }
@@ -249,10 +248,6 @@
     assistantCourant = ASSISTANTS[fichier] || null;
     if (!assistantCourant) return;
     actualiserRappelExport();
-    if (!observateurExports) {
-      observateurExports = new MutationObserver(() => actualiserRappelExport());
-      observateurExports.observe(document.documentElement, { childList: true, subtree: true });
-    }
     window.addEventListener("storage", e => {
       if (e.key === META_EXPORTS) {
         actualiserRappelExport();
