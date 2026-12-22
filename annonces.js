@@ -92,7 +92,7 @@
         const n = x => Number(x || 0).toLocaleString("fr-FR");
         const date = v.maj || v.lastUpdate;
         const dateTexte = date && !isNaN(new Date(date).getTime()) ? " · mise à jour " + new Date(date).toLocaleString("fr-FR") : "";
-        return { texte: "Cité connectée : " + n(v.unlockedSpaces) + " cases débloquées · " + n(v.freeSpaces) + " espaces libres" + dateTexte, page: "Remaniement.html", cle: "cite|" + n(v.unlockedSpaces) + "|" + n(v.freeSpaces) + "|" + String(date || "") };
+        return { texte: "Cité mise à jour depuis Remaniement : " + n(v.unlockedSpaces) + " cases débloquées · " + n(v.freeSpaces) + " espaces libres" + dateTexte, page: "Remaniement.html", cle: "cite|" + n(v.unlockedSpaces) + "|" + n(v.freeSpaces) + "|" + String(date || "") };
       }
     } catch (_) {}
     return null;
@@ -156,13 +156,13 @@
   // dans la clé de données propre à l'assistant. Les anciennes données sans date restent signalées comme inconnues.
   const META_SAUVEGARDES = "elvenar_assistants_sauvegardes_v1";
   const ASSISTANTS = {
-    "Remaniement.html": { nom: "Remaniement", cles: ["elvenar_planner_save_v1.3"], ancre: "#btnSave" },
-    "Combats.html": { nom: "Combats", cles: ["elvCombats"], ancre: "h1" },
-    "Module Tactique Express.html": { nom: "Module Tactique Express", cles: ["elvProfil"], ancre: "#btnProfil" },
-    "Academie.html": { nom: "Académie", cles: ["elvAcad"], ancre: "#app h1" },
-    "Artisanat.html": { nom: "Artisanat", cles: ["elvenar_artisanat_slots_v8"], ancre: ".save-slot-btn" },
-    "Stock.html": { nom: "Stock", cles: ["elvStock.v4"], ancre: "h1" },
-    "Strategie.html": { nom: "Stratégie", cles: ["elvenar_evolutif_v33"], ancre: "[onclick*='exporterSauvegardeFichier']" }
+    "Remaniement.html": { nom: "Remaniement", cles: ["elvenar_planner_save_v1.3"], ancre: "#btnSave", mode: "manuel" },
+    "Combats.html": { nom: "Combats", cles: ["elvCombats"], ancre: "h1", mode: "automatique" },
+    "Module Tactique Express.html": { nom: "Module Tactique Express", cles: ["elvProfil"], ancre: "#btnProfil", mode: "validation" },
+    "Academie.html": { nom: "Académie", cles: ["elvAcad"], ancre: "#app h1", mode: "automatique" },
+    "Artisanat.html": { nom: "Artisanat", cles: ["elvenar_artisanat_slots_v8"], ancre: ".save-slot-btn", mode: "automatique" },
+    "Stock.html": { nom: "Stock", cles: ["elvStock.v4"], ancre: "h1", mode: "automatique" },
+    "Strategie.html": { nom: "Stratégie", cles: ["elvenar_evolutif_v33"], ancre: "[onclick*='exporterSauvegardeFichier']", mode: "automatique" }
   };
   let assistantCourant = null;
 
@@ -222,7 +222,8 @@
     const ancien = age !== null && age > 7 * 24 * 60 * 60 * 1000;
     rappel.className = ancien || (!date && existe) ? "ancien" : "recent";
     if (date) {
-      rappel.textContent = "💾 " + assistantCourant.nom + " — dernier enregistrement : " + dateLisible(date) +
+      rappel.textContent = "💾 " + assistantCourant.nom + " — " + (assistantCourant.mode === "manuel" ? "dernier enregistrement" : "dernière sauvegarde") + " : " + dateLisible(date) +
+        (assistantCourant.mode === "automatique" ? " (automatique)" : "") +
         (ancien ? " · actualisation conseillée (plus de 7 jours)" : "");
     } else if (existe) {
       rappel.textContent = "💾 " + assistantCourant.nom + " — données présentes, date du dernier enregistrement inconnue.";
