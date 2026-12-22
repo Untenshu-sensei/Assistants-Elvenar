@@ -21,7 +21,7 @@
     const style = document.createElement("style");
     style.id = STYLE_ID;
     style.textContent = `
-      .bandeau-assistants-commun{display:block;position:relative;overflow:hidden;width:calc(100% - 24px);max-width:1500px;box-sizing:border-box;margin:9px auto 13px;padding:9px 0;color:#f8e7bd;background:rgba(8,15,29,.96);border:1px solid rgba(231,199,123,.65);border-radius:7px;box-shadow:0 2px 8px rgba(0,0,0,.24);font:600 14px/1.4 Georgia,"Times New Roman",serif;white-space:nowrap;z-index:20}
+      .bandeau-assistants-commun{display:block;position:relative;overflow:hidden;width:100%;max-width:1500px;box-sizing:border-box;margin:0;padding:7px 0;color:#f8e7bd;background:rgba(8,15,29,.96);border:1px solid rgba(231,199,123,.65);border-radius:7px;box-shadow:0 2px 8px rgba(0,0,0,.24);font:600 14px/1.4 Georgia,"Times New Roman",serif;white-space:nowrap;z-index:20}
       .bandeau-assistants-commun[hidden]{display:none!important}
       .bandeau-assistants-commun .defilement{display:flex;width:max-content;animation:defilement-assistants-commun 32s linear infinite}
       .bandeau-assistants-commun .message{display:inline-flex;align-items:center;gap:.45rem;flex:0 0 auto;padding:0 3rem}
@@ -164,14 +164,14 @@
       if (cite) infos.push(cite);
       infos.push(...alertesArtefacts(partage), ...alertesEnsembles(partage));
       const uniques = [...new Map(infos.map(a => [a.cle, a])).values()];
-      const banner = installerBandeau();
       if (!uniques.length) {
-        banner.replaceChildren();
-        banner.hidden = true;
-        banner.dataset.alertes = "";
-        positionnerBandeau();
-        return;
+        uniques.push({
+          texte: "Aucune amélioration disponible actuellement.",
+          page: null,
+          cle: "aucune"
+        });
       }
+      const banner = installerBandeau();
       banner.hidden = false;
       const defilement = document.createElement("div");
       defilement.className = "defilement";
