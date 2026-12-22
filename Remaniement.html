@@ -12,7 +12,9 @@ body{overflow:hidden;touch-action:none;font-family:sans-serif}
 #toolbar{position:fixed;top:0;left:0;right:0;background:#1a1a2e;color:#fff;padding:8px;display:flex;gap:6px;flex-wrap:nowrap;align-items:center;z-index:10;overflow-x:auto}
 #toolbar{transition:transform .35s ease}
 /* Quand un menu est ouvert, il doit sortir du cadre défilant de la barre et passer devant la cité. */
-#toolbar:has(details[open]){overflow:visible;z-index:1000}
+#toolbar:has(details[open]){position:fixed!important;isolation:isolate;overflow-x:visible!important;overflow-y:visible!important;z-index:2147483647!important}
+#toolbar:has(details[open]) .tool-menu[open],#toolbar:has(details[open]) #site-navigation-menu[open]{position:relative;z-index:2147483647!important}
+#toolbar:has(details[open]) .tool-menu-options,#toolbar:has(details[open]) .site-navigation-options{z-index:2147483647!important}
  #scene-banniere{display:flex;align-items:center;flex:0 1 auto;min-width:0;max-width:none;order:99}
  #bandeau-assistants-commun{position:static!important;inset:auto!important;display:block!important;flex:1 1 auto;width:100%!important;max-width:none!important;min-width:0;margin:0!important;padding:5px 0!important;z-index:auto!important;font-size:11px!important;line-height:1.25!important}
  #bandeau-assistants-commun[hidden]{display:none!important}
