@@ -165,6 +165,7 @@
     "Strategie.html": { nom: "Stratégie", cles: ["elvenar_evolutif_v33"], ancre: "[onclick*='exporterSauvegardeFichier']", mode: "automatique" }
   };
   let assistantCourant = null;
+  let observateurRappel = null;
 
   function lireHistoriqueSauvegardes() {
     try { return JSON.parse(localStorage.getItem(META_SAUVEGARDES) || "{}") || {}; }
@@ -197,6 +198,10 @@
       } catch (_) {}
     };
     actualiserRappelSauvegarde();
+    if (!observateurRappel) {
+      observateurRappel = new MutationObserver(() => actualiserRappelSauvegarde());
+      observateurRappel.observe(document.documentElement, { childList: true, subtree: true });
+    }
     window.addEventListener("storage", e => {
       if (e.key === META_SAUVEGARDES) actualiserRappelSauvegarde();
     });
@@ -237,13 +242,20 @@
         const parent = ancre.parentElement;
         if (parent && !parent.querySelector("#rappel-sauvegarde-assistant")) parent.appendChild(rappel);
       } else if (ancre.matches("h1")) {
-        if (ancre.parentElement && !ancre.parentElement.querySelector("#rappel-sauvegarde-assistant")) ancre.insertAdjacentElement("afterend", rappel);
-      } else if (!document.getElementById("rappel-sauvegarde-assistant").isConnected) {
-        ancre.insertAdjacentElement("afterend", rappel);
+        if (!ancre.parentElement?.querySelector("#rappel-sauvegarde-assistant")) ancre.insertAdjacentElement("afterend", rappel);
+      } else if (ancre.id === "btnSave") {
+        const details = ancre.closest("details");
+        if (details && !details.querySelector("#rappel-sauvegarde-assistant")) details.appendChild(rappel);
+      } else if (ancre.id === "btnProfil") {
+        const ligne = ancre.parentElement;
+        if (ligne && !ligne.querySelector("#rappel-sauvegarde-assistant")) ligne.appendChild(rappel);
+      } else {
+        const parent = ancre.parentElement;
+        if (parent && !parent.querySelector("#rappel-sauvegarde-assistant")) parent.appendChild(rappel);
       }
     } else {
       const titre = document.querySelector("h1");
-      if (titre && !rappel.isConnected) titre.insertAdjacentElement("afterend", rappel);
+      if (titre && !titre.parentElement?.querySelector("#rappel-sauvegarde-assistant")) titre.insertAdjacentElement("afterend", rappel);
     }
   }
 
