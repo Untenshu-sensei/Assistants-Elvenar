@@ -187,6 +187,7 @@
     if (!assistantCourant) return;
     const bouton = document.querySelector(assistantCourant.selecteur);
     if (!bouton) return;
+    bouton.title = "Crée un fichier contenant les données de cet assistant pour les transférer vers un autre appareil (smartphone, tablette ou ordinateur). La sauvegarde automatique locale est indépendante.";
     let rappel = document.getElementById("rappel-export-assistant");
     if (!rappel) {
       rappel = document.createElement("span");
