@@ -146,7 +146,10 @@ select option:checked {
 <button id="btnList">📂 Liste</button><button id="btnPanel">📝 Fiche</button>
 
 <label id="searchBuildingBox" title="Rechercher par nom (ou une partie du nom). Saisir « temporaire » pour afficher tous les bâtiments dont la fiche indique Temporaire : Oui." style="display:flex;align-items:center;gap:6px;flex-wrap:nowrap">🔎 <input id="searchBuilding" type="search" placeholder="Rechercher un bâtiment…" style="width:125px;padding:5px;border-radius:4px;border:1px solid #888" title="Nom ou partie du nom ; saisir « temporaire » pour afficher les bâtiments temporaires"><span id="searchBuildingCount" style="font-size:11px;color:#b9e6c8;white-space:nowrap;min-width:42px" aria-live="polite"></span></label><span id="phenixBanner" title="État de la cité connectée" style="flex:0 1 auto;min-width:0;max-width:min(38vw,420px);overflow:hidden;text-overflow:ellipsis;background:#0f3460;border:1px solid #3498db;border-radius:4px;padding:4px 8px;color:#d9f5d9;font:11px Arial,sans-serif;white-space:nowrap"></span>
-<div id="phenixTicker" style="flex:1 1 220px;min-width:0;overflow:hidden;background:#0f3460;border:1px solid #3498db;border-radius:4px;padding:3px 0;color:#d9f5d9;font:11px Arial,sans-serif;white-space:nowrap"><span id="phenixImprovements" style="display:inline-block;padding-left:100%;animation:phenixScroll 24s linear infinite"></span></div>
+<div id="phenixTickerGroup" style="display:flex;align-items:center;gap:3px;flex:1 1 220px;min-width:0">
+<div id="phenixTicker" style="flex:1 1 auto;min-width:0;overflow:hidden;background:#0f3460;border:1px solid #3498db;border-radius:4px;padding:3px 0;color:#d9f5d9;font:11px Arial,sans-serif;white-space:nowrap"><span id="phenixImprovements" style="display:inline-block;padding-left:100%;animation:phenixScroll 24s linear infinite"></span></div>
+<div id="phenixSpeedControls" style="display:flex;flex-direction:column;gap:2px;flex:0 0 auto"><button type="button" title="Défiler plus vite" aria-label="Défiler plus vite" onclick="reglerVitesseBandeau(-2)" style="padding:0;width:22px;height:17px;font-size:12px;line-height:14px">+</button><button type="button" title="Défiler moins vite" aria-label="Défiler moins vite" onclick="reglerVitesseBandeau(2)" style="padding:0;width:22px;height:17px;font-size:12px;line-height:14px">−</button></div>
+</div>
 <div id="scene-banniere"></div>
 </div>
 <div id="list" style="display:none">
@@ -3375,6 +3378,11 @@ function afficherAlertesPhenix(banner){
       banner.textContent="◆ Aucune amélioration possible actuellement";
     }
   }catch(e){banner.textContent="◆ État des améliorations momentanément indisponible"}
+}
+function reglerVitesseBandeau(variation){
+ const texte=document.getElementById("phenixImprovements");if(!texte)return;
+ const duree=parseFloat(texte.style.animationDuration)||24;
+ texte.style.animationDuration=Math.max(8,Math.min(60,duree+variation))+"s";
 }
 function actualiserBannierePhenix(){
  const b=document.getElementById("phenixBanner");if(!b)return;
