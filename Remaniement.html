@@ -107,6 +107,10 @@ select option{color:#222 !important;background-color:#b8b8b8 !important;}
 #toolbar .tool-menu-options>label.chk{justify-content:flex-start}
 #toolbar .tool-menu-options>label input[type=checkbox]{flex:0 0 auto}
 #toolbar .tool-menu-options>label input[type=number]{color:#222}
+/* Correctif menus : les listes s'ouvrent au-dessus de la page, sans être coupées par la barre d'outils */
+#toolbar:hover,#toolbar:focus-within{transform:none}
+#toolbar .tool-menu-options,#site-navigation-menu .site-navigation-options{position:fixed!important;top:56px;left:8px;right:auto;max-height:calc(100vh - 70px);z-index:1200}
+#site-navigation-menu .site-navigation-options{min-width:170px!important;width:max-content;max-width:min(320px,92vw)}
 </style>
 
 <style id="menus-deroulants-lisibles">
@@ -3405,6 +3409,26 @@ document.addEventListener('click',e=>{
  bar.addEventListener("focusin",()=>{clearTimeout(timer);bar.classList.remove("auto-hidden")});
  bar.addEventListener("focusout",e=>{if(!bar.contains(e.relatedTarget))masquer()});
  masquer();
+})();
+
+/* Correctif menus : positionne chaque liste sous son bouton (elle n'est plus coupée par la barre) */
+(function(){
+ const tb=document.getElementById('toolbar'); if(!tb)return;
+ function place(d){
+  const o=d.querySelector('.tool-menu-options,.site-navigation-options'),s=d.querySelector('summary'); if(!o||!s)return;
+  const r=s.getBoundingClientRect();
+  o.style.top=(r.bottom+3)+'px';
+  const w=o.offsetWidth||200;
+  o.style.left=Math.max(4,Math.min(r.left,window.innerWidth-w-8))+'px';
+  o.style.maxHeight='calc(100vh - '+Math.round(r.bottom+16)+'px)';
+ }
+ tb.querySelectorAll('details.tool-menu,details#site-navigation-menu').forEach(d=>{
+  d.addEventListener('toggle',()=>{
+   if(d.open){tb.querySelectorAll('details[open]').forEach(o=>{if(o!==d)o.open=false});place(d);}
+  });
+ });
+ tb.addEventListener('scroll',()=>tb.querySelectorAll('details[open]').forEach(d=>{d.open=false}));
+ window.addEventListener('resize',()=>tb.querySelectorAll('details[open]').forEach(place));
 })();
 </script>
   
