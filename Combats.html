@@ -891,7 +891,8 @@ function carteTransfert(){
   var c=el("div",{cls:"card"},el("h2",{},"6 · Transférer mon historique"));
   c.append(el("p",{cls:"m"},"Exportez les résultats mémorisés dans cet assistant pour les importer dans une autre copie. Seuls les résultats de combats enregistrés sont transférés ; vos effectifs et vos réglages restent inchangés."));
   var fichier=el("input",{type:"file",accept:".json,application/json",style:"display:none"});
-  var exp=el("button",{},"⬇ Exporter mes résultats (.json)");
+  var exp=el("button",{},"📤 Sauvegarde de transfert (.json)");
+   exp.title="Crée un fichier contenant les données de cet assistant afin de les transférer vers un autre appareil (smartphone, tablette ou ordinateur).";exp.setAttribute("data-elvenar-export","combats");
   exp.disabled=!Array.isArray(S.res)||!S.res.length;
   exp.onclick=function(){
     if(!S.res.length){alert("Aucun résultat à exporter.");return;}
@@ -900,7 +901,7 @@ function carteTransfert(){
     var url=URL.createObjectURL(blob);
     var a=document.createElement("a");
     a.href=url;a.download="Historique-combats-Elvenar.json";
-    document.body.appendChild(a);a.click();a.remove();
+    document.body.appendChild(a);a.click();a.remove();window.elvenarSignalerExport&&window.elvenarSignalerExport('combats');
     setTimeout(function(){URL.revokeObjectURL(url);},1000);
   };
   var imp=el("button",{cls:"s"},"⬆ Importer un historique (.json)");
