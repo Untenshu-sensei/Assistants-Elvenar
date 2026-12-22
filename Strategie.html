@@ -1354,6 +1354,7 @@ const det = chapitreDetecte();
         downloadAnchor.setAttribute("download", `sauvegarde_assistant_strategique_chapitre_${state.chapitre}.json`);
         document.body.appendChild(downloadAnchor);
         downloadAnchor.click();
+        if(window.elvenarSignalerExport)window.elvenarSignalerExport("strategie");
         downloadAnchor.remove();
     }
 
