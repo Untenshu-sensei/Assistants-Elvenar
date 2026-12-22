@@ -998,7 +998,19 @@ window.addEventListener("elvenar:city-update",actualiserBannierePhenix);
  const normaliser=s=>String(s||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
  let fiches=[],pret=false,dernier="";
  function lirePartage(){try{return JSON.parse(localStorage.getItem(CLE_PARTAGE)||"{}")||{}}catch(e){return {}}}
+ const ALIAS={
+   "A_Evt_Set_Seasons_XXVI_Azurefall_Backdrop":["toile de fond arurfall","toile de fond azurefall","azurefall backdrop"],
+   "A_Evt_Set_Seasons_XXVI_Prima_Stage":["prima stage","scene prima"],
+   "A_Evt_Set_Seasons_XXVI_Bluewater_Serenade":["bluewater serenade","serenade des eaux bleues"],
+   "A_Evt_Set_Seasons_XXVI_Harp_Alcove":["harp alcove","niche a harpe"]
+ };
+ const NOMS_SETS={"seasons_xxvi":"Azure Rhapsody Court (Cour azur de la Rhapsodie)"};
  function memeNom(a,b){const x=normaliser(a),y=normaliser(b);return !!x&&!!y&&(x===y||x.startsWith(y+" ")||y.startsWith(x+" "))}
+ function correspond(o,f){
+   if(memeNom(o.nom,f.nom_fr)||memeNom(o.nom,f.nom))return true;
+   const alias=ALIAS[f.id]||[];
+   return alias.some(a=>memeNom(o.nom,a));
+ }
  function toucher(a,b){
    const ax=Number(a.x)||0,ay=Number(a.y)||0,aw=Number(a.largeur)||1,ah=Number(a.hauteur)||1;
    const bx=Number(b.x)||0,by=Number(b.y)||0,bw=Number(b.largeur)||1,bh=Number(b.hauteur)||1;
@@ -1008,7 +1020,7 @@ window.addEventListener("elvenar:city-update",actualiserBannierePhenix);
           ((Math.abs(ay+ah-by)<1e-6||Math.abs(by+bh-ay)<1e-6)&&chevX>0);
  }
  function compterStock(piece,objets){
-   return objets.reduce((n,o)=>n+(memeNom(o.nom,piece.nom_fr)||memeNom(o.nom,piece.nom)?Number(o.stock)||0:0),0);
+   return objets.reduce((n,o)=>n+(correspond(o,piece)?Number(o.stock)||0:0),0);
  }
  function construireCarte(fiche){
    if(!fiche||!fiche.details_bonus||!fiche.details_bonus.ensemble)return null;
@@ -1026,13 +1038,14 @@ window.addEventListener("elvenar:city-update",actualiserBannierePhenix);
    });
    const bonus=ens.bonuses||[];
    const actifs=voisins.map(v=>({v:v,bonus:bonus.filter(b=>Number(b.adjacencyCount)<=v.proches)}));
-   return {id:ens.setID,nom:groupe[0].nom_fr||groupe[0].nom,pieces:lignes,placees:placees,voisins:voisins,actifs:actifs,bonus:bonus};
+   return {id:ens.setID,nom:NOMS_SETS[ens.setID]||groupe[0].nom_fr||groupe[0].nom,pieces:lignes,placees:placees,voisins:voisins,actifs:actifs,bonus:bonus};
  }
  function afficher(){
    const detail=document.getElementById("detail");if(!detail)return;
    const titre=detail.querySelector("h3");if(!titre)return;
    const nom=titre.textContent.replace(/\\s*[·•].*$/,"").trim();
-   const fiche=fiches.find(f=>memeNom(nom,f.nom_fr)||memeNom(nom,f.nom));
+   const objet=(lirePartage().stock&&lirePartage().stock.objets||[]).find(o=>memeNom(o.nom,nom));
+   const fiche=fiches.find(f=>correspond({nom:nom},f)||objet&&correspond(objet,f));
    if(!fiche)return;
    const carte=construireCarte(fiche);if(!carte)return;
    const cle=nom+"|"+JSON.stringify(carte.pieces.map(x=>[x.stock,x.ville]))+"|"+carte.placees.length;
