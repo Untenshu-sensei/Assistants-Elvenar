@@ -892,7 +892,7 @@ function carteTransfert(){
   c.append(el("p",{cls:"m"},"Exportez les résultats mémorisés dans cet assistant pour les importer dans une autre copie. Seuls les résultats de combats enregistrés sont transférés ; vos effectifs et vos réglages restent inchangés."));
   var fichier=el("input",{type:"file",accept:".json,application/json",style:"display:none"});
   var exp=el("button",{},"📤 Sauvegarde de transfert (.json)");
-   exp.title="Crée un fichier contenant les données de cet assistant afin de les transférer vers un autre appareil (smartphone, tablette ou ordinateur).";exp.setAttribute("data-elvenar-export","combats");
+   exp.title="Crée un fichier contenant les données de cet assistant afin de les transférer vers un autre appareil (smartphone, tablette ou ordinateur).";exp.setAttribute("data-elvenar-export","combats");var rappel=document.createElement("span");rappel.id="rappel-export-assistant";rappel.setAttribute("role","status");rappel.style.cssText="display:inline-block;margin:4px 7px;padding:5px 9px;border:1px solid #d69b45;border-radius:6px;background:rgba(15,24,39,.92);color:#ffe0a3;font:12px/1.4 Arial,sans-serif;vertical-align:middle";rappel.textContent="Aucune sauvegarde de transfert enregistrée sur cet appareil.";
   exp.disabled=!Array.isArray(S.res)||!S.res.length;
   exp.onclick=function(){
     if(!S.res.length){alert("Aucun résultat à exporter.");return;}
