@@ -8,6 +8,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 body{overflow:hidden;touch-action:none;font-family:sans-serif}
 #canvas{display:block;cursor:crosshair}
+#stats{position:fixed;left:0;right:0;bottom:0;z-index:15;background:#1a1a2e;color:#fff;padding:6px 10px;font-size:12px;line-height:1.3;min-height:28px;pointer-events:none}
 #toolbar{position:fixed;top:0;left:0;right:0;background:#1a1a2e;color:#fff;padding:8px;display:flex;gap:6px;flex-wrap:nowrap;align-items:center;z-index:10;overflow-x:auto}
 #toolbar{transition:transform .35s ease}
  #scene-banniere{display:flex;align-items:center;flex:1 1 220px;min-width:150px;max-width:560px;order:99}
@@ -287,6 +288,7 @@ select option:checked {
 <textarea id="pasteArea"></textarea>
 <div class="btns"><button class="ok" id="btnPasteOk">✅ Charger</button><button class="cancel" id="btnPasteCancel">Annuler</button></div>
 </div></div>
+<div id="stats" role="status" aria-live="polite">Chargement de la cité…</div>
 <canvas id="canvas"></canvas>
 <script>
 const canvas=document.getElementById('canvas');
@@ -1890,6 +1892,1261 @@ canvas.addEventListener('click',e=>{
  buildList();
  draw();
 });
+canvas.addEventListener('pointerleave',()=>{tooltip.style.display='none'});
+
+canvas.addEventListener('wheel',e=>{
+ e.preventDefault();
+ const f=e.deltaY<0?1.1:0.9;
+ const ns=Math.max(2,Math.min(50,scale*f));
+ offsetX=e.clientX-(e.clientX-offsetX)*(ns/scale);
+ offsetY=e.clientY-(e.clientY-offsetY)*(ns/scale);
+ scale=ns;draw();
+},{passive:false});
+
+/* ============================================================
+   OPTIMISATION V16.0 — rues partagées entre deux rangées de bâtiments
+   ============================================================ */
+const CHEMIN="Chemin d'ensemble";
+const FAM_PORTAIL='Portail/règlement';
+const FAMS_RAIL=['Portail / Marchandises'];
+const FAM_CULT_RES='Culture (/Résidentiel)';
+const FAM_AUTO='Culture (/Résidentiel) Autonome';
+function isImmutable(b){
+ if(b.type==='guardian')return true;
+ if(b.locked)return true;
+ if(familyOf(b)==='Donjon')return true;
+ return false;
+}
+function isRoadForOptim(b){
+ if(b.isRoad)return true;
+ const fam=familyOf(b);
+ return fam==='Rue'||fam===CHEMIN;
+}
+function findTownHall(list){
+ const cands=list.filter(b=>!isRoadForOptim(b));
+ const idOf=b=>String(b.entityId||'').toLowerCase(), nmOf=b=>String(b.name||'').toLowerCase();
+ const explicit=cands.find(b=>b.type==='main_building'||/townhall|town_hall|hdv|rathaus|main_building/.test(idOf(b))||/h[ôo]tel de ville|town ?hall|hdv/.test(nmOf(b)));
+ if(explicit)return explicit;
+ return cands.find(b=>familyOf(b)==='Basique')||null;
+}
+function optimizerFootprintCells(b,x=b.x,y=b.y){
+ const out=[];
+ for(let dx=0;dx<b.w;dx++)for(let dy=0;dy<b.h;dy++)out.push((x+dx)+','+(y+dy));
+ return out;
+}
+
+//<<PLANNER>>
+function planCityVariant(P,opt){
+ const B=P.bounds,bw=B.maxX-B.minX+1,bh=B.maxY-B.minY+1;
+ const swap=!!opt.swap,fx=!!opt.fx,fy=!!opt.fy;
+ const W=swap?bh:bw,H=swap?bw:bh;
+ const rnd=opt.rnd||Math.random;
+ const K=opt.K||2;
+ const fwd=(x,y)=>{let u=x-B.minX,v=y-B.minY;if(swap){const t=u;u=v;v=t}if(fx)u=W-1-u;if(fy)v=H-1-v;return [u,v]};
+ const inv=(u,v)=>{if(fy)v=H-1-v;if(fx)u=W-1-u;if(swap){const t=u;u=v;v=t}return [u+B.minX,v+B.minY]};
+ const rectT=(x,y,w,h)=>{const a=fwd(x,y),b=fwd(x+w-1,y+h-1);return {u:Math.min(a[0],b[0]),v:Math.min(a[1],b[1])}};
+ const rectBack=(u,v,w,h)=>{const a=inv(u,v),b=inv(u+w-1,v+h-1);return {x:Math.min(a[0],b[0]),y:Math.min(a[1],b[1])}};
+ const dimT=(w,h)=>swap?[h,w]:[w,h];
+
+ const G=new Uint8Array(W*H);
+ const idx=(u,v)=>v*W+u;
+ const inb=(u,v)=>u>=0&&v>=0&&u<W&&v<H;
+ for(const c of P.cellList){const t=fwd(c[0],c[1]);if(inb(t[0],t[1]))G[idx(t[0],t[1])]=1}
+ for(const c of P.blockedList){
+  if(c[0]<B.minX||c[0]>B.maxX||c[1]<B.minY||c[1]>B.maxY)continue;
+  const t=fwd(c[0],c[1]);const i=idx(t[0],t[1]);if(G[i]===1)G[i]=2;
+ }
+ const DIRS=[[1,0],[-1,0],[0,1],[0,-1]];
+ function fits(u,v,w,h){
+  if(u<0||v<0||u+w>W||v+h>H)return false;
+  for(let j=0;j<h;j++){const r=(v+j)*W+u;for(let i=0;i<w;i++)if(G[r+i]!==1)return false}
+  return true;
+ }
+ function fill(u,v,w,h,s){for(let j=0;j<h;j++){const r=(v+j)*W+u;for(let i=0;i<w;i++)G[r+i]=s}}
+ function eachPerim(u,v,w,h,cb){
+  for(let i=0;i<w;i++){const x=u+i;if(v-1>=0)cb(x,v-1);if(v+h<H)cb(x,v+h)}
+  for(let j=0;j<h;j++){const y=v+j;if(u-1>=0)cb(u-1,y);if(u+w<W)cb(u+w,y)}
+ }
+ const adjTo=(r,u,v)=>(u>=r.u&&u<r.u+r.w&&(v===r.v-1||v===r.v+r.h))||(v>=r.v&&v<r.v+r.h&&(u===r.u-1||u===r.u+r.w));
+ function walls(u,v,w,h){return (u===0?h:0)+(v===0?w:0)+(u+w===W?h:0)+(v+h===H?w:0)}
+ function touchesRoad(u,v,w,h){let t=false;eachPerim(u,v,w,h,(x,y)=>{if(G[idx(x,y)]===3)t=true});return t}
+
+ const gi=new Map();(opt.order||[]).forEach((f,i)=>gi.set(f,i));
+ const mkItem=o=>{const d=dimT(o.w,o.h);return {id:o.id,w:d[0],h:d[1],g:gi.has(o.fam)?gi.get(o.fam):99}};
+ let remaining=P.roaded.map(mkItem).sort((a,b)=>a.g-b.g||b.h-a.h||b.w-a.w||String(a.id).localeCompare(String(b.id)));
+ const roadless=P.roadless.map(mkItem).sort((a,b)=>b.w*b.h-a.w*a.h);
+ const hasRoaded=remaining.length>0;
+ let placedRoaded=[],placedRoadless=[];
+ const leftover=[];
+
+ const hd=dimT(P.th.w,P.th.h),hw=hd[0],hh=hd[1];
+ let hu,hv;
+ if(P.th.fixed){const r=rectT(P.th.x,P.th.y,P.th.w,P.th.h);hu=r.u;hv=r.v}
+ else{
+  let bestS=Infinity;hu=-1;hv=-1;
+  for(let v=0;v+hh<=H;v++)for(let u=0;u+hw<=W;u++){
+   if(u+v>=bestS)continue;
+   if(fits(u,v,hw,hh)){bestS=u+v;hu=u;hv=v}
+  }
+  if(hu<0)return null;
+  fill(hu,hv,hw,hh,2);
+ }
+
+
+ let portalRect=null,placedSat=[],reservedCell=-1;
+ /* Ensemble du portail : le portail, une ligne de rails droite qui part de lui,
+    et les mines / fonderies posées de chaque côté de cette ligne (elles touchent les rails). */
+ function placeCluster(){
+  const pd=dimT(P.cluster.portal.w,P.cluster.portal.h),pw=pd[0],ph=pd[1];
+  const sats=P.cluster.sats.map(o=>{const d=dimT(o.w,o.h);return {id:o.id,w:d[0],h:d[1]}}).sort((a,b)=>b.w*b.h-a.w*a.h);
+  const cands=[];
+  for(let v=0;v+ph<=H;v++)for(let u=0;u+pw<=W;u++){
+   if(!fits(u,v,pw,ph))continue;
+   cands.push({u:u,v:v,sc:(u+pw)+(v+ph)+rnd()*4});
+  }
+  cands.sort((a,b)=>b.sc-a.sc);
+  const G0=G.slice();
+  function arrange(pu,pv,off,dir){
+   const c=pu+off;if(c<0||c>=W)return null;
+   const step=dir==='d'?1:-1,r0=dir==='d'?pv+ph:pv-1;
+   const ptr={L:r0,R:r0},placed=[],tmp=[];let far=r0;
+   const undo=()=>{for(const t of tmp)fill(t.u,t.v,t.w,t.h,1)};
+   for(const it of sats){
+    const sides=(ptr.L*step<=ptr.R*step)?['L','R']:['R','L'];
+    let ok=false;
+    for(const sd of sides){
+     const x=sd==='R'?c+1:c-it.w;
+     const y=dir==='d'?ptr[sd]:ptr[sd]-it.h+1;
+     if(!fits(x,y,it.w,it.h))continue;
+     fill(x,y,it.w,it.h,2);tmp.push({u:x,v:y,w:it.w,h:it.h});
+     placed.push({it:it,u:x,v:y,w:it.w,h:it.h});
+     const endRow=dir==='d'?y+it.h-1:y;
+     ptr[sd]=dir==='d'?y+it.h:y-1;
+     if((endRow-far)*step>0)far=endRow;
+     ok=true;break;
+    }
+    if(!ok){undo();return null}
+   }
+   const rails=[];
+   for(let r=r0;(r-far)*step<=0;r+=step){
+    if(r<0||r>=H||G[idx(c,r)]!==1){undo();return null}
+    rails.push(idx(c,r));
+   }
+   undo();
+   return {placed:placed,rails:rails};
+  }
+  for(let k=0;k<Math.min(60,cands.length);k++){
+   const c=cands[k];
+   G.set(G0);
+   fill(c.u,c.v,pw,ph,2);
+   // rue qui relie le portail au réseau, tracée tout de suite
+   let anyR=false;for(let i=0;i<W*H;i++)if(G[i]===3){anyR=true;break}
+   if(anyR){const pth=connectPath(perimFree(c.u,c.v,pw,ph));if(pth)for(const i of pth)G[i]=3}
+   let bestA=null;
+   for(const dir of ['d','u'])for(const off of [0,Math.floor((pw-1)/2),pw-1]){
+    const a=arrange(c.u,c.v,off,dir);
+    if(a&&(!bestA||a.rails.length<bestA.rails.length))bestA=a;
+   }
+   if(!bestA)continue;
+   for(const t of bestA.placed){fill(t.u,t.v,t.w,t.h,2);placedSat.push(t)}
+   for(const i of bestA.rails)G[i]=4;
+   portalRect={u:c.u,v:c.v,w:pw,h:ph};
+   return true;
+  }
+  G.set(G0);
+  return false;
+ }
+
+ const needNet=hasRoaded||!!P.cluster;
+ if(needNet){
+  const colFree=c=>{if(c<0||c>=W)return false;for(let j=0;j<hh;j++){const v=hv+j;if(v>=0&&v<H&&G[idx(c,v)]===1)return true}return false};
+  let us=hu+hw;
+  if(!colFree(us))us=hu-1;
+  if(colFree(us))for(let v=0;v<H;v++){if(G[idx(us,v)]===1)G[idx(us,v)]=3}
+ }
+ // ensemble du portail : posé juste après la rue-colonne, avec sa rue de liaison tracée tout de suite
+ if(P.cluster&&!placeCluster())return null;
+
+ function connectPath(src){
+  const prev=new Int32Array(W*H).fill(-1);const q=[];
+  for(const s of src){if(G[s]===1&&prev[s]===-1){prev[s]=-2;q.push(s)}}
+  let head=0;
+  while(head<q.length){
+   const c=q[head++],u=c%W,v=(c/W)|0;
+   for(const d of DIRS){const nu=u+d[0],nv=v+d[1];if(inb(nu,nv)&&G[idx(nu,nv)]===3){
+    const path=[];let x=c;while(x>=0){path.push(x);x=prev[x]}return path;
+   }}
+   for(const d of DIRS){const nu=u+d[0],nv=v+d[1];if(!inb(nu,nv))continue;const n=idx(nu,nv);if(G[n]===1&&prev[n]===-1){prev[n]=c;q.push(n)}}
+  }
+  return null;
+ }
+ function roadDist(){
+  const dist=new Int32Array(W*H).fill(-1);const q=[];
+  for(let i=0;i<W*H;i++){if(G[i]!==3)continue;const u=i%W,v=(i/W)|0;
+   for(const d of DIRS){const nu=u+d[0],nv=v+d[1];if(!inb(nu,nv))continue;const n=idx(nu,nv);if(G[n]===1&&dist[n]<0){dist[n]=1;q.push(n)}}}
+  let head=0;
+  while(head<q.length){const c=q[head++],u=c%W,v=(c/W)|0;
+   for(const d of DIRS){const nu=u+d[0],nv=v+d[1];if(!inb(nu,nv))continue;const n=idx(nu,nv);if(G[n]===1&&dist[n]<0){dist[n]=dist[c]+1;q.push(n)}}}
+  return dist;
+ }
+ function perimFree(u,v,w,h){const a=[];eachPerim(u,v,w,h,(x,y)=>{if(G[idx(x,y)]===1)a.push(idx(x,y))});return a}
+
+ function fillBand(vTop,bandH,anchorBottom){
+  for(let u=0;u<W;u++){
+   let best=-1,bestKey=Infinity;
+   for(let k=0;k<remaining.length;k++){
+    const it=remaining[k];
+    if(it.h>bandH||u+it.w>W)continue;
+    const vv=anchorBottom?vTop+bandH-it.h:vTop;
+    if(!fits(u,vv,it.w,it.h))continue;
+    if(!touchesRoad(u,vv,it.w,it.h))continue;
+    const key=(bandH-it.h)*K+it.g+k*0.001;
+    if(key<bestKey){bestKey=key;best=k}
+   }
+   if(best>=0){
+    const it=remaining.splice(best,1)[0];
+    const vv=anchorBottom?vTop+bandH-it.h:vTop;
+    fill(u,vv,it.w,it.h,2);
+    placedRoaded.push({it:it,u:u,v:vv,w:it.w,h:it.h});
+    u+=it.w-1;
+   }
+  }
+ }
+ if(hasRoaded){
+  remaining=remaining.filter(r=>{if(r.w>W||r.h>H){leftover.push(r);return false}return true});
+  let y=0,guard=0;
+  while(y<H&&remaining.length&&guard++<400){
+   const f=remaining[0];
+   let bA=f.h;
+   if(opt.hMode===1){for(let k=1;k<Math.min(4,remaining.length);k++)if(remaining[k].g===f.g&&remaining[k].h>bA)bA=remaining[k].h}
+   const rRow=y+bA;
+   if(rRow>=H)break;
+   for(let u=0;u<W;u++){const i=idx(u,rRow);if(G[i]===1)G[i]=3}
+   fillBand(y,bA,true);
+   let bB=0;
+   if(remaining.length){
+    bB=remaining[0].h;if(opt.hMode===1){for(let k=1;k<Math.min(4,remaining.length);k++)if(remaining[k].g===remaining[0].g&&remaining[k].h>bB)bB=remaining[k].h}bB=Math.min(bB,H-rRow-1);
+    if(bB>0)fillBand(rRow+1,bB,false);else bB=0;
+   }
+   if(remaining.length&&remaining[0]===f){f.tries=(f.tries||0)+1;if(f.tries>=2)leftover.push(remaining.shift())}
+   y=rRow+1+bB;
+  }
+  for(const r of remaining)leftover.push(r);
+  remaining=[];
+ }
+
+ let adj=false;
+ eachPerim(hu,hv,hw,hh,(x,y)=>{if(G[idx(x,y)]===3)adj=true});
+ if(!adj&&needNet){
+  let anyRoad=false;for(let i=0;i<W*H;i++)if(G[i]===3){anyRoad=true;break}
+  if(anyRoad){
+   const p=connectPath(perimFree(hu,hv,hw,hh));
+   if(!p)return null;
+   for(const i of p)G[i]=3;
+  }else{
+   const src=perimFree(hu,hv,hw,hh);
+   if(!src.length)return null;
+   G[src[0]]=3;
+  }
+ }
+
+ function reconcile(){
+  const seen=new Uint8Array(W*H);const q=[];
+  eachPerim(hu,hv,hw,hh,(x,y)=>{const i=idx(x,y);if(G[i]===3&&!seen[i]){seen[i]=1;q.push(i)}});
+  let head=0;
+  while(head<q.length){const c=q[head++],u=c%W,v=(c/W)|0;
+   for(const d of DIRS){const nu=u+d[0],nv=v+d[1];if(!inb(nu,nv))continue;const n=idx(nu,nv);if(G[n]===3&&!seen[n]){seen[n]=1;q.push(n)}}}
+  for(let i=0;i<W*H;i++)if(G[i]===3&&!seen[i])G[i]=1;
+  const keep=[];
+  for(const p of placedRoaded){
+   if(touchesRoad(p.u,p.v,p.w,p.h))keep.push(p);
+   else{fill(p.u,p.v,p.w,p.h,1);leftover.push(p.it)}
+  }
+  placedRoaded=keep;
+ }
+ reconcile();
+
+ // ---- 5b. bâtiments VERROUILLÉS qui demandent une rue (ex. le portail) : on leur amène une rue
+ const fixedRects=(P.fixedRoaded||[]).map(f=>{const r=rectT(f.x,f.y,f.w,f.h),d=dimT(f.w,f.h);return {u:r.u,v:r.v,w:d[0],h:d[1]}});
+ if(portalRect)fixedRects.push({u:portalRect.u,v:portalRect.v,w:portalRect.w,h:portalRect.h});
+ if(reservedCell>=0)G[reservedCell]=1;
+ let unservedFixed=0;
+ for(const f of fixedRects){
+  if(touchesRoad(f.u,f.v,f.w,f.h))continue;
+  let anyRoad=false;for(let i=0;i<W*H;i++)if(G[i]===3){anyRoad=true;break}
+  const src=perimFree(f.u,f.v,f.w,f.h);
+  const path=anyRoad?connectPath(src):null;
+  if(path){for(const i of path)G[i]=3}else unservedFixed++;
+ }
+
+ function placeRoaded(it){
+  const w=it.w,h=it.h;
+  const dist=roadDist();
+  const cands=[];
+  for(let v=0;v+h<=H;v++)for(let u=0;u+w<=W;u++){
+   if(!fits(u,v,w,h))continue;
+   let touch=false,best=1e9,contact=walls(u,v,w,h);
+   eachPerim(u,v,w,h,(x,y)=>{const i=idx(x,y),s=G[i];
+    if(s===3)touch=true;else if(s===1){const d=dist[i];if(d>0&&d<best)best=d}
+    if(s!==1)contact++;});
+   const cost=touch?0:best;
+   if(cost>=1e9)continue;
+   cands.push({u:u,v:v,cost:cost,sc:cost*40-contact*2+(u+v)*0.15+rnd()*0.5});
+  }
+  cands.sort((a,b)=>a.sc-b.sc);
+  const lim=Math.min(8,cands.length);
+  for(let k=0;k<lim;k++){
+   const c=cands[k];
+   if(c.cost===0){fill(c.u,c.v,w,h,2);placedRoaded.push({it:it,u:c.u,v:c.v,w:w,h:h});return true}
+   fill(c.u,c.v,w,h,2);
+   const p=connectPath(perimFree(c.u,c.v,w,h));
+   if(p){for(const i of p)G[i]=3;placedRoaded.push({it:it,u:c.u,v:c.v,w:w,h:h});return true}
+   fill(c.u,c.v,w,h,1);
+  }
+  return false;
+ }
+ function placeRoadless(it){
+  const w=it.w,h=it.h;let best=null;
+  for(let v=0;v+h<=H;v++)for(let u=0;u+w<=W;u++){
+   if(!fits(u,v,w,h))continue;
+   let contact=walls(u,v,w,h);
+   eachPerim(u,v,w,h,(x,y)=>{if(G[idx(x,y)]!==1)contact++});
+   const sc=-contact*3+(u+v)*0.05+rnd()*0.3;
+   if(!best||sc<best.sc)best={u:u,v:v,sc:sc};
+  }
+  if(!best)return false;
+  fill(best.u,best.v,w,h,2);placedRoadless.push({it:it,u:best.u,v:best.v,w:w,h:h});return true;
+ }
+ let unplaced=[];
+ leftover.sort((a,b)=>b.w*b.h-a.w*a.h);
+ for(const it of leftover){if(!placeRoaded(it))unplaced.push({it:it,roaded:true})}
+ for(const it of roadless){if(!placeRoadless(it))unplaced.push({it:it,roaded:false})}
+
+ function pruneRoads(){
+  const rects=placedRoaded.map(p=>({u:p.u,v:p.v,w:p.w,h:p.h}));rects.push({u:hu,v:hv,w:hw,h:hh});for(const f of fixedRects)rects.push(f);
+  const dep=new Map(),cnt=new Int32Array(rects.length);
+  rects.forEach((r,ri)=>{eachPerim(r.u,r.v,r.w,r.h,(x,y)=>{const i=idx(x,y);if(G[i]===3){cnt[ri]++;let a=dep.get(i);if(!a){a=[];dep.set(i,a)}a.push(ri)}})});
+  const hdvRect={u:hu,v:hv,w:hw,h:hh};
+  const deg=i=>{const u=i%W,v=(i/W)|0;let n=0;for(const d of DIRS){const nu=u+d[0],nv=v+d[1];if(inb(nu,nv)&&G[idx(nu,nv)]===3)n++}if(adjTo(hdvRect,u,v))n++;return n};
+  const stack=[];for(let i=0;i<W*H;i++)if(G[i]===3)stack.push(i);
+  while(stack.length){
+   const i=stack.pop();
+   if(G[i]!==3||deg(i)>1)continue;
+   const d=dep.get(i)||[];let ok=true;
+   for(const ri of d)if(cnt[ri]<2){ok=false;break}
+   if(!ok)continue;
+   G[i]=1;for(const ri of d)cnt[ri]--;
+   const u=i%W,v=(i/W)|0;
+   for(const dd of DIRS){const nu=u+dd[0],nv=v+dd[1];if(inb(nu,nv)&&G[idx(nu,nv)]===3)stack.push(idx(nu,nv))}
+  }
+ }
+ function shaveRoads(){
+  const rects=placedRoaded.map(p=>({u:p.u,v:p.v,w:p.w,h:p.h}));rects.push({u:hu,v:hv,w:hw,h:hh});for(const f of fixedRects)rects.push(f);
+  const list=[];for(let i=0;i<W*H;i++)if(G[i]===3)list.push(i);
+  for(let a=list.length-1;a>0;a--){const b=Math.floor(rnd()*(a+1));const t=list[a];list[a]=list[b];list[b]=t}
+  let total=list.length;
+  for(const i of list){
+   if(G[i]!==3)continue;
+   const u=i%W,v=(i/W)|0;
+   G[i]=1;
+   let ok=true;
+   for(const r of rects){if(adjTo(r,u,v)&&!touchesRoad(r.u,r.v,r.w,r.h)){ok=false;break}}
+   if(ok){
+    const seen=new Uint8Array(W*H);const q=[];
+    eachPerim(hu,hv,hw,hh,(x,y)=>{const j=idx(x,y);if(G[j]===3&&!seen[j]){seen[j]=1;q.push(j)}});
+    let head=0;
+    while(head<q.length){const c=q[head++],cu=c%W,cv=(c/W)|0;
+     for(const d of DIRS){const nu=cu+d[0],nv=cv+d[1];if(!inb(nu,nv))continue;const n=idx(nu,nv);if(G[n]===3&&!seen[n]){seen[n]=1;q.push(n)}}}
+    if(q.length!==total-1)ok=false;
+   }
+   if(ok)total--;else G[i]=3;
+  }
+ }
+ function tidyRoads(){pruneRoads();shaveRoads();pruneRoads()}
+ tidyRoads();
+
+ if(unplaced.length){
+  const again=unplaced;unplaced=[];
+  for(const o of again){const ok=o.roaded?placeRoaded(o.it):placeRoadless(o.it);if(!ok)unplaced.push(o)}
+  if(again.length!==unplaced.length)tidyRoads();
+ }
+
+ const positions=new Map();
+ if(!P.th.fixed){const b=rectBack(hu,hv,hw,hh);positions.set(P.th.id,{x:b.x,y:b.y})}
+ for(const p of placedRoaded.concat(placedRoadless,placedSat)){const b=rectBack(p.u,p.v,p.w,p.h);positions.set(p.it.id,{x:b.x,y:b.y})}
+ if(portalRect){const b=rectBack(portalRect.u,portalRect.v,portalRect.w,portalRect.h);positions.set(P.cluster.portal.id,{x:b.x,y:b.y})}
+ const railCells=[];for(let i=0;i<W*H;i++)if(G[i]===4){const o=inv(i%W,(i/W)|0);railCells.push(o[0]+','+o[1])}
+ const roadCells=[];let minU=1e9,minV=1e9,maxU=-1,maxV=-1;
+ const grow=(u,v,w,h)=>{minU=Math.min(minU,u);minV=Math.min(minV,v);maxU=Math.max(maxU,u+w-1);maxV=Math.max(maxV,v+h-1)};
+ for(let i=0;i<W*H;i++)if(G[i]===3){const u=i%W,v=(i/W)|0;const o=inv(u,v);roadCells.push(o[0]+','+o[1]);grow(u,v,1,1)}
+ grow(hu,hv,hw,hh);
+ for(const p of placedRoaded.concat(placedRoadless,placedSat))grow(p.u,p.v,p.w,p.h);
+ if(portalRect)grow(portalRect.u,portalRect.v,portalRect.w,portalRect.h);
+  return {positions:positions,roadCells:roadCells,railCells:railCells,unplaced:unplaced.map(o=>o.it.id),unservedFixed:unservedFixed,emprise:(maxU-minU+1)*(maxV-minV+1)};
+}
+
+function verifyPlan(P,r){
+ const occ=new Map();
+ const rects=[];
+ if(!P.th.fixed){const p=r.positions.get(P.th.id);if(!p)return false;rects.push({x:p.x,y:p.y,w:P.th.w,h:P.th.h,roaded:false,hdv:true})}
+ for(const it of P.roaded){const p=r.positions.get(it.id);if(p)rects.push({x:p.x,y:p.y,w:it.w,h:it.h,roaded:true})}
+ for(const it of P.roadless){const p=r.positions.get(it.id);if(p)rects.push({x:p.x,y:p.y,w:it.w,h:it.h,roaded:false})}
+ let portalR=null;const satR=[];
+ if(P.cluster){
+  const pp=r.positions.get(P.cluster.portal.id);if(!pp)return false;
+  portalR={x:pp.x,y:pp.y,w:P.cluster.portal.w,h:P.cluster.portal.h,roaded:false};rects.push(portalR);
+  for(const it of P.cluster.sats){const p=r.positions.get(it.id);if(!p)return false;const q={x:p.x,y:p.y,w:it.w,h:it.h,roaded:false};satR.push(q);rects.push(q)}
+ }
+ for(const q of rects){
+  for(let dx=0;dx<q.w;dx++)for(let dy=0;dy<q.h;dy++){
+   const k=(q.x+dx)+','+(q.y+dy);
+   if(!P.cells.has(k)||P.blocked.has(k)||occ.has(k))return false;
+   occ.set(k,'b');
+  }
+ }
+ const roads=new Set(r.roadCells);
+ for(const k of roads){if(!P.cells.has(k)||P.blocked.has(k)||occ.has(k))return false;occ.set(k,'r')}
+ const rails=new Set(r.railCells||[]);
+ for(const k of rails){if(!P.cells.has(k)||P.blocked.has(k)||occ.has(k))return false;occ.set(k,'l')}
+ const touches=(q,kind)=>{
+  kind=kind||'r';
+  for(let dx=0;dx<q.w;dx++)for(let dy=0;dy<q.h;dy++){
+   const x=q.x+dx,y=q.y+dy;
+   for(const d of [[1,0],[-1,0],[0,1],[0,-1]]){
+    const nx=x+d[0],ny=y+d[1];
+    if(nx>=q.x&&nx<q.x+q.w&&ny>=q.y&&ny<q.y+q.h)continue;
+    if(occ.get(nx+','+ny)===kind)return true;
+   }
+  }
+  return false;
+ };
+ for(const q of rects)if(q.roaded&&!touches(q))return false;
+ if(r.reserve){
+  const R=r.reserve;
+  for(let dx=0;dx<R.w;dx++)for(let dy=0;dy<R.h;dy++){const k=(R.x+dx)+','+(R.y+dy);if(occ.has(k)||P.blocked.has(k)||!P.cells.has(k))return false}
+ }
+ let fixedOk=0,fixedTotal=(P.fixedRoaded||[]).length;
+ for(const f of (P.fixedRoaded||[]))if(touches({x:f.x,y:f.y,w:f.w,h:f.h}))fixedOk++;
+ if(portalR){fixedTotal++;if(touches(portalR))fixedOk++}
+ if(fixedTotal-fixedOk!==(r.unservedFixed||0))return false;
+ if(P.cluster){
+  for(const q of satR)if(!touches(q,'l'))return false;
+  if(rails.size){
+   const seenL=new Set(),stack=[];
+   for(let dx=0;dx<portalR.w;dx++)for(let dy=0;dy<portalR.h;dy++)for(const d of [[1,0],[-1,0],[0,1],[0,-1]]){
+    const k=(portalR.x+dx+d[0])+','+(portalR.y+dy+d[1]);if(rails.has(k)&&!seenL.has(k)){seenL.add(k);stack.push(k)}}
+   while(stack.length){const c=stack.pop().split(',').map(Number);for(const d of [[1,0],[-1,0],[0,1],[0,-1]]){const k=(c[0]+d[0])+','+(c[1]+d[1]);if(rails.has(k)&&!seenL.has(k)){seenL.add(k);stack.push(k)}}}
+   if(seenL.size!==rails.size)return false;
+  }
+ }
+ const hd=P.th.fixed?{x:P.th.x,y:P.th.y,w:P.th.w,h:P.th.h}:rects.find(q=>q.hdv);
+ if(roads.size||rects.some(q=>q.roaded)){
+  if(!touches(hd))return false;
+  const seen=new Set(),queue=[];
+  for(let dx=0;dx<hd.w;dx++)for(let dy=0;dy<hd.h;dy++){
+   for(const d of [[1,0],[-1,0],[0,1],[0,-1]]){
+    const k=(hd.x+dx+d[0])+','+(hd.y+dy+d[1]);
+    if(roads.has(k)&&!seen.has(k)){seen.add(k);queue.push(k)}
+   }
+  }
+  while(queue.length){
+   const c=queue.pop().split(',').map(Number);
+   for(const d of [[1,0],[-1,0],[0,1],[0,-1]]){
+    const k=(c[0]+d[0])+','+(c[1]+d[1]);
+    if(roads.has(k)&&!seen.has(k)){seen.add(k);queue.push(k)}
+   }
+  }
+  if(seen.size!==roads.size)return false;
+ }
+ return true;
+}
+//<</PLANNER>>
+
+function shuffleArr(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* ---------- AMÉLIORATION À PARTIR DE LA CITÉ ACTUELLE ----------
+   On ne reconstruit pas tout : on prend les bâtiments un par un. On enlève le bâtiment, on retire toutes les rues qui ne servaient
+   plus à personne, puis on le repose COLLÉ À UNE RUE QUI RESTE. Un déplacement n'est gardé que s'il fait économiser au moins une rue.
+   Jamais de superposition ; l'Hôtel de Ville, les bâtiments verrouillés, le portail, les mines/fonderies et les rails ne bougent pas. */
+async function improveLayout(roadMovable,budgetMs){
+ const t0=Date.now();
+ const th=findTownHall(buildings);if(!th||!unlockedCells.size)return null;
+ if(roadMovable.some(r=>r.w*r.h!==1))return null;
+ const isSatName=b=>/mine de granit|fonderie de cuivre/i.test(String(b.name||''));
+ const isSat=b=>FAMS_RAIL.includes(familyOf(b))||(isSatName(b)&&familyOf(b)!==FAM_PORTAIL);
+ const cellsAt=(b,x,y)=>{const o=[];for(let i=0;i<b.w;i++)for(let j=0;j<b.h;j++)o.push((x+i)+','+(y+j));return o};
+ const inZone=b=>cellsAt(b,b.x,b.y).every(k=>unlockedCells.has(k));
+ const serv=b=>(b.needsRoad||familyOf(b)===FAM_CULT_RES)&&familyOf(b)!==FAM_AUTO;
+ const rmIds=new Set(roadMovable.map(r=>r.id));
+ const nonRoad=buildings.filter(b=>!isRoadForOptim(b)&&b.type!=='guardian');
+ const fixedStreet=new Set(),occ=new Set();
+ for(const b of buildings){
+  if(rmIds.has(b.id))continue;
+  if(!isRoadForOptim(b)&&b.type!=='guardian')continue; // les bâtiments sont gérés à part (ils peuvent bouger)
+  for(const k of cellsAt(b,b.x,b.y))occ.add(k);
+  if(b.isRoad&&familyOf(b)!==CHEMIN&&!b.added||(isRoadForOptim(b)&&familyOf(b)!==CHEMIN))for(const k of cellsAt(b,b.x,b.y))fixedStreet.add(k);
+ }
+ const cur=new Map();             // id -> {x,y,w,h}
+ const mobile=[];
+ for(const b of nonRoad){
+  cur.set(b.id,{id:b.id,x:b.x,y:b.y,w:b.w,h:b.h});
+  const fixe=isImmutable(b)||b.id===th.id||familyOf(b)===FAM_PORTAIL||isSat(b)||familyOf(b)==='Donjon'||!inZone(b);
+  if(fixe)for(const k of cellsAt(b,b.x,b.y))occ.add(k);
+  else mobile.push(b.id);
+ }
+ const perim=d=>{const o=[];for(let i=0;i<d.w;i++){o.push((d.x+i)+','+(d.y-1));o.push((d.x+i)+','+(d.y+d.h))}for(let j=0;j<d.h;j++){o.push((d.x-1)+','+(d.y+j));o.push((d.x+d.w)+','+(d.y+j))}return o};
+ const thP=perim(cur.get(th.id));
+ const compOf=R=>{const has=k=>R.has(k)||fixedStreet.has(k);const seen=new Set(),st=[];
+  for(const k of thP)if(has(k)&&!seen.has(k)){seen.add(k);st.push(k)}
+  while(st.length){const c=st.pop().split(',');const x=+c[0],y=+c[1];
+   for(const k of [(x+1)+','+y,(x-1)+','+y,x+','+(y+1),x+','+(y-1)])if(has(k)&&!seen.has(k)){seen.add(k);st.push(k)}}
+  return seen};
+ const served=(d,comp)=>perim(d).some(k=>comp.has(k));
+ const depIds=nonRoad.filter(b=>b.id!==th.id&&serv(b)&&!isSat(b)&&inZone(b)).map(b=>b.id);
+ let R=new Set();for(const r of roadMovable)R.add(r.x+','+r.y);
+ const comp0=compOf(R);
+ const required=new Set(depIds.filter(id=>served(cur.get(id),comp0)));
+ const reqList=ex=>{const o=[];for(const id of required)if(id!==ex)o.push(cur.get(id));return o};
+ const prune=(Rin,ex,trials)=>{
+  let best=null;const L=reqList(ex);
+  for(let t=0;t<trials;t++){
+   const order=shuffleArr([...Rin]),s=new Set(Rin),c0=compOf(s);
+   for(const k of order)if(!c0.has(k))s.delete(k);
+   for(const k of order){if(!s.has(k))continue;s.delete(k);const c2=compOf(s);if(!L.every(d=>served(d,c2)))s.add(k)}
+   if(!best||s.size<best.size)best=s;
+  }
+  return best;
+ };
+ R=prune(R,null,12);
+ const K0=R.size;
+ const bd=unlockedBounds||{minX:-20,minY:-20,maxX:40,maxY:40};
+ let lastYield=Date.now(),moves=0,stale=0;
+ const order0=shuffleArr(mobile.filter(id=>serv(buildings.find(q=>q.id===id))&&required.has(id)));
+ let i=0;
+ while(order0.length&&stale<order0.length&&Date.now()-t0<budgetMs){
+  const id=order0[i%order0.length];i++;
+  const d=cur.get(id);
+  const Rp=prune(R,id,1);
+  if(Rp.size>=R.size){stale++;}
+  else{
+   // cases occupées par tout le reste (sans ce bâtiment), rues retirées libérées
+   const own=new Set(cellsAt(d,d.x,d.y));
+   const occNow=new Set(occ);
+   for(const o of mobile){if(o===id)continue;const e=cur.get(o);for(const k of cellsAt(e,e.x,e.y))occNow.add(k)}
+   const comp=compOf(Rp);
+   const gain=R.size-Rp.size;               // rues économisées en retirant ce bâtiment
+   const maxStub=Math.min(3,gain-1);        // on accepte de rajouter quelques cases de rue (1 à 3) tant que le bilan reste positif
+   // cases libres atteignables depuis le réseau, avec leur distance (0 = case de rue existante)
+   const dist=new Map(),par=new Map(),q=[];
+   for(const k of comp)if(Rp.has(k)){dist.set(k,0);q.push(k)}
+   for(let qi=0;qi<q.length;qi++){
+    const k=q[qi],dk=dist.get(k);if(dk>=maxStub)continue;
+    const c=k.split(','),x=+c[0],y=+c[1];
+    for(const n of [(x+1)+','+y,(x-1)+','+y,x+','+(y+1),x+','+(y-1)]){
+     if(dist.has(n)||!unlockedCells.has(n)||occNow.has(n)||Rp.has(n)||fixedStreet.has(n))continue;
+     dist.set(n,dk+1);par.set(n,k);q.push(n);
+    }
+   }
+   const cands=new Map();
+   for(const [k,dk] of dist){
+    const c=k.split(','),rx=+c[0],ry=+c[1];
+    for(let x=rx-d.w;x<=rx+1;x++)for(let y=ry-d.h;y<=ry+1;y++){
+     const touchesX=(rx>=x-1&&rx<=x+d.w)&&(ry>=y&&ry<y+d.h)&&(rx===x-1||rx===x+d.w);
+     const touchesY=(ry>=y-1&&ry<=y+d.h)&&(rx>=x&&rx<x+d.w)&&(ry===y-1||ry===y+d.h);
+     if(touchesX||touchesY){const key=x+','+y,old=cands.get(key);if(!old||dk<old[2])cands.set(key,[x,y,dk,k])}
+    }
+   }
+   let best=null,bestScore=Infinity;
+   for(const [,p] of cands){
+    const x=p[0],y=p[1];let ok=true;
+    for(let a2=0;a2<d.w&&ok;a2++)for(let b2=0;b2<d.h;b2++){const kk=(x+a2)+','+(y+b2);if(!unlockedCells.has(kk)||occNow.has(kk)||Rp.has(kk)||fixedStreet.has(kk)){ok=false;break}}
+    if(!ok)continue;
+    // le petit bout de rue ajouté ne doit pas passer sous le bâtiment
+    const stub=[];let kk2=p[3];
+    while(dist.get(kk2)>0){stub.push(kk2);kk2=par.get(kk2)}
+    if(stub.some(t=>{const c=t.split(','),tx=+c[0],ty=+c[1];return tx>=x&&tx<x+d.w&&ty>=y&&ty<y+d.h}))continue;
+    if(Rp.size+stub.length>=R.size)continue;
+    const sc=stub.length*1000+Math.abs(x-d.x)+Math.abs(y-d.y);
+    if(sc<bestScore){bestScore=sc;best={x:x,y:y,stub:stub}}
+   }
+   if(best){d.x=best.x;d.y=best.y;for(const t of best.stub)Rp.add(t);R=Rp;moves++;stale=0}else stale++;
+  }
+  if(Date.now()-lastYield>40){lastYield=Date.now();await new Promise(r=>setTimeout(r,0))}
+ }
+ R=prune(R,null,12);
+ // ----- contrôle final indépendant : aucune superposition, tous les bâtiments servis
+ const used=new Map();let bad=false;
+ const mark=(k)=>{if(used.has(k))bad=true;used.set(k,1)};
+ for(const b of buildings){if(rmIds.has(b.id))continue;if(!isRoadForOptim(b)&&b.type!=='guardian'){const e=cur.get(b.id);if(e)for(const k of cellsAt(e,e.x,e.y))mark(k)}else for(const k of cellsAt(b,b.x,b.y))mark(k)}
+ for(const k of R)mark(k);
+ for(const id of mobile){const e=cur.get(id);for(const k of cellsAt(e,e.x,e.y))if(!unlockedCells.has(k))bad=true}
+ const cf=compOf(R);
+ for(const id of required)if(!served(cur.get(id),cf))bad=true;
+ if(bad)return null;
+ const positions=new Map();
+ for(const id of mobile){const e=cur.get(id),b=buildings.find(q=>q.id===id);if(b.x!==e.x||b.y!==e.y)positions.set(id,{x:e.x,y:e.y})}
+ return {positions,roadCells:[...R],moved:positions.size,roadsBefore:K0,ms:Date.now()-t0};
+}
+
+/* ---------- RECUIT SIMULÉ (méthode classique d'optimisation) ----------
+   On part de TA cité. On essaie des milliers de petits déplacements au hasard (un bâtiment à la fois) :
+   - on retire le bâtiment, on supprime les bouts de rue devenus inutiles, on le repose ailleurs en le reliant au réseau par le chemin le plus court ;
+   - si le nombre de rues baisse, on garde ; s'il monte un peu, on garde parfois quand même (au début), pour ne pas rester coincé ;
+   - à la fin, on restitue le MEILLEUR plan rencontré (jamais pire que le départ).
+   Rien ne bouge : Hôtel de Ville, bâtiments verrouillés, portail, mines, fonderies, rails. Jamais de superposition. */
+async function improveSA(roadMovable,budgetMs,onTick){
+ const t0=Date.now();
+ const th=findTownHall(buildings);if(!th||!unlockedCells.size)return null;
+ if(roadMovable.some(r=>r.w*r.h!==1))return null;
+ const isSatName=b=>/mine de granit|fonderie de cuivre/i.test(String(b.name||''));
+ const isSat=b=>FAMS_RAIL.includes(familyOf(b))||(isSatName(b)&&familyOf(b)!==FAM_PORTAIL);
+ const serv=b=>(b.needsRoad||familyOf(b)===FAM_CULT_RES)&&familyOf(b)!==FAM_AUTO;
+ let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
+ for(const k of unlockedCells){const c=k.split(',');const x=+c[0],y=+c[1];if(x<minX)minX=x;if(x>maxX)maxX=x;if(y<minY)minY=y;if(y>maxY)maxY=y}
+ const W=maxX-minX+1,H=maxY-minY+1,N=W*H;
+ const ix=(x,y)=>(x<minX||x>maxX||y<minY||y>maxY)?-1:(y-minY)*W+(x-minX);
+ const zone=new Uint8Array(N);for(const k of unlockedCells){const c=k.split(',');zone[ix(+c[0],+c[1])]=1}
+ const occ=new Int32Array(N);            // 0 libre | 1 bloqué | 2 rue | 3+i bâtiment mobile i
+ const fixedNet=new Uint8Array(N);       // rues verrouillées (réseau non supprimable)
+ const rmIds=new Set(roadMovable.map(r=>r.id));
+ const markFixed=(b)=>{for(let i=0;i<b.w;i++)for(let j=0;j<b.h;j++){const k=ix(b.x+i,b.y+j);if(k>=0)occ[k]=1}};
+ for(const b of buildings){
+  if(rmIds.has(b.id))continue;
+  if(isRoadForOptim(b)||b.type==='guardian'){markFixed(b);if(isRoadForOptim(b)&&familyOf(b)!==CHEMIN)for(let i=0;i<b.w;i++)for(let j=0;j<b.h;j++){const k=ix(b.x+i,b.y+j);if(k>=0)fixedNet[k]=1}}
+ }
+ const nonRoad=buildings.filter(b=>!isRoadForOptim(b)&&b.type!=='guardian');
+ const inZoneB=b=>{for(let i=0;i<b.w;i++)for(let j=0;j<b.h;j++){const k=ix(b.x+i,b.y+j);if(k<0||!zone[k])return false}return true};
+ const B=[];const mobIdx=[];
+ for(const b of nonRoad){
+  const fixe=isImmutable(b)||b.id===th.id||familyOf(b)===FAM_PORTAIL||isSat(b)||familyOf(b)==='Donjon'||!inZoneB(b);
+  const o={id:b.id,x:b.x,y:b.y,w:b.w,h:b.h,x0:b.x,y0:b.y,mob:!fixe,req:false,isTh:b.id===th.id,src:b,wantsRoad:serv(b)&&!isSat(b)&&b.id!==th.id&&inZoneB(b)};
+  B.push(o);
+  if(fixe)markFixed(o);
+ }
+ const mob=B.filter(o=>o.mob);mob.forEach((o,i)=>{o.m=i;});
+ const thB=B.find(o=>o.isTh);
+ const perim=(o,x,y,cb)=>{for(let i=0;i<o.w;i++){cb(x+i,y-1);cb(x+i,y+o.h)}for(let j=0;j<o.h;j++){cb(x-1,y+j);cb(x+o.w,y+j)}};
+ const thP=new Uint8Array(N);perim(thB,thB.x,thB.y,(x,y)=>{const k=ix(x,y);if(k>=0)thP[k]=1});
+ const cnt=new Uint16Array(N);
+ const nbr=k=>{const x=k%W,y=(k/W)|0;const o=[];if(x>0)o.push(k-1);if(x<W-1)o.push(k+1);if(y>0)o.push(k-W);if(y<H-1)o.push(k+W);return o};
+ // état initial des rues : on part des rues actuelles, mises en réseau
+ for(const r of roadMovable){const k=ix(r.x,r.y);if(k>=0&&zone[k]&&occ[k]===0)occ[k]=2}
+ for(const o of mob){for(let i=0;i<o.w;i++)for(let j=0;j<o.h;j++){occ[ix(o.x+i,o.y+j)]=3+o.m}}
+ const isNet=k=>occ[k]===2||fixedNet[k]===1;
+ // réseau relié à l'Hôtel de Ville + bâtiments réellement servis au départ
+ const seen=new Uint8Array(N),st=[];
+ for(let k=0;k<N;k++)if(thP[k]&&isNet(k)){seen[k]=1;st.push(k)}
+ while(st.length){const k=st.pop();for(const n of nbr(k))if(!seen[n]&&isNet(n)){seen[n]=1;st.push(n)}}
+ const servedBy=(o)=>{let ok=false;perim(o,o.x,o.y,(x,y)=>{const k=ix(x,y);if(k>=0&&seen[k])ok=true});return ok};
+ for(const o of B)o.req=o.wantsRoad&&servedBy(o);
+ for(let k=0;k<N;k++)if(occ[k]===2&&!seen[k])occ[k]=0;   // rues non reliées : supprimées
+ for(const o of B)if(o.req)perim(o,o.x,o.y,(x,y)=>{const k=ix(x,y);if(k>=0)cnt[k]++});
+ // liste des rues (tirage au hasard rapide)
+ const rl=[],rp=new Int32Array(N).fill(-1);
+ const addR=k=>{occ[k]=2;rp[k]=rl.length;rl.push(k)};
+ const delR=k=>{occ[k]=0;const p=rp[k],last=rl.pop();if(last!==k){rl[p]=last;rp[last]=p}rp[k]=-1};
+ const initR=[];for(let k=0;k<N;k++)if(occ[k]===2)initR.push(k);
+ for(const k of initR){occ[k]=0;addR(k)}
+ // retire d'abord les rues déjà inutiles (cases de rue qui ne touchent aucun bâtiment servi et sont en bout de ligne)
+ const log=[];
+ const removable=k=>{if(occ[k]!==2||cnt[k]>0)return false;let d=thP[k]?1:0;for(const n of nbr(k))if(isNet(n))d++;return d<=1};
+ const trim=(list)=>{const q=list.slice();while(q.length){const k=q.pop();if(removable(k)){delR(k);log.push([1,k]);for(const n of nbr(k))if(occ[n]===2)q.push(n)}}};
+ const allR=()=>rl.slice();
+ trim(allR());log.length=0;
+ const placeB=(o,x,y)=>{o.x=x;o.y=y;for(let i=0;i<o.w;i++)for(let j=0;j<o.h;j++)occ[ix(x+i,y+j)]=3+o.m;if(o.req)perim(o,x,y,(px,py)=>{const k=ix(px,py);if(k>=0)cnt[k]++})};
+ const unplaceB=(o)=>{for(let i=0;i<o.w;i++)for(let j=0;j<o.h;j++)occ[ix(o.x+i,o.y+j)]=0;if(o.req)perim(o,o.x,o.y,(px,py)=>{const k=ix(px,py);if(k>=0)cnt[k]--})};
+ const canPlace=(o,x,y)=>{for(let i=0;i<o.w;i++)for(let j=0;j<o.h;j++){const k=ix(x+i,y+j);if(k<0||!zone[k]||occ[k]!==0)return false}return true};
+ const connect=(o,maxD)=>{ // relie o au réseau par le plus court chemin de cases libres ; renvoie la liste des cases ajoutées ou null
+  let touches=false;perim(o,o.x,o.y,(x,y)=>{const k=ix(x,y);if(k>=0&&isNet(k)&&(rp[k]>=0||fixedNet[k]))touches=true});
+  if(touches)return [];
+  const dist=new Map(),par=new Map(),q=[];
+  perim(o,o.x,o.y,(x,y)=>{const k=ix(x,y);if(k>=0&&zone[k]&&occ[k]===0&&!dist.has(k)){dist.set(k,1);par.set(k,-1);q.push(k)}});
+  for(let qi=0;qi<q.length;qi++){
+   const k=q[qi],d=dist.get(k);
+   let goal=!!thP[k];if(!goal)for(const n of nbr(k))if(isNet(n)){goal=true;break}
+   if(goal){const p=[];let c=k;while(c!==-1){p.push(c);c=par.get(c)}return p}
+   if(d>=maxD)continue;
+   for(const n of nbr(k))if(!dist.has(n)&&zone[n]&&occ[n]===0){dist.set(n,d+1);par.set(n,k);q.push(n)}
+  }
+  return null;
+ };
+  const reqMob=mob.filter(o=>o.req),freeMob=mob.filter(o=>!o.req);
+ const loadState=(snap)=>{
+  for(let k=0;k<N;k++)if(occ[k]>=2)occ[k]=0;
+  rl.length=0;rp.fill(-1);cnt.fill(0);
+  mob.forEach((o,i)=>{o.x=snap.pos[i][0];o.y=snap.pos[i][1];for(let a=0;a<o.w;a++)for(let b2=0;b2<o.h;b2++)occ[ix(o.x+a,o.y+b2)]=3+o.m});
+  for(const k of snap.R)addR(k);
+  for(const o of B)if(o.req)perim(o,o.x,o.y,(px,py)=>{const k=ix(px,py);if(k>=0)cnt[k]++});
+ };
+ let cost=rl.length,bestCost=cost;
+ let best={pos:mob.map(o=>[o.x,o.y]),R:rl.slice()};
+ const startCost=cost;
+ let it=0,acc=0;
+ const rnd=()=>Math.random();
+ while(true){
+  const el=Date.now()-t0;if(el>=budgetMs)break;
+  if((it&255)===0){const T0=el;if(onTick)onTick(el,budgetMs);if((it&2047)===0)await new Promise(r=>setTimeout(r,0))}
+  it++;
+  const EP=250000,ph=(it%EP)/EP,T=0.45*Math.pow(0.1,ph);
+  if(it>1&&it%EP===0&&cost>bestCost){loadState(best);cost=rl.length}   // fin d'un épisode : si on a fait pire que le meilleur plan, on repart du meilleur
+  if(!mob.length)break;
+  const isReqMove=reqMob.length&&(!freeMob.length||rnd()<0.75);
+  const o=isReqMove?reqMob[(rnd()*reqMob.length)|0]:freeMob[(rnd()*freeMob.length)|0];
+  const ox=o.x,oy=o.y;
+  log.length=0;
+  // retrait
+  unplaceB(o);log.push([3,o,ox,oy]);
+  if(o.req){const L=[];perim(o,ox,oy,(x,y)=>{const k=ix(x,y);if(k>=0&&occ[k]===2)L.push(k)});trim(L)}
+  // cible
+  let nx,ny;
+  if(isReqMove&&rl.length&&rnd()<0.85){
+   const t=rl[(rnd()*rl.length)|0],tx=t%W+minX,ty=((t/W)|0)+minY;
+   nx=tx-o.w+((rnd()*(o.w+2))|0);ny=ty-o.h+((rnd()*(o.h+2))|0);
+  }else if(!isReqMove&&rnd()<0.5){nx=ox+(((rnd()*9)|0)-4);ny=oy+(((rnd()*9)|0)-4)}
+  else{nx=minX+((rnd()*W)|0);ny=minY+((rnd()*H)|0)}
+  let ok=(nx!==ox||ny!==oy)&&canPlace(o,nx,ny);
+  let added=null;
+  if(ok){
+   placeB(o,nx,ny);log.push([4,o,nx,ny]);
+   if(o.req){added=connect(o,Math.max(2,Math.round(2+T*6)));if(added===null)ok=false;else for(const k of added){addR(k);log.push([2,k])}}
+  }
+  let newCost=rl.length,accept=false;
+  if(ok){const d=newCost-cost;accept=d<=0||rnd()<Math.exp(-d/T)}
+  if(accept){cost=newCost;acc++;if(cost<bestCost||(cost===bestCost&&false)){bestCost=cost;best={pos:mob.map(m=>[m.x,m.y]),R:rl.slice()}}}
+  else{
+   // annulation dans l'ordre inverse
+   for(let i=log.length-1;i>=0;i--){const e=log[i];
+    if(e[0]===1)addR(e[1]);          // rue supprimée -> remise
+    else if(e[0]===2)delR(e[1]);     // rue ajoutée -> retirée
+    else if(e[0]===3)placeB(e[1],e[2],e[3]);   // bâtiment retiré -> reposé
+    else if(e[0]===4)unplaceB(e[1]);           // bâtiment posé -> retiré
+   }
+  }
+ }
+  // ----- élagage final : on remet le meilleur plan en place et on retire toute rue dont l'absence ne déconnecte personne
+ loadState(best);
+ {
+  const reqList=B.filter(o=>o.req);
+  const okAll=()=>{const sn2=new Uint8Array(N),q2=[];for(let k=0;k<N;k++)if(thP[k]&&isNet(k)){sn2[k]=1;q2.push(k)}
+   while(q2.length){const k=q2.pop();for(const n of nbr(k))if(!sn2[n]&&isNet(n)){sn2[n]=1;q2.push(n)}}
+   for(const o of reqList){let g=false;perim(o,o.x,o.y,(x,y)=>{const k=ix(x,y);if(k>=0&&sn2[k])g=true});if(!g)return false}return true};
+  let bestR=rl.slice();
+  for(let essai=0;essai<12;essai++){
+   loadState(best);
+   const ord=shuffleArr(rl.slice());
+   for(const k of ord){if(occ[k]!==2)continue;delR(k);if(!okAll())addR(k)}
+   if(rl.length<bestR.length)bestR=rl.slice();
+  }
+  best={pos:best.pos,R:bestR};
+ }
+ // ----- contrôle final indépendant sur le MEILLEUR plan
+ const pos=new Map();mob.forEach((o,i)=>{pos.set(o.id,{x:best.pos[i][0],y:best.pos[i][1]})});
+ const used=new Uint8Array(N);let bad=false;
+ const mk=(k)=>{if(k<0){bad=true;return}if(used[k])bad=true;used[k]=1};
+ for(const b of buildings){if(rmIds.has(b.id))continue;if(isRoadForOptim(b)||b.type==='guardian'){for(let i=0;i<b.w;i++)for(let j=0;j<b.h;j++){const k=ix(b.x+i,b.y+j);if(k>=0)mk(k)}}}
+ for(const o of B){const p=o.mob?pos.get(o.id):{x:o.x0,y:o.y0};for(let i=0;i<o.w;i++)for(let j=0;j<o.h;j++){const k=ix(p.x+i,p.y+j);if(o.mob&&(k<0||!zone[k]))bad=true;if(k>=0)mk(k)}}
+ for(const k of best.R)mk(k);
+ const Rs=new Set(best.R),sn=new Uint8Array(N),s2=[];
+ const net=k=>Rs.has(k)||fixedNet[k]===1;
+ for(let k=0;k<N;k++)if(thP[k]&&net(k)){sn[k]=1;s2.push(k)}
+ while(s2.length){const k=s2.pop();for(const n of nbr(k))if(!sn[n]&&net(n)){sn[n]=1;s2.push(n)}}
+ for(const o of B)if(o.req){const p=o.mob?pos.get(o.id):{x:o.x0,y:o.y0};let ok2=false;perim(o,p.x,p.y,(x,y)=>{const k=ix(x,y);if(k>=0&&sn[k])ok2=true});if(!ok2)bad=true}
+ if(bad)return null;
+ const positions=new Map();
+ for(const o of mob){const p=pos.get(o.id);if(p.x!==o.x0||p.y!==o.y0)positions.set(o.id,p)}
+ const roadCells=best.R.map(k=>(k%W+minX)+','+(((k/W)|0)+minY));
+ return {positions,roadCells,moved:positions.size,roadsBefore:startCost,iterations:it,accepted:acc,ms:Date.now()-t0};
+}
+
+/* ---------- COMBLER LES TROUS (« Fill Gaps ») : les bâtiments SANS RUE (triangle blanc) sont déplacés dans les petits trous,
+   ce qui libère ailleurs un grand bloc d'un seul tenant. Le plan est jugé sur la place libre (bloc), pas sur les rues. ---------- */
+async function improveFillGaps(roadMovable,roadKeep,budgetMs){
+ const t0=Date.now();
+ if(!unlockedCells.size)return null;
+ let minX=1e9,minY=1e9,maxX=-1e9,maxY=-1e9;
+ for(const k of unlockedCells){const c=k.split(',');const x=+c[0],y=+c[1];if(x<minX)minX=x;if(x>maxX)maxX=x;if(y<minY)minY=y;if(y>maxY)maxY=y}
+ const W=maxX-minX+1,H=maxY-minY+1,N=W*H;
+ const ix=(x,y)=>(x<minX||x>maxX||y<minY||y>maxY)?-1:(y-minY)*W+(x-minX);
+ const zone=new Uint8Array(N);for(const k of unlockedCells){const c=k.split(',');zone[ix(+c[0],+c[1])]=1}
+ const occ=new Uint8Array(N);
+ const rmIds=new Set(roadMovable.map(r=>r.id));
+ const mark=(b,x,y,v)=>{for(let i=0;i<b.w;i++)for(let j=0;j<b.h;j++){const k=ix(x+i,y+j);if(k>=0)occ[k]=v}};
+ for(const b of buildings){if(rmIds.has(b.id))continue;mark(b,b.x,b.y,1)}
+ for(const k of roadKeep){const c=k.split(',');const i=ix(+c[0],+c[1]);if(i>=0)occ[i]=1}
+ const inZoneB=(b)=>{for(let i=0;i<b.w;i++)for(let j=0;j<b.h;j++){const k=ix(b.x+i,b.y+j);if(k<0||!zone[k])return false}return true};
+ const mobile=buildings.filter(b=>!rmIds.has(b.id)&&noRoadNeeded(b)&&!isFixedBuilding(b)&&inZoneB(b));
+ const pos=new Map();for(const b of mobile)pos.set(b.id,{x:b.x,y:b.y});
+ const nbr=(k,o)=>{o.length=0;const x=k%W,y=(k/W)|0;if(x>0)o.push(k-1);if(x<W-1)o.push(k+1);if(y>0)o.push(k-W);if(y<H-1)o.push(k+W)};
+ const seen=new Int32Array(N),stack=[],nb=[];let stamp=0;
+ const hts=new Int32Array(W);
+ const score=()=>{ // somme des carrés des zones libres (favorise UN gros bloc) + plus grand rectangle libre
+  stamp++;let sq=0;
+  for(let k=0;k<N;k++){if(!zone[k]||occ[k]||seen[k]===stamp)continue;let n=0;stack.length=0;stack.push(k);seen[k]=stamp;
+   while(stack.length){const c=stack.pop();n++;nbr(c,nb);for(const m of nb)if(zone[m]&&!occ[m]&&seen[m]!==stamp){seen[m]=stamp;stack.push(m)}}
+   sq+=n*n}
+  let best=0;hts.fill(0);
+  for(let y=0;y<H;y++){for(let x=0;x<W;x++){const k=y*W+x;hts[x]=(zone[k]&&!occ[k])?hts[x]+1:0}
+   const st=[];for(let x=0;x<=W;x++){const cur=x===W?0:hts[x];let start=x;
+    while(st.length&&st[st.length-1][1]>=cur){const s=st.pop();const a=(x-s[0])*s[1];if(a>best)best=a;start=s[0]}st.push([start,cur])}}
+  return sq+60*best;
+ };
+ const touches=(b,x,y)=>{ // le bâtiment doit être collé à quelque chose (bord de zone ou case occupée) : on aligne, on ne le laisse pas flotter
+  for(let i=0;i<b.w;i++){for(const yy of [y-1,y+b.h]){const k=ix(x+i,yy);if(k<0||!zone[k]||occ[k])return true}}
+  for(let j=0;j<b.h;j++){for(const xx of [x-1,x+b.w]){const k=ix(xx,y+j);if(k<0||!zone[k]||occ[k])return true}}
+  return false};
+ for(const b of mobile)mark(b,b.x,b.y,1);
+ const before=score();let cur=before,moves=0,improvedPass=true,pass=0,lastYield=Date.now();
+ while(improvedPass&&pass<8&&Date.now()-t0<budgetMs*0.4){
+  improvedPass=false;pass++;
+  for(const b of shuffleArr(mobile.slice())){
+   if(Date.now()-t0>=budgetMs)break;
+   const p=pos.get(b.id);mark(b,p.x,p.y,0);
+   let best=null,bestS=cur;   /* on ne retient un emplacement que s'il fait MIEUX que la situation actuelle */
+   for(let y=minY;y<=maxY-b.h+1;y++)for(let x=minX;x<=maxX-b.w+1;x++){
+    if(x===p.x&&y===p.y)continue;
+    let ok=true;for(let i=0;i<b.w&&ok;i++)for(let j=0;j<b.h;j++){const k=ix(x+i,y+j);if(!zone[k]||occ[k]){ok=false;break}}
+    if(!ok||!touches(b,x,y))continue;
+    mark(b,x,y,1);const s=score();mark(b,x,y,0);
+    if(s>bestS){bestS=s;best={x:x,y:y}}
+   }
+   if(best){pos.set(b.id,best);mark(b,best.x,best.y,1);cur=bestS;moves++;improvedPass=true}
+   else mark(b,p.x,p.y,1);
+   if(Date.now()-lastYield>40){lastYield=Date.now();await new Promise(r=>setTimeout(r,0))}
+  }
+ }
+ /* Phase 2 — recuit : la phase 1 s'arrête dès qu'AUCUN déplacement isolé n'améliore le score (par ex. remplir une bande étroite demande
+    plusieurs déplacements d'affilée dont chacun, seul, ne change rien). Ici on accepte parfois un déplacement neutre ou un peu moins bon pour en trouver de meilleurs, et on garde le MEILLEUR plan. */
+ let bestPos=new Map(pos),bestS=cur,curS=cur;
+ const saEnd=t0+budgetMs,tSA=Date.now();
+ while(Date.now()<saEnd&&mobile.length){
+  const T=3+60*Math.max(0,Math.min(1,(saEnd-Date.now())/Math.max(1,saEnd-tSA)));   // la température baisse avec le temps
+  for(let it=0;it<200;it++){
+   const b=mobile[(Math.random()*mobile.length)|0],p=pos.get(b.id);
+   let x=p.x,y=p.y,found=false;
+   for(let a=0;a<30&&!found;a++){x=minX+((Math.random()*W)|0);y=minY+((Math.random()*H)|0);if(x===p.x&&y===p.y)continue;
+    if(x+b.w-1>maxX||y+b.h-1>maxY)continue;
+    mark(b,p.x,p.y,0);let ok=true;
+    for(let i=0;i<b.w&&ok;i++)for(let j=0;j<b.h;j++){const k=ix(x+i,y+j);if(!zone[k]||occ[k]){ok=false;break}}
+    if(ok&&touches(b,x,y))found=true;else mark(b,p.x,p.y,1);
+   }
+   if(!found)continue;                                   // (le bâtiment est déjà « enlevé » de sa case si found)
+   mark(b,x,y,1);const sc=score();const d=sc-curS;
+   if(d>=0||Math.random()<Math.exp(d/T)){pos.set(b.id,{x:x,y:y});curS=sc;if(curS>bestS){bestS=curS;bestPos=new Map(pos)}}
+   else{mark(b,x,y,0);mark(b,p.x,p.y,1)}
+  }
+  await new Promise(r=>setTimeout(r,0));
+ }
+ pos.clear();for(const [k,v] of bestPos)pos.set(k,v);
+ const positions=new Map();
+ for(const b of mobile){const p=pos.get(b.id);if(p.x!==b.x||p.y!==b.y)positions.set(b.id,p)}
+ // contrôle final : aucune superposition, tout dans la zone
+ const used=new Uint8Array(N);let bad=false;
+ for(const b of buildings){if(rmIds.has(b.id))continue;const p=positions.get(b.id)||{x:b.x,y:b.y};for(let i=0;i<b.w;i++)for(let j=0;j<b.h;j++){const k=ix(p.x+i,p.y+j);if(k<0){if(positions.has(b.id))bad=true;continue}if(used[k])bad=true;used[k]=1;if(positions.has(b.id)&&!zone[k])bad=true}}
+ for(const k of roadKeep){const c=k.split(',');const i=ix(+c[0],+c[1]);if(i>=0){if(used[i])bad=true;used[i]=1}}
+ if(bad)return null;
+ return {positions:positions,moved:positions.size,candidats:mobile.length,passes:pass,ms:Date.now()-t0};
+}
+
+async function buildGlobalOptimization(onProgress){
+ const roads=buildings.filter(isRoadForOptim);
+ const nonRoad=buildings.filter(b=>!isRoadForOptim(b));
+ // ENSEMBLE DU PORTAIL : portail + mines/fonderies + rails ne sont JAMAIS séparés.
+ // - tout déverrouillé et un seul portail : l'ensemble est remodelé d'un seul bloc ;
+ // - sinon (un élément verrouillé, plusieurs portails, rails absents…) : TOUT l'ensemble reste en place.
+ const isSatName=b=>/mine de granit|fonderie de cuivre/i.test(String(b.name||''));
+ const isSat=b=>FAMS_RAIL.includes(familyOf(b))||(isSatName(b)&&familyOf(b)!==FAM_PORTAIL);
+ const portals=nonRoad.filter(b=>familyOf(b)===FAM_PORTAIL);
+ const satAll=nonRoad.filter(isSat);
+ const railsAll=roads.filter(r=>familyOf(r)===CHEMIN);
+ const hasEns=portals.length>0||satAll.length>0||railsAll.length>0;
+ const ensLocked=portals.concat(satAll).some(isImmutable)||railsAll.some(r=>r.locked);
+ const ensemble=portals.length===1&&satAll.length>0&&railsAll.length>0&&!ensLocked;
+ const portalCand=ensemble?portals[0]:null;
+ const satCand=ensemble?satAll:[];
+ const railMovable=ensemble?railsAll:[];
+ const frozen=hasEns&&!ensemble;
+ const notes=[];
+ if(ensemble)notes.push("Ensemble du portail : remodelé d'un seul bloc (portail, mines, fonderies et rails restent ensemble).");
+ else if(frozen){
+  let raison=portals.length>1?"plusieurs portails":(ensLocked?"un élément de l'ensemble est verrouillé":(!portals.length?"aucun « Portail / Principal » trouvé":(!satAll.length?"aucune mine ni fonderie trouvée":"aucun rail trouvé")));
+  notes.push("Ensemble du portail : laissé tel quel ("+raison+"). Il n'est jamais séparé. Pour le remodeler, il faut un seul portail et tout déverrouiller (portail, mines, fonderies, rails).");
+ }
+ const nomme=satAll.filter(b=>!FAMS_RAIL.includes(familyOf(b))).length;
+ if(nomme)notes.push(nomme+" bâtiment(s) reconnu(s) comme mine ou fonderie d'après leur nom : mets-les en « Portail / Marchandises » dans leur fiche.");
+ const roadFixed=roads.filter(r=>r.locked||(familyOf(r)===CHEMIN&&!ensemble));
+ const roadMovable=roads.filter(r=>!roadFixed.includes(r)&&familyOf(r)!==CHEMIN);
+ const isFix=b=>isImmutable(b)||(frozen&&(familyOf(b)===FAM_PORTAIL||isSat(b)));
+ const inCluster=b=>ensemble&&(b.id===portalCand.id||satCand.includes(b));
+ const th=findTownHall(buildings);
+ if(!th)return {error:"Hôtel de ville introuvable. Clique sur ton Hôtel de Ville, mets-lui la catégorie « Basique » dans la fiche, puis enregistre."};
+ if(!unlockedAreas.length)return {error:"Limites des zones débloquées non reconnues. Impossible d'analyser la cité."};
+
+ const thFixed=isImmutable(th);
+ const movable=nonRoad.filter(b=>!isFix(b));
+ const others=movable.filter(b=>b.id!==th.id&&!inCluster(b));
+
+ const blocked=new Set();
+ for(const b of nonRoad)if(isFix(b))for(const k of optimizerFootprintCells(b))blocked.add(k);
+ for(const r of roadFixed)for(const k of optimizerFootprintCells(r))blocked.add(k);
+
+ const cellList=[...unlockedCells].map(k=>k.split(',').map(Number));
+ const blockedList=[...blocked].map(k=>k.split(',').map(Number));
+ let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
+ for(const c of cellList){if(c[0]<minX)minX=c[0];if(c[0]>maxX)maxX=c[0];if(c[1]<minY)minY=c[1];if(c[1]>maxY)maxY=c[1]}
+ if(!cellList.length)return {error:"Aucune case débloquée trouvée."};
+
+ const P={
+  cells:unlockedCells,cellList:cellList,blocked:blocked,blockedList:blockedList,
+  bounds:{minX,minY,maxX,maxY},
+  th:{id:th.id,w:th.w,h:th.h,x:th.x,y:th.y,fixed:thFixed},
+  roaded:others.filter(b=>(b.needsRoad||familyOf(b)===FAM_CULT_RES)&&familyOf(b)!==FAM_AUTO).map(b=>({id:b.id,w:b.w,h:b.h,fam:familyOf(b)||b.type||'Autre'})),
+  fixedRoaded:nonRoad.filter(b=>isFix(b)&&(b.needsRoad||familyOf(b)===FAM_CULT_RES)&&!isSat(b)&&familyOf(b)!==FAM_AUTO&&b.id!==th.id&&b.type!=='guardian'&&familyOf(b)!=='Donjon'&&optimizerFootprintCells(b).some(k=>unlockedCells.has(k))).map(b=>({x:b.x,y:b.y,w:b.w,h:b.h,name:b.name})),
+  cluster:ensemble?{portal:{id:portalCand.id,w:portalCand.w,h:portalCand.h},sats:satCand.map(b=>({id:b.id,w:b.w,h:b.h}))}:null,
+  roadless:others.filter(b=>(!b.needsRoad&&familyOf(b)!==FAM_CULT_RES)||familyOf(b)===FAM_AUTO).map(b=>({id:b.id,w:b.w,h:b.h,fam:familyOf(b)||b.type||'Autre'}))
+ };
+
+ const areaByFam={};
+ for(const it of P.roaded)areaByFam[it.fam]=(areaByFam[it.fam]||0)+it.w*it.h;
+ const famsByArea=Object.keys(areaByFam).sort((a,b)=>areaByFam[b]-areaByFam[a]);
+
+ const allBefore=buildings.filter(b=>b.type!=='guardian');
+ let usedBefore=0;
+ for(const b of allBefore)for(const k of optimizerFootprintCells(b))if(unlockedCells.has(k))usedBefore++;
+ const freeBefore=unlockedCells.size-usedBefore;
+ const stockTiles=roadMovable.reduce((n,r)=>n+r.w*r.h,0);
+ let blockedInside=0;for(const k of blocked)if(unlockedCells.has(k))blockedInside++;
+
+ const transforms=[];
+ for(const swap of [false,true])for(const fx of [false,true])for(const fy of [false,true])transforms.push({swap,fx,fy});
+ const ROUNDS=10,Ks=[2,0.7,4,1.2,3,1.5,2.5,1,5,0.5];
+ const total=ROUNDS*transforms.length;
+ const t0=Date.now(),LIMIT=12000;
+ const results=[],seen=new Set();
+ let done=0,tried=0;
+ outer:
+ for(let round=0;round<ROUNDS;round++){
+  for(const tf of (round===0?transforms:shuffleArr(transforms))){
+   if(Date.now()-t0>LIMIT&&results.length)break outer;
+   const order=round===0?famsByArea:shuffleArr(famsByArea);
+   let r=null;
+   try{r=planCityVariant(P,{swap:tf.swap,fx:tf.fx,fy:tf.fy,order:order,K:Ks[round%Ks.length],hMode:round%2})}catch(e){console.error(e)}
+   done++;
+   if(onProgress){onProgress(done,total);await new Promise(res=>setTimeout(res,0))}
+   if(!r||!verifyPlan(P,r))continue;
+   const sig=[...r.positions.entries()].map(e=>e[0]+':'+e[1].x+','+e[1].y).sort().join('|')+'#'+r.roadCells.slice().sort().join('|')+'#'+(r.railCells||[]).slice().sort().join('|');
+   if(seen.has(sig))continue;seen.add(sig);
+   let placedArea=0;
+   const byId=new Map(others.concat(ensemble?[portalCand].concat(satCand):[]).map(b=>[b.id,b]));
+   let moved=0;
+   for(const [id,p] of r.positions){
+    const b=id===th.id?th:byId.get(id);
+    if(!b)continue;
+    if(id!==th.id)placedArea+=b.w*b.h; else placedArea+=th.w*th.h;
+    if(b.x!==p.x||b.y!==p.y)moved++;
+   }
+   const freeAfter=unlockedCells.size-blockedInside-placedArea-r.roadCells.length-(r.railCells||[]).length;
+   r.moved=moved+r.unplaced.length;
+   r.freeAfter=freeAfter;r.freeBefore=freeBefore;
+   r.roadTilesNeeded=r.roadCells.length;r.roadTilesAvailable=stockTiles;
+   r.railTilesNeeded=(r.railCells||[]).length;r.railTilesAvailable=ensemble?railMovable.reduce((n,x)=>n+x.w*x.h,0):0;r.ensemble=ensemble;
+   r.score=(r.unplaced.length+(r.unservedFixed||0))*1e6+r.roadCells.length*100+(r.railCells||[]).length*30+r.emprise;
+   results.push(r);
+  }
+ }
+ tried=done;
+ results.sort((a,b)=>a.score-b.score);
+
+ /* ---- SITUATION ACTUELLE : on retire d'abord les rues qui ne servent à rien, sans bouger aucun bâtiment ---- */
+ const cellsOf=b=>optimizerFootprintCells(b);
+ const inZone=b=>cellsOf(b).every(k=>unlockedCells.has(k));
+ const perimKeys=b=>{const out=[];for(let i=0;i<b.w;i++){out.push((b.x+i)+','+(b.y-1));out.push((b.x+i)+','+(b.y+b.h))}for(let j=0;j<b.h;j++){out.push((b.x-1)+','+(b.y+j));out.push((b.x+b.w)+','+(b.y+j))}return out};
+ const roadMap=new Map(),multi=new Set();
+ for(const r of roadMovable){const ks=cellsOf(r);if(ks.length>1)multi.add(r.id);for(const k of ks)roadMap.set(k,r.id)}
+ for(const r of roads.filter(r=>r.locked&&familyOf(r)!==CHEMIN))for(const k of cellsOf(r))roadMap.set(k,null);
+ const deps=[th].concat(others.filter(b=>(b.needsRoad||familyOf(b)===FAM_CULT_RES)&&familyOf(b)!==FAM_AUTO)).concat(P.fixedRoaded.map(f=>({x:f.x,y:f.y,w:f.w,h:f.h}))).concat(portalCand?[portalCand]:[]).filter(inZone);
+ const compOf=set=>{const seen=new Set(),st=[];for(const k of perimKeys(th)){if(set.has(k)&&!seen.has(k)){seen.add(k);st.push(k)}}
+  while(st.length){const c=st.pop().split(',').map(Number);for(const d of [[1,0],[-1,0],[0,1],[0,-1]]){const k=(c[0]+d[0])+','+(c[1]+d[1]);if(set.has(k)&&!seen.has(k)){seen.add(k);st.push(k)}}}
+  return seen};
+ const served=(d,comp)=>perimKeys(d).some(k=>comp.has(k));
+ const allKeys=new Set(roadMap.keys()),baseComp=compOf(allKeys);
+ const required=deps.filter(d=>served(d,baseComp));
+ const movKeys=[...roadMap.entries()].filter(e=>e[1]!==null&&!multi.has(e[1])).map(e=>e[0]);
+ let bestKeep=null;
+ for(let essai=0;essai<12;essai++){
+  const ordre=shuffleArr(movKeys),cur=new Set(allKeys);
+  for(const k of ordre){cur.delete(k);const c2=compOf(cur);if(!required.every(d=>served(d,c2)))cur.add(k)}
+  if(!bestKeep||cur.size<bestKeep.size)bestKeep=cur;
+ }
+ const keptMov=bestKeep?movKeys.filter(k=>bestKeep.has(k)):movKeys;
+ const removedN=movKeys.length-keptMov.length;
+ const baseUnplaced=movable.concat(ensemble?[]:[]).filter(b=>!inZone(b)).length+(ensemble?[portalCand].concat(satCand).filter(b=>!inZone(b)).length:0);
+ const K=roadMovable.length-removedN;
+ const scenarios=[];
+ if(removedN>0){
+  const keepIds=new Set(keptMov.map(k=>roadMap.get(k)));
+  scenarios.push({kind:'nettoyage',positions:new Map(),roadCells:keptMov.slice(),railCells:[],unplaced:[],keepRails:true,moved:0,
+   roadTilesNeeded:K,roadTilesAvailable:stockTiles,railTilesNeeded:0,railTilesAvailable:0,ensemble:false,unservedFixed:0,
+   freeBefore:freeBefore,freeAfter:freeBefore+removedN,emprise:0,score:-1,removed:removedN,
+   keepIds:keepIds});
+ }
+ /* AMÉLIORATIONS depuis la cité actuelle : plusieurs recherches différentes ; on garde les dispositions DISTINCTES (jusqu'à 5), classées par rues économisées */
+ {
+  const seenSig=new Set(),variants=[];
+  const roadsInZone=roadMovable.filter(r=>unlockedCells.has(r.x+','+r.y)).length;
+  for(let run=0;run<6&&variants.length<5;run++){
+   let loc=null;
+   try{loc=await improveLayout(roadMovable,1500)}catch(e){console.error(e)}
+   if(onProgress)onProgress(run+1,8);
+   if(!loc||!loc.moved||loc.roadCells.length>=K)continue;
+   const sig=[...loc.positions.entries()].map(e=>e[0]+':'+e[1].x+','+e[1].y).sort().join('|');
+   if(seenSig.has(sig))continue;seenSig.add(sig);variants.push(loc);
+  }
+  variants.sort((x,y)=>x.roadCells.length-y.roadCells.length||x.moved-y.moved);
+  for(let i=variants.length-1;i>=0;i--){const loc=variants[i];
+   scenarios.unshift({kind:'remaniement',local:true,positions:loc.positions,roadCells:loc.roadCells,railCells:[],unplaced:[],keepRails:true,moved:loc.moved,
+    roadTilesNeeded:loc.roadCells.length,roadTilesAvailable:stockTiles,railTilesNeeded:0,railTilesAvailable:0,ensemble:false,unservedFixed:0,
+    freeBefore:freeBefore,freeAfter:freeBefore+(roadsInZone-loc.roadCells.length),emprise:0,score:-2,baseRues:K});
+  }
+ }
+ /* COMBLER LES TROUS : les bâtiments sans rue vont dans les trous pour libérer un bloc (proposé seulement si ça forme un bloc, voir l'analyse de la place libre) */
+ {
+  const clean=scenarios.find(x=>x.kind==='nettoyage');
+  const keep=clean?clean.roadCells:roadMovable.map(r=>r.x+','+r.y);
+  let fg=null;
+  try{fg=await improveFillGaps(roadMovable,keep,2500)}catch(e){console.error(e)}
+  if(onProgress)onProgress(7,8);
+  if(fg&&fg.moved>0){
+   const roadsInZone3=roadMovable.filter(r=>unlockedCells.has(r.x+','+r.y)).length;
+   scenarios.push({kind:'remaniement',local:true,fill:true,positions:fg.positions,roadCells:keep,railCells:[],unplaced:[],keepRails:true,moved:fg.moved,
+    roadTilesNeeded:keep.length,roadTilesAvailable:stockTiles,railTilesNeeded:0,railTilesAvailable:0,ensemble:false,unservedFixed:0,
+    freeBefore:freeBefore,freeAfter:freeBefore+(roadsInZone3-keep.length),emprise:0,score:-1,baseRues:K});
+  }
+ }
+ /* RECUIT SIMULÉ : proposé seulement s'il économise au moins 5 rues de plus que la meilleure autre proposition (sinon déplacer beaucoup de bâtiments pour presque rien n'a pas d'intérêt) */
+ let sa=null;
+ try{sa=await improveSA(roadMovable,4000,(e,b)=>{if(onProgress)onProgress(e,b)})}catch(e){console.error(e)}
+ {
+  const refBest=scenarios.length?Math.min.apply(null,scenarios.map(x=>x.roadTilesNeeded)):K;
+  if(sa&&sa.moved>0&&sa.roadCells.length<=refBest-5){
+   const roadsInZone2=roadMovable.filter(r=>unlockedCells.has(r.x+','+r.y)).length;
+   scenarios.unshift({kind:'remaniement',local:true,positions:sa.positions,roadCells:sa.roadCells,railCells:[],unplaced:[],keepRails:true,moved:sa.moved,
+    roadTilesNeeded:sa.roadCells.length,roadTilesAvailable:stockTiles,railTilesNeeded:0,railTilesAvailable:0,ensemble:false,unservedFixed:0,
+    freeBefore:freeBefore,freeAfter:freeBefore+(roadsInZone2-sa.roadCells.length),emprise:0,score:-3,baseRues:K});
+  }
+ }
+ /* un remaniement complet n'est proposé que s'il fait VRAIMENT mieux que l'existant : jamais de bâtiment sans place en plus, jamais plus de rues */
+ /* Règle : tout plan qui utilise MOINS de rues que ta cité actuelle est proposé (même s'il fait moins bien que le simple nettoyage) ; c'est au joueur de choisir. */
+ const LIM=roadMovable.length;
+ const meilleurs=results.filter(r=>(r.unservedFixed||0)===0&&r.roadCells.length<LIM&&(r.unplaced.length<baseUnplaced||(r.unplaced.length===baseUnplaced&&(r.roadCells.length<LIM))));
+ for(const r of meilleurs){if(scenarios.length>=5)break;r.kind='remaniement';r.baseRues=K;scenarios.push(r)}
+ if(!scenarios.length){
+  return {info:"Aucune amélioration trouvée. Ta disposition actuelle est déjà aussi bonne que ce que je sais calculer : toutes tes rues sont utiles ("+roadMovable.length+") et aucun plan complet ne fait mieux sans laisser de bâtiment sans place. Rien n'a été modifié.",notes:notes,scenarios:[]};
+ }
+ return {notes:notes,scenarios:scenarios,roadMovable,roadFixed,movable,th,railMovable:ensemble?railMovable:[],ensemble,tried:done,valid:results.length,baseRues:K,baseInutiles:removedN};
+}
+
+let optimizerSession=null;
+function restoreOptimizerSession(clear=true){
+ if(!optimizerSession)return;
+ const o=JSON.parse(optimizerSession.snapshot);
+ buildings=o.b;types=o.t;unlockedAreas=o.a;unlockedCells=new Set(o.c);unlockedBounds=o.u;generatedRoads=new Set(o.g);
+ selectedBuilding=null;
+ if(clear){optimizerSession=null;window.__preview=false;}
+ computeGrid();buildList();updateStats();draw();
+}
+function materializeScenario(sc,sess){
+ for(const b of buildings){const p=sc.positions.get(b.id);if(p){b.x=p.x;b.y=p.y}}
+ const rm=new Set(sess.roadMovable.map(r=>r.id));
+ const stockTiles=sess.roadMovable.reduce((n,r)=>n+r.w*r.h,0);
+ buildings=buildings.filter(b=>!rm.has(b.id));
+ const railsMov=sc.keepRails?[]:(sess.railMovable||[]);
+ const rr=new Set(railsMov.map(r=>r.id));
+ const railStock=railsMov.reduce((n,r)=>n+r.w*r.h,0),tpl=railsMov[0];
+ buildings=buildings.filter(b=>!rr.has(b.id));
+ ensureStreetType();
+ const stamp=Date.now();let n=0;
+ const addRoad=(x,y)=>{const r={id:'S_OPT_'+stamp+'_'+(n++)+'_'+x+'_'+y,entityId:'S_PLAN',x,y,w:1,h:1,name:'Rue',type:'street',level:1,needsRoad:false,temp:false,duration:0,startDate:'',family:'Rue',isRoad:true,locked:false,added:true};r.color=colorForBuilding(r);buildings.push(r)};
+ for(const k of sc.roadCells){const c=k.split(',').map(Number);addRoad(c[0],c[1])}
+ const addRail=(x,y)=>{const r={id:'R_OPT_'+stamp+'_'+(n++)+'_'+x+'_'+y,entityId:tpl.entityId,x,y,w:1,h:1,name:tpl.name,type:tpl.type,level:tpl.level||1,needsRoad:false,temp:false,duration:0,startDate:'',family:CHEMIN,isRoad:true,locked:false,added:true};r.color=colorForBuilding(r);buildings.push(r)};
+ if(tpl)for(const k of (sc.railCells||[])){const c=k.split(',').map(Number);addRail(c[0],c[1])}
+ const unplacedB=buildings.filter(b=>sc.unplaced.includes(b.id));
+ const occ=occupiedSet(new Set(unplacedB));
+ for(const b of unplacedB){
+  const p=freeSpot(b.w,b.h,occ);b.x=p.x;b.y=p.y;
+  for(let dx=0;dx<b.w;dx++)for(let dy=0;dy<b.h;dy++)occ.add((b.x+dx)+','+(b.y+dy));
+ }
+ let stockN=0;
+ for(let i=sc.roadCells.length;i<stockTiles;i++){
+  const p=freeSpot(1,1,occ);addRoad(p.x,p.y);occ.add(p.x+','+p.y);stockN++;
+ }
+ if(tpl)for(let i=(sc.railCells||[]).length;i<railStock;i++){const p=freeSpot(1,1,occ);addRail(p.x,p.y);occ.add(p.x+','+p.y)}
+ for(const k in types)types[k].count=0;
+ for(const b of buildings)if(types[b.entityId])types[b.entityId].count++;
+ computeGrid();
+ for(const b of unplacedB)b._isolated=true;
+ buildList();updateStats();
+ if(stockN||unplacedB.length){const bd=cityBounds();ensureVisible(bd.maxX+2,bd.minY,1,Math.min(bd.maxY-bd.minY+1,Math.ceil((stockN+unplacedB.length*4)/Math.max(1,bd.maxY-bd.minY+1))+1))}
+ draw();
+ return {stock:stockN,unplaced:unplacedB.length};
+}
+function renderScenarioPreview(sc){
+ if(!optimizerSession)return;
+ restoreOptimizerSession(false);
+ materializeScenario(sc,optimizerSession);
+}
+function applyScenario(sc){
+ const session=optimizerSession;if(!session)return;
+ restoreOptimizerSession(false);
+ pushRaw(session.snapshot);
+ const res=materializeScenario(sc,session);
+ saveToStorage();
+ document.getElementById('scenarioModal').style.display='none';document.getElementById('previewBar').style.display='none';optimizerSession=null;window.__preview=false;saveToStorage();
+ flash('⚡ Remaniement appliqué : '+sc.moved+' bâtiment(s) déplacé(s). '+(res.stock?res.stock+' rue(s) en stock à droite de la carte (hors de la cité).':'Aucune rue en trop : le plan utilise toutes tes rues.'));
+}
+/* ---------- TAILLE PAR NIVEAU : surfaces de la base de référence (123 bâtiments, valeurs du jeu relevées par la communauté) ---------- */
+const SURFACES_NIVEAU={"manufacture acier":{"1":4,"2":4,"3":4,"4":4,"5":6,"6":6,"7":6,"8":6,"9":9,"10":9,"11":9,"12":9,"13":9,"14":9,"15":9,"16":15,"17":15,"18":15,"19":15,"20":18,"21":18,"22":18,"23":18,"24":20,"25":20,"26":20,"27":20,"28":25,"29":25,"30":25,"31":25,"32":24,"33":24,"34":24,"35":24},"portail orc":{"1":12,"2":15,"3":20,"4":24},"mine granit":{"1":6,"2":6,"3":6,"4":6},"ferme champignons":{"1":4,"2":4,"3":4,"4":4},"fonderie cuivre":{"1":6,"2":6,"3":6,"4":6},"aiguilles tempete":{"1":15,"2":15,"3":15,"4":15,"5":15,"6":15,"7":15,"8":15,"9":15,"10":15,"11":15,"12":15,"13":15,"14":15,"15":15,"16":15,"17":15,"18":15,"19":15,"20":15,"21":15,"22":15,"23":15,"24":15,"25":15,"26":15,"27":15,"28":15,"29":15,"30":15,"31":15,"32":15,"33":15,"34":15,"35":15},"manufacture cristal":{"1":6,"2":6,"3":6,"4":6,"5":6,"6":6,"7":9,"8":9,"9":9,"10":9,"11":12,"12":12,"13":12,"14":12,"15":12,"16":16,"17":16,"18":16,"19":16,"20":20,"21":20,"22":20,"23":20,"24":24,"25":24,"26":24,"27":24,"28":28,"29":28,"30":28,"31":28,"32":30,"33":30,"34":30,"35":30},"marchand":{"1":12},"point ralliement orcs":{"1":35,"2":35,"3":35,"4":35},"portail fees":{"1":4,"2":9,"3":16,"4":25},"monastere martial":{"1":25,"2":25,"3":25,"4":25,"5":25,"6":25,"7":25,"8":25,"9":25,"10":25,"11":25,"12":25,"13":25,"14":25,"15":25,"16":25,"17":25,"18":25,"19":25,"20":25,"21":25,"22":25,"23":25,"24":25,"25":25,"26":25,"27":25,"28":25,"29":25,"30":25},"manufacture soie":{"1":6,"2":6,"3":6,"4":9,"5":9,"6":9,"7":9,"8":12,"9":12,"10":12,"11":12,"12":12,"13":12,"14":12,"15":12,"16":20,"17":20,"18":20,"19":20,"20":20,"21":20,"22":20,"23":20,"24":24,"25":24,"26":24,"27":24,"28":30,"29":30,"30":30,"31":30,"32":30,"33":30,"34":30,"35":30},"clairiere foret":{"1":8,"2":12,"3":15,"4":20},"ferme diurne":{"1":20,"2":20,"3":20,"4":20},"phare cristal":{"1":24,"2":24,"3":24,"4":24,"5":24,"6":24,"7":24,"8":24,"9":24,"10":24,"11":24,"12":24,"13":24,"14":24,"15":24,"16":24,"17":24,"18":24,"19":24,"20":24,"21":24,"22":24,"23":24,"24":24,"25":24,"26":24,"27":24,"28":24,"29":24,"30":24,"31":24,"32":24,"33":24,"34":24,"35":24},"manufacture elixir":{"1":12,"2":20,"3":20,"4":20,"5":20,"6":20,"7":20,"8":20,"9":20,"10":20,"11":20,"12":12,"13":24,"14":24,"15":24,"16":24,"17":25,"18":25,"19":25,"20":25,"21":30,"22":30,"23":12,"24":30,"25":30,"26":35,"27":35,"28":35,"29":35,"30":12,"31":16,"32":16,"33":16,"34":16,"35":20},"unites alliees":{"1":1},"armurerie":{"1":4,"2":4,"3":4,"4":4,"5":9,"6":9,"7":9,"8":9,"9":16,"10":16,"11":16,"12":16,"13":16,"14":16,"15":16,"16":20,"17":20,"18":18,"19":18,"20":25,"21":25,"22":25,"23":25,"24":24,"25":24,"26":24,"27":24,"28":21,"29":21,"30":21,"31":21,"32":28,"33":28,"34":28,"35":28,"36":28,"37":28,"38":28,"39":28,"40":25,"41":25,"42":30,"43":30},"atelier":{"1":4,"2":4,"3":4,"4":4,"5":6,"6":6,"7":6,"8":6,"9":12,"10":12,"11":12,"12":12,"13":12,"14":12,"15":12,"16":15,"17":15,"18":18,"19":18,"20":18,"21":18,"22":20,"23":20,"24":20,"25":20,"26":21,"27":21,"28":21,"29":21,"30":24,"31":24,"32":24,"33":24,"34":25,"35":25,"36":30,"37":30,"38":30,"39":30,"40":30,"41":30,"42":30,"43":30,"44":28,"45":28},"usine dessalement":{"1":42,"2":42},"ferme varech":{"1":40,"2":40},"site peche":{"1":42,"2":42},"canyon fossiles":{"1":42,"2":42},"baie baleines":{"1":64,"2":64,"3":64,"4":64},"atelier horde diabhal":{"1":15,"2":20,"3":25,"4":30},"ateliers valloriens":{"1":16,"2":20,"3":24,"4":28},"tour dragon vallorien":{"1":21,"2":35,"3":49,"4":63},"fabricant tambours":{"1":16},"fabricant flutes":{"1":15},"fabricant violons":{"1":15},"bosquet harmonie":{"1":25,"2":36,"3":49,"4":64},"tour tenebres":{"1":16},"tour lumiere":{"1":16},"forteresse vengeance":{"1":54,"2":54,"3":54,"4":54},"foyer terre":{"1":30,"2":30,"3":30},"foyer lair":{"1":28,"2":28,"3":28},"foyer feu":{"1":28,"2":28,"3":28},"foyer deau":{"1":30,"2":30,"3":30},"place accueils":{"1":9},"portail dimensionnel":{"1":30,"2":36,"3":42,"4":49},"centre negoce":{"1":64,"2":64,"3":64,"4":64},"flotte collectionneurs":{"1":36},"flotte gourmets":{"1":36},"flotte pirates":{"1":36},"senat":{"1":64,"2":64,"3":64,"4":64},"coffre sagesse":{"1":24,"2":24,"3":24,"4":24},"usine":{"1":28},"agriculture":{"1":28},"galerie":{"1":28},"academie":{"1":25,"2":25,"3":25,"4":25},"salle conseil":{"1":64,"2":64,"3":64,"4":64},"d004 w zoo":{"1":20,"2":20,"3":20,"4":20},"d003 r assemblage":{"1":24,"2":24,"3":24,"4":24},"d002 jardin":{"1":28,"2":28,"3":28,"4":28},"d001 o moteur":{"1":30,"2":30,"3":30,"4":30},"ile centrale":{"1":56,"2":56,"3":56,"4":56},"fabriquant pieges":{"1":25,"2":25,"3":25,"4":25},"orfevrerie":{"1":25,"2":25,"3":25,"4":25},"monuments portail":{"1":8},"temple dunes":{"1":24,"2":35,"3":48,"4":63},"manifestation eau":{"1":18,"2":18,"3":18},"manifestation terre":{"1":16,"2":16,"3":16},"manifestation feu":{"1":24,"2":24,"3":24},"manifestation air":{"1":24,"2":24,"3":24},"portail elements":{"1":40,"2":48,"3":56,"4":64},"ferme halfelins":{"1":9,"2":9,"3":9,"4":9},"bosquet printanier":{"1":6,"2":12,"3":20,"4":30},"faculte necromancie":{"1":25,"2":25,"3":25,"4":25},"faculte alchimie":{"1":16,"2":16,"3":16,"4":16},"faculte arcanes":{"1":24,"2":24,"3":24,"4":24},"campus":{"1":49,"2":64,"3":81,"4":100},"raffinerie planches":{"1":9},"raffinerie acier":{"1":6},"raffinerie marbre":{"1":6},"fabrication forestiere":{"1":16,"2":16,"3":16,"4":16},"ferme nocturne":{"1":14,"2":14,"3":14,"4":14},"rues races invitees":{"1":1},"rues":{"1":1},"portail nains":{"1":4,"2":9,"3":16,"4":25},"ecole sorcellerie vallorienn":{"1":24,"2":24,"3":24,"4":24,"5":24,"6":24,"7":24,"8":24,"9":24,"10":24,"11":24,"12":24,"13":24,"14":24,"15":24,"16":24,"17":24,"18":24,"19":24,"20":24,"21":24,"22":24,"23":24,"24":24,"25":24,"26":24,"27":24,"28":24,"29":24,"30":24,"31":24,"32":24,"33":24,"34":24,"35":24},"boutique antiquites madame":{"1":15,"2":15,"3":15,"4":15,"5":15,"6":15,"7":15,"8":15,"9":15,"10":15,"11":15,"12":15,"13":15,"14":15,"15":15,"16":15,"17":15,"18":15,"19":15,"20":15,"21":15,"22":15,"23":15,"24":15,"25":15,"26":15,"27":15,"28":15,"29":15,"30":15,"31":15,"32":15,"33":15,"34":15,"35":15},"taverne explorateurs":{"1":15,"2":15,"3":15,"4":15,"5":15,"6":15,"7":15,"8":15,"9":15,"10":15,"11":15,"12":15,"13":15,"14":15,"15":15,"16":15,"17":15,"18":15,"19":15,"20":15,"21":15,"22":15,"23":15,"24":15,"25":15,"26":15,"27":15,"28":15,"29":15,"30":15,"31":15,"32":15,"33":15,"34":15,"35":15},"lieu repos ancestral":{"1":28,"2":28,"3":28,"4":28,"5":28,"6":28,"7":28,"8":28,"9":28,"10":28,"11":28,"12":28,"13":28,"14":28,"15":28,"16":28,"17":28,"18":28,"19":28,"20":28,"21":28,"22":28,"23":28,"24":28,"25":28,"26":28,"27":28,"28":28,"29":28,"30":28,"31":28,"32":28,"33":28,"34":28,"35":28},"arbre illumination":{"1":12,"2":12,"3":12,"4":12,"5":12,"6":12,"7":12,"8":12,"9":12,"10":12,"11":12,"12":12,"13":12,"14":12,"15":12,"16":12,"17":12,"18":12,"19":12,"20":12,"21":12,"22":12,"23":12,"24":12,"25":12,"26":12,"27":12,"28":12,"29":12,"30":12,"31":12,"32":12,"33":12,"34":12,"35":12},"tour sceau vallorien":{"1":30,"2":30,"3":30,"4":30,"5":30,"6":30,"7":30,"8":30,"9":30,"10":30,"11":30,"12":30,"13":30,"14":30,"15":30,"16":30,"17":30,"18":30,"19":30,"20":30,"21":30,"22":30,"23":30,"24":30,"25":30,"26":30,"27":30,"28":30,"29":30,"30":30,"31":30,"32":30,"33":30,"34":30,"35":30},"temple esprits":{"1":28,"2":28,"3":28,"4":28,"5":28,"6":28,"7":28,"8":28,"9":28,"10":28,"11":28,"12":28,"13":28,"14":28,"15":28,"16":28,"17":28,"18":28,"19":28,"20":28,"21":28,"22":28,"23":28,"24":28,"25":28,"26":28,"27":28,"28":28,"29":28,"30":28,"31":28,"32":28,"33":28,"34":28,"35":28},"autel champions":{"1":12,"2":12,"3":12,"4":12,"5":12,"6":12,"7":12,"8":12,"9":12,"10":12,"11":12,"12":12,"13":12,"14":12,"15":12,"16":12,"17":12,"18":12,"19":12,"20":12,"21":12,"22":12,"23":12,"24":12,"25":12,"26":12,"27":12,"28":12,"29":12,"30":12,"31":12,"32":12,"33":12,"34":12,"35":12},"oracle destin":{"1":25,"2":25,"3":25,"4":25,"5":25,"6":25,"7":25,"8":25,"9":25,"10":25,"11":25,"12":25,"13":25,"14":25,"15":25,"16":25,"17":25,"18":25,"19":25,"20":25,"21":25,"22":25,"23":25,"24":25,"25":25,"26":25,"27":25,"28":25,"29":25,"30":25,"31":25,"32":25,"33":25,"34":25,"35":25},"arche draconique":{"1":20,"2":20,"3":20,"4":20,"5":20,"6":20,"7":20,"8":20,"9":20,"10":20,"11":20,"12":20,"13":20,"14":20,"15":20,"16":20,"17":20,"18":20,"19":20,"20":20,"21":20,"22":20,"23":20,"24":20,"25":20,"26":20,"27":20,"28":20,"29":20,"30":20,"31":20,"32":20,"33":20,"34":20,"35":20},"arene tournoi":{"1":20,"2":20,"3":20,"4":20,"5":20,"6":20,"7":20,"8":20,"9":20,"10":20,"11":20,"12":20,"13":20,"14":20,"15":20,"16":20,"17":20,"18":20,"19":20,"20":20,"21":20,"22":20,"23":20,"24":20,"25":20,"26":20,"27":20,"28":20,"29":20,"30":20,"31":20,"32":20,"33":20,"34":20,"35":20},"bibliotheque donjon":{"1":24,"2":24,"3":24,"4":24,"5":24,"6":24,"7":24,"8":24,"9":24,"10":24,"11":24,"12":24,"13":24,"14":24,"15":24,"16":24,"17":24,"18":24,"19":24,"20":24,"21":24,"22":24,"23":24,"24":24,"25":24,"26":24,"27":24,"28":24,"29":24,"30":24,"31":24,"32":24,"33":24,"34":24,"35":24},"fontaine jouvence thermale":{"1":21,"2":21,"3":21,"4":21,"5":21,"6":21,"7":21,"8":21,"9":21,"10":21,"11":21,"12":21,"13":21,"14":21,"15":21,"16":21,"17":21,"18":21,"19":21,"20":21,"21":21,"22":21,"23":21,"24":21,"25":21,"26":21,"27":21,"28":21,"29":21,"30":21,"31":21,"32":21,"33":21,"34":21,"35":21},"vortex stockage":{"1":18,"2":18,"3":18,"4":18,"5":18,"6":18,"7":18,"8":18,"9":18,"10":18,"11":18,"12":18,"13":18,"14":18,"15":18,"16":18,"17":18,"18":18,"19":18,"20":18,"21":18,"22":18,"23":18,"24":18,"25":18,"26":18,"27":18,"28":18,"29":18,"30":18,"31":18,"32":18,"33":18,"34":18,"35":18},"d222 z simia sapiens":{"1":30,"2":30,"3":30,"4":30,"5":30,"6":30,"7":30,"8":30,"9":30,"10":30,"11":30,"12":30,"13":30,"14":30,"15":30,"16":30,"17":30,"18":30,"19":30,"20":30,"21":30,"22":30,"23":30,"24":30,"25":30,"26":30,"27":30,"28":30,"29":30,"30":30,"31":30,"32":30,"33":30,"34":30,"35":30},"d111 a voyage temporel":{"1":18,"2":18,"3":18,"4":18,"5":18,"6":18,"7":18,"8":18,"9":18,"10":18,"11":18,"12":18,"13":18,"14":18,"15":18,"16":18,"17":18,"18":18,"19":18,"20":18,"21":18,"22":18,"23":18,"24":18,"25":18,"26":18,"27":18,"28":18,"29":18,"30":18,"31":18,"32":18,"33":18,"34":18,"35":18},"phare bon entourage":{"1":24,"2":24,"3":24,"4":24,"5":24,"6":24,"7":24,"8":24,"9":24,"10":24,"11":24,"12":24,"13":24,"14":24,"15":24,"16":24,"17":24,"18":24,"19":24,"20":24,"21":24,"22":24,"23":24,"24":24,"25":24,"26":24,"27":24,"28":24,"29":24,"30":24,"31":24,"32":24,"33":24,"34":24,"35":24},"pyramide purificatrice":{"1":24,"2":24,"3":24,"4":24,"5":24,"6":24,"7":24,"8":24,"9":24,"10":24,"11":24,"12":24,"13":24,"14":24,"15":24,"16":24,"17":24,"18":24,"19":24,"20":24,"21":24,"22":24,"23":24,"24":24,"25":24,"26":24,"27":24,"28":24,"29":24,"30":24,"31":24,"32":24,"33":24,"34":24,"35":24},"fontaines triomphantes":{"1":24,"2":24,"3":24,"4":24,"5":24,"6":24,"7":24,"8":24,"9":24,"10":24,"11":24,"12":24,"13":24,"14":24,"15":24,"16":24,"17":24,"18":24,"19":24,"20":24,"21":24,"22":24,"23":24,"24":24,"25":24,"26":24,"27":24,"28":24,"29":24,"30":24,"31":24,"32":24,"33":24,"34":24,"35":24},"tours crepuscule":{"1":21,"2":21,"3":21,"4":21,"5":21,"6":21,"7":21,"8":21,"9":21,"10":21,"11":21,"12":21,"13":21,"14":21,"15":21,"16":21,"17":21,"18":21,"19":21,"20":21,"21":21,"22":21,"23":21,"24":21,"25":21,"26":21,"27":21,"28":21,"29":21,"30":21,"31":21,"32":21,"33":21,"34":21,"35":21},"centre echange elvenar":{"1":25,"2":25,"3":25,"4":25,"5":25,"6":25,"7":25,"8":25,"9":25,"10":25,"11":25,"12":25,"13":25,"14":25,"15":25,"16":25,"17":25,"18":25,"19":25,"20":25,"21":25,"22":25,"23":25,"24":25,"25":25,"26":25,"27":25,"28":25,"29":25,"30":25,"31":25,"32":25,"33":25,"34":25,"35":25},"temple crapauds":{"1":18,"2":18,"3":18,"4":18,"5":18,"6":18,"7":18,"8":18,"9":18,"10":18,"11":18,"12":18,"13":18,"14":18,"15":18,"16":18,"17":18,"18":18,"19":18,"20":18,"21":18,"22":18,"23":18,"24":18,"25":18,"26":18,"27":18,"28":18,"29":18,"30":18,"31":18,"32":18,"33":18,"34":18,"35":18},"abbaye dragon":{"1":20,"2":20,"3":20,"4":20,"5":20,"6":20,"7":20,"8":20,"9":20,"10":20,"11":20,"12":20,"13":20,"14":20,"15":20,"16":20,"17":20,"18":20,"19":20,"20":20,"21":20,"22":20,"23":20,"24":20,"25":20,"26":20,"27":20,"28":20,"29":20,"30":20,"31":20,"32":20,"33":20,"34":20,"35":20},"labyrinthe matiere noire":{"1":30,"2":30,"3":30,"4":30,"5":30,"6":30,"7":30,"8":30,"9":30,"10":30,"11":30,"12":30,"13":30,"14":30,"15":30,"16":30,"17":30,"18":30,"19":30,"20":30,"21":30,"22":30,"23":30,"24":30,"25":30,"26":30,"27":30,"28":30,"29":30,"30":30,"31":30,"32":30,"33":30,"34":30,"35":30},"academie volante":{"1":16,"2":16,"3":16,"4":16,"5":16,"6":16,"7":16,"8":16,"9":16,"10":16,"11":16,"12":16,"13":16,"14":16,"15":16,"16":16,"17":16,"18":16,"19":16,"20":16,"21":16,"22":16,"23":16,"24":16,"25":16,"26":16,"27":16,"28":16,"29":16,"30":16,"31":16,"32":16,"33":16,"34":16,"35":16},"sanctuaire champignons astu":{"1":20,"2":20,"3":20,"4":20,"5":20,"6":20,"7":20,"8":20,"9":20,"10":20,"11":20,"12":20,"13":20,"14":20,"15":20,"16":20,"17":20,"18":20,"19":20,"20":20,"21":20,"22":20,"23":20,"24":20,"25":20,"26":20,"27":20,"28":20,"29":20,"30":20,"31":20,"32":20,"33":20,"34":20,"35":20},"forge heros":{"1":25,"2":25,"3":25,"4":25,"5":25,"6":25,"7":25,"8":25,"9":25,"10":25,"11":25,"12":25,"13":25,"14":25,"15":25,"16":25,"17":25,"18":25,"19":25,"20":25,"21":25,"22":25,"23":25,"24":25,"25":25,"26":25,"27":25,"28":25,"29":25,"30":25,"31":25,"32":25,"33":25,"34":25,"35":25},"guilde marchand prospere":{"1":21,"2":21,"3":21,"4":21,"5":21,"6":21,"7":21,"8":21,"9":21,"10":21,"11":21,"12":21,"13":21,"14":21,"15":21,"16":21,"17":21,"18":21,"19":21,"20":21,"21":21,"22":21,"23":21,"24":21,"25":21,"26":21,"27":21,"28":21,"29":21,"30":21,"31":21,"32":21,"33":21,"34":21,"35":21},"tours prosperite":{"1":20,"2":20,"3":20,"4":20,"5":20,"6":20,"7":20,"8":20,"9":20,"10":20,"11":20,"12":20,"13":20,"14":20,"15":20,"16":20,"17":20,"18":20,"19":20,"20":20,"21":20,"22":20,"23":20,"24":20,"25":20,"26":20,"27":20,"28":20,"29":20,"30":20,"31":20,"32":20,"33":20,"34":20,"35":20},"coeur montagne":{"1":24,"2":24,"3":24,"4":24,"5":24,"6":24,"7":24,"8":24,"9":24,"10":24,"11":24,"12":24,"13":24,"14":24,"15":24,"16":24,"17":24,"18":24,"19":24,"20":24,"21":24,"22":24,"23":24,"24":24,"25":24,"26":24,"27":24,"28":24,"29":24,"30":24,"31":24,"32":24,"33":24,"34":24,"35":24},"rempart nain":{"1":28,"2":28,"3":28,"4":28,"5":28,"6":28,"7":28,"8":28,"9":28,"10":28,"11":28,"12":28,"13":28,"14":28,"15":28,"16":28,"17":28,"18":28,"19":28,"20":28,"21":28,"22":28,"23":28,"24":28,"25":28,"26":28,"27":28,"28":28,"29":28,"30":28,"31":28,"32":28,"33":28,"34":28,"35":28},"trones hauts hommes":{"1":24,"2":24,"3":24,"4":24,"5":24,"6":24,"7":24,"8":24,"9":24,"10":24,"11":24,"12":24,"13":24,"14":24,"15":24,"16":24,"17":24,"18":24,"19":24,"20":24,"21":24,"22":24,"23":24,"24":24,"25":24,"26":24,"27":24,"28":24,"29":24,"30":24,"31":24,"32":24,"33":24,"34":24,"35":24},"tour guet en ruines":{"1":20,"2":20,"3":20,"4":20,"5":20,"6":20,"7":20,"8":20,"9":20,"10":20,"11":20,"12":20,"13":20,"14":20,"15":20,"16":20,"17":20,"18":20,"19":20,"20":20,"21":20,"22":20,"23":20,"24":20,"25":20,"26":20,"27":20,"28":20,"29":20,"30":20,"31":20,"32":20,"33":20,"34":20,"35":20},"excavation sans fin":{"1":20,"2":20,"3":20,"4":20,"5":20,"6":20,"7":20,"8":20,"9":20,"10":20,"11":20,"12":20,"13":20,"14":20,"15":20,"16":20,"17":20,"18":20,"19":20,"20":20,"21":20,"22":20,"23":20,"24":20,"25":20,"26":20,"27":20,"28":20,"29":20,"30":20,"31":20,"32":20,"33":20,"34":20,"35":20},"tome mysteres":{"1":16,"2":16,"3":16,"4":16,"5":16,"6":16,"7":16,"8":16,"9":16,"10":16,"11":16,"12":16,"13":16,"14":16,"15":16,"16":16,"17":16,"18":16,"19":16,"20":16,"21":16,"22":16,"23":16,"24":16,"25":16,"26":16,"27":16,"28":16,"29":16,"30":16,"31":16,"32":16,"33":16,"34":16,"35":16},"terrain entrainement":{"1":9,"2":9,"3":9,"4":9,"5":12,"6":12,"7":12,"8":12,"9":15,"10":15,"11":15,"12":15,"13":18,"14":18,"15":18,"16":18,"17":20,"18":20,"19":20,"20":20,"21":24,"22":24,"23":24,"24":24,"25":28,"26":28,"27":28,"28":28,"29":30,"30":30,"31":30,"32":30,"33":30},"camp mercenaires":{"1":16,"2":16,"3":16,"4":16,"5":18,"6":18,"7":18,"8":18,"9":20,"10":20,"11":20,"12":20,"13":24,"14":24,"15":24,"16":24,"17":25,"18":25,"19":25,"20":25,"21":30,"22":30,"23":28,"24":28,"25":30,"26":32},"manufacture gemmes":{"1":12,"2":12,"3":12,"4":16,"5":16,"6":16,"7":16,"8":20,"9":20,"10":20,"11":20,"12":20,"13":20,"14":20,"15":20,"16":20,"17":20,"18":20,"19":20,"20":24,"21":24,"22":24,"23":24},"manufacture poussiere magique":{"1":12,"2":16,"3":16,"4":16,"5":16,"6":16,"7":16,"8":16,"9":20,"10":20,"11":20,"12":20,"13":20,"14":20,"15":20,"16":20,"17":20,"18":20,"19":20,"20":24,"21":24,"22":24,"23":24,"24":25,"25":25,"27":25,"28":30,"29":30,"30":30,"31":30,"32":35,"33":35,"34":35,"35":35},"merveilles antiques secretes":{"1":16,"2":16,"3":16,"4":16,"5":16,"6":16,"7":16,"8":16,"9":16,"10":16,"11":16,"12":16,"13":16,"14":16,"15":16,"16":16,"17":16,"18":16,"19":16,"20":16,"21":16,"22":16,"23":16,"24":16,"25":16,"26":16,"27":16,"28":16,"29":16,"30":16,"31":16,"32":16,"33":16,"34":16,"35":16},"abysse dore":{"1":9,"2":9,"3":9,"4":9,"5":9,"6":9,"7":9,"8":9,"9":9,"10":9,"11":9,"12":9,"13":9,"14":9,"15":9,"16":9,"17":9,"18":9,"19":9,"20":9,"21":9,"22":9,"23":9,"24":9,"25":9,"26":9,"27":9,"28":9,"29":9,"30":9,"31":9,"32":9,"33":9,"34":9,"35":9},"residence":{"1":4,"2":4,"3":4,"4":6,"5":6,"6":6,"7":6,"8":9,"9":9,"10":9,"11":9,"12":9,"13":9,"14":9,"15":9,"16":8,"17":8,"18":8,"19":8,"20":12,"21":12,"22":12,"23":12,"24":15,"25":15,"26":15,"27":15,"28":16,"29":16,"30":16,"31":16,"32":15,"33":15,"34":15,"35":15,"36":20,"37":20,"38":20,"39":20,"40":20,"41":20,"42":24,"43":24,"44":24,"45":24},"manufacture bois":{"1":2,"2":2,"3":2,"4":2,"5":2,"6":2,"7":4,"8":4,"9":4,"10":4,"11":6,"12":6,"13":6,"14":6,"15":6,"16":10,"17":10,"18":10,"19":10,"20":18,"21":18,"22":18,"23":18,"24":20,"25":20,"26":20,"27":20,"28":25,"29":25,"30":25,"31":25,"32":24,"33":24,"34":24,"35":24},"manufacture parchemins":{"1":9,"2":9,"3":9,"4":9,"5":9,"6":12,"7":12,"8":12,"9":12,"10":16,"11":16,"12":16,"13":16,"14":16,"15":16,"16":20,"17":20,"18":20,"19":20,"20":20,"21":20,"22":20,"23":20,"24":24,"25":24,"26":24,"27":24,"28":30,"29":30,"30":30,"31":30}};
+const MOTS_VIDES_NOM=new Set(['de','du','des','la','le','les','l','d','et','aux','au']);
+function normNom(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').split(' ').filter(w=>w&&!MOTS_VIDES_NOM.has(w)).join(' ')}
+/* Taille d'un bâtiment à un niveau donné : 1) la taille déjà enregistrée dans la fiche, 2) sinon la surface de la base de référence (si la surface ne change pas, on garde la taille ; sinon on cherche le rectangle le plus proche de l'actuel : « estimée », à vérifier). */
+function tailleNiveau(t,b,level){
+ if(t&&t.sizes&&t.sizes[level])return {w:t.sizes[level].w,h:t.sizes[level].h,source:'fiche',estimee:false};
+ const tab=SURFACES_NIVEAU[normNom(t&&t.name)];const a=tab&&tab[String(level)];
+ if(!a)return null;
+ if(b.w*b.h===a)return {w:b.w,h:b.h,source:'base',estimee:false};
+ let best=null;
+ for(let w=1;w<=a;w++){if(a%w)continue;const h=a/w;
+  const cout=Math.abs(w-b.w)+Math.abs(h-b.h)+(Math.max(w,h)>2.5*Math.min(w,h)?5:0);
+  if(!best||cout<best.c)best={w:w,h:h,c:cout}}
+ return best?{w:best.w,h:best.h,source:'base',estimee:true}:null;
+}
+/* ---------- RÈGLE DU JEU : « un clou chasse l'autre » ---------- */
+function hitsBox(x,y,w,h,ignore){const o=[];for(const q of buildings){if(ignore&&ignore.has(q))continue;if(x<q.x+q.w&&x+w>q.x&&y<q.y+q.h&&y+h>q.y)o.push(q)}return o}
+function isFixedBuilding(q){return !!q.locked||q.type==='guardian'||isImmutable(q)}
+function placeInReserve(b){const bd=cityBounds(),sx=bd.maxX+3,me=new Set([b]);
+ for(let y=bd.minY;y<bd.minY+150;y++)for(let x=sx;x<sx+90;x++){if(!hitsBox(x,y,b.w,b.h,me).length){b.x=x;b.y=y;return}}}
+function chase(list){for(const q of list)placeInReserve(q)}
+function nomsListe(list,max){const nb=list.filter(q=>!q.isRoad),nr=list.length-nb.length;const n=nb.slice(0,max||4).map(q=>'« '+q.name+' »');if(nb.length>n.length)n.push('… (+'+(nb.length-n.length)+')');if(nr)n.push(nr+' case(s) de rue');return n.join(', ')}
+/* Après un changement de taille : si le bâtiment agrandi touche d'autres bâtiments, ils sont mis en réserve (avec confirmation) ; impossible si l'un d'eux est verrouillé. Renvoie true si tout est appliqué. */
+function postResize(olds){
+ const members=new Set(olds.map(o=>o.b)),chaseMap=new Map();let refus=[];
+ for(const o of olds){
+  if(o.w===o.b.w&&o.h===o.b.h)continue;
+  const hits=hitsBox(o.b.x,o.b.y,o.b.w,o.b.h,members);if(!hits.length)continue;
+  if(hits.some(isFixedBuilding)){o.b.w=o.w;o.b.h=o.h;o.b.level=o.level;refus.push(o.b.name);continue}
+  for(const h of hits)chaseMap.set(h,h);
+ }
+ const list=[...chaseMap.keys()];
+ if(list.length){
+  if(confirm('Avec sa nouvelle taille, le bâtiment prend la place de : '+nomsListe(list,6)+'.\nCes éléments seront mis en réserve à droite de la carte (rien n\'est supprimé).\n\nOK = remplacer · Annuler = garder l\'ancienne taille')){chase(list)}
+  else{for(const o of olds){if(hitsBox(o.b.x,o.b.y,o.b.w,o.b.h,members).length){o.b.w=o.w;o.b.h=o.h;o.b.level=o.level}}return false}
+ }
+ if(refus.length){alert('Taille non appliquée (chevauche un bâtiment verrouillé) : '+refus.join(', '));return false}
+ return true;
+}
+/* ---------- SÉLECTION MULTIPLE (Ctrl/Maj + clic, ou case « Multi ») : changer le niveau de plusieurs bâtiments d'un coup ---------- */
+const multiSel=new Set();
+function updateMultiBar(){
+ for(const b of [...multiSel])if(!buildings.includes(b))multiSel.delete(b);
+ const bar=document.getElementById('multiBar');if(!bar)return;
+ if(!multiSel.size){bar.style.display='none';return}
+ bar.style.display='flex';
+ document.getElementById('multiInfo').textContent=multiSel.size+' bâtiment(s) sélectionné(s)';
+ if(!bar.dataset.lv||bar.dataset.n!==String(multiSel.size)){const mn=Math.min.apply(null,[...multiSel].map(b=>b.level||1));document.getElementById('multiLevel').value=Math.min(35,mn+1);bar.dataset.lv='1';bar.dataset.n=String(multiSel.size)}
+}
+function toggleMulti(b){if(!b||b.isRoad)return;if(multiSel.has(b))multiSel.delete(b);else multiSel.add(b);updateMultiBar();draw()}
+function applyLevelBatch(list,mode,val){
+ if(!list.length)return;
+ const pre=snap(),members=new Set(list),plan=[];
+ for(const b of list){
+  const nl=Math.max(1,Math.min(35,mode==='plus'?(b.level||1)+1:val));
+  const t=types[b.entityId],sz=t?tailleNiveau(t,b,nl):null;
+  plan.push({b:b,nl:nl,nw:sz?sz.w:b.w,nh:sz?sz.h:b.h,sz:sz,ok:true,raison:''});
+ }
+ const chaseMap=new Map();
+ for(const p of plan){
+  for(const q of plan){if(q===p)continue;if(p.b.x<q.b.x+q.nw&&p.b.x+p.nw>q.b.x&&p.b.y<q.b.y+q.nh&&p.b.y+p.nh>q.b.y){p.ok=false;p.raison='chevauche un autre bâtiment sélectionné'}}
+  if(!p.ok)continue;
+  const hits=hitsBox(p.b.x,p.b.y,p.nw,p.nh,members);
+  if(hits.some(isFixedBuilding)){p.ok=false;p.raison='chevauche un bâtiment verrouillé';continue}
+  for(const h of hits)chaseMap.set(h,h);
+ }
+ const toChase=[...chaseMap.keys()];
+ if(toChase.length&&!confirm('Pour agrandir certains bâtiments, il faut mettre en réserve (à droite de la carte) : '+nomsListe(toChase,6)+'.\nRien n\'est supprimé.\n\nOK = remplacer · Annuler = ne rien changer'))return;
+ pushRaw(pre);
+ let n=0;const estimees=[],inconnues=[],refus=[];
+ for(const p of plan){
+  if(!p.ok){refus.push(p.b.name+' ('+p.raison+')');continue}
+  p.b.level=p.nl;p.b.w=p.nw;p.b.h=p.nh;n++;
+  if(!p.sz)inconnues.push(p.b.name);else if(p.sz.estimee)estimees.push(p.b.name+' → '+p.nw+'×'+p.nh);
+ }
+ chase(toChase);
+ computeGrid();buildList();updateStats();draw();saveToStorage();updateMultiBar();
+ let msg='✅ '+n+' bâtiment(s) mis au niveau demandé'+(toChase.length?' ; '+toChase.length+' élément(s) mis en réserve':'')+'.';
+ const det=[];
+ if(estimees.length)det.push('Taille ESTIMÉE à partir des données de l\'assistant (à vérifier) : '+estimees.join(', '));
+ if(inconnues.length)det.push('Taille du nouveau niveau INCONNUE (taille conservée, à corriger dans la fiche) : '+inconnues.join(', '));
+ if(refus.length)det.push('NON appliqué : '+refus.join(', '));
+ flash(msg);if(det.length)alert(msg+'\n\n'+det.join('\n'));
+}
+/* ---------- MESURE DE LA PLACE LIBRE : un gain de place n'est utile que s'il forme un BLOC ---------- */
+const TAILLES_TEST=[[2,2],[3,3],[3,4],[4,4],[4,5],[5,5],[5,6],[6,6],[6,7],[7,7],[8,8]];
+function freeStats(){
+ const occ=new Set();for(const b of buildings)for(let i=0;i<b.w;i++)for(let j=0;j<b.h;j++)occ.add((b.x+i)+','+(b.y+j));
+ let minX=1e9,minY=1e9,maxX=-1e9,maxY=-1e9;
+ for(const k of unlockedCells){const c=k.split(',');const x=+c[0],y=+c[1];if(x<minX)minX=x;if(x>maxX)maxX=x;if(y<minY)minY=y;if(y>maxY)maxY=y}
+ if(minX>maxX)return {total:0,rectW:0,rectH:0,rectArea:0,tiny:0,zones:0,fits:[]};
+ const W=maxX-minX+1,H=maxY-minY+1,lib=[];let total=0;
+ for(let y=0;y<H;y++){const row=new Uint8Array(W);for(let x=0;x<W;x++){const k=(x+minX)+','+(y+minY);if(unlockedCells.has(k)&&!occ.has(k)){row[x]=1;total++}}lib.push(row)}
+ // plus grand rectangle libre (histogramme)
+ let best={a:0,w:0,h:0};const hts=new Array(W).fill(0);
+ for(let y=0;y<H;y++){
+  for(let x=0;x<W;x++)hts[x]=lib[y][x]?hts[x]+1:0;
+  const st=[];
+  for(let x=0;x<=W;x++){const cur=x===W?0:hts[x];let start=x;
+   while(st.length&&st[st.length-1][1]>=cur){const [sx,sh]=st.pop();const w=x-sx,a=w*sh;if(a>best.a)best={a:a,w:Math.max(w,sh),h:Math.min(w,sh)};start=sx}
+   st.push([start,cur])}
+ }
+ // petits trous isolés (zones libres de moins de 4 cases)
+ const seen=new Uint8Array(W*H);let tiny=0,zones=0;
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(!lib[y][x]||seen[y*W+x])continue;zones++;let n=0;const q=[[x,y]];seen[y*W+x]=1;
+  while(q.length){const c=q.pop();n++;for(const d of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=c[0]+d[0],ny=c[1]+d[1];if(nx>=0&&ny>=0&&nx<W&&ny<H&&lib[ny][nx]&&!seen[ny*W+nx]){seen[ny*W+nx]=1;q.push([nx,ny])}}}
+  if(n<4)tiny++}
+ // tailles standard qui tiennent
+ const S=[];for(let y=0;y<=H;y++)S.push(new Int32Array(W+1));
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++)S[y+1][x+1]=S[y][x+1]+S[y+1][x]-S[y][x]+(lib[y][x]?1:0);
+ const fit=(w,h)=>{for(let y=0;y+h<=H;y++)for(let x=0;x+w<=W;x++)if(S[y+h][x+w]-S[y][x+w]-S[y+h][x]+S[y][x]===w*h)return true;return false};
+ const fits=TAILLES_TEST.filter(t=>fit(t[0],t[1])||fit(t[1],t[0])).map(t=>t[0]+'×'+t[1]);
+ return {total:total,rectW:best.w,rectH:best.h,rectArea:best.a,tiny:tiny,zones:zones,fits:fits};
+}
+function describeBloc(base,st){
+ const gain=st.total-base.total,nouvelles=st.fits.filter(f=>!base.fits.includes(f));
+ const rect=(o)=>o.rectW+'×'+o.rectH+' ('+o.rectArea+' cases)';
+ let verdict,txt;
+ if(gain<=0&&st.rectArea<=base.rectArea){verdict='aucun gain de place';txt='⚠ Aucun gain de place.'}
+ else if(st.rectArea>=base.rectArea+4||nouvelles.length){
+  verdict='le gain forme un bloc libre';
+  txt='✅ Le gain FORME un bloc : plus grand espace libre d\'un seul tenant '+rect(base)+' → '+rect(st)+'.'+(nouvelles.length?' Nouvelle(s) taille(s) qui tiennent : '+nouvelles.join(', ')+'.':'');
+ }else{
+  verdict='gain dispersé, aucun bloc plus grand';
+  txt='⚠ Gain DISPERSÉ : '+(gain>=0?'+':'')+gain+' case(s) libre(s) mais aucun bloc plus grand (plus grand espace libre : '+rect(base)+' avant, '+rect(st)+' après). Peu d\'intérêt de remanier pour la place.';
+ }
+ txt+='\nPetits trous inutilisables (moins de 4 cases) : '+base.tiny+' → '+st.tiny+'.';
+ return {txt:txt,verdict:verdict};
+}
+let lastOptimResult=null;
+function scenarioReportText(){
+ if(!lastOptimResult)return 'Aucun calcul.';
+ let t='COMPTE RENDU OPTIMISEUR V16.0\n\n'+reportContext()+'\n';
+ const r=lastOptimResult;
+ t+='Calcul : '+r.tried+' essais, '+r.valid+' plans valides, '+r.scenarios.length+' proposés. Rues déplaçables disponibles : '+r.scenarios[0].roadTilesAvailable+' cases. Rails/rues verrouillés (obstacles) : '+r.roadFixed.length+'\n\n';
+ if(r.baseStats)t+='CITÉ ACTUELLE : '+r.baseStats.total+' cases libres, plus grand espace libre d\'un seul tenant '+r.baseStats.rectW+'×'+r.baseStats.rectH+' ('+r.baseStats.rectArea+' cases), petits trous inutilisables : '+r.baseStats.tiny+'. Tailles qui tiennent : '+(r.baseStats.fits.join(', ')||'aucune')+'.\n\n';
+ let pi2=-1;
+ r.scenarios.forEach((sc,i)=>{
+  if(sc.kind!=='nettoyage')pi2++;
+  t+=(sc.kind==='nettoyage'?'OPTION (retirer seulement les rues inutiles)':'REMANIEMENT '+String.fromCharCode(65+pi2))+' : rues utilisées '+sc.roadTilesNeeded+(sc.ensemble?', rails '+sc.railTilesNeeded+'/'+sc.railTilesAvailable:'')+', cases libres '+sc.freeBefore+' -> '+sc.freeAfter+', emprise '+sc.emprise+' cases, déplacés '+sc.moved+', non placés '+sc.unplaced.length+'\n';
+  if(sc.unplaced.length){const names=sc.unplaced.map(id=>{const b=buildings.find(q=>q.id===id);return b?b.name+' '+b.w+'x'+b.h:id});t+='  Non placés : '+names.join(', ')+'\n'}
+  if(sc.blocText)t+='  '+sc.blocText.replace(/\n/g,'\n  ')+'\n';
+ });
  return t;
 }
 document.getElementById('btnCopyScenarios').onclick=()=>showReport('Compte rendu des remaniements',scenarioReportText());
@@ -1996,7 +3253,7 @@ document.getElementById('btnOptimize').onclick=async()=>{
 })();
 
 resize();
-(async()=>{try{await BIBLIOTHEQUE_PROMESSE;const saved=localStorage.getItem(SAVE_KEY);if(saved){await loadFromParsed(JSON.parse(saved))}}catch(err){console.error(err)}})();
+(async()=>{const statsEl=document.getElementById('stats');try{await BIBLIOTHEQUE_PROMESSE;const saved=localStorage.getItem(SAVE_KEY);if(saved){await loadFromParsed(JSON.parse(saved))}else if(statsEl){statsEl.textContent='Aucune sauvegarde de cité trouvée dans ce navigateur.'}}catch(err){console.error(err);if(statsEl)statsEl.textContent='Échec du chargement de la cité : '+(err&&err.message?err.message:String(err))}})();
 document.getElementById('fFamily').addEventListener('change',()=>{const f=document.getElementById('fFamily').value;if(f===FAM_AUTO)document.getElementById('fRoad').value='false';else if(f===FAM_CULT_RES)document.getElementById('fRoad').value='true'});
 
 document.getElementById('multiApply').onclick=()=>applyLevelBatch([...multiSel],'abs',parseInt(document.getElementById('multiLevel').value)||1);
