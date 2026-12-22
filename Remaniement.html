@@ -714,9 +714,17 @@ function publierVille(){
    a.nb++;if(b.stage!==undefined&&b.stage!==null)a.etapes.push(b.stage);
   }
   const liste=[...agr.values()].sort((x,y)=>String(x.nom).localeCompare(String(y.nom),'fr'));
-  const ville={schema:1,source:'Assistant de remaniement',maj:Date.now(),
+  /* Chaque bâtiment posé est transmis séparément. Les coordonnées x/y sont
+     celles de sa case de référence (angle inférieur gauche) ; largeur/hauteur
+     décrivent toute son emprise. Stock peut ainsi détecter les contacts réels. */
+  const piecesPlacees=buildings.filter(b=>b.type!=='guardian'&&familyOf(b)!==CHEMIN&&
+    !(b.type==='street'||b.isRoad&&familyOf(b)==='Rue')).map(b=>({
+      id:String(b.entityId),nom:b.name||b.entityId,x:Number(b.x)||0,y:Number(b.y)||0,
+      largeur:Number(b.w)||1,hauteur:Number(b.h)||1
+    }));
+  const ville={schema:2,source:'Assistant de remaniement',maj:Date.now(),
    nbBatiments:liste.reduce((n,x)=>n+x.nb,0),rues:rues,rails:rails,
-   batiments:liste,
+   batiments:liste,piecesPlacees:piecesPlacees,
    merveilles:liste.filter(x=>x.type==='ancient_wonder'),
    portails:liste.filter(x=>x.type==='portal'),
    /* pièces d'ensemble : mines, fonderies, rails… (repérées par leur catégorie ou leur nom) */
