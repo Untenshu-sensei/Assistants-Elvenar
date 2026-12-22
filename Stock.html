@@ -989,5 +989,129 @@ window.addEventListener("elvenar:stock-update",actualiserBannierePhenix);
 window.addEventListener("elvenar:city-update",actualiserBannierePhenix);
 </script>
   
+<script>
+/* Suivi des ensembles depuis la bibliothèque centrale. Aucun set à déclarer par le joueur. */
+(function(){
+ "use strict";
+ const CLE="elvenar_assistants_partage_v1";
+ const normaliser=function(s){return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()};
+ const ALIAS={
+  "A_Evt_Set_Seasons_XXVI_Azurefall_Backdrop":["toile de fond arurfall","toile de fond azurefall","azurefall backdrop"]
+ };
+ const NOMS={"seasons_xxvi":"Cour azur Rhapsody"};
+ const BONUS={
+  marble:"Marbre",steel:"Acier",planks:"Planches",broken_shards:"Fragments brisés",
+  knowledge_points:"Points de connaissance",scrolls:"Parchemins",silk:"Soie",
+  magic_dust:"Poussière magique",gems:"Gemmes",self:"Bonus propre au bâtiment",
+  combiningcatalyst:"Catalyseur de combinaison",royalrestoration:"Restauration royale",
+  crystal:"Cristal",elixir:"Élixir",unit_5:"Unité de rang 5",unit_4:"Unité de rang 4",
+  craft_spell_fragments:"Fragments de sortilège",money:"Pièces",supplies:"Approvisionnements",
+  spell_good_production_boost_1:"Sortilège de production améliorée",
+  spell_pet_food_1:"Nourriture pour familier",multiple:"Bonus multiple",
+  boosted_relic_plus_2_quality_1:"Relique améliorée",boosted_relic_plus_2_quality_2:"Relique améliorée",
+  boosted_relic_plus_2_quality_3:"Relique améliorée"
+ };
+ let fiches=[],pret=false,dernier="";
+ function partage(){try{return JSON.parse(localStorage.getItem(CLE)||"{}")||{}}catch(e){return {}}}
+ function memeNom(a,b){const x=normaliser(a),y=normaliser(b);return !!x&&!!y&&(x===y||x.startsWith(y+" ")||y.startsWith(x+" "))}
+ function correspond(o,f){
+  if(memeNom(o.nom,f.nom_fr)||memeNom(o.nom,f.nom))return true;
+  return (ALIAS[f.id]||[]).some(a=>memeNom(o.nom,a));
+ }
+ function bonusNom(type){return BONUS[type]||"Bonus spécial";}
+ function touche(a,b){
+  const ax=Number(a.x)||0,ay=Number(a.y)||0,aw=Number(a.largeur)||1,ah=Number(a.hauteur)||1;
+  const bx=Number(b.x)||0,by=Number(b.y)||0,bw=Number(b.largeur)||1,bh=Number(b.hauteur)||1;
+  const chevX=Math.min(ax+aw,bx+bw)-Math.max(ax,bx);
+  const chevY=Math.min(ay+ah,by+bh)-Math.max(ay,by);
+  const epsilon=1e-6;
+  return (Math.abs(ax+aw-bx)<epsilon||Math.abs(bx+bw-ax)<epsilon)&&chevY>0 ||
+         (Math.abs(ay+ah-by)<epsilon||Math.abs(by+bh-ay)<epsilon)&&chevX>0;
+ }
+ function construire(fiche){
+  const ens=fiche&&fiche.details_bonus&&fiche.details_bonus.ensemble;
+  if(!ens)return null;
+  const groupe=fiches.filter(f=>f.details_bonus&&f.details_bonus.ensemble&&f.details_bonus.ensemble.setID===ens.setID);
+  const p=partage(),ville=p.ville||{},objets=p.stock&&Array.isArray(p.stock.objets)?p.stock.objets:[],poses=Array.isArray(ville.piecesPlacees)?ville.piecesPlacees:[];
+  const lignes=groupe.map(f=>({
+   fiche:f,
+   stock:objets.reduce((n,o)=>n+(correspond(o,f)?Math.max(0,Number(o.stock)||0):0),0),
+   ville:poses.filter(x=>String(x.id)===String(f.id)).length
+  }));
+  const placees=poses.filter(x=>groupe.some(f=>String(f.id)===String(x.id))).map(x=>{
+   const f=groupe.find(y=>String(y.id)===String(x.id));
+   return Object.assign({},x,{fiche:f});
+  });
+  const actifs=placees.map(piece=>{
+   const adjacentes=placees.filter(q=>q!==piece&&touche(piece,q)).length;
+   const seuils=(piece.fiche.details_bonus.ensemble.bonuses||[]).filter(b=>Number(b.adjacencyCount)<=adjacentes);
+   return {piece:piece,adjacentes:adjacentes,bonus:seuils};
+  });
+  return {id:ens.setID,nom:NOMS[ens.setID]||groupe[0].nom_fr||groupe[0].nom,pieces:lignes,placees:placees,actifs:actifs,villeConnue:Array.isArray(ville.piecesPlacees)};
+ }
+ function ajouterTexte(parent,tag,texte,classe){
+  const e=document.createElement(tag);if(classe)e.className=classe;e.textContent=texte;parent.appendChild(e);return e;
+ }
+ function afficher(){
+  const detail=document.getElementById("detail");if(!detail)return;
+  const titre=detail.querySelector("h3");if(!titre)return;
+  const nom=titre.textContent.replace(/\s*[·•].*$/,"").trim();
+  const p=partage(),objets=p.stock&&p.stock.objets||[];
+  const objet=objets.find(o=>memeNom(o.nom,nom));
+  const fiche=fiches.find(f=>correspond({nom:nom},f)||(objet&&correspond(objet,f)));
+  const ancien=detail.querySelector(".fiche-ensemble");
+  if(!fiche){if(ancien)ancien.remove();dernier="";return}
+  const data=construire(fiche);if(!data)return;
+  const signature=nom+"|"+JSON.stringify(data.pieces.map(x=>[x.stock,x.ville]))+"|"+JSON.stringify(data.actifs.map(x=>[x.adjacentes,x.bonus.map(b=>b.type+":"+b.adjacencyCount)]))+"|"+data.villeConnue;
+  if(signature===dernier&&ancien)return;dernier=signature;
+  if(ancien)ancien.remove();
+  const box=document.createElement("section");box.className="cadre fiche-ensemble";
+  box.style.cssText="margin:.8rem 0;padding:.75rem;border:1px solid var(--bordure,#b99b63);border-radius:8px";
+  ajouterTexte(box,"h4","Ensemble : "+data.nom);
+  ajouterTexte(box,"p","Reconnaissance automatique grâce à la bibliothèque. Les pièces en réserve et celles posées dans la cité sont distinguées.");
+  const liste=document.createElement("ul");liste.style.margin=".4rem 0 .7rem 1.2rem";
+  data.pieces.forEach(x=>{
+   const li=document.createElement("li");
+   li.textContent=(x.fiche.nom_fr||x.fiche.nom)+" — réserve : "+x.stock+" · cité : "+x.ville;
+   liste.appendChild(li);
+  });box.appendChild(liste);
+  if(!data.villeConnue){
+   ajouterTexte(box,"p","La cité n'a pas encore transmis les positions individuelles. Ouvrez Remaniement et actualisez le partage pour calculer les contacts.");
+  }else if(!data.placees.length){
+   ajouterTexte(box,"p","Aucune pièce de cet ensemble n'est actuellement posée dans la cité. Les exemplaires en réserve ne sont pas comptés comme bonus actifs.");
+  }else{
+   ajouterTexte(box,"p","Bonus actuellement obtenus grâce aux pièces adjacentes :");
+   const ul=document.createElement("ul");ul.style.marginLeft="1.2rem";
+   data.actifs.forEach(a=>{
+    const noms=a.bonus.map(b=>bonusNom(b.type));
+    const li=document.createElement("li");
+    li.textContent=(a.piece.fiche.nom_fr||a.piece.fiche.nom)+" — "+(noms.length?noms.join(", "):"aucun bonus de set atteint")+" ("+a.adjacentes+" pièce(s) adjacente(s))";
+    ul.appendChild(li);
+   });box.appendChild(ul);
+  }
+  ajouterTexte(box,"p","Bonus prévus par pièce et nombre de voisines requises :");
+  const prevus=document.createElement("ul");prevus.style.marginLeft="1.2rem";
+  data.pieces.forEach(x=>{
+   const bs=x.fiche.details_bonus.ensemble.bonuses||[];
+   const li=document.createElement("li");
+   li.textContent=(x.fiche.nom_fr||x.fiche.nom)+" : "+bs.map(b=>"à "+b.adjacencyCount+" adjacente(s), "+bonusNom(b.type)).join(" ; ");
+   prevus.appendChild(li);
+  });box.appendChild(prevus);
+  ajouterTexte(box,"p","Les valeurs et quantités de production ne sont pas affichées : seuls les effets des bonus sont indiqués.","aide");
+  const cible=detail.querySelector(".cadre");if(cible)detail.insertBefore(box,cible);else detail.appendChild(box);
+ }
+ async function demarrer(){
+  try{const r=await fetch("./bibliotheque_batiments.json",{cache:"no-cache"});if(!r.ok)throw new Error("bibliothèque indisponible");const d=await r.json();fiches=Array.isArray(d.batiments)?d.batiments:[];pret=true;afficher()}catch(e){}
+ }
+ window.addEventListener("DOMContentLoaded",function(){
+  const detail=document.getElementById("detail");
+  if(detail)new MutationObserver(function(){if(pret)afficher()}).observe(detail,{childList:true,subtree:true});
+  window.addEventListener("storage",function(e){if(e.key===CLE){dernier="";if(pret)afficher()}});
+  window.addEventListener("elvenar:stock-update",function(){dernier="";if(pret)afficher()});
+  window.addEventListener("elvenar:city-update",function(){dernier="";if(pret)afficher()});
+  demarrer();
+ });
+})();
+</script>
 </body>
 </html>
