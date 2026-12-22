@@ -935,7 +935,7 @@ function carteTransfert(){
     reader.onerror=function(){alert("Impossible de lire ce fichier.");fichier.value="";};
     reader.readAsText(file,"UTF-8");
   };
-  c.append(el("div",{cls:"row"},exp,imp),fichier);
+  c.append(el("div",{cls:"row"},exp,rappel,imp),fichier);
   return c;
 }
 
