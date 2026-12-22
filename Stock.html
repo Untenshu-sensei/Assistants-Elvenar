@@ -1064,6 +1064,7 @@ window.addEventListener("elvenar:city-update",actualiserBannierePhenix);
      const v=document.createElement("ul");v.style.marginLeft="1.2rem";
      carte.actifs.forEach(a=>{const li=document.createElement("li");const label=a.v.piece.nom||a.v.piece.id;const atteints=a.bonus.map(b=>"palier "+b.adjacencyCount+" : "+b.type+(b.factor?" ×"+b.factor:"")+(b.value?" ("+b.value+")":""));li.textContent=label+" — "+a.v.proches+" pièce(s) adjacente(s) de l'ensemble"+(atteints.length?" · "+atteints.join("; "):" · aucun palier atteint");v.append(li)});box.append(v);
    }
+   const bonusInfo=document.createElement("p");bonusInfo.textContent="Paliers de bonus prévus pour chaque pièce : "+carte.bonus.map(b=>"à "+b.adjacencyCount+" adjacente(s), "+b.type+(b.factor?" ×"+b.factor:"")+(b.value?" ("+b.value+")":"")).join(" ; ")+". Les paliers non atteints restent des possibilités, pas des bonus actifs.";box.append(bonusInfo);
    const note=document.createElement("p");note.className="aide";note.textContent="Les bonus sont lus dans les données de référence. Un bonus n'est annoncé comme actif que si le nombre de pièces adjacentes requis est atteint. L'âge et les éventuelles variantes restent ceux fournis par les données du bâtiment ; aucun niveau d'amélioration fictif n'est ajouté.";box.append(note);
    const ficheUI=detail.querySelector(".cadre");if(ficheUI)detail.insertBefore(box,ficheUI);else detail.append(box);
  }
