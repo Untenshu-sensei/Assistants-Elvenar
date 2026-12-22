@@ -8,7 +8,7 @@
   let actualisationEnCours = false;
 
   const normaliser = s => String(s || "").normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "").toLowerCase()
+    .replace(/[\\u0300-\\u036f]/g, "").toLowerCase()
     .replace(/[^a-z0-9]+/g, " ").trim();
 
   function lirePartage() {
@@ -22,15 +22,15 @@
     style.id = STYLE_ID;
     style.textContent = `
       .bandeau-assistants-commun{display:block;position:relative;overflow:hidden;width:calc(100% - 24px);max-width:1500px;box-sizing:border-box;margin:9px auto 13px;padding:9px 0;color:#f8e7bd;background:rgba(8,15,29,.96);border:1px solid rgba(231,199,123,.65);border-radius:7px;box-shadow:0 2px 8px rgba(0,0,0,.24);font:600 14px/1.4 Georgia,"Times New Roman",serif;white-space:nowrap;z-index:20}
+      .bandeau-assistants-commun[hidden]{display:none!important}
       .bandeau-assistants-commun .defilement{display:flex;width:max-content;animation:defilement-assistants-commun 32s linear infinite}
       .bandeau-assistants-commun .message{display:inline-flex;align-items:center;gap:.45rem;flex:0 0 auto;padding:0 3rem}
       .bandeau-assistants-commun a{color:#ffe08b;text-decoration:underline;text-underline-offset:2px;font-weight:700}
       .bandeau-assistants-commun a:hover,.bandeau-assistants-commun a:focus{color:#fff;text-decoration-thickness:2px}
-      .bandeau-assistants-commun .repos{opacity:.9}
       @keyframes defilement-assistants-commun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
       @media(prefers-reduced-motion:reduce){.bandeau-assistants-commun{white-space:normal;text-align:center}.bandeau-assistants-commun .defilement{display:block;width:auto;animation:none}.bandeau-assistants-commun .message{display:inline-flex;flex-wrap:wrap;padding:.15rem .5rem}}
-      /* Les anciens bandeaux locaux sont remplacés par ce bandeau unique partagé. */
-      #phenixBanner,#syncBanner,.stock-conseil-defilant{display:none!important}
+      /* Tous les anciens bandeaux visuels sont regroupés dans le bandeau commun. */
+      #phenixBanner,#phenixTicker,#syncBanner,.stock-conseil-defilant{display:none!important}
     `;
     document.head.appendChild(style);
   }
@@ -54,6 +54,17 @@
       else document.body.insertBefore(banner, document.body.firstChild);
     }
     return banner;
+  }
+
+  function informationsCite() {
+    try {
+      const v = JSON.parse(localStorage.getItem("elvenar_shared_dashboard") || "{}");
+      if (v && (v.unlockedSpaces != null || v.freeSpaces != null)) {
+        const n = x => Number(x || 0).toLocaleString("fr-FR");
+        return { texte: "Cité connectée : " + n(v.unlockedSpaces) + " cases débloquées · " + n(v.freeSpaces) + " espaces libres", page: "Remaniement.html", cle: "cite|" + n(v.unlockedSpaces) + "|" + n(v.freeSpaces) };
+      }
+    } catch (_) {}
+    return null;
   }
 
   function alertesArtefacts(partage) {
@@ -99,7 +110,7 @@
         }, 0);
       }, 0);
       if (!enReserve) return;
-      const nomSet = (pieces[0].details_bonus.ensemble.nom || pieces[0].nom_ensemble || "cet ensemble");
+      const nomSet = pieces[0].details_bonus.ensemble.nom || pieces[0].nom_ensemble || "cet ensemble";
       alertes.push({
         texte: nomSet + " : des pièces sont déjà posées dans la cité et d'autres sont en réserve. Une pose supplémentaire pourrait compléter les bonus selon les contacts.",
         page: "Stock.html",
@@ -114,29 +125,33 @@
     actualisationEnCours = true;
     try {
       const partage = lirePartage();
-      const alertes = alertesArtefacts(partage).concat(alertesEnsembles(partage));
-      const uniques = [...new Map(alertes.map(a => [a.cle, a])).values()];
+      const infos = [];
+      const cite = informationsCite();
+      if (cite) infos.push(cite);
+      infos.push(...alertesArtefacts(partage), ...alertesEnsembles(partage));
+      const uniques = [...new Map(infos.map(a => [a.cle, a])).values()];
       const banner = installerBandeau();
+      if (!uniques.length) {
+        banner.replaceChildren();
+        banner.hidden = true;
+        banner.dataset.alertes = "";
+        return;
+      }
+      banner.hidden = false;
       const defilement = document.createElement("div");
       defilement.className = "defilement";
-      const messages = uniques.length ? uniques : [{
-        texte: "Les assistants partagent leurs informations : les nouvelles alertes détectées apparaîtront ici.",
-        page: "",
-        cle: "repos"
-      }];
       for (let copie = 0; copie < 2; copie++) {
         const groupe = document.createElement("span");
         groupe.className = "message";
-        messages.forEach((a, index) => {
+        uniques.forEach((a, index) => {
           if (index) {
             const sep = document.createElement("span");
             sep.textContent = "✦";
             groupe.appendChild(sep);
           }
           const lien = document.createElement(a.page ? "a" : "span");
-          lien.textContent = (a.page ? "🔔 " : "✦ ") + a.texte;
+          lien.textContent = (a.page ? "🔔 " : "ℹ ") + a.texte;
           if (a.page) lien.href = a.page;
-          else lien.className = "repos";
           groupe.appendChild(lien);
         });
         defilement.appendChild(groupe);
@@ -145,6 +160,7 @@
       banner.dataset.alertes = uniques.map(a => a.cle).join(";");
     } catch (e) {
       const banner = installerBandeau();
+      banner.hidden = false;
       banner.textContent = "Informations partagées momentanément indisponibles.";
     } finally {
       actualisationEnCours = false;
