@@ -157,7 +157,6 @@
   const ASSISTANTS = {
     "Remaniement.html": { id: "remaniement", nom: "Remaniement", selecteur: "#btnExport" },
     "Combats.html": { id: "combats", nom: "Combats", selecteur: "[data-elvenar-export='combats']" },
-    "Module Tactique Express.html": { id: "tactique-express", nom: "Module Tactique Express", selecteur: "#backup-export" },
     "Academie.html": { id: "academie", nom: "Académie", selecteur: "#backup-export" },
     "Artisanat.html": { id: "artisanat", nom: "Artisanat", selecteur: "#backup-export" },
     "Stock.html": { id: "stock", nom: "Stock", selecteur: "#exporter" },
