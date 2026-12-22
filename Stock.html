@@ -989,5 +989,83 @@ window.addEventListener("elvenar:stock-update",actualiserBannierePhenix);
 window.addEventListener("elvenar:city-update",actualiserBannierePhenix);
 </script>
   
+<script>
+/* Suivi automatique des ensembles : la bibliothèque iDavis fait foi pour les identifiants,
+   les noms et les paliers de bonus. Les positions viennent de Remaniement. */
+(function(){
+ "use strict";
+ const CLE_PARTAGE="elvenar_assistants_partage_v1";
+ const normaliser=s=>String(s||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+ let fiches=[],pret=false,dernier="";
+ function lirePartage(){try{return JSON.parse(localStorage.getItem(CLE_PARTAGE)||"{}")||{}}catch(e){return {}}}
+ function memeNom(a,b){const x=normaliser(a),y=normaliser(b);return !!x&&!!y&&(x===y||x.startsWith(y+" ")||y.startsWith(x+" "))}
+ function toucher(a,b){
+   const ax=Number(a.x)||0,ay=Number(a.y)||0,aw=Number(a.largeur)||1,ah=Number(a.hauteur)||1;
+   const bx=Number(b.x)||0,by=Number(b.y)||0,bw=Number(b.largeur)||1,bh=Number(b.hauteur)||1;
+   const chevX=Math.min(ax+aw,bx+bw)-Math.max(ax,bx);
+   const chevY=Math.min(ay+ah,by+bh)-Math.max(ay,by);
+   return ((Math.abs(ax+aw-bx)<1e-6||Math.abs(bx+bw-ax)<1e-6)&&chevY>0)||
+          ((Math.abs(ay+ah-by)<1e-6||Math.abs(by+bh-ay)<1e-6)&&chevX>0);
+ }
+ function compterStock(piece,objets){
+   return objets.reduce((n,o)=>n+(memeNom(o.nom,piece.nom_fr)||memeNom(o.nom,piece.nom)?Number(o.stock)||0:0),0);
+ }
+ function construireCarte(fiche){
+   if(!fiche||!fiche.details_bonus||!fiche.details_bonus.ensemble)return null;
+   const ens=fiche.details_bonus.ensemble, groupe=fiches.filter(x=>x.details_bonus&&x.details_bonus.ensemble&&x.details_bonus.ensemble.setID===ens.setID);
+   if(!groupe.length)return null;
+   const partage=lirePartage(),ville=partage.ville||{},objets=(partage.stock&&partage.stock.objets)||[],poses=Array.isArray(ville.piecesPlacees)?ville.piecesPlacees:[];
+   const placees=poses.filter(p=>groupe.some(g=>String(g.id)===String(p.id)));
+   const lignes=groupe.map(g=>{
+     const enStock=compterStock(g,objets),enVille=placees.filter(p=>String(p.id)===String(g.id)).length;
+     return {fiche:g,stock:enStock,ville:enVille};
+   });
+   const voisins=placees.map(p=>{
+     const proches=placees.filter(q=>q!==p&&toucher(p,q)).length;
+     return {piece:p,proches:proches};
+   });
+   const bonus=ens.bonuses||[];
+   const actifs=voisins.map(v=>({v:v,bonus:bonus.filter(b=>Number(b.adjacencyCount)<=v.proches)}));
+   return {id:ens.setID,nom:groupe[0].nom_fr||groupe[0].nom,pieces:lignes,placees:placees,voisins:voisins,actifs:actifs,bonus:bonus};
+ }
+ function afficher(){
+   const detail=document.getElementById("detail");if(!detail)return;
+   const titre=detail.querySelector("h3");if(!titre)return;
+   const nom=titre.textContent.replace(/\\s*[·•].*$/,"").trim();
+   const fiche=fiches.find(f=>memeNom(nom,f.nom_fr)||memeNom(nom,f.nom));
+   if(!fiche)return;
+   const carte=construireCarte(fiche);if(!carte)return;
+   const cle=nom+"|"+JSON.stringify(carte.pieces.map(x=>[x.stock,x.ville]))+"|"+carte.placees.length;
+   if(cle===dernier&&detail.querySelector(".fiche-ensemble"))return;
+   dernier=cle;
+   const ancien=detail.querySelector(".fiche-ensemble");if(ancien)ancien.remove();
+   const box=document.createElement("section");box.className="cadre fiche-ensemble";box.style.cssText="margin:.8rem 0;padding:.75rem;border:1px solid var(--bordure,#b99b63);border-radius:8px";
+   const h=document.createElement("h4");h.textContent="Ensemble : "+carte.nom;box.append(h);
+   const intro=document.createElement("p");intro.textContent="Reconnu automatiquement depuis la bibliothèque. Les pièces en réserve et celles réellement posées dans la cité sont comptées séparément.";box.append(intro);
+   const ul=document.createElement("ul");ul.style.margin=" .5rem 0 .5rem 1.2rem";
+   carte.pieces.forEach(x=>{const li=document.createElement("li");li.textContent=(x.fiche.nom_fr||x.fiche.nom)+" — réserve : "+x.stock+" · cité : "+x.ville;ul.append(li)});box.append(ul);
+   const total=document.createElement("p");total.textContent="Pièces de cet ensemble posées : "+carte.placees.length+" / "+carte.pieces.length+" types connus.";box.append(total);
+   if(!carte.placees.length){const p=document.createElement("p");p.textContent="Aucune pièce de cet ensemble n'est actuellement détectée dans la cité transmise par Remaniement. Les objets en réserve ne sont pas comptés comme bonus actifs.";box.append(p)}
+   else{
+     const p=document.createElement("p");p.textContent="Voisinages détectés (contact par un côté, jamais par un angle) :";box.append(p);
+     const v=document.createElement("ul");v.style.marginLeft="1.2rem";
+     carte.actifs.forEach(a=>{const li=document.createElement("li");const label=a.v.piece.nom||a.v.piece.id;const atteints=a.bonus.map(b=>"palier "+b.adjacencyCount+" : "+b.type+(b.factor?" ×"+b.factor:"")+(b.value?" ("+b.value+")":""));li.textContent=label+" — "+a.v.proches+" pièce(s) adjacente(s) de l'ensemble"+(atteints.length?" · "+atteints.join("; "):" · aucun palier atteint");v.append(li)});box.append(v);
+   }
+   const note=document.createElement("p");note.className="aide";note.textContent="Les bonus sont lus dans les données de référence. Un bonus n'est annoncé comme actif que si le nombre de pièces adjacentes requis est atteint. L'âge et les éventuelles variantes restent ceux fournis par les données du bâtiment ; aucun niveau d'amélioration fictif n'est ajouté.";box.append(note);
+   const ficheUI=detail.querySelector(".cadre");if(ficheUI)detail.insertBefore(box,ficheUI);else detail.append(box);
+ }
+ async function demarrer(){
+   try{const r=await fetch("./bibliotheque_batiments.json",{cache:"no-cache"});if(!r.ok)throw new Error("bibliothèque indisponible");const d=await r.json();fiches=Array.isArray(d.batiments)?d.batiments:[];pret=true;afficher()}catch(e){}
+ }
+ window.addEventListener("DOMContentLoaded",function(){
+   const detail=document.getElementById("detail");
+   if(detail)new MutationObserver(function(){if(pret)afficher()}).observe(detail,{childList:true,subtree:true});
+   window.addEventListener("storage",function(e){if(e.key===CLE_PARTAGE){dernier="";if(pret)afficher()}});
+   window.addEventListener("elvenar:stock-update",function(){dernier="";if(pret)afficher()});
+   window.addEventListener("elvenar:city-update",function(){dernier="";if(pret)afficher()});
+   demarrer();
+ });
+})();
+</script>
 </body>
 </html>
