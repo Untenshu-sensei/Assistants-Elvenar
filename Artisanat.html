@@ -608,7 +608,7 @@ exp.addEventListener("click",function(){
   var blob=new Blob([JSON.stringify(pack,null,2)],{type:"application/json"});
   var url=URL.createObjectURL(blob),a=document.createElement("a");
   a.href=url;a.download="sauvegarde_"+APP+"_"+new Date().toISOString().slice(0,10)+".json";
-  document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);
+  document.body.appendChild(a);a.click();a.remove();if(window.elvenarSignalerExport)window.elvenarSignalerExport(APP);setTimeout(function(){URL.revokeObjectURL(url);},1000);
 });
 inp.addEventListener("change",function(){
   var file=inp.files&&inp.files[0];if(!file)return;
