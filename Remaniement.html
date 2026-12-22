@@ -143,7 +143,7 @@ select option:checked {
  <label class="chk" title="Petit triangle blanc dans le coin d'un bâtiment qui n'a pas besoin d'être relié à une rue : il peut être placé n'importe où."><input type="checkbox" id="chkFree" checked> ◥ Sans rue</label>
 </div></details>
 <button id="btnList">📂 Liste</button><button id="btnPanel">📝 Fiche</button>
-<label class="chk"><input type="checkbox" id="chkPanel" checked> Fiche au clic</label>
+
 <label id="searchBuildingBox" title="Rechercher par nom (ou une partie du nom). Saisir « temporaire » pour afficher tous les bâtiments dont la fiche indique Temporaire : Oui." style="display:flex;align-items:center;gap:6px;flex-wrap:nowrap">🔎 <input id="searchBuilding" type="search" placeholder="Rechercher un bâtiment…" style="width:125px;padding:5px;border-radius:4px;border:1px solid #888" title="Nom ou partie du nom ; saisir « temporaire » pour afficher les bâtiments temporaires"><span id="searchBuildingCount" style="font-size:11px;color:#b9e6c8;white-space:nowrap;min-width:42px" aria-live="polite"></span></label><span id="phenixBanner" title="État de la cité connectée" style="flex:0 1 auto;min-width:0;max-width:min(38vw,420px);overflow:hidden;text-overflow:ellipsis;background:#0f3460;border:1px solid #3498db;border-radius:4px;padding:4px 8px;color:#d9f5d9;font:11px Arial,sans-serif;white-space:nowrap"></span>
 <div id="phenixTicker" style="flex:1 0 100%;min-width:0;overflow:hidden;background:#0f3460;border:1px solid #3498db;border-radius:4px;padding:3px 0;color:#d9f5d9;font:11px Arial,sans-serif;white-space:nowrap"><span id="phenixImprovements" style="display:inline-block;padding-left:100%;animation:phenixScroll 24s linear infinite"></span></div>
 </div>
@@ -1863,7 +1863,7 @@ function endPointer(){
   const d=drag;drag=null;
   if(!d.moved){
    selectedType=d.b.entityId;selectedBuilding=d.b;highlightedType=d.b.entityId;
-   if(document.getElementById('chkPanel').checked)openPanel(d.b.entityId);
+   
    buildList();draw();
   }else if(!d.b.locked){
    const hits=hitsBox(d.b.x,d.b.y,d.b.w,d.b.h,new Set([d.b]));let msg='';
@@ -3271,7 +3271,6 @@ btnUndo:"ANNULER — Annule la dernière modification effectuée dans l'assistan
 btnCheck:"VÉRIFIER — Contrôle notamment les chevauchements entre bâtiments et leur présence dans les zones débloquées. Signale les problèmes ; ne réorganise pas automatiquement la cité.",
 btnList:"LISTE — Affiche ou masque la liste des types de bâtiments. Cliquez sur un nom pour sélectionner ce type et ouvrir sa fiche de réglages.",
 btnPanel:"FICHE — Ouvre la fiche de réglages du bâtiment sélectionné. Si rien n'est sélectionné, cliquez d'abord sur un bâtiment ou sur un nom dans la liste.",
-chkPanel:"FICHE AU CLIC — Si cette case est cochée, un clic sur un bâtiment ouvre automatiquement sa fiche. Décochez-la pour sélectionner sans ouvrir la fiche à chaque fois.",
 btnSave:"ENREGISTRER — Garde l'état actuel de votre travail dans la mémoire locale de ce navigateur. Vous retrouverez ce travail avec la même copie de l'assistant et le même navigateur. Aucun fichier n'est téléchargé.",
 btnExport:"EXPORTER — Crée et télécharge sur votre ordinateur un fichier de sauvegarde .json (cite_sauvegarde.json). Vous pourrez le conserver, le transférer ou le réimporter avec « Fichier ». Exporter crée un fichier indépendant ; Enregistrer garde le travail dans le navigateur.",
 btnClearSave:"EFFACER LA SAUVEGARDE LOCALE — Supprime la sauvegarde conservée dans ce navigateur. Cela ne supprime pas un fichier .json déjà téléchargé sur votre ordinateur. Une confirmation est demandée.",
@@ -3322,7 +3321,7 @@ document.querySelectorAll('#panel input,#panel select,#panel textarea').forEach(
   if(l&&e.title)l.title=e.title;
 });
 
-const libelles={chkPanel:"Ouvrir la fiche automatiquement lors d'un clic sur un bâtiment.",chkNext:"Afficher les dimensions prévues au niveau suivant si elles sont connues.",chkHide:"Masquer les éléments dont les caractéristiques ne sont pas configurées.",chkLabels:"Afficher ou masquer les noms sur les bâtiments.",chkMulti:"Activer la sélection de plusieurs bâtiments.",chkFree:"Repérer les bâtiments qui peuvent être placés sans rue."};
+const libelles={chkNext:"Afficher les dimensions prévues au niveau suivant si elles sont connues.",chkHide:"Masquer les éléments dont les caractéristiques ne sont pas configurées.",chkLabels:"Afficher ou masquer les noms sur les bâtiments.",chkMulti:"Activer la sélection de plusieurs bâtiments.",chkFree:"Repérer les bâtiments qui peuvent être placés sans rue."};
 Object.entries(libelles).forEach(([id,t])=>{const e=document.getElementById(id),l=e&&e.closest('label');if(l)l.title=t;});
 const termes={"Enregistrer":"Enregistrer = garder le travail dans la mémoire de ce navigateur, sans télécharger de fichier.","Exporter":"Exporter = créer et télécharger un fichier .json indépendant, que vous pourrez conserver ou réimporter.","Fichier":"Fichier = choisir une sauvegarde .json déjà exportée.","Coller":"Coller = importer les données copiées depuis ElvenAssist au format H24.","Largeur":"Largeur = nombre de cases de gauche à droite.","Hauteur":"Hauteur = nombre de cases de haut en bas.","Niveau":"Niveau = degré d'amélioration du bâtiment dans le jeu.","Verrouiller":"Verrouiller = empêcher l'assistant de déplacer ce bâtiment."};
 document.querySelectorAll('#toolbar button,#toolbar label,#panel label,#panel button').forEach(e=>{const t=(e.innerText||e.textContent||'').replace(/\s+/g,' ').trim();for(const [mot,exp] of Object.entries(termes)){if(t===mot||t.includes(mot)){if(!e.title)e.title=exp;break;}}});
