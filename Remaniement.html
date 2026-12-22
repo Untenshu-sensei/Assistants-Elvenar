@@ -717,7 +717,7 @@ function publierVille(){
   /* Conserver les exemplaires individuellement : Stock en a besoin pour vérifier
      les voisinages réels des bâtiments d'ensemble. x/y sont les coordonnées de
      référence du bâtiment (angle inférieur gauche), w/h son emprise en cases. */
-  const piecesPlacees=buildings.filter(b=>b.type!=='guardian'&&familyOf(b)!==CHEMIN&&
+  const piecesPlacees=buildings.filter(b=>b.type!=='guardian'&&
     !(b.type==='street'||b.isRoad&&familyOf(b)==='Rue')).map(b=>({
       id:String(b.entityId),nom:b.name||b.entityId,x:Number(b.x)||0,y:Number(b.y)||0,
       largeur:Number(b.w)||1,hauteur:Number(b.h)||1,
