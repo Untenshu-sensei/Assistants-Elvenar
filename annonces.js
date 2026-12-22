@@ -35,6 +35,25 @@
     document.head.appendChild(style);
   }
 
+  function positionnerBandeau() {
+    const toolbar = document.getElementById("toolbar");
+    const banner = document.getElementById(BANNER_ID);
+    if (!toolbar || !banner) return;
+    const haut = Math.ceil(toolbar.getBoundingClientRect().bottom) + 4;
+    banner.style.position = "fixed";
+    banner.style.top = haut + "px";
+    banner.style.left = "0";
+    banner.style.right = "0";
+    banner.style.zIndex = "8";
+    const bas = banner.hidden ? haut : haut + banner.getBoundingClientRect().height + 8;
+    ["list", "panel"].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.style.top = bas + "px";
+      el.style.maxHeight = "calc(100vh - " + (bas + 8) + "px)";
+    });
+  }
+
   function installerBandeau() {
     let banner = document.getElementById(BANNER_ID);
     if (banner) return banner;
@@ -53,6 +72,7 @@
       else if (nav && nav.parentNode) nav.parentNode.insertBefore(banner, nav.nextSibling);
       else document.body.insertBefore(banner, document.body.firstChild);
     }
+    positionnerBandeau();
     return banner;
   }
 
@@ -137,6 +157,7 @@
         banner.replaceChildren();
         banner.hidden = true;
         banner.dataset.alertes = "";
+        positionnerBandeau();
         return;
       }
       banner.hidden = false;
@@ -160,10 +181,12 @@
       }
       banner.replaceChildren(defilement);
       banner.dataset.alertes = uniques.map(a => a.cle).join(";");
+      positionnerBandeau();
     } catch (e) {
       const banner = installerBandeau();
       banner.hidden = false;
       banner.textContent = "Informations partagées momentanément indisponibles.";
+      positionnerBandeau();
     } finally {
       actualisationEnCours = false;
     }
@@ -186,6 +209,7 @@
     installerBandeau();
     afficher();
     chargerBibliotheque();
+    window.addEventListener("resize", positionnerBandeau);
     window.addEventListener("storage", e => {
       if (e.key === CLE || e.key === "elvenar_shared_dashboard") afficher();
     });
