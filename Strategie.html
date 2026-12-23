@@ -1700,7 +1700,52 @@ createCardWrapper(
         14: { nom: "Salle du conseil", cases: 64 },
         15: { nom: "Sénat", cases: 64 },
         16: { nom: "Centre de négoce", cases: 64 },
+        17: { nom: "Portail dimensionnel", cases: 30 },
+        18: { nom: "Forteresse de la vengeance", cases: 54 },
+        19: { nom: "Hain de l'harmonie", cases: 25 },
+        20: { nom: "Tour du dragon vallorien", cases: 21 },
+        21: { nom: "Baie des baleines", cases: 64 },
+        22: { nom: "Sanctuaire d'Enar", cases: 36 },
+        23: { nom: "Temple de Sa Divine Ronronnance + Laboratoire des sciences magiques", cases: 84 },
+        24: { nom: "Trône de Vallorion", cases: 36 },
+        25: { nom: "Noyau mécanique", cases: 36 },
     };
+
+    /* Satellites : un exemplaire de chaque, mêmes ensembles pour elfes et humains.
+       Clé = chapitre actuel (comme ci-dessus). complet:false = liste ou tailles incomplètes. */
+    const SATELLITES_N1 = {
+        5: { complet: true, liste: [["Mine de granit", 6], ["Fonderie de cuivre", 6]] },
+        6: { complet: true, liste: [["Ferme diurne", 20], ["Ferme nocturne", 14]] },
+        7: { complet: true, liste: [["Ferme des champignons", 4], ["Point de ralliement des orcs", 35]] },
+        8: { complet: true, liste: [["Fabrication forestière", 16], ["Raffinerie de marbre", 6], ["Raffinerie d'acier", 6], ["Raffinerie de planches", 9]] },
+        9: { complet: true, liste: [["Faculté des arcanes", 24], ["Faculté d'alchimie", 16], ["Faculté de nécromancie", 25]] },
+        10: { complet: true, liste: [["Ferme des Halfelins", 9], ["Champ", 16]] },
+        11: { complet: true, liste: [["Manifestation d'air", 24], ["Manifestation de feu", 24], ["Manifestation de terre", 16], ["Manifestation d'eau", 18]] },
+        12: { complet: false, liste: [["Orfèvrerie", 25], ["Fabricant de pièges", 25], ["Monuments du portail", 8]] },
+        13: { complet: true, liste: [["Moteur", 30], ["Jardin", 28], ["Assemblage", 24], ["Zoo", 20]] },
+        14: { complet: true, liste: [["Académie des Elvenars", 25], ["Galerie", 28], ["Agriculture", 28], ["Usine", 28], ["Coffre de la sagesse", 24]] },
+        16: { complet: false, liste: [["Flotte des Collectionneurs", 36], ["Flotte des Gourmets", 36], ["Flotte des Pirates", 36]] },
+        17: { complet: false, liste: [["Foyer de terre", 30], ["Foyer de l'air", 28], ["Foyer de feu", 28], ["Foyer d'eau", 30], ["Place des accueils", 9]] },
+        18: { complet: false, liste: [["Tour des Ténèbres", 16], ["Tour de la Lumière", 16], ["Atelier de la Horde de Diabhal", 15]] },
+        19: { complet: false, liste: [["Fabricant de tambours", 16], ["Fabricant de flûtes", 15], ["Fabricant de violons", 15]] },
+        20: { complet: false, liste: [["Ateliers valloriens", 16]] },
+        21: { complet: false, liste: [["Usine de dessalement", 42], ["Ferme de varech", 40], ["Site de pêche", 42], ["Canyon des fossiles", 42]] },
+        25: { complet: true, liste: [["Générateur d'eau", 25], ["Générateur de feu", 25], ["Générateur de terre", 25], ["Générateur de vent", 25], ["Salle des machines d'eau", 9], ["Salle des machines de feu", 9], ["Salle des machines de terre", 9], ["Salle des machines de vent", 9]] }
+    };
+
+    function htmlSatellites(chapitre, principal, libres, actuel) {
+        const sat = SATELLITES_N1[chapitre];
+        if (!sat) return "<hr><b>Avec les satellites :</b> tailles non disponibles pour ce chapitre, pas de verdict.";
+        const total = principal + sat.liste.reduce((n, x) => n + x[1], 0);
+        const detail = sat.liste.map(x => x[0] + " (" + x[1] + ")").join(", ");
+        let verdict;
+        if (libres === null) verdict = "Cases libres inconnues : ouvrez Remaniement.";
+        else if (libres >= total) verdict = sat.complet ? "<b style='color:#7bc59d'>🟢 Nombre de cases suffisant</b>" : "<b style='color:#e5b15d'>🟠 Suffisant pour les seuls bâtiments listés</b>";
+        else if (actuel !== null && libres + actuel >= total) verdict = "<b style='color:#e5b15d'>🟠 Possible seulement en retirant l'ensemble actuel</b>";
+        else verdict = "<b style='color:var(--danger)'>🔴 Il manque " + (total - libres - (actuel || 0)) + " cases</b>";
+        return "<hr><b>Pour commencer à produire : " + total + " cases</b>" + (sat.complet ? "" : " (minimum partiel)") +
+            "<br><small>Bâtiment principal (" + principal + "), " + detail + ". Rails, canaux et forme non comptés.</small><br>" + verdict;
+    }
 
     const BATIMENTS_ENSEMBLES = {
         6: ["Portail des nains", "Mine de granit", "Fonderie de cuivre"],
@@ -1755,11 +1800,14 @@ createCardWrapper(
         }
 
         if (actuel === null || casesLibres === null) {
+            const bloc = htmlSatellites(d.chapitre, suivant.cases, casesLibres, actuel);
             container.innerHTML = `
                 <div class="action-box">
                     <b>📐 Place pour le bâtiment principal du prochain chapitre</b><br>
                     ${actuel === null ? "Les bâtiments de l'ensemble actuel ne sont pas tous identifiables dans la cité connectée." : ""}
                     ${casesLibres === null ? "Les cases libres de la cité ne sont pas disponibles : ouvrez Remaniement pour actualiser la cité connectée." : ""}
+                    <br>Prochain bâtiment principal (${suivant.nom}) : <b>${suivant.cases} cases</b>
+                    ${bloc}
                 </div>`;
             return container;
         }
@@ -1782,6 +1830,7 @@ createCardWrapper(
                 Prochain bâtiment principal (${suivant.nom}, niveau 1) : <b>${f(necessaires)} cases</b><br>
                 <small>Comparaison de superficie uniquement : la forme et la contiguïté des cases ne sont pas contrôlées.</small><br><br>
                 ${diagnostic}
+                ${htmlSatellites(d.chapitre, necessaires, casesLibres, actuel)}
             </div>`;
         return container;
     }
