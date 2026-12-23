@@ -23,6 +23,7 @@
     style.textContent = `
       .bandeau-assistants-commun{display:block;position:relative;overflow:hidden;width:100%;max-width:1500px;box-sizing:border-box;margin:0;padding:7px 0;color:#f8e7bd;background:rgba(8,15,29,.96);border:1px solid rgba(231,199,123,.65);border-radius:7px;box-shadow:0 2px 8px rgba(0,0,0,.24);font:600 14px/1.4 Georgia,"Times New Roman",serif;white-space:nowrap;z-index:20}
       .bandeau-assistants-commun[hidden]{display:none!important}
+      #site-navigation>.bandeau-assistants-commun{flex:1 1 260px;width:auto;min-width:0;max-width:none;margin:0}
       .bandeau-assistants-commun .defilement{display:flex;width:max-content;animation:defilement-assistants-commun 32s linear infinite}
       .bandeau-assistants-commun .message{display:inline-flex;align-items:center;gap:.45rem;flex:0 0 auto;padding:0 3rem}
       .bandeau-assistants-commun a{color:#ffe08b;text-decoration:underline;text-underline-offset:2px;font-weight:700}
@@ -76,6 +77,10 @@
     banner.setAttribute("aria-label", "Informations partagées entre les assistants");
     const scene = document.getElementById("scene-banniere");
     if (scene) scene.appendChild(banner);
+    else if (!document.getElementById("toolbar") && document.getElementById("site-navigation")) {
+      /* Dans la barre « Aller à », à droite de la liste des assistants. */
+      document.getElementById("site-navigation").appendChild(banner);
+    }
     else {
       const main = document.querySelector("main");
       const nav = document.querySelector("#site-navigation, nav");
