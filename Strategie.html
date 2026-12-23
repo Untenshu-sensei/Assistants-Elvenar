@@ -1728,7 +1728,7 @@ createCardWrapper(
         16: { complet: false, liste: [["Flotte des Collectionneurs", 36], ["Flotte des Gourmets", 36], ["Flotte des Pirates", 36]] },
         17: { complet: false, liste: [["Foyer de terre", 30], ["Foyer de l'air", 28], ["Foyer de feu", 28], ["Foyer d'eau", 30], ["Place des accueils", 9]] },
         18: { complet: false, liste: [["Tour des Ténèbres", 16], ["Tour de la Lumière", 16], ["Atelier de la Horde de Diabhal", 15], ["Installations d'élevage", 16]] },
-        19: { complet: false, liste: [["Fabricant de tambours", 16], ["Fabricant de flûtes", 15], ["Fabricant de violons", 15]] },
+        19: { complet: false, liste: [["Fabricant de tambours", 16], ["Fabricant de flûtes", 15], ["Fabricant de violons", 15]], extra: [["Ensemble de violons", 24], ["Ensemble de flûtes", 15], ["Ensemble de tambours", 16]] },
         20: { complet: false, liste: [["Ateliers valloriens", 16]] },
         21: { complet: false, liste: [["Usine de dessalement", 42], ["Ferme de varech", 40], ["Site de pêche", 42], ["Canyon des fossiles", 42]] },
         22: { complet: false, liste: [["Hutte d'héritage des nains", 12], ["Hutte d'héritage des fées", 12], ["Hutte d'héritage des orcs", 12], ["Hutte d'héritage des halfelins", 12], ["Portail des nains", 4], ["Portail des fées", 4], ["Portail orc", 12], ["Bosquet printanier", 6]] },
@@ -1746,7 +1746,8 @@ createCardWrapper(
         else if (actuel !== null && libres + actuel >= total) verdict = "<b style='color:#e5b15d'>🟠 Possible seulement en retirant l'ensemble actuel</b>";
         else verdict = "<b style='color:var(--danger)'>🔴 Il manque " + (total - libres - (actuel || 0)) + " cases</b>";
         return "<hr><b>Pour commencer à produire : " + total + " cases</b>" + (sat.complet ? "" : " (minimum partiel)") +
-            "<br><small>Bâtiment principal (" + principal + "), " + detail + ". Rails, canaux et forme non comptés.</small><br>" + verdict;
+            "<br><small>Bâtiment principal (" + principal + "), " + detail + ". Rails, canaux et forme non comptés.</small><br>" + verdict +
+            (sat.extra ? "<br><small>Pour améliorer ensuite le bâtiment principal : " + sat.extra.map(x => x[0] + " (" + x[1] + ")").join(", ") + ".</small>" : "");
     }
 
     const BATIMENTS_ENSEMBLES = {
