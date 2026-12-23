@@ -100,20 +100,48 @@
     return null;
   }
 
+  /* Stock à jour : on lit d'abord la mémoire de Stock, sinon le résumé partagé. */
+  function objetsStock(partage) {
+    try {
+      const etat = JSON.parse(localStorage.getItem("elvStock.v4") || "null");
+      if (etat && Array.isArray(etat.objets)) return etat.objets;
+    } catch (_) {}
+    return partage.stock && Array.isArray(partage.stock.objets) ? partage.stock.objets : [];
+  }
+
+  /* « Tour X » correspond aussi à « Tour X niveau 2 » (mots entiers uniquement). */
+  function memeBatiment(a, b) {
+    return !!a && !!b && (" " + a + " ").includes(" " + b + " ")
+      || !!a && !!b && (" " + b + " ").includes(" " + a + " ");
+  }
+
   function alertesArtefacts(partage) {
-    const objets = partage.stock && Array.isArray(partage.stock.objets) ? partage.stock.objets : [];
     const batiments = partage.ville && Array.isArray(partage.ville.batiments) ? partage.ville.batiments : [];
     const alertes = [];
-    objets.forEach(o => {
-      if (!/artefact/i.test(String(o.nom || "")) || (Number(o.stock) || 0) <= 0 || !String(o.batimentConcerne || "").trim()) return;
-      const cible = normaliser(o.batimentConcerne);
-      batiments.forEach(b => {
-        if (cible && cible === normaliser(b.nom)) alertes.push({
+    objetsStock(partage).forEach(o => {
+      const concerne = String(o.batimentConcerne || "").trim();
+      const estArtefact = /artefact/i.test(String(o.nom || "")) || !!concerne;
+      if (!estArtefact || (Number(o.stock) || 0) <= 0) return;
+      const cible = normaliser(concerne);
+      let trouves = batiments.filter(b => cible && normaliser(b.nom) === cible);
+      if (!trouves.length) trouves = batiments.filter(b => memeBatiment(normaliser(b.nom), cible));
+      if (trouves.length) {
+        trouves.forEach(b => alertes.push({
           texte: "Amélioration disponible pour " + b.nom + " : " + o.nom,
           page: "Remaniement.html",
           cle: "artefact|" + normaliser(b.nom) + "|" + normaliser(o.nom)
+        }));
+      } else {
+        alertes.push({
+          texte: o.nom + " en stock : " + (!concerne
+            ? "indiquez le bâtiment concerné dans Stock."
+            : !batiments.length
+              ? "ouvrez Remaniement et chargez votre cité pour vérifier « " + concerne + " »."
+              : "« " + concerne + " » est introuvable dans votre cité (vérifiez le nom)."),
+          page: !concerne ? "Stock.html" : "Remaniement.html",
+          cle: "artefact-a-verifier|" + normaliser(o.nom)
         });
-      });
+      }
     });
     return alertes;
   }
@@ -223,7 +251,7 @@
     chargerBibliotheque();
     window.addEventListener("resize", positionnerBandeau);
     window.addEventListener("storage", e => {
-      if (e.key === CLE || e.key === "elvenar_shared_dashboard") afficher();
+      if (e.key === CLE || e.key === "elvStock.v4" || e.key === "elvenar_shared_dashboard") afficher();
     });
     ["elvenar:stock-update", "elvenar:city-update"].forEach(n => window.addEventListener(n, afficher));
   }
