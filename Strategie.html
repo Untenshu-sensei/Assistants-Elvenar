@@ -1840,6 +1840,19 @@ createCardWrapper(
         return container;
     }
 
+    /* Petits symboles de ce qu'apporte une merveille, déduits de son texte « Effet » (4 au plus). */
+    const APPORTS_MERVEILLE = [
+        ["👥", "Population", /population/i], ["🎭", "Culture", /culture/i], ["🪙", "Pièces", /(^|\s)or passif|pièces/i],
+        ["⚔️", "Unités et combat", /unit|troupe|guerrier|stratège|garde|banshee|chevaucheur|PV |dégâts/i], ["📦", "Marchandises", /marchandise|manufacture/i],
+        ["📘", "Points de connaissance", /connaissance/i], ["💧", "Mana", /\bmana\b/i], ["🌱", "Graines", /graines/i],
+        ["✨", "Sorts", /\bsorts?\b/i], ["🧱", "Matériaux", /matériaux/i], ["🧩", "Runes", /rune/i], ["👹", "Orcs", /\borcs\b/i],
+        ["🏆", "Points de classement", /classement/i], ["💎", "Unurium", /unurium/i], ["🤝", "Aide et voisinage", /\baides?\b|voisin/i]
+    ];
+    function symbolesMerveille(effet) {
+        return APPORTS_MERVEILLE.filter(a => a[2].test(String(effet || ""))).slice(0, 4)
+            .map(a => `<span title="${a[1]}" aria-label="${a[1]}" style="font-size:15px;cursor:help">${a[0]}</span>`).join("");
+    }
+
     function createMerveillesContent() {
         const d = getActiveData();
         merveillesRef = [...DEFAULT_MERVEILLES, ...(d.customMerveilles || [])];
@@ -2003,6 +2016,7 @@ createCardWrapper(
                 <div style="font-size: 12px; display: flex; align-items: center; gap: 8px;">
                     <label><b>Niveau :</b></label>
                     <input type="number" value="${nivActuel}" min="1" max="35" style="width: 50px; text-align: center;" onchange="updateNiveauMerveille('${m.id}', this.value)">
+                    <span style="display:inline-flex;gap:4px;white-space:nowrap">${symbolesMerveille(m.effet)}</span>
                 </div>
                 <div class="conseil-box ${m.type === 'piege' ? 'alerte' : ''}"><b>Effet :</b> ${m.effet}<br><b>Diagnostic :</b> ${m.conseil}</div>
             `;
