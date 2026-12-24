@@ -1198,21 +1198,30 @@ document.getElementById('btnAddDuplicate').onclick=()=>{
  flash("📋 Exemplaire ajouté à droite de la cité (cadre rouge). Glisse-le où tu veux.");
 };
 
-document.getElementById('btnAddFromList').onclick=()=>{
+document.getElementById('btnAddFromList').onclick=async()=>{
  const name=prompt("Nom du nouveau bâtiment / chemin :","Chemin des Fées");
  if(!name||!name.trim())return;
+ await BIBLIOTHEQUE_PROMESSE;
+ /* Nom connu de la bibliothèque (ex. « Générateur d'eau », « Résidence 57 ») : taille reprise automatiquement. */
+ const net=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+ const m=name.trim().match(/^(.*?)\s+(\d+)$/),cherche=net(m?m[1]:name),niv=m?Number(m[2]):null;
+ const trouves=[...BIBLIOTHEQUE.values()].filter(x=>x&&x.dimensions&&net(x.nom_fr)===cherche&&(niv===null||Number(x.niveau)===niv));
+ const fiche=trouves.sort((x,y)=>(Number(x.niveau)||1)-(Number(y.niveau)||1))[0];
+ const W=fiche?Number(fiche.dimensions.largeur):1,H=fiche?Number(fiche.dimensions.longueur):1;
+ const nom=fiche?fiche.nom_fr:name.trim(),lvl=fiche?(Number(fiche.niveau)||1):1;
+ const route=!(fiche&&fiche.id==='CH26_MachineCore');
  const key='custom_'+Date.now();
  pushUndo();
- const p=freeSpot(1,1,occupiedSet());
- types[key]={key:key,name:name.trim(),type:'custom',level:1,w:1,h:1,nextW:1,nextH:1,needsRoad:true,temp:false,duration:0,startDate:'',count:1,configured:true,family:'Chemin d\'ensemble',locked:false};
- const newB={id:key+'_1',entityId:key,x:p.x,y:p.y,w:1,h:1,name:name.trim(),type:'custom',level:1,needsRoad:true,temp:false,duration:0,startDate:'',family:'Chemin d\'ensemble',isRoad:true,locked:false,added:true};
+ const p=freeSpot(W,H,occupiedSet());
+ types[key]={key:key,name:nom,type:'custom',level:lvl,w:W,h:H,nextW:W,nextH:H,needsRoad:route,temp:false,duration:0,startDate:'',count:1,configured:true,family:fiche?'':'Chemin d\'ensemble',locked:false};
+ const newB={id:key+'_1',entityId:key,x:p.x,y:p.y,w:W,h:H,name:nom,type:'custom',level:lvl,needsRoad:route,temp:false,duration:0,startDate:'',family:fiche?'':'Chemin d\'ensemble',isRoad:!fiche,locked:false,added:true};
  newB.color=colorForBuilding(newB);
  buildings.push(newB);
  selectedType=key;selectedBuilding=newB;highlightedType=key;
  computeGrid();buildList();updateStats();openPanel(key);
  ensureVisible(newB.x,newB.y,newB.w,newB.h);
  draw();saveToStorage();
- flash("Élément créé à droite de la cité (cadre rouge)");
+ flash(fiche?nom+' ajouté ('+W+' × '+H+') à droite de la cité':"Nom inconnu : élément 1 × 1 créé à droite de la cité (cadre rouge)");
 };
 
 document.getElementById('btnDeleteBuilding').onclick=()=>{
