@@ -810,8 +810,8 @@ document.getElementById('btnSave').onclick=()=>{if(!originalData){alert("Rien à
 document.getElementById('btnExportVille').onclick=()=>{
  if(!buildings.length){alert('Chargez d\'abord votre cité.');return}
  const lignes=new Map();
- buildings.forEach(b=>{const t=types[b.entityId]||{};if(b.isRoad||t.isRoad)return;
-  const l=[b.name||t.name||b.entityId,b.level||t.level||'',b.w,b.h];const k=JSON.stringify(l);
+ buildings.forEach(b=>{const t=types[b.entityId]||{};
+  const l=[b.name||t.name||(b.isRoad||t.isRoad?'Route':b.entityId),b.level||t.level||'',b.w,b.h];const k=JSON.stringify(l);
   if(!lignes.has(k))lignes.set(k,[l,0]);lignes.get(k)[1]++});
  const champ=v=>'"'+String(v).replace(/"/g,'""')+'"';
  const texte=['Nom;Niveau;Largeur;Longueur;Quantité',...[...lignes.values()].sort((a,b)=>String(a[0][0]).localeCompare(String(b[0][0]),'fr')||a[0][1]-b[0][1]).map(([l,n])=>[...l,n].map(champ).join(';'))].join('\r\n');
