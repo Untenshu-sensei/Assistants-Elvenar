@@ -1853,6 +1853,16 @@ createCardWrapper(
             .map(a => `<span title="${a[1]}" aria-label="${a[1]}" style="font-size:15px;cursor:help">${a[0]}</span>`).join("");
     }
 
+    /* Une couleur par niveau d'intérêt : vert, bleu, jaune. */
+    function diagnostic(conseil) {
+        let texte = String(conseil || "");
+        const niveau = [["INCONTOURNABLE", "🟢", "#3fbf6f", "63,191,111"], ["TRÈS UTILE", "🔵", "#4a9eff", "74,158,255"], ["UTILE", "🟡", "#e5c04d", "229,192,77"]]
+            .find(n => new RegExp("^\\S*\\s*" + n[0]).test(texte));
+        if (!niveau) return { texte, style: "" };
+        texte = niveau[1] + " " + texte.slice(texte.indexOf(niveau[0]));
+        return { texte, style: "border-left:4px solid " + niveau[2] + ";background:rgba(" + niveau[3] + ",0.14)" };
+    }
+
     function createMerveillesContent() {
         const d = getActiveData();
         merveillesRef = [...DEFAULT_MERVEILLES, ...(d.customMerveilles || [])];
@@ -2018,7 +2028,7 @@ createCardWrapper(
                     <input type="number" value="${nivActuel}" min="1" max="35" style="width: 50px; text-align: center;" onchange="updateNiveauMerveille('${m.id}', this.value)">
                     <span style="display:inline-flex;gap:4px;white-space:nowrap">${symbolesMerveille(m.effet)}</span>
                 </div>
-                <div class="conseil-box ${m.type === 'piege' ? 'alerte' : ''}"><b>Effet :</b> ${m.effet}<br><b>Diagnostic :</b> ${m.conseil}</div>
+                <div class="conseil-box ${m.type === 'piege' ? 'alerte' : ''}" style="${diagnostic(m.conseil).style}"><b>Effet :</b> ${m.effet}<br><b>Diagnostic :</b> ${diagnostic(m.conseil).texte}</div>
             `;
             grid.append(box);
         });
