@@ -130,23 +130,11 @@
       const cible = normaliser(concerne);
       let trouves = batiments.filter(b => cible && normaliser(b.nom) === cible);
       if (!trouves.length) trouves = batiments.filter(b => memeBatiment(normaliser(b.nom), cible));
-      if (trouves.length) {
-        trouves.forEach(b => alertes.push({
-          texte: "Amélioration disponible pour " + b.nom + " : " + o.nom,
-          page: "Remaniement.html",
-          cle: "artefact|" + normaliser(b.nom) + "|" + normaliser(o.nom)
-        }));
-      } else {
-        alertes.push({
-          texte: o.nom + " en stock : " + (!concerne
-            ? "indiquez le bâtiment concerné dans Stock."
-            : !batiments.length
-              ? "ouvrez Remaniement et chargez votre cité pour vérifier « " + concerne + " »."
-              : "« " + concerne + " » est introuvable dans votre cité (vérifiez le nom)."),
-          page: !concerne ? "Stock.html" : "Remaniement.html",
-          cle: "artefact-a-verifier|" + normaliser(o.nom)
-        });
-      }
+      trouves.forEach(b => alertes.push({
+        texte: "Vous pouvez compléter " + b.nom + " avec : " + o.nom,
+        page: "Remaniement.html",
+        cle: "artefact|" + normaliser(b.nom) + "|" + normaliser(o.nom)
+      }));
     });
     return alertes;
   }
