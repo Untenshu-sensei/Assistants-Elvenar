@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "titre": "Chapitre 26 — La Machine d’émancipation",
-  "date_mise_a_jour": "2026-12-20",
+  "date_mise_a_jour": "2026-12-24",
   "statut": "Première version communautaire — publiée pour relecture et corrections des joueurs",
   "sources": [
     {
@@ -11,6 +11,10 @@
     {
       "nom": "Annonce officielle Elvenar — chapitre 26",
       "url": "https://play.google.com/store/apps/eventdetails/4829531319571136835"
+    },
+    {
+      "nom": "Cavalieri dello Zombiaco — chapitre 26",
+      "url": "https://cavalieridellozombiaco.blogspot.com/p/la-macchina-dellemancipazione.html"
     }
   ],
   "avertissement": "Les appellations françaises des outils sont des traductions de travail lorsqu’elles ne sont pas confirmées en jeu. Les quantités de production varient selon les bonus et ne sont pas indiquées ici. Les numéros de niveaux non vérifiés ne sont pas indiqués ; les intitulés français restent provisoires. Les quantités de générateurs et de salles indiquées correspondent aux objectifs de l’histoire, pas à une recommandation d’aménagement.",
@@ -19,7 +23,8 @@
       "nom_de": "Maschinenkern",
       "nom_fr": "Noyau de la machine",
       "dimensions": "6×6",
-      "route": "Aucune liaison routière classique ; chaque élément possède sa propre conduite vers le noyau."
+      "route": "Aucune liaison routière classique ; chaque élément possède sa propre conduite vers le noyau.",
+      "niveaux": "4 niveaux, toujours 6×6"
     },
     "conduites": {
       "nom_de": "Energieleitungen",
@@ -30,7 +35,8 @@
         "Terre",
         "Vent"
       ],
-      "regle": "Une conduite distincte par élément relie les générateurs correspondants au noyau."
+      "regle": "Une conduite distincte par élément relie les générateurs correspondants au noyau.",
+      "cout_par_case": "440 000 mana, 570 Nox, 280 équipement fini, 144 acier-dragon"
     },
     "generateurs": {
       "nom_de": "Energiegeneratoren",
@@ -63,7 +69,8 @@
       "salles_des_machines": 24,
       "note": "Quantités indiquées dans le guide communautaire pour accomplir l’ensemble de la trame du chapitre. Elles ne constituent pas une obligation de construction au-delà des objectifs de quête."
     },
-    "regle_bonus_complet": "Chaque générateur doit toucher les trois salles des machines des trois autres éléments. Le guide annonce alors le bonus complet de 250 %."
+    "regle_bonus_complet": "Chaque générateur doit toucher les trois salles des machines des trois autres éléments. Le guide annonce alors le bonus complet de 250 %.",
+    "objectifs_histoire": "12 générateurs et 24 salles des machines"
   },
   "outils": [
     {
@@ -96,11 +103,6 @@
       ]
     },
     {
-      "nom_fr_provisoire": "Pince à lampe",
-      "salle": "Feu",
-      "recette": "Ampoules + énergie Terre + Nox"
-    },
-    {
       "nom_fr_provisoire": "Soufflet flamboyant",
       "salle": "Feu ou Vent",
       "recettes": [
@@ -118,8 +120,12 @@
     },
     {
       "nom_fr_provisoire": "Pince à torche",
-      "salle": "Terre",
-      "recette": "Phioles + énergie Feu + biens sensibles"
+      "salle": "Feu ou Terre",
+      "recette": "Phioles + énergie Feu + biens sensibles",
+      "recettes": [
+        "Ampoules + énergie Terre + Nox",
+        "Phioles + énergie Feu + biens sensibles"
+      ]
     }
   ],
   "ressources": [
@@ -147,97 +153,97 @@
       "batiment": "Hôtel de ville",
       "dimensions": "8×8",
       "changement": "Deux niveaux supplémentaires ; dimensions inchangées selon le guide.",
-      "progression": "Niveau(x) supplémentaire(s) annoncé(s) au chapitre 26 ; numéro exact à confirmer dans le jeu."
+      "progression": "Nouveau(x) niveau(x) : 56 et 57."
     },
     {
       "batiment": "Résidence",
       "dimensions": "6×5",
       "changement": "Deux niveaux supplémentaires ; dimensions inchangées.",
-      "progression": "Niveau(x) supplémentaire(s) annoncé(s) au chapitre 26 ; numéro exact à confirmer dans le jeu."
+      "progression": "Nouveau(x) niveau(x) : 56 et 57."
     },
     {
       "batiment": "Atelier",
       "dimensions": "5×6",
       "changement": "Deux niveaux supplémentaires ; passe de 4×7 à 5×6.",
-      "progression": "Niveau(x) supplémentaire(s) annoncé(s) au chapitre 26 ; numéro exact à confirmer dans le jeu."
+      "progression": "Nouveau(x) niveau(x) : 56 et 57."
     },
     {
       "batiment": "Caserne",
       "dimensions": "7×7",
       "changement": "Un niveau supplémentaire ; dimensions inchangées.",
-      "progression": "Niveau(x) supplémentaire(s) annoncé(s) au chapitre 26 ; numéro exact à confirmer dans le jeu."
+      "progression": "Nouveau(x) niveau(x) : 48."
     },
     {
       "batiment": "Terrain d’entraînement",
       "dimensions": "8×4",
       "changement": "Un niveau supplémentaire ; dimensions inchangées.",
-      "progression": "Niveau(x) supplémentaire(s) annoncé(s) au chapitre 26 ; numéro exact à confirmer dans le jeu."
+      "progression": "Nouveau(x) niveau(x) : 39."
     },
     {
       "batiment": "Camp de mercenaires",
       "dimensions": "6×6",
       "changement": "Un niveau supplémentaire ; dimensions inchangées.",
-      "progression": "Niveau(x) supplémentaire(s) annoncé(s) au chapitre 26 ; numéro exact à confirmer dans le jeu."
+      "progression": "Nouveau(x) niveau(x) : 31."
     },
     {
       "batiment": "Armurerie",
       "dimensions": "5×5",
       "changement": "Un niveau supplémentaire ; passe de 3×8 à 5×5.",
-      "progression": "Niveau(x) supplémentaire(s) annoncé(s) au chapitre 26 ; numéro exact à confirmer dans le jeu."
+      "progression": "Nouveau(x) niveau(x) : 48."
     },
     {
       "batiment": "Manufacture de marbre",
       "dimensions": "7×4",
       "changement": "Un niveau supplémentaire ; passe de 8×3 à 7×4.",
-      "progression": "Niveau(x) supplémentaire(s) annoncé(s) au chapitre 26 ; numéro exact à confirmer dans le jeu."
+      "progression": "Nouveau(x) niveau(x) : 40."
     },
     {
       "batiment": "Manufacture de acier",
       "dimensions": "7×4",
       "changement": "Un niveau supplémentaire ; passe de 8×3 à 7×4.",
-      "progression": "Niveau(x) supplémentaire(s) annoncé(s) au chapitre 26 ; numéro exact à confirmer dans le jeu."
+      "progression": "Nouveau(x) niveau(x) : 40."
     },
     {
       "batiment": "Manufacture de bois",
       "dimensions": "7×4",
       "changement": "Un niveau supplémentaire ; passe de 8×3 à 7×4.",
-      "progression": "Niveau(x) supplémentaire(s) annoncé(s) au chapitre 26 ; numéro exact à confirmer dans le jeu."
+      "progression": "Nouveau(x) niveau(x) : 40."
     },
     {
       "batiment": "Manufacture de cristal",
       "dimensions": "4×8",
       "changement": "Un niveau supplémentaire ; dimensions inchangées.",
-      "progression": "Niveau(x) supplémentaire(s) annoncé(s) au chapitre 26 ; numéro exact à confirmer dans le jeu."
+      "progression": "Nouveau(x) niveau(x) : 40."
     },
     {
       "batiment": "Manufacture de parchemins",
       "dimensions": "4×8",
       "changement": "Un niveau supplémentaire ; dimensions inchangées.",
-      "progression": "Niveau(x) supplémentaire(s) annoncé(s) au chapitre 26 ; numéro exact à confirmer dans le jeu."
+      "progression": "Nouveau(x) niveau(x) : 40."
     },
     {
       "batiment": "Manufacture de soie",
       "dimensions": "4×8",
       "changement": "Un niveau supplémentaire ; dimensions inchangées.",
-      "progression": "Niveau(x) supplémentaire(s) annoncé(s) au chapitre 26 ; numéro exact à confirmer dans le jeu."
+      "progression": "Nouveau(x) niveau(x) : 40."
     },
     {
       "batiment": "Manufacture de élixir",
       "dimensions": "5×7",
       "changement": "Un niveau supplémentaire ; passe de 7×5 à 5×7.",
-      "progression": "Niveau(x) supplémentaire(s) annoncé(s) au chapitre 26 ; numéro exact à confirmer dans le jeu."
+      "progression": "Nouveau(x) niveau(x) : 40."
     },
     {
       "batiment": "Manufacture de poussière magique",
       "dimensions": "5×7",
       "changement": "Un niveau supplémentaire ; passe de 7×5 à 5×7.",
-      "progression": "Niveau(x) supplémentaire(s) annoncé(s) au chapitre 26 ; numéro exact à confirmer dans le jeu."
+      "progression": "Nouveau(x) niveau(x) : 40."
     },
     {
       "batiment": "Manufacture de gemmes",
       "dimensions": "5×7",
       "changement": "Un niveau supplémentaire ; passe de 7×5 à 5×7.",
-      "progression": "Niveau(x) supplémentaire(s) annoncé(s) au chapitre 26 ; numéro exact à confirmer dans le jeu."
+      "progression": "Nouveau(x) niveau(x) : 40."
     }
   ],
   "merveilles": [
