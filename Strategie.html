@@ -1737,56 +1737,6 @@ createCardWrapper(
         25: { complet: true, liste: [["Générateur d'eau", 25], ["Générateur de feu", 25], ["Générateur de terre", 25], ["Générateur de vent", 25], ["Salle des machines d'eau", 9], ["Salle des machines de feu", 9], ["Salle des machines de terre", 9], ["Salle des machines de vent", 9]] }
     };
 
-    /* Liste consultable du campement de chaque chapitre, indépendante du chapitre du joueur. */
-    function installerConsultation() {
-        if (document.getElementById("consultation-batiments")) return;
-        const chapitres = Object.keys(BATIMENTS_PRINCIPAUX_N1).map(Number).sort((a, b) => a - b);
-        const bloc = document.createElement("details");
-        bloc.id = "consultation-batiments";
-        bloc.style.cssText = "max-width:900px;margin:16px auto;padding:14px;border:1px solid currentColor;border-radius:10px";
-        bloc.innerHTML = "<summary style='cursor:pointer;font-weight:bold'>Bâtiments du campement, chapitre par chapitre</summary>" +
-            "<p><label>Chapitre : <select></select></label></p><div></div>";
-        const choix = bloc.querySelector("select"), zone = bloc.querySelector("div");
-        [1, 2, 3, 4, 5].forEach(n => choix.add(new Option("Chapitre " + n + " : pas de campement", -n)));
-        chapitres.forEach(c => choix.add(new Option("Chapitre " + (c + 1) + " : " + BATIMENTS_PRINCIPAUX_N1[c].nom, c)));
-        const afficher = () => {
-            const c = Number(choix.value), p = BATIMENTS_PRINCIPAUX_N1[c], sat = SATELLITES_N1[c];
-            if (c < 0) {
-                zone.innerHTML = "<p>Pas de bâtiment de campement à ce chapitre.</p>" +
-                    CHAPITRES_INFO[-c].conseils.map(x => "<p><b>" + x.t + "</b><br>" + x.d + "</p>").join("");
-                return;
-            }
-            const liste = [[p.nom, p.cases], ...(sat ? sat.liste : [])];
-            const ligne = x => "<tr><td style='padding:3px 12px 3px 0'>" + x[0] + "</td><td style='text-align:right'>" + x[1] + "</td></tr>";
-            zone.innerHTML = "<table><tr><th style='text-align:left'>Bâtiment</th><th>Cases</th></tr>" + liste.map(ligne).join("") +
-                ((sat && sat.extra) ? sat.extra.map(x => ligne([x[0] + " (amélioration)", x[1]])).join("") : "") + "</table>" +
-                "<p><b>Un exemplaire de chaque, hors améliorations : " + liste.reduce((n, x) => n + x[1], 0) + " cases.</b><br><small>Routes, rails et conduites non comptés." +
-                (sat && sat.complet ? "" : " Liste à confirmer : elle peut être incomplète.") + "</small></p>" +
-                (c === 25 ? "<p><small>Pour les quêtes (guide de joueurs, à vérifier en jeu) : 12 générateurs, 24 salles des machines et 90 conduites, soit environ 642 cases.</small></p>" : "");
-        };
-        choix.onchange = async () => {
-            afficher();
-            if (choix.value !== "25") return;
-            try {
-                const d = await (await fetch("bibliotheque/chapitre_26.json")).json();
-                if (choix.value !== "25") return;
-                const liste = l => "<ul>" + l.map(t => "<li>" + t + "</li>").join("") + "</ul>";
-                zone.insertAdjacentHTML("beforeend",
-                    "<h4>Bâtiments de la ville qui évoluent</h4>" + liste(d.changements_batiments_classiques.map(b => b.batiment + " : " + b.dimensions + ". " + b.progression)) +
-                    "<h4>Nouvelles merveilles</h4>" + liste(d.merveilles.map(m => m.nom_fr_provisoire + " (" + m.dimensions + ") : " + m.effet)) +
-                    "<h4>Productions des salles des machines</h4>" + liste(d.outils.map(o => o.nom_fr_provisoire + " (" + o.salle + ") : " + (o.recettes || [o.recette]).join(" ; ou "))) +
-                    "<p>Coût d’une case de conduite : " + d.colonie.conduites.cout_par_case + ".</p>");
-            } catch (_) {}
-        };
-        choix.value = "5";
-        afficher();
-        const app = document.getElementById("app");
-        app.parentNode.insertBefore(bloc, app.nextSibling);
-    }
-
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", installerConsultation);
-    else installerConsultation();
-
     function htmlSatellites(chapitre, principal, libres, actuel) {
         const sat = SATELLITES_N1[chapitre];
         if (!sat) return "<hr><b>Avec les satellites :</b> tailles non disponibles pour ce chapitre, pas de verdict.";
