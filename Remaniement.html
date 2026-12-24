@@ -807,17 +807,31 @@ document.getElementById('btnPasteOk').onclick=async()=>{const t=document.getElem
 document.getElementById('btnClearSave').onclick=()=>{if(confirm('Effacer la sauvegarde ?')){localStorage.removeItem(SAVE_KEY);alert('Sauvegarde effacée.')}};
 document.getElementById('btnSave').onclick=()=>{if(!originalData){alert("Rien à enregistrer.");return;}if(window.__preview){alert("Ferme d'abord la fenêtre des remaniements.");return}if(saveToStorage())alert("Enregistré : "+buildings.length+" éléments.")};
 /* Liste simple pour Excel : une ligne par bâtiment et niveau, avec la quantité. */
-document.getElementById('btnExportVille').onclick=()=>{
+document.getElementById('btnExportVille').onclick=async()=>{
  if(!buildings.length){alert('Chargez d\'abord votre cité.');return}
- const lignes=new Map();let utilisees=0;
+ /* Population et culture viennent de la base iDavis, déjà utilisée par Remaniement. */
+ if(!IDAVIS_BASE){try{await idavisRestore()||await chargerBaseIDavis()}catch(_){alert('Base de population et de culture indisponible : ces colonnes seront vides.')}}
  const TYPES_FR={residential:'Résidence',premium_residential:'Résidence magique',production:'Atelier',premium_production:'Atelier magique',goods:'Manufacture',military:'Militaire',armory:'Armurerie',academy:'Académie',main_building:'Hôtel de ville',worker_hut:'Hutte d’ouvrier',trader:'Marchand',culture:'Culture',culture_residential:'Culture et population',ancient_wonder:'Merveille',portal:'Portail',street:'Route',guardian:'Gardien',custom:'Ajout manuel'};
- buildings.forEach(b=>{const t=types[b.entityId]||{};
-  const l=[b.name||t.name||(b.isRoad||t.isRoad?'Route':b.entityId),b.level||t.level||'',b.w,b.h,familyOf(b)||'',(b.isRoad||t.isRoad)&&familyOf(b)!==CHEMIN?'Route':TYPES_FR[b.type||t.type]||b.type||t.type||''];if(b.type!=='guardian')utilisees+=b.w*b.h;const k=JSON.stringify(l);
-  if(!lignes.has(k))lignes.set(k,[l,0]);lignes.get(k)[1]++});
- const champ=v=>'"'+String(v).replace(/"/g,'""')+'"';
- const total=unlockedCells.size;
- const texte=['Bâtiment;Quantité;Niveau;Type;Largeur;Longueur;Ensemble;Cases',...[...lignes.values()].sort((a,b)=>String(a[0][0]).localeCompare(String(b[0][0]),'fr')||a[0][1]-b[0][1]).map(([l,n])=>[l[0],n,l[1],l[5],l[2],l[3],l[4],l[2]*l[3]*n].map(champ).join(';')),'',
-  ...[['Cases utilisées',utilisees],['Cases débloquées',total||'inconnu'],['Cases vides',total?total-utilisees:'inconnu']].map(([t,v])=>[t,'','','','','',v].map(champ).join(';'))].join('\r\n');
+ const lire=(b)=>{const k=idavisResolve(b.entityId),e=k&&IDAVIS_BASE&&IDAVIS_BASE[k];if(!e||!e.p)return{pop:'',cul:'',res:''};
+  const niveaux=Object.keys(e.p).map(Number).sort((a,z)=>a-z),n=Number(b.level)||1;
+  const lv=niveaux.includes(n)?n:(niveaux.filter(x=>x<=n).pop()??niveaux[0]);
+  const v={};String(e.p[lv]||'').split('|').forEach(x=>{const i=x.indexOf(':');if(i>0)v[x.slice(0,i)]=Number(x.slice(i+1))});
+  return{pop:v.p||0,cul:v.c||0,res:(idavisProductions(k,b.level)||[]).join(', ')}};
+ const lignes=new Map(),occupe=new Set();
+ buildings.forEach(b=>{const t=types[b.entityId]||{};if(b.type==='guardian')return;
+  for(let dx=0;dx<b.w;dx++)for(let dy=0;dy<b.h;dy++)occupe.add((b.x+dx)+','+(b.y+dy));
+  const route=(b.isRoad||t.isRoad);
+  const l=[b.name||t.name||(route?'Route':b.entityId),b.level||t.level||'',route?'Route':TYPES_FR[b.type||t.type]||b.type||'',b.w,b.h];
+  const k=JSON.stringify(l);if(!lignes.has(k))lignes.set(k,{l,n:0,d:route?{pop:0,cul:0,res:''}:lire(b)});lignes.get(k).n++});
+ const fr=v=>typeof v==='number'?String(Math.round(v*100)/100).replace('.',','):v;
+ const champ=v=>'"'+String(fr(v)).replace(/"/g,'""')+'"';
+ const fois=(v,n)=>v===''?'':v*n;
+ const rangs=[...lignes.values()].sort((a,z)=>String(a.l[0]).localeCompare(String(z.l[0]),'fr')||a.l[1]-z.l[1]).map(({l:[nom,niv,type,w,h],n,d})=>{
+  const c=w*h;return[nom,n,niv,type,c,c*n,d.pop,fois(d.pop,n),d.cul,fois(d.cul,n),d.res,d.cul===''?'':d.cul/c,d.pop===''?'':d.pop/c,'','',w,h]});
+ const libres=[...unlockedCells].filter(x=>!occupe.has(x)).length,total=unlockedCells.size;
+ const dehors=total?[...occupe].filter(x=>!unlockedCells.has(x)).length:0;
+ const bilan=[['Cases débloquées',total||'inconnu'],['Cases utilisées dans la cité',total?total-libres:occupe.size],['Cases vides',total?libres:'inconnu'],['Cases occupées hors de la cité',dehors]];
+ const texte=[['Bâtiment','Quantité','Niveau','Type','Cases','Cases totales','Population','Population totale','Culture','Culture totale','Ressource produite','Ratio culture/case','Ratio pop/case','Particularité Population','Particularité Culture','largeur','hauteur'],...rangs,[],...bilan].map(r=>r.map(champ).join(';')).join('\r\n');
  const url=URL.createObjectURL(new Blob(['\ufeff'+texte],{type:'text/csv;charset=utf-8'}));
  const a=document.createElement('a');a.href=url;a.download='cite_liste.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
