@@ -111,6 +111,10 @@ select option{color:#222 !important;background-color:#b8b8b8 !important;}
 #toolbar:hover,#toolbar:focus-within{transform:none}
 #toolbar .tool-menu-options,#site-navigation-menu .site-navigation-options{position:fixed!important;top:56px;left:8px;right:auto;max-height:calc(100vh - 70px);z-index:1200}
 #site-navigation-menu .site-navigation-options{min-width:170px!important;width:max-content;max-width:min(320px,92vw)}
+/* Tous les boutons restent visibles : la barre passe à la ligne, le bandeau prend seulement la place libre. */
+ #toolbar{flex-wrap:wrap!important;overflow:visible!important}
+ #toolbar>*:not(#bandeau-assistants-commun){flex:0 0 auto}
+ #toolbar>#bandeau-assistants-commun{flex:1 1 220px!important;width:0!important;min-width:220px!important}
 </style>
 
 <style id="menus-deroulants-lisibles">
