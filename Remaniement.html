@@ -3107,6 +3107,8 @@ function updateMultiBar(){
  if(!bar.dataset.lv||bar.dataset.n!==String(multiSel.size)){const mn=Math.min.apply(null,[...multiSel].map(b=>b.level||1));document.getElementById('multiLevel').value=Math.min(35,mn+1);bar.dataset.lv='1';bar.dataset.n=String(multiSel.size)}
 }
 let multiAvant=null;
+/* Décocher « Multi » vide la sélection et retire les contours. */
+document.getElementById('chkMulti').addEventListener('change',e=>{if(!e.target.checked){multiSel.clear();updateMultiBar();draw()}});
 function toggleMulti(b){if(!b)return;if(multiSel.has(b))multiSel.delete(b);else multiSel.add(b);updateMultiBar();
  /* La fiche habituelle s'ouvre : « Enregistrer » et « Supprimer » agissent sur toute la sélection. */
  if(multiSel.has(b)&&multiSel.size===1){selectedBuilding=b;openPanel(b.entityId);multiAvant=['fName','fFamily','fRoad'].map(i=>document.getElementById(i).value)}
