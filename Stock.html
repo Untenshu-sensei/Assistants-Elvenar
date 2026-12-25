@@ -634,7 +634,8 @@ function dessinerStock(){
   if(o.vr)b.appendChild(el("span","badge",o.vr.length>8?o.vr.split(" ")[0]:o.vr));
   b.appendChild(el("span","qte","x"+o.stock));
   if(!o.bat&&o.stock>0){if(o.stock>=etat.suf)b.appendChild(el("span","alerte suf","assez"));else if(o.stock<etat.bas)b.appendChild(el("span","alerte bas","bas"))}
-  b.title=o.nom+(o.vr?" · "+o.vr:"")+" — "+CATS[o.cat].replace(/s$/,"")+", quantité "+o.stock;
+  if(o.dimensions){var dim=el("small",null,o.dimensions);dim.style.display="block";b.appendChild(dim)}
+  b.title=(o.dimensions?o.dimensions+" · ":"")+o.nom+(o.vr?" · "+o.vr:"")+" — "+CATS[o.cat].replace(/s$/,"")+", quantité "+o.stock;
   b.addEventListener("click",function(){selId=o.id;dessinerStock();dessinerDetail()});
   var cell=el("div","cellule"),carre=el("div","carre");carre.appendChild(b);cell.appendChild(carre);cell.appendChild(el("span","legende",o.nom));
   box.appendChild(cell)});
@@ -719,7 +720,13 @@ function dessinerDetail(){
   var ib=el("input");ib.type="text";ib.required=true;ib.value=o.batimentConcerne||"";ib.placeholder="Nom du bâtiment indiqué dans le jeu";ib.style.width="min(28rem,100%)";
   ib.addEventListener("change",function(){var valeur=ib.value.trim();if(!valeur){ib.value=o.batimentConcerne||"";msg("⚠ Le bâtiment concerné est obligatoire pour un artefact.",true);ib.focus();return}o.batimentConcerne=valeur;ib.value=valeur;sauver();msg("✔ Bâtiment concerné enregistré.")});
   lb.appendChild(ib);d.appendChild(lb);
- }else d.appendChild(el("p",null,o.desc));
+ }
+ [["Dimensions (largeur × longueur) : ","dimensions","input","Ex : 3 × 4"],["Commentaire : ","desc","textarea","Votre commentaire"]].forEach(function(c){
+  var lab=el("label",null,c[0]);lab.style.display="block";lab.style.marginTop=".6rem";
+  var z=el(c[2]);z.value=o[c[1]]||"";z.placeholder=c[3];z.style.display="block";z.style.width="min(28rem,100%)";if(c[2]==="textarea")z.rows=3;
+  z.addEventListener("change",function(){o[c[1]]=z.value.trim();if(sauver()){dessinerStock();msg("✔ Enregistré.")}});
+  lab.appendChild(z);d.appendChild(lab);
+ });
  var cp=el("div","compteur");var m=el("button",null,"−");m.type="button";m.setAttribute("aria-label","Retirer un");var ch=el("input");ch.type="number";ch.min="0";ch.value=o.stock;ch.setAttribute("aria-label","Quantité de "+o.nom);var pl=el("button",null,"+");pl.type="button";pl.setAttribute("aria-label","Ajouter un");
  function poser(v){o.stock=Math.max(0,Math.floor(Number(v)||0));sauver();dessinerStock()}
  m.addEventListener("click",function(){poser(o.stock-1)});pl.addEventListener("click",function(){poser(o.stock+1)});ch.addEventListener("change",function(){poser(ch.value)});
