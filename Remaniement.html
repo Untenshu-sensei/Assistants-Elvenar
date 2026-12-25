@@ -817,7 +817,7 @@ document.getElementById('btnExportVille').onclick=async()=>{
   const niveaux=Object.keys(e.p).map(Number).sort((a,z)=>a-z),n=Number(b.level)||1;
   const lv=niveaux.includes(n)?n:(niveaux.filter(x=>x<=n).pop()??niveaux[0]);
   const v={};String(e.p[lv]||'').split('|').forEach(x=>{const i=x.indexOf(':');if(i>0)v[x.slice(0,i)]=Number(x.slice(i+1))});
-  return{pop:v.p||0,cul:v.c||0,res:(idavisProductions(k,b.level)||[]).join(', ')}};
+  return{pop:v.p||0,cul:v.c||0,res:((idavisProductions(k,b.level)||{}).lines||[]).join(', ')}};
  const lignes=new Map(),occupe=new Set();
  buildings.forEach(b=>{const t=types[b.entityId]||{};if(b.type==='guardian')return;
   for(let dx=0;dx<b.w;dx++)for(let dy=0;dy<b.h;dy++)occupe.add((b.x+dx)+','+(b.y+dy));
