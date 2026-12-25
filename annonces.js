@@ -139,6 +139,23 @@
     return alertes;
   }
 
+  /* Set renseigné dans Stock : on prévient dès que deux objets différents du même set sont en stock. */
+  function alertesSets(partage) {
+    const sets = new Map();
+    objetsStock(partage).forEach(o => {
+      const nom = String(o.setNom || "").trim();
+      if (!nom || (Number(o.stock) || 0) <= 0) return;
+      const cle = normaliser(nom);
+      if (!sets.has(cle)) sets.set(cle, { nom, objets: [] });
+      sets.get(cle).objets.push(o.nom + (Number(o.stock) > 1 ? " (x" + o.stock + ")" : ""));
+    });
+    return [...sets].filter(([, s]) => s.objets.length > 1).map(([cle, s]) => ({
+      texte: "Set " + s.nom + " : " + s.objets.length + " objets en stock à poser (" + s.objets.join(", ") + ")",
+      page: "Stock.html",
+      cle: "set|" + cle + "|" + s.objets.join("|")
+    }));
+  }
+
   function alertesEnsembles(partage) {
     if (!Array.isArray(bibliotheque)) return [];
     const objets = partage.stock && Array.isArray(partage.stock.objets) ? partage.stock.objets : [];
@@ -183,7 +200,7 @@
       const infos = [];
       const cite = informationsCite();
       if (cite) infos.push(cite);
-      infos.push(...alertesArtefacts(partage), ...alertesEnsembles(partage));
+      infos.push(...alertesArtefacts(partage), ...alertesSets(partage), ...alertesEnsembles(partage));
       const uniques = [...new Map(infos.map(a => [a.cle, a])).values()];
       if (!uniques.length) {
         uniques.push({
