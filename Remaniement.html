@@ -3106,8 +3106,37 @@ function updateMultiBar(){
  document.getElementById('multiInfo').textContent=multiSel.size+' bâtiment(s) sélectionné(s)';
  if(!bar.dataset.lv||bar.dataset.n!==String(multiSel.size)){const mn=Math.min.apply(null,[...multiSel].map(b=>b.level||1));document.getElementById('multiLevel').value=Math.min(35,mn+1);bar.dataset.lv='1';bar.dataset.n=String(multiSel.size)}
 }
-function toggleMulti(b){if(!b||b.isRoad)return;if(multiSel.has(b))multiSel.delete(b);else multiSel.add(b);updateMultiBar();draw()}
+let multiAvant=null;
+function toggleMulti(b){if(!b)return;if(multiSel.has(b))multiSel.delete(b);else multiSel.add(b);updateMultiBar();
+ /* La fiche habituelle s'ouvre : « Enregistrer » et « Supprimer » agissent sur toute la sélection. */
+ if(multiSel.has(b)&&multiSel.size===1){selectedBuilding=b;openPanel(b.entityId);multiAvant=['fName','fFamily','fRoad'].map(i=>document.getElementById(i).value)}
+ draw()}
+(()=>{const bE=document.getElementById('btnSaveType'),bS=document.getElementById('btnDeleteBuilding'),enregistrer=bE.onclick,supprimer=bS.onclick;
+ bE.onclick=e=>{
+  if(multiSel.size<2)return enregistrer.call(bE,e);
+  const [nom,fam,rue]=['fName','fFamily','fRoad'].map((i,k)=>{const v=document.getElementById(i).value;return multiAvant&&v!==multiAvant[k]?v:null});
+  if(nom===null&&fam===null&&rue===null){alert('Modifiez d\'abord le nom, la catégorie ou la liaison à l\'HdV.');return}
+  pushUndo();
+  const groupes=new Map();multiSel.forEach(b=>{if(!groupes.has(b.entityId))groupes.set(b.entityId,[]);groupes.get(b.entityId).push(b)});
+  groupes.forEach((liste,cle)=>{
+   let t=types[cle],k=cle;
+   if(t&&liste.length<buildings.filter(b=>b.entityId===cle).length){k=cle+'_sel'+Date.now();t.count-=liste.length;types[k]=t={...t,count:liste.length}}
+   const besoin=rue===null?null:rue==='true';
+   liste.forEach(b=>{b.entityId=k;if(nom)b.name=nom;if(fam)b.family=fam;if(besoin!==null)b.needsRoad=besoin});
+   if(t){if(nom)t.name=nom;if(fam)t.family=fam;if(besoin!==null)t.needsRoad=besoin}
+  });
+  computeGrid();buildList();updateStats();draw();saveToStorage();flash(multiSel.size+' élément(s) modifié(s)');
+ };
+ bS.onclick=e=>{
+  if(multiSel.size<2)return supprimer.call(bS,e);
+  if(!confirm('Supprimer les '+multiSel.size+' éléments sélectionnés ?'))return;
+  pushUndo();multiSel.forEach(b=>{if(types[b.entityId])types[b.entityId].count--});
+  buildings=buildings.filter(b=>!multiSel.has(b));multiSel.clear();selectedBuilding=null;
+  computeGrid();buildList();updateStats();updateMultiBar();draw();saveToStorage();panel.style.display='none';
+ };
+})();
 function applyLevelBatch(list,mode,val){
+ list=list.filter(b=>!b.isRoad);
  if(!list.length)return;
  const pre=snap(),members=new Set(list),plan=[];
  for(const b of list){
