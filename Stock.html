@@ -634,7 +634,7 @@ function dessinerStock(){
   if(o.vr)b.appendChild(el("span","badge",o.vr.length>8?o.vr.split(" ")[0]:o.vr));
   b.appendChild(el("span","qte","x"+o.stock));
   if(!o.bat&&o.stock>0){if(o.stock>=etat.suf)b.appendChild(el("span","alerte suf","assez"));else if(o.stock<etat.bas)b.appendChild(el("span","alerte bas","bas"))}
-  if(o.dimensions){var dim=el("small",null,o.dimensions);b.style.position="relative";dim.style.cssText="position:absolute;left:4px;bottom:4px;color:#fff;background:rgba(0,0,0,.7);border-radius:4px;padding:0 4px;font-weight:bold;line-height:1.4;white-space:nowrap;pointer-events:none";b.appendChild(dim)}
+  if(o.dimensions){var dim=el("small",null,o.dimensions);dim.style.cssText="position:absolute;left:4px;bottom:4px;color:#fff;background:rgba(0,0,0,.7);border-radius:4px;padding:0 4px;font-weight:bold;line-height:1.4;white-space:nowrap;pointer-events:none";b.appendChild(dim)}
   b.title=(o.dimensions?o.dimensions+" · ":"")+o.nom+(o.vr?" · "+o.vr:"")+" — "+CATS[o.cat].replace(/s$/,"")+", quantité "+o.stock;
   b.addEventListener("click",function(){selId=o.id;dessinerStock();dessinerDetail()});
   var cell=el("div","cellule"),carre=el("div","carre");carre.appendChild(b);cell.appendChild(carre);cell.appendChild(el("span","legende",o.nom));
