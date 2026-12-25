@@ -315,7 +315,7 @@ const BIBLIOTHEQUE_PROMESSE = (async()=>{
   try{
    let data=null;
    const rep=await fetch(url,{cache:'no-cache'});
-   if(rep.ok){data=await rep.json();try{localStorage.setItem('elvenar_bib_'+url,JSON.stringify(data))}catch(e){}}
+   if(rep.ok){data=await rep.json();try{/* les bibliothèques ne sont plus recopiées dans la mémoire : elles la remplissaient */}catch(e){}}
    else{const cache=localStorage.getItem('elvenar_bib_'+url);if(cache)data=JSON.parse(cache)}
    if(data&&Array.isArray(data.batiments))for(const f of data.batiments)if(f&&f.id){
     const id=String(f.id),old=BIBLIOTHEQUE.get(id)||{};
@@ -772,6 +772,11 @@ function publierVille(){
   try{window.dispatchEvent(new Event('elvenar:city-update'))}catch(e){}
  }catch(e){}
 }
+/* Efface uniquement des copies re-téléchargeables, jamais la cité, le stock ni les réglages. */
+function libererMemoire(tout){
+ try{Object.keys(localStorage).filter(k=>k.startsWith('elvenar_bib_')||(tout&&(k===IDAVIS_KEY||k===IDAVIS_FR_KEY))).forEach(k=>localStorage.removeItem(k))}catch(_){}
+}
+libererMemoire(false);
 function saveToStorage(){
  if(!originalData)return false;
  if(window.__preview)return false; // on n'enregistre jamais un aperçu de remaniement
@@ -779,7 +784,8 @@ function saveToStorage(){
  publierVille();
  try{
   const txt=JSON.stringify(buildPlanSnapshot());
-  localStorage.setItem(SAVE_KEY,txt);
+  try{localStorage.setItem(SAVE_KEY,txt)}
+  catch(_){libererMemoire(true);localStorage.setItem(SAVE_KEY,txt)}
   const t=new Date().toLocaleTimeString('fr-FR');
   showSaveBadge(true,'💾 Enregistré à '+t+' — '+buildings.length+' éléments, '+Math.round(txt.length/1024)+' Ko');
   saveWarned=false;
