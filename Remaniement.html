@@ -811,7 +811,6 @@ document.getElementById('btnExportVille').onclick=async()=>{
  if(!buildings.length){alert('Chargez d\'abord votre cité.');return}
  /* Population et culture viennent de la base iDavis, déjà utilisée par Remaniement. */
  if(!IDAVIS_BASE){try{await idavisRestore()||await chargerBaseIDavis()}catch(_){alert('Base de population et de culture indisponible : ces colonnes seront vides.')}}
- const TYPES_FR={residential:'Résidence',premium_residential:'Résidence magique',production:'Atelier',premium_production:'Atelier magique',goods:'Manufacture',military:'Militaire',armory:'Armurerie',academy:'Académie',main_building:'Hôtel de ville',worker_hut:'Hutte d’ouvrier',trader:'Marchand',culture:'Culture',culture_residential:'Culture et population',ancient_wonder:'Merveille',portal:'Portail',street:'Route',guardian:'Gardien',custom:'Ajout manuel'};
  const lire=(b)=>{const k=idavisResolve(b.entityId),e=k&&IDAVIS_BASE&&IDAVIS_BASE[k];if(!e||!e.p)return{pop:'',cul:'',res:''};
   const niveaux=Object.keys(e.p).map(Number).sort((a,z)=>a-z),n=Number(b.level)||1;
   const lv=niveaux.includes(n)?n:(niveaux.filter(x=>x<=n).pop()??niveaux[0]);
@@ -821,8 +820,11 @@ document.getElementById('btnExportVille').onclick=async()=>{
  buildings.forEach(b=>{const t=types[b.entityId]||{};if(b.type==='guardian')return;
   for(let dx=0;dx<b.w;dx++)for(let dy=0;dy<b.h;dy++)occupe.add((b.x+dx)+','+(b.y+dy));
   const route=(b.isRoad||t.isRoad);
-  const l=[b.name||t.name||(route?'Route':b.entityId),b.level||t.level||'',route?'Route':TYPES_FR[b.type||t.type]||b.type||'',b.w,b.h];
-  const k=JSON.stringify(l);if(!lignes.has(k))lignes.set(k,{l,n:0,d:route?{pop:0,cul:0,res:''}:lire(b)});lignes.get(k).n++});
+  const d=route?{pop:0,cul:0,res:''}:lire(b),f=familyOf(b),ty=b.type||t.type;
+  /* Vos neuf types, d'après la catégorie appliquée dans Remaniement. */
+  const type=/Portail|Chemin d.ensemble/.test(f)?'Ensemble':route||f==='Rue'?'Route':f==='Merveille Antique'||ty==='ancient_wonder'?'Merveilles anciennes':f==='Militaire'?'Militaire':f==='Atelier'||/production/.test(ty)?'Production':f==='Marchandises'?'Marchandises':f==='Résidence'||d.pop>0?'Population':/^Culture/.test(f)||d.cul>0?'Culture':'Basique';
+  const l=[b.name||t.name||(route?'Route':b.entityId),b.level||t.level||'',type,b.w,b.h];
+  const k=JSON.stringify(l);if(!lignes.has(k))lignes.set(k,{l,n:0,d});lignes.get(k).n++});
  const fr=v=>typeof v==='number'?String(Math.round(v*100)/100).replace('.',','):v;
  const champ=v=>'"'+String(fr(v)).replace(/"/g,'""')+'"';
  const fois=(v,n)=>v===''?'':v*n;
