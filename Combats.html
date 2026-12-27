@@ -352,7 +352,8 @@ function scoreOf(k,c){
   var row=RATE[k.row];
   if(!row || row[c]===undefined) return -99;
   var f=FACT[k.st]; if(f===undefined) f=1;
-  return SC[row[c]]*f + adj(k.row,c);
+  /* à conseil égal, l'unité de niveau supérieur passe devant */
+  return SC[row[c]]*f + adj(k.row,c) + ((S.niv&&S.niv[k.n]||1)-1)*0.01;
 }
 
 /* Meilleure de mes unités contre la classe c + l'escouade déjà alignée pour cette classe */
@@ -683,10 +684,15 @@ function render(){
   mine().forEach(function(o){
     var inp=el("input",{value:S.have[o[0]]||"",inputmode:"numeric",placeholder:"0",style:"width:70px"});
     inp.oninput=function(){ S.have[o[0]]=inp.value; save(); maj(); };
-    grille.append(el("label",{},inp,el("span",{cls:"nm"},el("span",{},o[0]),el("small",{cls:"m"},CLS[o[1]]))));
+    var sel=document.createElement("select");
+    ["I","II","III"].forEach(function(t,i){ sel.add(new Option(t,i+1)); });
+    sel.value=(S.niv&&S.niv[o[0]])||1;
+    sel.title="Niveau de l'unité"; sel.setAttribute("aria-label","Niveau : "+o[0]); sel.style.width="auto";
+    sel.onchange=function(){ if(!S.niv) S.niv={}; S.niv[o[0]]=Number(sel.value); _sugCle=null; save(); res(); };
+    grille.append(el("label",{},inp,sel,el("span",{cls:"nm"},el("span",{},o[0]),el("small",{cls:"m"},CLS[o[1]]))));
   });
 
-  var c1=el("div",{cls:"card"},el("h2",{},"2 · Mes unités : combien j’en ai"),el("div",{cls:"row"},"Ma race :",rs),grille);
+  var c1=el("div",{cls:"card"},el("h2",{},"2 · Mes unités : combien j’en ai, et à quel niveau"),el("div",{cls:"row"},"Ma race :",rs),grille);
   c1.append(el("p",{cls:"m"},"Tapez l’effectif affiché dans le jeu (les unités II, III ou élite comptent avec leur unité de base). Laissez vide celles que vous n’avez pas."));
   var total=0;
   mine().forEach(function(o){ total+=parseInt(S.have[o[0]],10)||0; });
