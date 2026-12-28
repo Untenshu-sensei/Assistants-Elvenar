@@ -684,12 +684,17 @@ function render(){
   mine().forEach(function(o){
     var inp=el("input",{value:S.have[o[0]]||"",inputmode:"numeric",placeholder:"0",style:"width:70px"});
     inp.oninput=function(){ S.have[o[0]]=inp.value; save(); maj(); };
-    var sel=document.createElement("select");
-    ["I","II","III"].forEach(function(t,i){ sel.add(new Option(t,i+1)); });
+    /* Noms de l'unité niveau par niveau */
+    var noms=[o[0]].concat((o[4]||[]).filter(function(v){return !/^Dryad( |$)/.test(v);}));
+    if(o[0]==="Cerbère" && noms.indexOf("Cerbère II")<0) noms.splice(1,0,"Cerbère II");
+    noms=noms.map(function(v){return v.replace("Treant","Tréant").replace("super Mortier","Super mortier").replace("vénimeuse","venimeuse").replace("Saint paladin","Saint Paladin");});
+    var sel=document.createElement("select"), nomNiv=el("span",{});
+    noms.forEach(function(v,i){ sel.add(new Option(["I","II","III","IV"][i],i+1)); });
     sel.value=(S.niv&&S.niv[o[0]])||1;
     sel.title="Niveau de l'unité"; sel.setAttribute("aria-label","Niveau : "+o[0]); sel.style.width="auto";
-    sel.onchange=function(){ if(!S.niv) S.niv={}; S.niv[o[0]]=Number(sel.value); _sugCle=null; save(); res(); };
-    grille.append(el("label",{},inp,sel,el("span",{cls:"nm"},el("span",{},o[0]),el("small",{cls:"m"},CLS[o[1]]))));
+    sel.onchange=function(){ if(!S.niv) S.niv={}; S.niv[o[0]]=Number(sel.value); nomNiv.textContent=noms[sel.value-1]; _sugCle=null; save(); res(); };
+    grille.append(el("label",{},inp,sel,el("span",{cls:"nm"},nomNiv,el("small",{cls:"m"},CLS[o[1]]))));
+    sel.value=Math.min(Number(sel.value)||1,noms.length); nomNiv.textContent=noms[sel.value-1];
   });
 
   var c1=el("div",{cls:"card"},el("h2",{},"2 · Mes unités : combien j’en ai, et à quel niveau"),el("div",{cls:"row"},"Ma race :",rs),grille);
