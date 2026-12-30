@@ -950,6 +950,51 @@ function carteTransfert(){
   return c;
 }
 
+/* Unités à développer : d'après les ennemis des combats enregistrés.
+   On choisit jusqu'à 3 unités qui se complètent (lecture seule, rien n'est modifié). */
+function blocPriorites(){
+  var freq=[0,0,0,0,0], total=0, combats=0, usage={};
+  S.res.forEach(function(x){
+    var compte=false;
+    (x.p||[]).forEach(function(p){
+      if(freq[p[1]]===undefined) return;
+      freq[p[1]]++; total++; compte=true;
+      usage[p[0]]=(usage[p[0]]||0)+1;
+    });
+    if(compte) combats++;
+  });
+  if(!total) return null;
+
+  var couvert=[0,0,0,0,0], restantes=mine(), choix=[];
+  var note=function(o,c){ return RATE[o[3]] ? (SC[RATE[o[3]][c]]||0) : 0; };
+  while(choix.length<3){
+    var best=null, gain=0;
+    restantes.forEach(function(o){
+      var g=0;
+      for(var c=0;c<5;c++) g+=freq[c]*Math.max(0,note(o,c)-couvert[c]);
+      /* à égalité : l'unité que le joueur utilise déjà le plus */
+      if(g>gain || (g===gain && best && (usage[o[3]]||0)>(usage[best[3]]||0))){ best=o; gain=g; }
+    });
+    if(!best || !gain) break;
+    var contre=[], n=0;
+    for(var c=0;c<5;c++){
+      if(freq[c] && note(best,c)>couvert[c] && note(best,c)>=2){ contre.push(CLS[c]); n+=freq[c]; }
+      couvert[c]=Math.max(couvert[c],note(best,c));
+    }
+    if(contre.length) choix.push({nom:best[0],contre:contre.join(", "),part:Math.round(n*100/total)});
+    restantes=restantes.filter(function(o){ return o!==best; });
+  }
+
+  var d=el("div",{}, el("h3",{},"Unités à développer en priorité"));
+  var tb=el("table",{cls:"tbl"}, el("tr",{},el("th",{},"Priorité"),el("th",{},"Unité"),el("th",{},"Forte contre"),el("th",{},"Ennemis concernés")));
+  choix.forEach(function(u,i){
+    tb.append(el("tr",{},el("td",{},String(i+1)),el("td",{},el("b",{},u.nom)),el("td",{},u.contre),el("td",{},u.part+" %")));
+  });
+  d.append(tb, el("p",{cls:"m"},
+    (combats<20 ? "Tendance provisoire" : "Tendance")+" d’après "+combats+" combat(s). Le coût des améliorations n’est pas pris en compte."));
+  return d;
+}
+
 function carteSuivi(){
   var titre=el("h2",{title:"Pourcentage calculé à partir de vos combats enregistrés et de vos victoires."},"5 · Bilan de mes combats");
   var st=el("div",{cls:"card suivi"},titre);
@@ -995,6 +1040,8 @@ function carteSuivi(){
   st.append(el("p",{cls:"m"},
     "Verdicts : Favorable : "+nb.F+" · Serré : "+nb.S+" · Très risqué : "+nb.R));
   if(!total) st.append(el("p",{cls:"m"},"Le résultat se note à la fin de chaque combat."));
+  var prio=blocPriorites();
+  if(prio) st.append(prio);
   var off=el("button",{cls:"s"},"Arrêter le suivi");
   off.onclick=function(){ S.suivi="non"; save(); render(); };
   var clr=el("button",{cls:"s"},"Effacer mes résultats");
