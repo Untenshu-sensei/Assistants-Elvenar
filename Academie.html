@@ -75,7 +75,6 @@ let S={lvl:1,race:PR&&PR.race||"elfes",done:{}};
 try{S={...S,...JSON.parse(localStorage.getItem("elvAcad")||"{}")};if(PR&&PR.race)S.race=PR.race}catch(e){}
 const save=()=>{try{localStorage.setItem("elvAcad",JSON.stringify(S))}catch(e){}};
 function render(){const a=$("app");a.replaceChildren(el("h1",{},"Elvenar · Assistant Académie de magie ",));a.append(toolbar());
- a.append(el("div",{cls:"card m"},PR?"Profil « "+PR.profil+" » repris du tableau de bord : chapitre "+PR.chap+", race "+PR.race+", style "+PR.style+(PR.goals&&PR.goals.acad?" · objectif « Optimiser l’Académie » coché.":"."):"Aucun profil trouvé : ouvrez cet assistant depuis le tableau de bord pour reprendre votre profil. Tout fonctionne aussi seul.","  Source des conseils : onglet « Tuto Académie de magie » du classeur."));
  // 1
  const ls=el("select",{});LV.forEach(([l])=>ls.append(el("option",{value:l},"Niveau "+l)));ls.value=S.lvl;ls.onchange=()=>{S.lvl=+ls.value;save();render()};
  const rs=el("select",{});[["elfes","Elfes : 5×5"],["humains","Humains : 5×4"]].forEach(x=>rs.append(el("option",{value:x[0]},x[1])));rs.value=S.race;rs.onchange=()=>{S.race=rs.value;save();render()};
