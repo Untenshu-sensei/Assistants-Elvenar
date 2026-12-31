@@ -260,6 +260,12 @@ while(S.st.length<S.army.length) S.st.push("ok");
 S.st=S.st.slice(0,S.army.length).map(function(x){ return (x==="bless"||x==="perdu")?x:"ok"; });
 if(!Array.isArray(S.res)) S.res=[];
 if(!Array.isArray(S.pairs)) S.pairs=[];
+if(!S.suivi) S.suivi="oui";
+if(!Array.isArray(S.vus)){
+  S.vus=[];
+  S.res.forEach(function(x){ S.vus=S.vus.concat(x.p||[]); });
+  S.vus=S.vus.concat(S.pairs);
+}
 S.cur=Math.max(0,Math.min(parseInt(S.cur,10)||0,S.waves.length-1));
 if(typeof S.race!=="string" || !S.race) S.race=(PR&&PR.race)||"elfes";
 
@@ -615,6 +621,7 @@ function speak(){
 
 var updaters=[], dernierV={v:"S",a:0};
 function maj(){
+  prio();
   updaters.forEach(function(f){ try{ f(); }catch(e){} });
   res();
 }
@@ -763,7 +770,7 @@ function render(){
   var rz=el("button",{cls:"s"},"↺ Nouveau combat (efface les ennemis)");
   rz.onclick=function(){
     appliquerPertes();
-    S.waves=[["","","","",""]]; S.st=S.st.map(function(){return "ok";});
+    garder(); S.waves=[["","","","",""]]; S.st=S.st.map(function(){return "ok";});
     S.cur=0; S.pairs=[]; S.fini=false; save(); render();
   };
   ligneV.append(rz);
@@ -892,6 +899,8 @@ function render(){
   /* ---------- 4 · Verdict ---------- */
   app.append(el("div",{id:"res"}));
   res();
+  app.append(el("div",{cls:"card",id:"prio"}));
+  prio();
 
   /* ---------- 5 · Suivi ---------- */
   app.append(carteSuivi());
@@ -934,7 +943,7 @@ function carteTransfert(){
         if(!valides.length)throw new Error("Aucun résultat de combat valide dans ce fichier.");
         var avant=S.res.length, cles={};
         S.res.forEach(function(x){cles[JSON.stringify(x)]=true;});
-        valides.forEach(function(x){var k=JSON.stringify(x);if(!cles[k]){S.res.push(x);cles[k]=true;}});
+        valides.forEach(function(x){var k=JSON.stringify(x);if(!cles[k]){S.res.push(x);S.vus=S.vus.concat(x.p||[]);cles[k]=true;}});
         var ajoutes=S.res.length-avant;
         save();render();
         alert(ajoutes
@@ -950,20 +959,40 @@ function carteTransfert(){
   return c;
 }
 
-/* Unités à développer : d'après les ennemis des combats enregistrés.
+/* Ennemis saisis mais pas encore validés */
+function ennemisEnCours(){
+  var out=[];
+  if(S.fini) return out;
+  S.waves.forEach(function(w,i){
+    if(i>=S.cur) lignes(i).forEach(function(x){ out.push(x.f[1]); });
+  });
+  return out;
+}
+/* Appelé avant d'effacer un combat : ses ennemis restent comptés */
+function garder(){
+  if(S.suivi==="oui") ennemisEnCours().forEach(function(c){ S.vus.push([null,c]); });
+}
+function prio(){
+  var z=document.getElementById("prio");
+  if(!z) return;
+  z.textContent="";
+  /* suivi refusé : l'encadré disparaît */
+  z.style.display=suivi()?"":"none";
+  if(suivi()) z.append(blocPriorites());
+}
+
+/* Unités à développer : d'après les ennemis rencontrés.
    On choisit jusqu'à 3 unités qui se complètent (lecture seule, rien n'est modifié). */
 function blocPriorites(){
-  var freq=[0,0,0,0,0], total=0, combats=0, usage={};
-  S.res.forEach(function(x){
-    var compte=false;
-    (x.p||[]).forEach(function(p){
-      if(freq[p[1]]===undefined) return;
-      freq[p[1]]++; total++; compte=true;
-      usage[p[0]]=(usage[p[0]]||0)+1;
-    });
-    if(compte) combats++;
+  var freq=[0,0,0,0,0], total=0, usage={};
+  S.vus.forEach(function(p){
+    if(freq[p[1]]===undefined) return;
+    freq[p[1]]++; total++;
+    usage[p[0]]=(usage[p[0]]||0)+1;
   });
-  if(!total) return null;
+  ennemisEnCours().forEach(function(c){ freq[c]++; total++; });
+  if(!total) return el("div",{}, el("h3",{},"Unités à développer en priorité"),
+    el("p",{cls:"m"},"Le conseil s’affiche dès que vous saisissez des ennemis."));
 
   var couvert=[0,0,0,0,0], restantes=mine(), choix=[];
   var note=function(o,c){ return RATE[o[3]] ? (SC[RATE[o[3]][c]]||0) : 0; };
@@ -991,7 +1020,7 @@ function blocPriorites(){
     tb.append(el("tr",{},el("td",{},String(i+1)),el("td",{},el("b",{},u.nom)),el("td",{},u.contre),el("td",{},u.part+" %")));
   });
   d.append(tb, el("p",{cls:"m"},
-    (combats<20 ? "Tendance provisoire" : "Tendance")+" d’après "+combats+" combat(s). Le coût des améliorations n’est pas pris en compte."));
+    (total<50 ? "Tendance provisoire" : "Tendance")+" d’après "+total+" ennemi(s). Le coût des améliorations n’est pas pris en compte."));
   return d;
 }
 
@@ -1019,7 +1048,7 @@ function carteSuivi(){
         appliquerPertes();
         S.res.push({r:r,v:dernierV.v,a:dernierV.a,p:S.pairs.slice(),t:new Date().toLocaleDateString("fr-FR")});
         S.pairs=[]; save();
-        S.waves=[["","","","",""]]; S.st=S.st.map(function(){return "ok";});
+        garder(); S.waves=[["","","","",""]]; S.st=S.st.map(function(){return "ok";});
         S.cur=0; S.fini=false; save(); render();
       };
     };
@@ -1040,12 +1069,10 @@ function carteSuivi(){
   st.append(el("p",{cls:"m"},
     "Verdicts : Favorable : "+nb.F+" · Serré : "+nb.S+" · Très risqué : "+nb.R));
   if(!total) st.append(el("p",{cls:"m"},"Le résultat se note à la fin de chaque combat."));
-  var prio=blocPriorites();
-  if(prio) st.append(prio);
   var off=el("button",{cls:"s"},"Arrêter le suivi");
   off.onclick=function(){ S.suivi="non"; save(); render(); };
   var clr=el("button",{cls:"s"},"Effacer mes résultats");
-  clr.onclick=function(){ if(confirm("Effacer tous vos résultats ?")){ S.res=[]; save(); render(); } };
+  clr.onclick=function(){ if(confirm("Effacer tous vos résultats ?")){ S.res=[]; S.vus=[]; save(); render(); } };
   st.append(el("div",{cls:"row"},off,clr));
   return st;
 }
@@ -1083,7 +1110,7 @@ function res(){
     var nc=el("button",{},"Enregistrer et lancer un nouveau combat");
     nc.onclick=function(){
       appliquerPertes();
-      S.waves=[["","","","",""]]; S.st=S.st.map(function(){return "ok";});
+      garder(); S.waves=[["","","","",""]]; S.st=S.st.map(function(){return "ok";});
       S.cur=0; S.pairs=[]; S.fini=false; save(); render();
     };
     c4.append(nc);
@@ -1172,11 +1199,11 @@ function res(){
     var nx=el("button",{},last?"Terminer le combat":"Valider et passer à la vague "+(w+2));
     var stp=el("button",{cls:"s"},"Je m’arrête ici");
     nx.onclick=function(){
-      S.pairs=S.pairs.concat(v.pairs);
+      S.pairs=S.pairs.concat(v.pairs); if(suivi()) S.vus=S.vus.concat(v.pairs);
       if(last) S.fini=true; else S.cur=w+1;
       save(); render();
     };
-    stp.onclick=function(){ S.pairs=S.pairs.concat(v.pairs); S.fini=true; save(); render(); };
+    stp.onclick=function(){ S.pairs=S.pairs.concat(v.pairs); if(suivi()) S.vus=S.vus.concat(v.pairs); S.fini=true; save(); render(); };
     c4.append(el("div",{cls:"row"},nx,stp));
   }
 
