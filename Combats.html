@@ -535,7 +535,7 @@ function tableBilan(arm, titre, vagueCourante){
   bil.forEach(function(b){ if(b.v.a<pire.v.a) pire=b; });
 
   var tb=el("table",{cls:"tbl"});
-  tb.append(el("tr",{},el("th",{},"Vague"),el("th",{},"Verdict"),el("th",{},"Escouades en état")));
+  tb.append(el("tr",{},el("th",{},"Vague"),el("th",{},"Avis"),el("th",{},"Escouades en état")));
   bil.forEach(function(b){
     tb.append(el("tr",{},
       el("td",{},(b.wi+1)+(b.wi===vagueCourante?" (en cours)":"")),
@@ -1138,7 +1138,7 @@ function res(){
   }
 
   if(!v){
-    c4.append(el("p",{cls:"m"},"Ajoutez les ennemis de cette vague pour obtenir le verdict."));
+    c4.append(el("p",{cls:"m"},"Ajoutez les ennemis de cette vague pour obtenir un avis."));
   } else if(v.vide){
     c4.append(el("div",{cls:"V vN"},"ARMÉE VIDE — aucune escouade alignée"));
     var sv=suggestion();
