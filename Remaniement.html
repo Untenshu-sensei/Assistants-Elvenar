@@ -723,7 +723,7 @@ function applyTypeMemory(){
 let saveWarned=false;
 function showSaveBadge(ok,txt){
  const el=document.getElementById('saveBadge');if(!el)return;
- el.textContent=txt;el.style.background=ok?'rgba(30,110,60,.85)':'rgba(190,40,40,.95)';el.style.display='block';
+ el.classList.toggle('alerte',!ok);el.textContent=txt;el.style.background=ok?'rgba(30,110,60,.85)':'rgba(190,40,40,.95)';el.style.display='block';
 }
 /* ---------- PARTAGE AVEC LES AUTRES ASSISTANTS : cet assistant est la source de la liste des bâtiments de la cité ----------
    Il écrit la rubrique « ville » dans la clé commune (sans toucher aux rubriques des autres assistants). Les autres assistants n'ont plus qu'à la lire. */
@@ -1378,6 +1378,13 @@ document.getElementById('btnReportCopy').onclick=()=>{
  if(!ok&&navigator.clipboard){navigator.clipboard.writeText(ta.value).then(()=>flash('📋 Texte copié'),()=>{});return}
  flash(ok?'📋 Texte copié':'Sélectionne le texte et copie-le avec Ctrl+C');
 };
+function nomLisible(b){
+ const code=n=>!n||n===b.entityId||String(n).indexOf('_')>=0;
+ if(!code(b.name))return b.name;
+ const k=idavisResolve(b.entityId),f=k&&IDAVIS_BASE[k];
+ const n=(IDAVIS_FR&&(IDAVIS_FR[b.entityId]||IDAVIS_FR[k]))||(f&&f.n);
+ return code(n)?'':n;
+}
 function reportContext(){
  const fam=b=>familyOf(b)||b.type||'(sans catégorie)';
  const cnt={};
@@ -1385,12 +1392,14 @@ function reportContext(){
  const th=findTownHall(buildings);
  let t='CITÉ : '+buildings.length+' éléments, zone débloquée '+unlockedCells.size+' cases ('+unlockedAreas.length+' zone(s))\n';
  t+='HdV trouvé : '+(th?th.name+' '+th.w+'x'+th.h+' en ('+th.x+','+th.y+')'+(isImmutable(th)?' [fixe]':''):'NON')+'\n';
- const todo=Object.keys(types).filter(k=>!types[k].configured&&types[k].family!=='Rue'&&types[k].family!=='Donjon');
- t+='Types encore à renseigner : '+todo.length+(todo.length?' — '+todo.slice(0,25).map(k=>k+' ('+types[k].count+')').join(', ')+(todo.length>25?'…':''):'')+'\n';
+ const todo={};
+ for(const b of buildings){if(b.type==='guardian'||b.isRoad||familyOf(b)==='Rue'||familyOf(b)==='Donjon')continue;if(b.unknown||!nomLisible(b)){const n=nomLisible(b)||'Bâtiment sans nom en case ('+b.x+','+b.y+')';todo[n]=(todo[n]||0)+1}}
+ const aFaire=Object.keys(todo);
+ t+='Types encore à renseigner : '+aFaire.length+(aFaire.length?' — '+aFaire.slice(0,25).map(n=>n+' ('+todo[n]+')').join(', ')+(aFaire.length>25?'…':''):'')+'\n';
  t+='Par catégorie (nombre, cases, dont verrouillés) :\n';
  for(const f of Object.keys(cnt).sort())t+='  - '+f+' : '+cnt[f].n+', '+cnt[f].cases+' cases, '+cnt[f].fixes+' verrouillé(s)\n';
  const sansRoute=buildings.filter(b=>!isRoadForOptim(b)&&!b.needsRoad&&b.type!=='guardian');
- t+='Sans besoin de route : '+sansRoute.length+' ('+sansRoute.map(b=>b.name).slice(0,12).join(', ')+(sansRoute.length>12?'…':'')+')\n';
+ t+='Sans besoin de route : '+sansRoute.length+' ('+sansRoute.map(b=>nomLisible(b)||'bâtiment sans nom').slice(0,12).join(', ')+(sansRoute.length>12?'…':'')+')\n';
  return t;
 }
 function cellsInZone(b){let n=0;for(let dx=0;dx<b.w;dx++)for(let dy=0;dy<b.h;dy++)if(unlockedCells.has((b.x+dx)+','+(b.y+dy)))n++;return n}
@@ -3362,7 +3371,12 @@ document.getElementById('fLevel').addEventListener('input',()=>{
  else flash('Niveau '+nl+' : taille inconnue, à saisir dans Largeur/Hauteur.');
 });
 </script>
-<div id="saveBadge" style="display:none;position:fixed;left:8px;bottom:8px;z-index:60;color:#fff;font-size:12px;padding:4px 10px;border-radius:12px;pointer-events:none"></div>
+<style>
+#saveZone{position:fixed;left:0;bottom:0;width:70px;height:16px;z-index:61}
+#saveBadge{transform:translateY(200%);opacity:0;transition:transform .25s,opacity .25s}
+#saveZone:hover+#saveBadge,#saveBadge.alerte{transform:none;opacity:1}
+</style>
+<div id="saveZone"></div><div id="saveBadge" style="display:none;position:fixed;left:8px;bottom:8px;z-index:60;color:#fff;font-size:12px;padding:4px 10px;border-radius:12px;pointer-events:none"></div>
 
 <script>
 /* Infobulles détaillées pour guider les nouveaux joueurs, sans modifier les actions. */
