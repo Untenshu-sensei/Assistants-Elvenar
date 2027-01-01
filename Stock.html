@@ -207,6 +207,7 @@ select option:checked {
   <p class="aide">Choisissez d'abord la catégorie dans la liste, puis renseignez le nom et les informations. L'illustration est facultative. Pour un artefact, précisez le bâtiment concerné.</p>
   <div class="ligne"><input type="text" id="nNom" placeholder="Nom (ex. Artefact du Phénix, Pluie de pièces…)" aria-label="Nom" style="flex:1 1 13rem">
    <input type="text" id="nVar" placeholder="Valeur (ex. 15 %, 1 h, 2×3)" aria-label="Valeur ou niveau" style="width:9.5rem">
+   <input type="text" id="nDim" placeholder="Taille (ex. 3 × 4)" aria-label="Taille de l'objet (largeur × longueur)" style="width:9.5rem">
    <select id="nCat" aria-label="Catégorie"></select></div>
   <div id="nDescZone"><textarea id="nDesc" placeholder="Description du jeu…" aria-label="Description" style="margin-top:.6rem"></textarea></div>
   <div id="nBatimentZone" hidden style="margin-top:.6rem"><label for="nBatiment" title="Cette précision est obligatoire : le jeu indique à quel bâtiment s'applique l'effet de l'artefact. Sans le nom du bâtiment, les autres joueurs ne peuvent pas savoir à quel bâtiment il se rapporte."><strong>Bâtiment concerné (obligatoire)</strong></label><input type="text" id="nBatiment" required placeholder="Nom du bâtiment indiqué dans le jeu" aria-label="Bâtiment concerné — obligatoire" style="width:100%;margin-top:.25rem"><p class="aide" style="margin:.25rem 0 0">Reprenez le nom du bâtiment tel qu'il est indiqué dans le jeu.</p></div>
@@ -759,15 +760,15 @@ function modifier(o){var n=prompt("Nom :",o.nom);if(n===null)return;n=n.trim()||
 function majFormulaireArtefact(){var a=/artefact/i.test(document.getElementById("nNom").value);document.getElementById("nDescZone").hidden=a;document.getElementById("nBatimentZone").hidden=!a}
 document.getElementById("nNom").addEventListener("input",majFormulaireArtefact);
 document.getElementById("ajouter").addEventListener("click",function(){
- var nom=document.getElementById("nNom").value.trim(),desc=document.getElementById("nDesc").value.trim(),batimentConcerne=document.getElementById("nBatiment").value.trim(),vr=document.getElementById("nVar").value.trim(),artefact=/artefact/i.test(nom);
+ var nom=document.getElementById("nNom").value.trim(),desc=document.getElementById("nDesc").value.trim(),batimentConcerne=document.getElementById("nBatiment").value.trim(),vr=document.getElementById("nVar").value.trim(),dimensions=document.getElementById("nDim").value.trim(),artefact=/artefact/i.test(nom);
  function msgA(t,err){msg(t,err);var m=document.getElementById("msgAjout");if(m){m.textContent=t;m.style.color=err?"var(--non)":"var(--ok)"}}
  if(!nom||(!artefact&&!desc)){msgA(artefact?"Indiquez le nom de l'artefact, puis cliquez de nouveau.":"Indiquez le nom ET la description de l'objet (recopiez-la depuis le jeu), puis cliquez de nouveau.",true);document.getElementById(!nom?"nNom":"nDesc").focus();return}
  if(artefact&&!batimentConcerne){msgA("Indiquez obligatoirement le bâtiment concerné par cet artefact. Reprenez le nom indiqué dans le jeu.",true);document.getElementById("nBatiment").focus();return}
  var cat=nCat.value;if(!CATS[cat]||cat!==catCourante){msgA("La catégorie choisie n'est pas cohérente avec l'onglet actif. Vérifiez la catégorie avant l'ajout.",true);nCat.value=catCourante;return}
  var tags=etiqueter((artefact?"":desc)+" "+nom),nb=parseFloat(vr.replace(",","."))||1;
  var ic=nIll.ic||"";
- etat.objets.push({id:"p-"+Date.now(),nom:nom,vr:vr,val:nb,cat:cat,ic:ic,tags:tags,desc:artefact?"":desc,batimentConcerne:artefact?batimentConcerne:"",verif:true,img:nIll.img||"",stock:Math.max(0,Math.floor(Number(document.getElementById("nQte").value)||0)),retour:"",src:"perso"});
- ["nNom","nVar","nDesc","nBatiment"].forEach(function(i){document.getElementById(i).value=""});majFormulaireArtefact();nIll={ic:"",img:""};
+ etat.objets.push({id:"p-"+Date.now(),nom:nom,vr:vr,dimensions:dimensions,val:nb,cat:cat,ic:ic,tags:tags,desc:artefact?"":desc,batimentConcerne:artefact?batimentConcerne:"",verif:true,img:nIll.img||"",stock:Math.max(0,Math.floor(Number(document.getElementById("nQte").value)||0)),retour:"",src:"perso"});
+ ["nNom","nVar","nDim","nDesc","nBatiment"].forEach(function(i){document.getElementById(i).value=""});majFormulaireArtefact();nIll={ic:"",img:""};
 picker(document.getElementById("nPick"),nIll,function(v){nIll=v});document.getElementById("nQte").value="0";
  if(sauver()){msg("✔ « "+nom+" » ajouté dans "+CATS[cat]+".");
   var ma=document.getElementById("msgAjout");if(ma){ma.textContent="✔ « "+nom+" » ajouté dans la catégorie "+CATS[cat]+". ";ma.style.color="var(--ok)";
