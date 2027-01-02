@@ -983,14 +983,25 @@ function computeGrid(){
 }
 
 /* ---------- LISTE ET FICHE ---------- */
+/* Les rues portant le même nom (codes différents dans le jeu) sont réunies sur une seule ligne. */
+function clesJumelles(key){
+ const t=types[key];if(!t||t.family!=='Rue')return [key];
+ const n=x=>String(x.name||'').trim().toLowerCase();
+ return Object.values(types).filter(x=>x.family==='Rue'&&n(x)===n(t)).map(x=>x.key);
+}
 function buildList(){
  listItems.innerHTML='';
  const sorted=Object.values(types).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
- for(const t of sorted){
+ const dejaVu=new Set();
+ for(const t0 of sorted){
+  if(dejaVu.has(t0.key))continue;
+  const cles=clesJumelles(t0.key);cles.forEach(k=>dejaVu.add(k));
+  const t=Object.assign({},t0,{count:cles.reduce((n,k)=>n+types[k].count,0)});
+  if(cles.length>1&&!t.count)continue;
   const div=document.createElement('div');
   div.className='item';div.title='Sélectionner ce type de bâtiment : ouvre sa fiche et met en évidence ses exemplaires sur la grille. Le nombre indique combien d’exemplaires sont présents.';
-  if(selectedType===t.key)div.classList.add('sel');
-  if(highlightedType===t.key)div.classList.add('hl');
+  if(cles.includes(selectedType))div.classList.add('sel');
+  if(cles.includes(highlightedType))div.classList.add('hl');
   div.innerHTML=`<span style="color:${colorForBuilding({entityId:t.key,name:t.name,type:t.type,level:t.level,isRoad:t.family==='Rue'})}">●</span> ${t.name}${t.unknown?' <span style="color:#e74c3c" title="Dimensions non reconnues : vérifiez et complétez la fiche une seule fois, elle sera mémorisée.">⚠️</span>':''}${t.locked?' 🔒':''} <span class="count">×${t.count}</span>`;
   div.onclick=()=>{selectedType=t.key;highlightedType=t.key;openPanel(t.key);buildList();draw()};
   listItems.appendChild(div);
@@ -1829,7 +1840,8 @@ function draw(){
  }
  if(highlightedType){
   ctx.strokeStyle='#f1c40f';ctx.lineWidth=Math.max(0.08,2/scale);
-  for(const b of buildings){if(b.entityId===highlightedType)ctx.strokeRect(b.x,b.y,b.w,b.h)}
+  const surligne=new Set(clesJumelles(highlightedType));
+  for(const b of buildings){if(surligne.has(b.entityId))ctx.strokeRect(b.x,b.y,b.w,b.h)}
  }
  for(const b of batimentsTrouves){
   const col=(()=>{const m=String(colorForBuilding(b)).match(/^#([0-9a-f]{6})$/i);if(!m)return '#f1c40f';const n=parseInt(m[1],16),lum=(0.299*((n>>16)&255)+0.587*((n>>8)&255)+0.114*(n&255))/255;return lum<0.5?'#ffeb00':'#ff3030'})();
